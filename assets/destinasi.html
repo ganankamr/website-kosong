@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Destinasi wisata di Lawang, Malang — Kebun Teh Wonosari, Bukit Kuneer, Gunung Arjuno via Lawang, Sumber Krabyakan, Kebun Raya Purwodadi, dan Coban Talun." />
+    <link rel="icon" href="data:," />
+    <title>Destinasi — Jelajah Lawang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --bg-soft: #efe9db;
+        --surface: #fffdf8;
+        --ink: #1c2a21;
+        --ink-soft: #4c5a50;
+        --line: #ddd5c2;
+        --pine: #1e4d3a;
+        --pine-deep: #143527;
+        --moss: #5c7a4e;
+        --clay: #c05f2a;
+        --clay-soft: #f3e2d3;
+        --gold: #d9a441;
+        --chip-bg: #ece5d3;
+        --shadow: 0 18px 40px -18px rgba(28, 42, 33, 0.35);
+        --header-bg: rgba(247, 244, 236, 0.92);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10160f;
+          --bg-soft: #171f16;
+          --surface: #1a241a;
+          --ink: #edf2e6;
+          --ink-soft: #a9b8a4;
+          --line: #2e3d2c;
+          --pine: #7fb894;
+          --pine-deep: #0d1f16;
+          --moss: #93b184;
+          --clay: #e08a52;
+          --clay-soft: #3a2a1e;
+          --gold: #e3b95c;
+          --chip-bg: #232f22;
+          --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+          --header-bg: rgba(16, 22, 15, 0.92);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--header-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.25s ease;
+      }
+      header.scrolled { border-bottom-color: var(--line); }
+      .nav {
+        display: flex; align-items: center; gap: 28px;
+        padding-block: 14px;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+        text-decoration: none; white-space: nowrap;
+      }
+      .brand svg { flex: none; }
+      .brand em {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        color: var(--clay); letter-spacing: 0;
+      }
+      .nav-links {
+        display: flex; gap: 26px; margin-left: auto;
+        font-size: 0.95rem; font-weight: 600;
+      }
+      .nav-links a { text-decoration: none; color: var(--ink-soft); }
+      .nav-links a:hover { color: var(--pine); }
+      .nav-links a.active { color: var(--pine); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+      .nav-cta {
+        margin-left: 6px; padding: 10px 18px;
+        background: var(--pine); color: #f4f8f1;
+        border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+        text-decoration: none; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .nav-cta { color: #0d1f16; } }
+      .nav-cta:hover { filter: brightness(1.1); }
+      @media (max-width: 760px) {
+        .nav-links { display: none; }
+        .nav-cta { margin-left: auto; }
+      }
+
+      /* ---------- Page head ---------- */
+      .page-head { padding-block: 56px 0; }
+      .page-head .kicker {
+        font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--clay);
+      }
+      .page-head h1 {
+        margin: 10px 0 0; font-size: clamp(2rem, 4.6vw, 3.1rem);
+        line-height: 1.1; font-weight: 800; letter-spacing: -0.028em;
+        max-width: 20ch; text-wrap: balance;
+      }
+      .page-head h1 em {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600; letter-spacing: -0.01em;
+        color: var(--clay);
+      }
+      .page-head p { margin: 14px 0 0; color: var(--ink-soft); max-width: 62ch; }
+
+      /* ---------- Search ---------- */
+      .searchbar {
+        margin-top: 30px;
+        display: flex; align-items: center; gap: 10px;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 14px; padding: 8px 8px 8px 18px;
+        max-width: 560px;
+      }
+      .searchbar svg { flex: none; color: var(--ink-soft); }
+      .searchbar input {
+        flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+        font: inherit; font-size: 1rem; color: var(--ink);
+      }
+      .searchbar input::placeholder { color: var(--ink-soft); }
+      .searchbar button {
+        border: 0; cursor: pointer;
+        background: var(--clay); color: #fff7ec;
+        font: inherit; font-weight: 700; font-size: 0.95rem;
+        padding: 11px 20px; border-radius: 9px;
+      }
+      .searchbar button:hover { filter: brightness(1.08); }
+
+      /* ---------- Sections ---------- */
+      section { padding-block: 40px 72px; }
+
+      /* ---------- Filter chips ---------- */
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink);
+        font: inherit; font-size: 0.92rem; font-weight: 600;
+        padding: 9px 18px; border-radius: 999px; cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .chip:hover { border-color: var(--moss); }
+      .chip.active { background: var(--pine); border-color: var(--pine); color: #f4f8f1; }
+      @media (prefers-color-scheme: dark) { .chip.active { color: #0d1f16; } }
+
+      /* ---------- Destination cards ---------- */
+      .grid {
+        margin-top: 34px;
+        display: grid; gap: 26px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px; overflow: hidden;
+        display: flex; flex-direction: column;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+      @media (prefers-reduced-motion: reduce) {
+        .card { transition: none; }
+        .card:hover { transform: none; }
+        html { scroll-behavior: auto; }
+      }
+      .card figure { margin: 0; position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+      .card figure img { width: 100%; height: 100%; object-fit: cover; }
+      .tag {
+        position: absolute; top: 12px; left: 12px;
+        background: rgba(13, 26, 18, 0.82); color: #f2f6ec;
+        font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em;
+        padding: 5px 11px; border-radius: 999px;
+      }
+      .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .card-body h3 { margin: 0; font-size: 1.22rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
+      .card-loc {
+        display: flex; align-items: center; gap: 6px;
+        font-size: 0.88rem; font-weight: 600; color: var(--clay);
+      }
+      .card-body p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; flex: 1; }
+      .card-meta {
+        margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--line);
+        display: flex; flex-wrap: wrap; gap: 6px 18px;
+        font-size: 0.85rem; color: var(--ink-soft);
+      }
+      .card-meta span { display: inline-flex; align-items: center; gap: 6px; }
+      .card-meta svg { color: var(--moss); flex: none; }
+      .empty-msg {
+        display: none; margin-top: 34px; padding: 34px;
+        border: 1px dashed var(--line); border-radius: 14px;
+        text-align: center; color: var(--ink-soft);
+        background: var(--surface);
+      }
+      .empty-msg.show { display: block; }
+      .empty-msg b { color: var(--ink); }
+
+      /* ---------- Footer ---------- */
+      footer {
+        background: var(--pine-deep); color: #cfdcc9;
+        padding-block: 48px 34px; margin-top: 0;
+      }
+      .foot-grid { display: flex; flex-wrap: wrap; gap: 30px 60px; }
+      .foot-brand { max-width: 320px; }
+      .foot-brand .brand { color: #f2f6ec; }
+      .foot-brand p { font-size: 0.92rem; color: #a9bda2; }
+      .foot-col h4 { margin: 0 0 12px; color: #f2f6ec; font-size: 0.95rem; }
+      .foot-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.92rem; }
+      .foot-col a { text-decoration: none; color: #cfdcc9; }
+      .foot-col a:hover { color: #ffffff; text-decoration: underline; }
+      .credits {
+        margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(242, 246, 236, 0.16);
+        font-size: 0.8rem; color: #8fa487; line-height: 1.7;
+      }
+      .credits a { color: #b9cbb2; }
+    </style>
+  </head>
+  <body>
+    <header id="siteHeader">
+      <div class="wrap nav">
+        <a class="brand" href="../index.html" aria-label="Jelajah Lawang — beranda">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c05f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          Jelajah&nbsp;<em>Lawang</em>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="destinasi.html" class="active" aria-current="page">Wisata</a>
+          <a href="kuliner.html">Kuliner</a>
+          <a href="sejarah.html">Sejarah</a>
+          <a href="acara.html">Acara</a>
+          <a href="peta.html">Peta</a>
+          <a href="info.html">Info</a>
+        </nav>
+        <a class="nav-cta" href="../index.html">Beranda</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap page-head">
+        <span class="kicker">Destinasi</span>
+        <h1>Tempat-tempat yang wajib masuk <em>daftar kunjunganmu</em></h1>
+        <p>Dari agrowisata kebun teh sampai pemandian sumber alami — inilah contoh destinasi di Lawang dan sekitarnya yang bisa kamu tampilkan di web ini.</p>
+        <form class="searchbar" id="searchForm" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari destinasi… misalnya “kebun teh”" aria-label="Cari destinasi" />
+          <button type="submit">Cari</button>
+        </form>
+      </div>
+
+      <section id="destinasi">
+        <div class="wrap">
+          <div class="chips" id="chips" role="group" aria-label="Filter kategori destinasi">
+            <button class="chip active" type="button" data-filter="semua">Semua</button>
+            <button class="chip" type="button" data-filter="kebun">Kebun &amp; Agrowisata</button>
+            <button class="chip" type="button" data-filter="gunung">Gunung</button>
+            <button class="chip" type="button" data-filter="air">Air &amp; Sumber</button>
+            <button class="chip" type="button" data-filter="taman">Taman &amp; Edukasi</button>
+          </div>
+
+          <div class="grid" id="destGrid">
+            <article class="card" data-cat="kebun" data-name="kebun teh wonosari agrowisata teh lawang">
+              <figure>
+                <img src="wonosari.jpg" alt="Hamparan kebun teh Wonosari yang berundak hijau di Lawang" loading="lazy" />
+                <span class="tag">Kebun &amp; Agrowisata</span>
+              </figure>
+              <div class="card-body">
+                <h3>Kebun Teh Wonosari</h3>
+                <span class="card-loc">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Wonosari, Lawang
+                </span>
+                <p>Perkebunan teh peninggalan era Belanda di lereng Arjuno. Ikuti tea walk menyusuri petak-petak teh, lihat proses pengolahan di pabrik, lalu menyeruput teh hangat di tengah udara pegunungan.</p>
+                <div class="card-meta">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>±7 km dari pusat Lawang</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Cocok untuk keluarga</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-cat="kebun" data-name="bukit kuneer kebun teh wonosari jembatan kayu lawang">
+              <figure>
+                <img src="kuneer.jpg" alt="Pengunjung berjalan di jembatan kayu di tengah kebun teh Bukit Kuneer" loading="lazy" />
+                <span class="tag">Kebun &amp; Agrowisata</span>
+              </figure>
+              <div class="card-body">
+                <h3>Bukit Kuneer</h3>
+                <span class="card-loc">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Kawasan Kebun Teh Wonosari, Lawang
+                </span>
+                <p>Spot pandang favorit di dalam kawasan Wonosari: jembatan kayu melintasi lautan teh dengan latar Gunung Arjuno. Datang pagi hari untuk kabut tipis dan cahaya terbaik untuk foto.</p>
+                <div class="card-meta">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>±7 km dari pusat Lawang</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Spot foto terbaik</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-cat="gunung" data-name="gunung arjuno pendakian jalur lawang puncak">
+              <figure>
+                <img src="arjuno.jpg" alt="Siluet pendaki menyaksikan matahari terbit di atas lautan awan di Gunung Arjuno" loading="lazy" />
+                <span class="tag">Gunung</span>
+              </figure>
+              <div class="card-body">
+                <h3>Gunung Arjuno via Lawang</h3>
+                <span class="card-loc">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Pos pendakian Lawang
+                </span>
+                <p>Salah satu jalur resmi menuju puncak Arjuno (3.339 mdpl) berangkat dari Lawang. Jalur hutan yang rimbun, sabana Lincing, dan lautan awan menanti pendaki yang siap fisik dan perbekalan.</p>
+                <div class="card-meta">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Puncak 3.339 mdpl</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2–3 hari pendakian</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-cat="air" data-name="sumber krabyakan pemandian alami sumber ngepoh lawang">
+              <figure>
+                <img src="krabyakan.jpg" alt="Kolam sumber air jernih Sumber Krabyakan yang dikelilingi pepohonan" loading="lazy" />
+                <span class="tag">Air &amp; Sumber</span>
+              </figure>
+              <div class="card-body">
+                <h3>Sumber Krabyakan</h3>
+                <span class="card-loc">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Sumber Ngepoh, Lawang
+                </span>
+                <p>Pemandian dari mata air alami yang jernih dan sejuk, dikelilingi pepohonan rindang di kaki bukit. Tempat melepas penat yang sederhana dan merakyat — datang pagi saat airnya paling segar.</p>
+                <div class="card-meta">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>±4 km dari pusat Lawang</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6s1.5-2 5-2 5 2 5 2v12s-1.5-1-5-1-5 1-5 1V6z"/><path d="M22 6s-1.5-2-5-2-5 2-5 2v12s1.5-1 5-1 5 1 5 1V6z"/></svg>Berenang &amp; piknik</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-cat="taman" data-name="kebun raya purwodadi taman edukasi botani pasuruan">
+              <figure>
+                <img src="purwodadi.jpg" alt="Rumah kaca dan menara pandang Kebun Raya Purwodadi di tengah hamparan rumput hijau" loading="lazy" />
+                <span class="tag">Taman &amp; Edukasi</span>
+              </figure>
+              <div class="card-body">
+                <h3>Kebun Raya Purwodadi</h3>
+                <span class="card-loc">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Purwodadi, Pasuruan
+                </span>
+                <p>Kebun raya di jalur Surabaya–Malang, hanya sekitar 20 menit dari Lawang. Hamparan rumput luas, koleksi tanaman tropis, rumah kaca, dan menara pandang — pas untuk wisata edukasi keluarga.</p>
+                <div class="card-meta">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>±11 km dari pusat Lawang</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Wisata edukasi</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-cat="air" data-name="coban talun air terjun batu malang">
+              <figure>
+                <img src="coban.jpg" alt="Air terjun Coban Talun mengalir di antara tebing hijau yang rimbun" loading="lazy" />
+                <span class="tag">Air &amp; Sumber</span>
+              </figure>
+              <div class="card-body">
+                <h3>Coban Talun</h3>
+                <span class="card-loc">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Bumiaji, Kota Batu
+                </span>
+                <p>Air terjun bertirai lebar di kawasan hutan Batu, sekitar 45 menit berkendara dari Lawang. Trek pendek menyusuri sungai, taman bunga, dan area kemah menjadikannya paket lengkap sehari.</p>
+                <div class="card-meta">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>±28 km dari pusat Lawang</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M12 21v-8"/></svg>Air terjun &amp; kemah</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="empty-msg" id="emptyMsg">
+            <b>Tidak ada destinasi yang cocok.</b><br />
+            Coba kata kunci lain, atau pilih kategori “Semua”.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="../index.html">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+              Jelajah&nbsp;<em>Lawang</em>
+            </a>
+            <p>Panduan destinasi wisata Kecamatan Lawang, Kabupaten Malang, Jawa Timur — kebun teh, gunung, dan sumber air di kaki Arjuno.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Jelajahi</h4>
+            <ul>
+              <li><a href="../index.html">Beranda</a></li>
+              <li><a href="destinasi.html">Wisata</a></li>
+              <li><a href="kuliner.html">Kuliner</a></li>
+              <li><a href="sejarah.html">Sejarah</a></li>
+              <li><a href="acara.html">Acara</a></li>
+              <li><a href="peta.html">Peta Lawang</a></li>
+              <li><a href="info.html">Info Kunjungan</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Destinasi Populer</h4>
+            <ul>
+              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
+              <li><a href="destinasi.html">Bukit Kuneer</a></li>
+              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
+              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="credits">
+          Jarak pada kartu adalah perkiraan dari pusat Kecamatan Lawang. Harga tiket dan jam buka dapat berubah — periksa informasi terbaru di lokasi sebelum berangkat.<br />
+          Kredit foto: Bukit Kuneer &amp; Kebun Teh Wonosari — <a href="https://www.laksmimutiara.com/2022/07/bukit-kuneer-lawang.html" target="_blank" rel="noopener">laksmimutiara.com</a> &amp; <a href="https://ptpn1reg5.com/2023/09/18/turis-mancanegara-terpikat-indahnya-panorama-kebun-teh-wonosari-lawang/" target="_blank" rel="noopener">PTPN I Regional 5</a>; Gunung Arjuno — <a href="https://dailyhotels.id/tag/rekomendasi-penginapan/page/2/" target="_blank" rel="noopener">dailyhotels.id</a>; Sumber Krabyakan — <a href="https://tirtajayatravel.com/sumber-krabyakan-lawang-wisata-yang-pas-untuk-keluarga/" target="_blank" rel="noopener">tirtajayatravel.com</a>; Kebun Raya Purwodadi — <a href="https://salsawisata.com/kebun-raya-purwodadi/" target="_blank" rel="noopener">salsawisata.com</a>; Coban Talun — <a href="https://labirutour.co.id/blog/wisata-pegunungan-malang" target="_blank" rel="noopener">labirutour.co.id</a>.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', function () {
+          header.classList.toggle('scrolled', window.scrollY > 8);
+        }, { passive: true });
+
+        var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#destGrid .card'));
+        var input = document.getElementById('searchInput');
+        var emptyMsg = document.getElementById('emptyMsg');
+        var activeFilter = 'semua';
+
+        function applyFilter() {
+          var q = (input.value || '').trim().toLowerCase();
+          var visible = 0;
+          cards.forEach(function (card) {
+            var matchCat = activeFilter === 'semua' || card.getAttribute('data-cat') === activeFilter;
+            var haystack = (card.getAttribute('data-name') + ' ' + card.textContent).toLowerCase();
+            var matchText = !q || haystack.indexOf(q) !== -1;
+            var show = matchCat && matchText;
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          emptyMsg.classList.toggle('show', visible === 0);
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            activeFilter = chip.getAttribute('data-filter');
+            applyFilter();
+          });
+        });
+
+        input.addEventListener('input', applyFilter);
+        document.getElementById('searchForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          applyFilter();
+        });
+
+        // Kata kunci yang dikirim dari kolom pencarian di beranda (?q=…)
+        var params = new URLSearchParams(window.location.search);
+        var q0 = params.get('q');
+        if (q0) {
+          input.value = q0;
+          applyFilter();
+        }
+      })();
+    </script>
+  </body>
+</html>
