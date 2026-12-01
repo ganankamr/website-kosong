@@ -84,6 +84,7 @@
       .ph.sumber { background:linear-gradient(140deg,#1d4e5e,#5c8a7a); }
       .ph.pemandian { background:linear-gradient(140deg,#1e4d6b,#6aa5a0); }
       .ph.edukasi { background:linear-gradient(140deg,#6b4423,#b07d4a); }
+      .ph.taman { background:linear-gradient(140deg,#2e5d33,#7ba05b); }
       .ph svg { opacity:.92; }
       .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
       .tag { position:absolute; top:12px; left:12px; background:rgba(13,26,18,.82); color:#f2f6ec; font-size:.76rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px; z-index:2; }
@@ -161,7 +162,7 @@
         <nav class="nav-links" aria-label="Navigasi utama">
           <a href="destinasi.html" class="active" aria-current="page">Wisata</a>
           <a href="kuliner.html">Kuliner</a>
-          <a href="sejarah.html">Sejarah</a>
+          <a href="sejarah.html">Heritage &amp; Sejarah</a>
           <a href="acara.html">Acara</a>
           <a href="peta.html">Peta</a>
           <a href="info.html">Info</a>
@@ -174,7 +175,7 @@
       <div class="wrap page-head">
         <span class="kicker">Destinasi</span>
         <h1>Tempat-tempat yang wajib masuk <em>daftar kunjunganmu</em></h1>
-        <p>20 destinasi di Lawang dan sekitarnya dalam 4 kategori — gunung &amp; bukit, sumber &amp; air terjun, pemandian, dan edukasi. Klik kartu mana pun untuk keterangan lengkap, info praktis, dan arahan peta.</p>
+        <p>29 destinasi di Lawang dan sekitarnya dalam 5 kategori — gunung &amp; bukit, sumber &amp; air terjun, pemandian, edukasi, dan taman &amp; agrowisata. Klik kartu mana pun untuk keterangan lengkap, info praktis, dan arahan peta.</p>
         <form class="searchbar" id="searchForm" role="search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="searchInput" type="search" placeholder="Cari destinasi… misalnya “kebun teh”" aria-label="Cari destinasi" />
@@ -190,6 +191,7 @@
             <button class="chip" type="button" data-filter="sumber">Sumber &amp; Air Terjun</button>
             <button class="chip" type="button" data-filter="pemandian">Pemandian</button>
             <button class="chip" type="button" data-filter="edukasi">Edukasi</button>
+            <button class="chip" type="button" data-filter="taman">Taman &amp; Agrowisata</button>
           </div>
 
           <div class="grid" id="destGrid"></div>
@@ -247,7 +249,7 @@
               <li><a href="../index.html">Beranda</a></li>
               <li><a href="destinasi.html">Wisata</a></li>
               <li><a href="kuliner.html">Kuliner</a></li>
-              <li><a href="sejarah.html">Sejarah</a></li>
+              <li><a href="sejarah.html">Heritage &amp; Sejarah</a></li>
               <li><a href="acara.html">Acara</a></li>
               <li><a href="peta.html">Peta Lawang</a></li>
               <li><a href="info.html">Info Kunjungan</a></li>
@@ -276,12 +278,13 @@
           header.classList.toggle('scrolled', window.scrollY > 8);
         }, { passive: true });
 
-        var CAT_LABEL = { gunung: 'Gunung & Bukit', sumber: 'Sumber & Air Terjun', pemandian: 'Pemandian', edukasi: 'Edukasi' };
+        var CAT_LABEL = { gunung: 'Gunung & Bukit', sumber: 'Sumber & Air Terjun', pemandian: 'Pemandian', edukasi: 'Edukasi', taman: 'Taman & Agrowisata' };
         var ICONS = {
           gunung: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
           sumber: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>',
           pemandian: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c1.7 0 1.7 1.5 3.4 1.5S7.1 17 8.8 17s1.7 1.5 3.4 1.5 1.7-1.5 3.4-1.5 1.7 1.5 3.4 1.5 1.7-1.5 3 0"/><path d="M2 21c1.7 0 1.7 1.5 3.4 1.5S7.1 21 8.8 21s1.7 1.5 3.4 1.5 1.7-1.5 3.4-1.5 1.7 1.5 3.4 1.5 1.7-1.5 3 0"/><path d="M8 13V5a2 2 0 0 1 4 0"/><path d="M14 13V8a2 2 0 0 1 4 0v5"/></svg>',
-          edukasi: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'
+          edukasi: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+          taman: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M12 2 7.5 8.5h2.7L6.5 14h11L13.8 8.5h2.7L12 2z"/></svg>'
         };
         var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
@@ -298,14 +301,14 @@
             info:[['Ketinggian','±1.300 mdpl'],['Jam buka','Buka sepanjang hari'],['Tiket','Belum terverifikasi']],
             arah:'Dari Lawang, arahkan perjalanan ke Kebun Teh Wonosari lalu lanjut mengikuti jalur pendakian Arjuno via Lawang — Pager Watu berada di jalur tersebut, di wilayah Desa Wonorejo. Gunakan tombol Google Maps untuk titik persisnya.',
             lat:'-7.794139', lng:'112.618866', meta:'±1.300 mdpl · Sepanjang hari' },
-          { id:'lincing', cat:'gunung', name:'Lincing', loc:'Punggungan Arjuno, via Lawang', img:null,
+          { id:'lincing', cat:'gunung', name:'Lincing', loc:'Pos Pendakian Gunung Lincing (Basecamp Arjuno via Lawang)', img:null,
             short:'Sabana ilalang di punggungan Arjuno pada 1.860 mdpl — spot sunrise populer. Saat ini tutup sementara akibat kebakaran hutan.',
             alert:'TUTUP SEMENTARA akibat kebakaran hutan (per Oktober 2026) — cek status terbaru ke Tahura Raden Soerjo sebelum berangkat.',
             note:'Tutup sementara — cek status ke Tahura Raden Soerjo sebelum berangkat.',
-            desc:['Lincing — juga dikenal sebagai Sabana / Bukit Lincing — adalah hamparan sabana ilalang di punggungan Gunung Arjuno pada ketinggian 1.860 mdpl. Tempat ini populer sebagai spot menyaksikan matahari terbit (sunrise).','Dalam keadaan beroperasi normal, pendakian ke Lincing memerlukan SIMAKSI dengan kuota maksimal 200 orang per hari.'],
-            info:[['Ketinggian','1.860 mdpl'],['Tiket','Rp20.000 + asuransi'],['Perizinan','SIMAKSI wajib · kuota maks. 200 orang/hari'],['Registrasi','Layanan registrasi 08.00–16.00']],
-            arah:'Lincing dicapai lewat jalur pendakian Arjuno via Lawang. Registrasi dilakukan pada jam layanan 08.00–16.00. Karena statusnya tutup sementara, pastikan dulu status terbarunya ke Tahura Raden Soerjo sebelum berangkat.',
-            lat:'-7.7876', lng:'112.6162', meta:'1.860 mdpl · SIMAKSI wajib' },
+            desc:['Lincing — juga dikenal sebagai Sabana / Bukit Lincing — adalah hamparan sabana ilalang di punggungan Gunung Arjuno pada ketinggian 1.860 mdpl. Tempat ini populer sebagai spot menyaksikan matahari terbit (sunrise).','Dalam keadaan beroperasi normal, pendakian ke Lincing memerlukan SIMAKSI dengan kuota maksimal 200 orang per hari. Titik peta pada detail ini menunjuk Pos Pendakian Gunung Lincing, yang berada satu kompleks dengan Basecamp Arjuno via Lawang.'],
+            info:[['Ketinggian','1.860 mdpl'],['Tiket','Rp25.000/orang/hari + asuransi Rp1.000/orang/hari'],['Perizinan','SIMAKSI wajib · kuota maks. 200 orang/hari'],['Jam pos','Layanan pos 07.00–21.00']],
+            arah:'Lincing dicapai lewat jalur pendakian Arjuno via Lawang. Registrasi dan perizinan dilakukan di Pos Pendakian Gunung Lincing (satu kompleks dengan Basecamp Arjuno via Lawang) — titik koordinat di bawah menunjuk pos tersebut, dengan jam layanan pos 07.00–21.00. Karena statusnya tutup sementara, pastikan dulu status terbarunya ke Tahura Raden Soerjo sebelum berangkat.',
+            lat:'-7.806876', lng:'112.652059', meta:'1.860 mdpl · SIMAKSI wajib' },
           { id:'wonosari', cat:'gunung', name:'Kebun Teh Wonosari', loc:'Wonosari, Lawang', img:'wonosari.jpg', alt:'Hamparan kebun teh Wonosari yang berundak hijau di Lawang',
             short:'Perkebunan teh di lereng Arjuno: tea walk menyusuri petak teh, edukasi pabrik teh, dan Bukit Kuneer di dalam kawasannya.',
             desc:['Kebun Teh Wonosari adalah perkebunan teh di lereng Gunung Arjuno, Lawang. Pengunjung bisa mengikuti tea walk menyusuri petak-petak teh dan mengikuti edukasi proses pengolahan teh di pabriknya.','Di dalam kawasan yang sama terdapat Bukit Kuneer, spot pandang favorit dengan jembatan kayu di tengah kebun teh.'],
@@ -322,15 +325,15 @@
             short:'Bukit sabana ramah pemula pada 1.422 mdpl dengan panorama 360° — Arjuno–Welirang, kebun teh Wonosari, dan Semeru saat cerah.',
             note:'Puncaknya di Desa Gunungrejo, Kecamatan Singosari — pintu masuk populer via Lawang (Kebun Teh Wonosari).',
             desc:['Puncak Budug Asu (1.422 mdpl) adalah bukit sabana yang ramah untuk pendaki pemula. Dari puncaknya terbentang panorama 360°: Arjuno–Welirang, hamparan kebun teh Wonosari, dan Gunung Semeru saat cuaca cerah.','Perlu dicatat dengan jujur: puncak Budug Asu secara administratif berada di Desa Gunungrejo, Kecamatan Singosari. Pintu masuk yang populer justru lewat Lawang, melalui kawasan Kebun Teh Wonosari.'],
-            info:[['Ketinggian','1.422 mdpl'],['Tiket','Pendakian Rp10.000/orang + tiket kawasan (tarif kawasan berubah-ubah, cek di lokasi)']],
-            arah:'Pintu masuk populer berangkat dari kawasan Kebun Teh Wonosari, Lawang — ikuti petunjuk jalur pendakian Budug Asu dari area perkebunan teh.',
-            lat:'-7.807288', lng:'112.621419', meta:'1.422 mdpl · Ramah pemula', rating:'4,7', rcount:'659', gurl:'https://www.google.com/maps/search/?api=1&query=Puncak+Budug+Asu' },
+            info:[['Ketinggian','1.422 mdpl'],['Tiket','Pendakian Rp10.000/orang + tiket kawasan (tarif kawasan berubah-ubah, cek di lokasi)'],['Registrasi','Pos Tiket Budug Asu']],
+            arah:'Pintu masuk populer berangkat dari kawasan Kebun Teh Wonosari, Lawang — ikuti petunjuk jalur pendakian Budug Asu dari area perkebunan teh. Titik koordinat di bawah menunjuk Pos Tiket Budug Asu, tempat pendaftaran pendakiannya.',
+            lat:'-7.808256', lng:'112.624227', meta:'1.422 mdpl · Ramah pemula', rating:'4,7', rcount:'659', gurl:'https://www.google.com/maps/search/?api=1&query=Puncak+Budug+Asu' },
           { id:'medon', cat:'gunung', name:'Gunung Medon', loc:'Dusun Turi, Desa Turirejo, Lawang', img:null,
             short:'Bukit kecil bersejarah ±660 mdpl untuk tektok singkat — disebut dalam Negarakertagama sebagai tempat Hayam Wuruk singgah pada 1359 M.',
             desc:['Gunung Medon — juga disebut Gunung Wedon — adalah bukit kecil setinggi ±660 mdpl yang cocok untuk pemula dan pendakian singkat (tektok) sekitar ±10–25 menit dari area parkir.','Bukit ini punya nilai sejarah: namanya disebut dalam Kitab Negarakertagama sebagai tempat Hayam Wuruk singgah pada tahun 1359 M.'],
-            info:[['Ketinggian','±660 mdpl'],['Durasi naik','±10–25 menit dari parkir'],['Tiket & jam','Belum terverifikasi']],
-            arah:'Aksesnya melalui Dusun Turi, Desa Turirejo, Lawang. Dari pusat Lawang, arahkan perjalanan ke Desa Turirejo dan ikuti petunjuk warga setempat menuju area parkir Gunung Medon.',
-            lat:'-7.8164', lng:'112.6977', meta:'±660 mdpl · Tektok singkat' },
+            info:[['Ketinggian','±660 mdpl'],['Durasi naik','±10–25 menit dari parkir'],['Posko','Posko Pendakian Gunung Wedon, Dukuh Turi RT 1 RW 5, Desa Turirejo'],['Tiket','Tidak ada tarif tiket umum — posko dikelola komunitas, bukan loket komersial']],
+            arah:'Aksesnya melalui Dusun Turi, Desa Turirejo, Lawang. Titik koordinat di bawah menunjuk Posko Pendakian Gunung Wedon di Dukuh Turi RT 1 RW 5, Desa Turirejo — posko komunitas tempat pendaki melapor sebelum naik.',
+            lat:'-7.816660', lng:'112.690951', meta:'±660 mdpl · Tektok singkat' },
           { id:'supit-urang', cat:'sumber', name:'Air Terjun Supit Urang', loc:'Dusun Persil, Desa Madiredo, Kecamatan Pujon', img:null,
             short:'Air terjun kembar ±15 m yang masih sangat alami, dicapai dengan trekking ±900 m dari area parkir.',
             note:'Dusun Persil, Desa Madiredo, Kecamatan PUJON — bukan Lawang; akses via Lawang.',
@@ -403,7 +406,64 @@
             desc:['Petik Madu adalah nama populer Agro Tawon Rimba Raya, agrowisata edukasi lebah di Kalirejo, Lawang, yang berjalan sejak 2002 di lahan ±3 hektar.','Pengunjung belajar kehidupan lebah, proses panen madu, dan mengenal lebah klanceng. Karena informasi tiket dan jam berbeda-beda antar sumber, detailnya ditulis apa adanya di info praktis — konfirmasi ke pengelola sebelum berangkat.'],
             info:[['Alamat','Jl. Dr. Wahidin No. 8, Kalirejo, Lawang'],['Tiket','Masuk gratis menurut sebagian besar sumber; sesi edukasi/petik madu berbayar — konfirmasi ke pengelola (0341) 7706622'],['Jam','Jam edukasi umumnya 08.00–15.00 — konfirmasi ke pengelola']],
             arah:'Berada di Jl. Dr. Wahidin, Kalirejo, Lawang. Hubungi pengelola di (0341) 7706622 untuk memastikan sesi edukasi/petik madu di hari kunjunganmu.',
-            lat:'-7.848840', lng:'112.695285', meta:'Sejak 2002 · Edukasi lebah', rating:'5,0', rcount:'2', gurl:'https://www.google.com/maps/search/?api=1&query=Petik+Madu+Agro+Tawon+Lawang' }
+            lat:'-7.848840', lng:'112.695285', meta:'Sejak 2002 · Edukasi lebah', rating:'5,0', rcount:'2', gurl:'https://www.google.com/maps/search/?api=1&query=Petik+Madu+Agro+Tawon+Lawang' },
+          { id:'paralayang', cat:'gunung', name:'Paralayang Sidoluhur (Gunung Tumpuk)', loc:'Dusun Glondongan/Blendongan, Desa Sidoluhur, Lawang', img:null,
+            short:'Bukit paralayang 1.280 mdpl dengan panorama Arjuno dan Bandara Abdurrahman Saleh — masuk gratis, buka 24 jam, bisa camping dan tandem paralayang.',
+            desc:['Paralayang Sidoluhur (Gunung Tumpuk) adalah bukit paralayang setinggi 1.280 mdpl di Desa Sidoluhur, Lawang, yang diresmikan pada 2017/2018.','Dari titik take-off-nya terbentang panorama Gunung Arjuno dan Bandara Abdurrahman Saleh. Masuknya gratis dan buka 24 jam; tersedia area camping, dan tandem paralayang seharga Rp400.000/orang. Titik take-off sekaligus menjadi titik pendaftaran, sehingga pin peta menunjuk ke sana.'],
+            info:[['Ketinggian','1.280 mdpl'],['Tiket masuk','Gratis · buka 24 jam'],['Tandem paralayang','Rp400.000/orang'],['Aktivitas','Camping, panorama Arjuno & Bandara Abdurrahman Saleh']],
+            arah:'Berada di Dusun Glondongan/Blendongan, Desa Sidoluhur, sisi tenggara Lawang. Titik koordinat di bawah adalah titik take-off paralayang, yang sekaligus menjadi titik pendaftarannya.',
+            lat:'-7.884588', lng:'112.747426', meta:'1.280 mdpl · Buka 24 jam' },
+          { id:'mendek', cat:'gunung', name:'Bukit Mendek', loc:'Dusun Mendek, Desa Srigading, Lawang', img:null,
+            short:'Bukit dan dataran tinggi pinus yang sejuk dan berkabut di Desa Srigading — populer di kalangan pelari dan pendaki lokal.',
+            desc:['Bukit Mendek adalah bukit/dataran tinggi pinus di Dusun Mendek, Desa Srigading, Lawang, yang udaranya sejuk dan sering berkabut.','Tempat ini populer di kalangan pelari dan pendaki lokal. Bukit ini terbuka dan tidak memiliki pos atau tiket — aksesnya lewat jalan dusun.'],
+            info:[['Akses','Bukit terbuka — tidak ada pos/tiket, masuk lewat jalan dusun'],['Suasana','Hutan pinus, sejuk & berkabut']],
+            arah:'Berada di Dusun Mendek, Desa Srigading, sisi selatan Lawang. Tidak ada pos pendaftaran — gunakan titik koordinat di bawah sebagai patokan, lalu ikuti jalan dusun setempat.',
+            lat:'-7.866410', lng:'112.752686', meta:'Hutan pinus · Bukit terbuka' },
+          { id:'krabyakan', cat:'sumber', name:'Sumber Krabyakan', loc:'Krajan, Desa Sumber Ngepoh, Lawang', img:null,
+            short:'Kolam mata air alami berundak batu kali dengan 2 kolam, terapi ikan, mandi bola, dan sepeda air — dikelola Pokdarwis Kali Sobra.',
+            alert:'Kondisi menurun: video Oktober 2026 menyebut tempat ini “dulu viral tapi sekarang terbengkalai” — cek kondisi lapangan dulu sebelum berangkat.',
+            note:'Kondisi menurun menurut laporan Oktober 2026 — cek lapangan dulu.',
+            desc:['Sumber Krabyakan (Wisata Air Krabyakan) adalah kolam mata air alami berundak batu kali di Krajan, Desa Sumber Ngepoh (kawasan Perhutani Petak 38F RPH Cowek), dikelola Pokdarwis Kali Sobra.','Di dalamnya ada 2 kolam (dewasa dan anak, kedalaman ±50–100 cm), terapi ikan, mandi bola, dan sepeda air. Angka tiket dan jam di bawah adalah angka lama yang masih perlu konfirmasi.'],
+            info:[['Tiket','±Rp5.000 (angka lama, perlu konfirmasi)'],['Jam buka','08.00–17.00 (perlu konfirmasi)'],['Fasilitas','2 kolam, terapi ikan, mandi bola, sepeda air']],
+            arah:'Berada di Krajan, Desa Sumber Ngepoh, Lawang. Gunakan tombol Google Maps untuk navigasi ke titik koordinatnya, dan cek kondisi terkininya setiba di lokasi.',
+            lat:'-7.842793', lng:'112.720401', meta:'Kolam mata air · Terapi ikan' },
+          { id:'bess', cat:'pemandian', name:'BeSS Resort and Waterpark Lawang', loc:'Malang Anggun Sejahtera Residence, Krajan Selatan, Desa Sumber Porong, Lawang 65216', img:null,
+            short:'Resort & waterpark di kawasan Malang Anggun Sejahtera: hotel bintang 4 dengan convention, plus rooftop cafe di lantai 5.',
+            desc:['BeSS Resort and Waterpark Lawang adalah resort dan waterpark di Malang Anggun Sejahtera Residence, Desa Sumber Porong, Lawang — utamanya hotel/resort bintang 4 dengan fasilitas convention.','Di dalamnya ada rooftop cafe di lantai 5 yang buka pukul 14.00–22.00, dan kegiatan edukasi kopi yang diadakan berkala.'],
+            info:[['Alamat','Malang Anggun Sejahtera Residence, Krajan Selatan, Desa Sumber Porong, Lawang 65216'],['Fasilitas','Waterpark, hotel bintang 4, convention'],['Rooftop cafe','Lantai 5 · 14.00–22.00']],
+            arah:'Berada di dalam kawasan perumahan Malang Anggun Sejahtera, Desa Sumber Porong — gunakan tombol Google Maps untuk navigasi langsung ke titiknya.',
+            lat:'-7.826773', lng:'112.727471', meta:'Resort & waterpark · Hotel bintang 4', rating:'4,2', rcount:'175', gurl:'https://www.google.com/maps/search/?api=1&query=BeSS+Resort+and+Waterpark+Lawang' },
+          { id:'latar-bale', cat:'edukasi', name:'Wisata Latar Bale (Latar Balai)', loc:'Desa Mulyoarjo, Lawang', img:null,
+            short:'Wisata edukasi pertanian di tengah desa yang dikelilingi sawah, dengan kolam pemandian — diresmikan Bupati Malang pada 8 Januari 2023.',
+            desc:['Wisata Latar Bale (Latar Balai) adalah wisata edukasi pertanian di Desa Mulyoarjo, Lawang, yang lokasinya di tengah desa dan dikelilingi sawah. Di dalamnya juga ada kolam pemandian.','Tempat ini diresmikan oleh Bupati Malang pada 8 Januari 2023, dan pernah menjadi lokasi Festival Jenang serta bazar UMKM. Alamat jalannya belum terverifikasi.'],
+            info:[['Lokasi','Desa Mulyoarjo, Lawang (alamat jalan belum terverifikasi)'],['Fasilitas','Edukasi pertanian, kolam pemandian']],
+            arah:'Berada di Desa Mulyoarjo, Lawang. Karena alamat jalannya belum terverifikasi, gunakan titik koordinat di bawah sebagai patokan dan ikuti petunjuk warga setempat.',
+            lat:'-7.834137', lng:'112.709188', meta:'Edukasi pertanian · Kolam pemandian' },
+          { id:'wekk', cat:'edukasi', name:'Wisata Edukasi Kebun Kopi (W.E.K.K)', loc:'Jl. Tegal Rejo No. 22, Lawang', img:null,
+            short:'Edukasi perkebunan kopi Wonosari di 950–1.250 mdpl: tur tanam–panen–roasting, kafe, kolam renang, camping, dan outbound.',
+            desc:['Wisata Edukasi Kebun Kopi (W.E.K.K) adalah wisata edukasi perkebunan kopi Wonosari pada ketinggian 950–1.250 mdpl.','Pengunjung mengikuti tur proses kopi dari tanam, panen, sampai roasting. Fasilitas lainnya: kafe, kolam renang, camping, dan outbound — tempat ini banyak dikunjungi rombongan sekolah.'],
+            info:[['Alamat','Jl. Tegal Rejo No. 22, Lawang'],['Ketinggian','950–1.250 mdpl'],['Jam buka','09.00–17.00'],['Aktivitas','Tur tanam–panen–roasting, kafe, kolam renang, camping, outbound']],
+            arah:'Berada di Jl. Tegal Rejo No. 22, Lawang, di kawasan perkebunan kopi Wonosari. Gunakan tombol Google Maps untuk navigasi ke titiknya.',
+            lat:'-7.829578', lng:'112.673178', meta:'Edukasi kopi · 09.00–17.00' },
+          { id:'tlogo-land', cat:'taman', name:'Tlogo Land (Telogo Land / Taman Lawang)', loc:'Jl. Telogorejo RT.01/RW.11, Desa Wonorejo, Lawang 65216', img:null,
+            short:'Taman wisata keluarga di perbukitan dekat Wonosari/Kuneer: outbound, flying fox, jembatan tali, kolam renang, dan camping ground.',
+            desc:['Tlogo Land (Telogo Land / Taman Lawang) adalah taman wisata keluarga di perbukitan Desa Wonorejo, dekat kawasan Wonosari dan Bukit Kuneer.','Fasilitasnya meliputi outbound, flying fox, jembatan tali, sepeda gunung, kolam renang, camping ground, dan gazebo. Tempat ini juga menjadi lokasi acara budaya seperti jaranan dan bantengan.'],
+            info:[['Alamat','Jl. Telogorejo RT.01/RW.11, Desa Wonorejo, Lawang 65216'],['Tiket','±Rp5.000–10.000'],['Jam buka','07.00–17.30'],['Fasilitas','Outbound, flying fox, jembatan tali, sepeda gunung, kolam renang, camping ground, gazebo']],
+            arah:'Berada di Jl. Telogorejo, Desa Wonorejo — masih di kawasan perbukitan yang sama dengan Kebun Teh Wonosari dan Bukit Kuneer. Gunakan tombol Google Maps untuk navigasi ke titiknya.',
+            lat:'-7.827462', lng:'112.681423', meta:'Taman keluarga · Outbound' },
+          { id:'taman-segitiga', cat:'taman', name:'Taman Segitiga Lawang (Lapangan Segitiga)', loc:'Jl. Slamet Riadi No. 28–46, Lawang', img:null,
+            short:'Taman kota rindang di pusat Lawang: area bermain anak, lapangan sepak bola dan basket, jogging track, dan deretan penjual jajanan.',
+            note:'Taman kota, bukan destinasi unggulan — kondisinya kurang terawat menurut ulasan (rumput panjang, sampah, ayunan rusak, lampu mati).',
+            desc:['Taman Segitiga Lawang (Lapangan Segitiga) adalah taman kota yang rindang di Jl. Slamet Riadi, pusat Lawang.','Di dalamnya ada area bermain anak, lapangan sepak bola dan basket, serta jogging track, dengan banyak penjual jajanan di sekitarnya. Perlu dicatat: kondisinya kurang terawat menurut ulasan pengunjung — ini taman kota untuk warga, bukan destinasi unggulan.'],
+            info:[['Alamat','Jl. Slamet Riadi No. 28–46, Lawang'],['Fasilitas','Area bermain anak, lapangan sepak bola & basket, jogging track, penjual jajanan']],
+            arah:'Berada di Jl. Slamet Riadi, pusat Lawang — mudah ditemukan dari jalan utama kecamatan. Gunakan tombol Google Maps untuk titik persisnya.',
+            lat:'-7.831147', lng:'112.691293', meta:'Taman kota · Area bermain anak' },
+          { id:'garden-coffee', cat:'taman', name:'Garden Coffee Park', loc:'Desa Srigading, Lawang', img:null,
+            short:'Taman/kebun kopi di Desa Srigading — disebut situs resmi desa bersama Bukit Mendek dan Coban Supit Urang.',
+            desc:['Garden Coffee Park adalah taman/kebun kopi di Desa Srigading, Lawang.','Tempat ini disebut di situs resmi Desa Srigading bersama Bukit Mendek dan Coban Supit Urang sebagai daya tarik desa. Alamat jalannya belum terverifikasi.'],
+            info:[['Lokasi','Desa Srigading, Lawang (alamat jalan belum terverifikasi)']],
+            arah:'Berada di Desa Srigading, sisi selatan Lawang. Karena alamat jalannya belum terverifikasi, gunakan titik koordinat di bawah sebagai patokan dan ikuti petunjuk warga setempat.',
+            lat:'-7.868455', lng:'112.756426', meta:'Taman kopi · Desa Srigading' }
         ];
 
         var grid = document.getElementById('destGrid');
