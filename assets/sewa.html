@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Sewa motor, rental mobil, dan peralatan pendakian di Kecamatan Lawang, Malang — tempat sewa kendaraan dan perlengkapan outdoor untuk wisatawan selama di Lawang." />
+    <link rel="icon" href="data:," />
+    <title>Sewa &amp; Rental — Visit Lawang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec; --bg-soft: #efe9db; --surface: #fffdf8;
+        --ink: #1c2a21; --ink-soft: #4c5a50; --line: #ddd5c2;
+        --pine: #1e4d3a; --pine-deep: #143527; --moss: #5c7a4e;
+        --clay: #c05f2a; --clay-soft: #f3e2d3; --gold: #d9a441;
+        --chip-bg: #ece5d3;
+        --shadow: 0 18px 40px -18px rgba(28,42,33,.35);
+        --header-bg: rgba(247,244,236,.92);
+        --warn-bg: #fdf0e2; --warn-line: #e3a05f; --warn-ink: #6b3d10;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10160f; --bg-soft: #171f16; --surface: #1a241a;
+          --ink: #edf2e6; --ink-soft: #a9b8a4; --line: #2e3d2c;
+          --pine: #7fb894; --pine-deep: #0d1f16; --moss: #93b184;
+          --clay: #e08a52; --clay-soft: #3a2a1e; --gold: #e3b95c;
+          --chip-bg: #232f22; --shadow: 0 18px 40px -18px rgba(0,0,0,.7);
+          --header-bg: rgba(16,22,15,.92);
+          --warn-bg: #3a2a1e; --warn-line: #8a5a2b; --warn-ink: #f0c9a0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+      img { display:block; max-width:100%; }
+      a { color:inherit; }
+      .wrap { width:min(1180px,100% - 40px); margin-inline:auto; }
+      header { position:sticky; top:0; z-index:50; background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .25s ease; }
+      header.scrolled { border-bottom-color:var(--line); }
+      .nav { display:flex; align-items:center; gap:28px; padding-block:14px; }
+      .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
+      .brand svg { flex:none; }
+      .brand em { font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--clay); letter-spacing:0; }
+      .nav-links { display:flex; gap:26px; margin-left:auto; font-size:.95rem; font-weight:600; }
+      .nav-links a { text-decoration:none; color:var(--ink-soft); }
+      .nav-links a:hover { color:var(--pine); }
+      .nav-links a.active { color:var(--pine); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; }
+      .nav-cta { margin-left:6px; padding:10px 18px; background:var(--pine); color:#f4f8f1; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; white-space:nowrap; }
+      @media (prefers-color-scheme: dark){ .nav-cta{ color:#0d1f16; } }
+      .nav-cta:hover { filter:brightness(1.1); }
+      @media (max-width:760px){ .nav-links{display:none;} .nav-cta{margin-left:auto;} }
+      .page-head { padding-block:56px 0; }
+      .page-head .kicker { font-size:.82rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--clay); }
+      .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
+      .page-head h1 em { font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-.01em; color:var(--clay); }
+      .page-head p { margin:14px 0 0; color:var(--ink-soft); max-width:62ch; }
+      section { padding-block:40px 72px; }
+      .grid { margin-top:34px; display:grid; gap:26px; grid-template-columns:repeat(3,1fr); }
+      @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,1fr);} }
+      @media (max-width:620px){ .grid{ grid-template-columns:1fr;} }
+      .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; width:100%; transition:transform .2s ease,box-shadow .2s ease; }
+      .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+      .card:focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
+      @media (prefers-reduced-motion: reduce){ .card{transition:none;} .card:hover{transform:none;} html{scroll-behavior:auto;} }
+      .ph { position:relative; aspect-ratio:4/3; display:grid; place-items:center; overflow:hidden; background:linear-gradient(140deg,#33523f,#7d8c5c); color:#eef5e6; }
+      .ph.motor { background:linear-gradient(140deg,#6b4423,#c05f2a); color:#f7ecdc; }
+      .ph.mobil { background:linear-gradient(140deg,#1e4d3a,#4e7d86); }
+      .ph.tenda { background:linear-gradient(140deg,#33523f,#7d8c5c); }
+      .ph svg { opacity:.92; }
+      .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
+      .tag { position:absolute; top:12px; left:12px; background:rgba(13,26,18,.82); color:#f2f6ec; font-size:.76rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px; z-index:2; }
+      .card-body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+      .card-body h3 { margin:0; font-size:1.22rem; font-weight:800; letter-spacing:-.015em; line-height:1.25; }
+      .card-loc { display:flex; align-items:flex-start; gap:6px; font-size:.88rem; font-weight:600; color:var(--clay); }
+      .card-loc svg { flex:none; margin-top:3px; }
+      .card-body p { margin:0; color:var(--ink-soft); font-size:.95rem; flex:1; }
+      .card-note { font-size:.84rem; font-weight:600; color:var(--warn-ink); background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:9px 12px; }
+      .card-open { margin-top:12px; font-size:.9rem; font-weight:800; color:var(--pine); display:inline-flex; align-items:center; gap:6px; }
+      .card-rating { display:flex; align-items:center; gap:6px; font-size:.92rem; font-weight:700; }
+      .card-rating .rt-star { color:var(--gold); font-size:1.05rem; line-height:1; }
+      .card-rating .rt-count { color:var(--ink-soft); font-weight:600; }
+      .review-link { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:800; color:var(--pine); border:1.5px solid var(--pine); border-radius:9px; padding:7px 13px; text-decoration:none; }
+      .review-link:hover { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark){ .review-link:hover{ color:#0d1f16; } }
+      .modal-rating { margin-top:18px; display:none; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+      .modal-rating .rt { display:inline-flex; align-items:center; gap:6px; font-size:1rem; font-weight:800; }
+      .modal-rating .rt-star { color:var(--gold); font-size:1.15rem; line-height:1; }
+      .modal-rating .rt-count { color:var(--ink-soft); font-weight:600; font-size:.92rem; }
+      /* Modal */
+      .modal-overlay { position:fixed; inset:0; z-index:100; background:rgba(10,18,12,.62); display:none; align-items:flex-end; justify-content:center; padding:0; }
+      .modal-overlay.open { display:flex; }
+      @media (min-width:700px){ .modal-overlay{ align-items:center; padding:24px; } }
+      .modal { background:var(--surface); color:var(--ink); width:100%; max-width:680px; max-height:92svh; overflow-y:auto; border-radius:20px 20px 0 0; padding:26px 26px 30px; }
+      @media (min-width:700px){ .modal{ border-radius:20px; } }
+      .modal-top { display:flex; align-items:flex-start; gap:16px; }
+      .modal-top h2 { margin:4px 0 0; font-size:1.6rem; line-height:1.2; font-weight:800; letter-spacing:-.02em; }
+      .modal-cat { font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--clay); }
+      .modal-close { margin-left:auto; flex:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-size:1.15rem; line-height:1; }
+      .modal-loc { margin-top:6px; color:var(--clay); font-weight:600; font-size:.92rem; }
+      .modal-desc { margin-top:16px; color:var(--ink-soft); }
+      .modal-desc p { margin:0 0 10px; }
+      .info-list { margin-top:18px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+      .info-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 16px; font-size:.93rem; }
+      .info-row + .info-row { border-top:1px solid var(--line); }
+      .info-row dt { font-weight:800; color:var(--ink); }
+      .info-row dd { margin:0; color:var(--ink-soft); }
+      @media (max-width:480px){ .info-row{ grid-template-columns:1fr; gap:2px; } }
+      .maps-btn { margin-top:22px; display:inline-flex; align-items:center; gap:9px; background:var(--pine); color:#f4f8f1; text-decoration:none; font-weight:800; font-size:.95rem; padding:13px 22px; border-radius:11px; }
+      @media (prefers-color-scheme: dark){ .maps-btn{ color:#0d1f16; } }
+      .maps-btn:hover { filter:brightness(1.1); }
+      .modal-titik { margin:20px 0 0; font-size:.9rem; color:var(--ink-soft); }
+      .modal-titik b { color:var(--ink); }
+      .modal-foot { margin-top:16px; font-size:.82rem; color:var(--ink-soft); }
+      footer { background:var(--pine-deep); color:#cfdcc9; padding-block:48px 34px; margin-top:0; }
+      .foot-grid { display:flex; flex-wrap:wrap; gap:30px 60px; }
+      .foot-brand { max-width:320px; }
+      .foot-brand .brand { color:#f2f6ec; }
+      .foot-brand p { font-size:.92rem; color:#a9bda2; }
+      .foot-col h4 { margin:0 0 12px; color:#f2f6ec; font-size:.95rem; }
+      .foot-col ul { margin:0; padding:0; list-style:none; display:grid; gap:8px; font-size:.92rem; }
+      .foot-col a { text-decoration:none; color:#cfdcc9; }
+      .foot-col a:hover { color:#fff; text-decoration:underline; }
+      .credits { margin-top:38px; padding-top:20px; border-top:1px solid rgba(242,246,236,.16); font-size:.8rem; color:#8fa487; line-height:1.7; }
+      .credits a { color:#b9cbb2; }
+    </style>
+  </head>
+  <body>
+    <header id="siteHeader">
+      <div class="wrap nav">
+        <a class="brand" href="../index.html" aria-label="Visit Lawang — beranda">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c05f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          Visit&nbsp;<em>Lawang</em>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="destinasi.html">Wisata</a>
+          <a href="kuliner.html">Kuliner</a>
+          <a href="sejarah.html">Heritage &amp; Sejarah</a>
+          <a href="acara.html">Acara</a>
+          <a href="hotel.html">Hotel &amp; Penginapan</a>
+          <a href="sewa.html" class="active" aria-current="page">Sewa &amp; Rental</a>
+          <a href="peta.html">Peta</a>
+          <a href="info.html">Info</a>
+        </nav>
+        <a class="nav-cta" href="../index.html">Beranda</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap page-head">
+        <span class="kicker">Sewa &amp; Rental</span>
+        <h1>Sewa &amp; Rental di <em>Lawang</em></h1>
+        <p>Sewa motor, rental mobil, dan peralatan pendakian di Kecamatan Lawang — untuk wisatawan yang butuh kendaraan atau perlengkapan selama di Lawang. Klik kartu mana pun untuk detail dan tombol Google Maps-nya. Harga dan jam buka dapat berubah — hubungi tempat sewanya untuk info terbaru sebelum berangkat.</p>
+      </div>
+
+      <section aria-label="Daftar tempat sewa dan rental di Lawang">
+        <div class="wrap">
+          <div class="grid" id="sewaGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal" role="document">
+        <div class="modal-top">
+          <div>
+            <span class="modal-cat" id="modalCat"></span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-loc" id="modalLoc"></div>
+          </div>
+          <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
+        </div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <dl class="info-list" id="modalInfo"></dl>
+        <div class="modal-rating" id="modalRating">
+          <span class="rt"><span id="modalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="modalRatingCount"></span></span>
+        </div>
+        <p class="modal-titik" id="modalTitik" hidden></p>
+        <a class="maps-btn" id="modalMaps" href="#" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Lihat di Google Maps
+        </a>
+        <p class="modal-foot">Harga sewa dan jam buka dapat berubah — hubungi tempat sewanya untuk info terbaru sebelum berangkat.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="../index.html">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+              Visit&nbsp;<em>Lawang</em>
+            </a>
+            <p>Panduan destinasi wisata Kecamatan Lawang, Kabupaten Malang, Jawa Timur — kebun teh, gunung, dan sumber air di kaki Arjuno.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Jelajahi</h4>
+            <ul>
+              <li><a href="../index.html">Beranda</a></li>
+              <li><a href="destinasi.html">Wisata</a></li>
+              <li><a href="kuliner.html">Kuliner</a></li>
+              <li><a href="sejarah.html">Heritage &amp; Sejarah</a></li>
+              <li><a href="acara.html">Acara</a></li>
+              <li><a href="hotel.html">Hotel &amp; Penginapan</a></li>
+              <li><a href="sewa.html">Sewa &amp; Rental</a></li>
+              <li><a href="peta.html">Peta Lawang</a></li>
+              <li><a href="info.html">Info Kunjungan</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Destinasi Populer</h4>
+            <ul>
+              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
+              <li><a href="destinasi.html">Bukit Kuneer</a></li>
+              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
+              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="credits">
+          Daftar tempat sewa disusun dari data Google untuk Kecamatan Lawang. Tempat sewa di halaman ini tampil tanpa rating Google karena jumlah ulasan belum terverifikasi; hanya rating Google dengan jumlah ulasan terverifikasi yang ditampilkan di situs ini.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', function () {
+          header.classList.toggle('scrolled', window.scrollY > 8);
+        }, { passive: true });
+
+        var ICONS = {
+          motor: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 9.5 9h4l4.5 8.5"/><path d="M9.5 9 8 5.5H5.5"/><path d="M13.5 9 15 5.5h2.5"/><path d="M9.5 17.5h5"/></svg>',
+          mobil: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 3A3.6 3.6 0 0 0 2 12.4V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
+          tenda: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg>'
+        };
+        var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+        /* Urutan: Sewa Motor, lalu Rental Mobil, lalu Peralatan Gunung.
+           Semua entri punya mapsUrl = tautan kartu tempat Google, dan reviewMapsUrl = URL yang sama
+           (aturan satu tempat: tombol Maps dan review membuka tempat yang sama).
+           Tidak ada entri yang menampilkan rating — jumlah ulasan belum terverifikasi. */
+        var SEWA = [
+          { type:'Sewa Motor', ph:'motor', icon:'motor', name:'Arindama Sewa Motor', loc:'Jl. Anjasmoro GG 1a No. 05, Turirejo, Lawang 65213',
+            short:'Sewa motor di Lawang, buka 24 jam — jasa sewa kendaraan segala medan.',
+            desc:['Arindama adalah tempat sewa motor di Jl. Anjasmoro, Turirejo, Lawang — buka 24 jam.','Kategori Google-nya "Jasa sewa kendaraan segala medan".'],
+            info:[['Alamat','Jl. Anjasmoro GG 1a No. 05, Turi, Turirejo, Lawang 65213'],['Telepon','0812-1666-7509'],['Jam buka','Buka 24 jam']],
+            lat:'-7.8260037', lng:'112.6991317', mapsUrl:'https://www.google.com/maps/place/sewa+motor+lawang+malang+murah+%7C+Arindama/data=!4m2!3m1!1s0x2dd7d52913b56e8d:0x9b727444d09acad9', reviewMapsUrl:'https://www.google.com/maps/place/sewa+motor+lawang+malang+murah+%7C+Arindama/data=!4m2!3m1!1s0x2dd7d52913b56e8d:0x9b727444d09acad9', titik:'Lokasi sewa motor' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'TKD Rent Car', loc:'Jl. Anjasmoro GG 1a No. 5, Turirejo, Lawang 65213',
+            short:'Rental mobil lepas kunci atau dengan sopir — mulai Rp250.000/hari.',
+            desc:['TKD Rent Car adalah rental mobil di Jl. Anjasmoro, Turirejo, Lawang. Tersedia lepas kunci maupun dengan sopir.','Armada antara lain Ayla, Brio, Avanza, Innova Reborn, Fortuner GR, Hiace, Elf Giga, dan Hiace Premio.'],
+            info:[['Alamat','Jl. Anjasmoro GG 1a No. 5, RT.04/RW.01, Turirejo, Lawang 65213'],['Telepon / WA','0823-3495-0494'],['Jam buka','Senin–Sabtu 08.00–23.00 · Minggu 09.00–17.00'],['Layanan','Lepas kunci · dengan sopir'],['Harga mulai','Rp250.000/hari (Ayla) · Brio Rp300.000 · Avanza Rp350.000 · Innova Reborn Rp450.000 · Hiace Rp900.000 · Elf Giga / Hiace Premio Rp1.000.000 · Fortuner GR Rp1.250.000 — harga dapat berubah, konfirmasi ke rental']],
+            lat:'-7.8259588', lng:'112.699143', mapsUrl:'https://www.google.com/maps/place/TKD+Rent+Car/data=!4m2!3m1!1s0x2dd7d541477de697:0x914f717fc5706c2c', reviewMapsUrl:'https://www.google.com/maps/place/TKD+Rent+Car/data=!4m2!3m1!1s0x2dd7d541477de697:0x914f717fc5706c2c', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'VIZA Rent Car And Tour', loc:'Jl. Ketindan No. 25, Ketindan, Lawang 65214',
+            short:'Rental mobil 24 jam di Ketindan — mulai Rp300.000/hari.',
+            desc:['VIZA Rent Car And Tour (CV. Viza RentCar) berada di Jl. Ketindan No. 25, sebelah barat Alfamart, Lawang — buka 24 jam.','Armada antara lain Ertiga, Avanza, dan Innova.'],
+            info:[['Alamat','Jl. Ketindan No. 25 (sebelah barat Alfamart), Krajan, Ketindan, Lawang 65214'],['Telepon','0823-3471-2002'],['Jam buka','Buka 24 jam'],['Harga mulai','Rp300.000/hari (Ertiga) · Avanza Rp350.000 · Innova Rp450.000 — harga dapat berubah, konfirmasi ke rental'],['Instagram','@vizarentcar']],
+            lat:'-7.8301342', lng:'112.6862999', mapsUrl:'https://www.google.com/maps/place/VIZA+Rent+Car+And+Tour/data=!4m2!3m1!1s0x2dd7d4cf2daf1329:0xf1003e429b0b3d7d', reviewMapsUrl:'https://www.google.com/maps/place/VIZA+Rent+Car+And+Tour/data=!4m2!3m1!1s0x2dd7d4cf2daf1329:0xf1003e429b0b3d7d', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'HG rentcar', loc:'Grand Diamond Blok H-10, Sidodadi, Lawang',
+            short:'Rental mobil 24 jam di Sidodadi — mulai Rp350.000/hari.',
+            desc:['HG rentcar berada di Perumahan Grand Diamond Blok H-10, Krajan, Sidodadi, Lawang — buka 24 jam.','Armada antara lain Mobilio, Ertiga, Brio, Innova, Hiace Commuter, dan Hiace Premio.'],
+            info:[['Alamat','Grand Diamond Blok H-10, Krajan, Sidodadi, Lawang'],['Telepon','0852-3438-0046'],['Jam buka','Buka 24 jam'],['Harga mulai','Rp350.000/hari (Mobilio / Ertiga / Brio) · Innova Rp700.000 · Hiace Commuter Rp950.000 · Hiace Premio Rp1.050.000 — harga dapat berubah, konfirmasi ke rental']],
+            lat:'-7.8508442', lng:'112.7074134', mapsUrl:'https://www.google.com/maps/place/HG+rentcar/data=!4m2!3m1!1s0x2dd62be1be80d333:0xe7b9a6721328b0a7', reviewMapsUrl:'https://www.google.com/maps/place/HG+rentcar/data=!4m2!3m1!1s0x2dd62be1be80d333:0xe7b9a6721328b0a7', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Lawang Rent Car and Tours', loc:'Jl. A Yani No. 580, Sumber Porong, Lawang 65212',
+            short:'Rental mobil dan tur — lepas kunci atau dengan sopir, buka 05.30–23.30.',
+            desc:['Lawang Rent Car and Tours berada di Jl. A Yani No. 580, Sumber Porong, Lawang. Tersedia lepas kunci maupun dengan sopir, plus layanan tur.','Armada antara lain Innova Reborn Facelift, Alphard, Hiace, dan Avanza.'],
+            info:[['Alamat','Jl. A Yani No. 580, Krajan Utara, Sumber Porong, Lawang 65212'],['Telepon','0878-5930-1999 · 0822-5080-1999'],['Jam buka','05.30–23.30 setiap hari'],['Layanan','Lepas kunci · dengan sopir · tur']],
+            lat:'-7.8247511', lng:'112.7133877', mapsUrl:'https://www.google.com/maps/place/Lawang+Rent+Car+and+Tours/data=!4m2!3m1!1s0x2dd7d4a875d1061d:0xa573454e1fc7b672', reviewMapsUrl:'https://www.google.com/maps/place/Lawang+Rent+Car+and+Tours/data=!4m2!3m1!1s0x2dd7d4a875d1061d:0xa573454e1fc7b672', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Wanagiri Trans Rent Car and Tour', loc:'Jl. Ngamarto No. 320, Lawang',
+            short:'Rental mobil dengan sopir, buka 24 jam — Innova, Pajero, Avanza, Hiace, Elf, Alphard, Xpander.',
+            desc:['Wanagiri Trans Rent Car and Tour berada di Jl. Ngamarto No. 320, Lawang — buka 24 jam, dengan sopir.','Armada antara lain Innova, Pajero, Avanza, Hiace, Elf, Alphard, dan Xpander.'],
+            note:'Nomor telepon kedua (0823-3430-7727) masih perlu konfirmasi.',
+            info:[['Alamat','Jl. Ngamarto No. 320, Lawang'],['Telepon','0813-5942-7144'],['Telepon lain','0823-3430-7727 (dari daftar online — belum dikonfirmasi)'],['Jam buka','Buka 24 jam'],['Layanan','Dengan sopir']],
+            lat:'-7.836542', lng:'112.6988825', mapsUrl:'https://www.google.com/maps/place/Wanagiri+Trans+Rent+Car+and+Tour/data=!4m2!3m1!1s0x2dd62b20eb4f14ad:0x765c25202f14fc29', reviewMapsUrl:'https://www.google.com/maps/place/Wanagiri+Trans+Rent+Car+and+Tour/data=!4m2!3m1!1s0x2dd62b20eb4f14ad:0x765c25202f14fc29', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:"ELL'S Rent Car", loc:'Jl. Pandowo No. 278, Lawang',
+            short:'Rental mobil 24 jam — lepas kunci atau dengan sopir.',
+            desc:["ELL'S Rent Car berada di Jl. Pandowo No. 278, Lawang — buka 24 jam, lepas kunci maupun dengan sopir.",'Armada antara lain Ertiga, Avanza, dan Innova.'],
+            info:[['Alamat','Jl. Pandowo No. 278, Lawang'],['Telepon / WA','0878-1736-7407'],['Jam buka','Buka 24 jam'],['Layanan','Lepas kunci · dengan sopir']],
+            lat:'-7.8314324', lng:'112.7015386', mapsUrl:'https://www.google.com/maps/place/ELL%27S+Rent+Car/data=!4m2!3m1!1s0x2dd7d517f5dfec45:0x85502c486e19054b', reviewMapsUrl:'https://www.google.com/maps/place/ELL%27S+Rent+Car/data=!4m2!3m1!1s0x2dd7d517f5dfec45:0x85502c486e19054b', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'NJR Trans', loc:'Perumahan Sumber Wuni Indah Blok A No. 46, Kalirejo, Lawang',
+            short:'Rental mobil 24 jam — lepas kunci atau dengan sopir.',
+            desc:['NJR Trans berada di Perumahan Sumber Wuni Indah Blok A No. 46, Kalirejo, Lawang — buka 24 jam, lepas kunci maupun dengan sopir.','Armada antara lain Ertiga, Innova, Avanza, Xenia, dan Agya.'],
+            info:[['Alamat','Perumahan Sumber Wuni Indah Blok A No. 46, Krajan, Kalirejo, Lawang'],['Telepon','0811-3434-567'],['Jam buka','Buka 24 jam'],['Layanan','Lepas kunci · dengan sopir']],
+            lat:'-7.8501579', lng:'112.7002163', mapsUrl:'https://www.google.com/maps/place/NJR+Trans/data=!4m2!3m1!1s0x2dd62b447d309a0b:0xaffc35391e2fc3c0', reviewMapsUrl:'https://www.google.com/maps/place/NJR+Trans/data=!4m2!3m1!1s0x2dd62b447d309a0b:0xaffc35391e2fc3c0', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Sedap Malam Rent Car', loc:'Jl. Sedap Malam No. 32, Bedali, Lawang',
+            short:'Rental mobil 24 jam — lepas kunci atau dengan sopir.',
+            desc:['Sedap Malam Rent Car berada di Jl. Sedap Malam No. 32, Setran, Bedali, Lawang — buka 24 jam, lepas kunci maupun dengan sopir.','Armada antara lain Avanza, Innova, dan Xenia.'],
+            info:[['Alamat','Jl. Sedap Malam No. 32, Setran, Bedali, Lawang'],['Telepon','0821-4372-9257'],['Jam buka','Buka 24 jam'],['Layanan','Lepas kunci · dengan sopir']],
+            lat:'-7.866779', lng:'112.691915', mapsUrl:'https://www.google.com/maps/place/Sedap+Malam+Rent+Car/data=!4m2!3m1!1s0x2dd62b72a92be4bf:0xc12c56e534dc2703', reviewMapsUrl:'https://www.google.com/maps/place/Sedap+Malam+Rent+Car/data=!4m2!3m1!1s0x2dd62b72a92be4bf:0xc12c56e534dc2703', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Valent Rent car', loc:'Jl. Pandowo, Lawang',
+            short:'Rental mobil 24 jam — lepas kunci atau dengan sopir.',
+            desc:['Valent Rent car berada di Jl. Pandowo, Pakutukan, Lawang — buka 24 jam, lepas kunci maupun dengan sopir.','Armada antara lain Innova, Xenia, Avanza, Brio, Hiace, Pajero Sport, dan Elf Long.'],
+            info:[['Alamat','Jl. Pandowo, Pakutukan, Lawang'],['Telepon','0852-3059-2787'],['Jam buka','Buka 24 jam'],['Layanan','Lepas kunci · dengan sopir']],
+            lat:'-7.8306878', lng:'112.7008928', mapsUrl:'https://www.google.com/maps/place/Valent+Rent+car/data=!4m2!3m1!1s0x2dd7d5b1c64ae581:0xf3854ce0bc215697', reviewMapsUrl:'https://www.google.com/maps/place/Valent+Rent+car/data=!4m2!3m1!1s0x2dd7d5b1c64ae581:0xf3854ce0bc215697', titik:'Lokasi rental' },
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Aditya Travel', loc:'Perumahan Griya Husada No. C5 10, Sumber Porong, Lawang',
+            short:'Rental mobil 06.00–21.00 — lepas kunci atau dengan sopir.',
+            desc:['Aditya Travel berada di Perumahan Griya Husada No. C5 10, Sumber Porong, Lawang. Tersedia lepas kunci maupun dengan sopir.','Armada antara lain Innova, Elf, Avanza, dan Xenia. Di Google, tempat ini terdaftar sebagai "ADITYA TRAVEL & SATE PADANG MOMMY".'],
+            info:[['Alamat','Perumahan Griya Husada No. C5 10, Krajan Timur, Sumber Porong, Lawang'],['Telepon / WA','0813-8706-1934'],['Jam buka','06.00–21.00 setiap hari'],['Layanan','Lepas kunci · dengan sopir']],
+            lat:'-7.8260018', lng:'112.7192979', mapsUrl:'https://www.google.com/maps/place/Aditya+Travel/data=!4m2!3m1!1s0x2dd7d31a5aa3fbef:0x1bb62867b444012f', reviewMapsUrl:'https://www.google.com/maps/place/Aditya+Travel/data=!4m2!3m1!1s0x2dd7d31a5aa3fbef:0x1bb62867b444012f', titik:'Lokasi rental' },
+          { type:'Peralatan Gunung', ph:'tenda', icon:'tenda', name:'LokaRimba Camp And Outdoor Rent', loc:'Perum Lawang Indah Blok A No. 7, Bedali, Lawang 65215',
+            short:'Sewa tenda dan alat camping/outdoor — booking H-2, buka 06.00–23.00.',
+            desc:['LokaRimba Camp And Outdoor Rent berada di Perum Lawang Indah Blok A No. 7, Bedali, Lawang.','Tempat ini menyebut dirinya "Camp & Outdoor Rent No.1 Malang Utara" — menyewakan tenda dan peralatan camping/outdoor, dengan pemesanan H-2 (2 hari sebelumnya).'],
+            info:[['Alamat','Perum Lawang Indah Blok A No. 7, Krajan, Bedali, Lawang 65215'],['Telepon / WA','0822-3016-6429'],['Jam buka','06.00–23.00 setiap hari'],['Pemesanan','H-2 (2 hari sebelumnya)'],['Instagram','@loka.rimba_outdoor']],
+            lat:'-7.8611965', lng:'112.6898541', mapsUrl:'https://www.google.com/maps/place/LokaRimba+Camp+And+Outdoor+Rent/data=!4m2!3m1!1s0x2dd62ba38f7f5ae1:0x8a7142df53f51532', reviewMapsUrl:'https://www.google.com/maps/place/LokaRimba+Camp+And+Outdoor+Rent/data=!4m2!3m1!1s0x2dd62ba38f7f5ae1:0x8a7142df53f51532', titik:'Lokasi rental' },
+          { type:'Peralatan Gunung', ph:'tenda', icon:'tenda', name:'Pondok Petualang Arjuno', loc:'Jl. Hamid Rusdi No. 43, Ketindan, Lawang 65214',
+            short:'Toko & sewa alat perkemahan — tenda, kompor, sleeping bag, jaket gunung.',
+            desc:['Pondok Petualang Arjuno adalah toko alat-alat perkemahan di Jl. Hamid Rusdi No. 43, Ketindan, Lawang — buka 07.00–22.00 setiap hari.','Menyewakan perlengkapan pendakian/camping, antara lain tenda, kompor, sleeping bag, dan jaket gunung.'],
+            info:[['Alamat','Jl. Hamid Rusdi No. 43, Krajan, Ketindan, Lawang 65214'],['Telepon','0856-0781-6559'],['Jam buka','07.00–22.00 setiap hari'],['Harga sewa (daftar harga Instagram, Jul 2025)','Tenda kap 4–5 Rp40.000 · kompor Rp10.000 · sleeping bag Rp10.000 · jaket gunung Rp20.000 · meja lipat Rp15.000 — harga dapat berubah, konfirmasi ke toko'],['Instagram','@pondokpetualangarjuno']],
+            lat:'-7.832305', lng:'112.6892308', mapsUrl:'https://www.google.com/maps/place/Pondok+Petualang+Arjuno/data=!4m2!3m1!1s0x2dd7d4ca386203e9:0x427216c4e97e9a1b', reviewMapsUrl:'https://www.google.com/maps/place/Pondok+Petualang+Arjuno/data=!4m2!3m1!1s0x2dd7d4ca386203e9:0x427216c4e97e9a1b', titik:'Lokasi toko' }
+        ];
+
+        var grid = document.getElementById('sewaGrid');
+        function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : d.mapsUrl; }
+        SEWA.forEach(function (d) {
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'card';
+          card.setAttribute('aria-haspopup', 'dialog');
+          var media = '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
+          var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
+          var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
+          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
+          card.innerHTML = media +
+            '<span class="card-body">' +
+              '<h3>' + d.name + '</h3>' + locHtml +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml +
+              '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
+            '</span>';
+          card.addEventListener('click', function () { openModal(d); });
+          var reviewLink = card.querySelector('.review-link');
+          if (reviewLink) { reviewLink.addEventListener('click', function (e) { e.stopPropagation(); }); }
+          grid.appendChild(card);
+        });
+
+        /* ---------- Modal ---------- */
+        var overlay = document.getElementById('modalOverlay');
+        var lastFocus = null;
+        function openModal(d) {
+          lastFocus = document.activeElement;
+          document.getElementById('modalCat').textContent = d.type;
+          document.getElementById('modalTitle').textContent = d.name;
+          document.getElementById('modalLoc').textContent = d.loc || '';
+          document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+          var ratingEl = document.getElementById('modalRating');
+          if (d.rating) {
+            ratingEl.style.display = 'flex';
+            document.getElementById('modalRatingNum').textContent = d.rating;
+            document.getElementById('modalRatingCount').textContent = '(' + d.rcount + ' ulasan Google)';
+          } else { ratingEl.style.display = 'none'; }
+          var infoEl = document.getElementById('modalInfo');
+          infoEl.innerHTML = (d.info || []).map(function (row) {
+            return '<div class="info-row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
+          }).join('');
+          infoEl.style.display = (!d.info || !d.info.length) ? 'none' : '';
+          var mapsBtn = document.getElementById('modalMaps');
+          var titikEl = document.getElementById('modalTitik');
+          if (d.mapsUrl) {
+            mapsBtn.style.display = '';
+            mapsBtn.href = d.mapsUrl;
+            if (d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + d.titik; titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
+          } else {
+            mapsBtn.style.display = 'none';
+            titikEl.hidden = true; titikEl.innerHTML = '';
+          }
+          overlay.hidden = false;
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          document.getElementById('modalClose').focus();
+        }
+        function closeModal() {
+          overlay.classList.remove('open');
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus) lastFocus.focus();
+        }
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+      })();
+    </script>
+  </body>
+</html>
