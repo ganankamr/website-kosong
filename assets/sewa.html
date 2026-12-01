@@ -90,6 +90,7 @@
       .modal-rating .rt { display:inline-flex; align-items:center; gap:6px; font-size:1rem; font-weight:800; }
       .modal-rating .rt-star { color:var(--gold); font-size:1.15rem; line-height:1; }
       .modal-rating .rt-count { color:var(--ink-soft); font-weight:600; font-size:.92rem; }
+      .rt-count .ppl { vertical-align:-2px; margin-right:3px; }
       /* Modal */
       .modal-overlay { position:fixed; inset:0; z-index:100; background:rgba(10,18,12,.62); display:none; align-items:flex-end; justify-content:center; padding:0; }
       .modal-overlay.open { display:flex; }
@@ -325,7 +326,7 @@
           var media = '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
           var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
           var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
-          var countHtml = d.rcount ? '<span class="rt-count">(' + d.rcount + ' ulasan Google)</span>' : '';
+          var countHtml = d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span>' : '';
           var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span>' + countHtml + '</span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
           card.innerHTML = media +
             '<span class="card-body">' +
@@ -353,7 +354,7 @@
             ratingEl.style.display = 'flex';
             document.getElementById('modalRatingNum').textContent = d.rating;
             var countEl = document.getElementById('modalRatingCount');
-            if (d.rcount) { countEl.textContent = '(' + d.rcount + ' ulasan Google)'; countEl.style.display = ''; }
+            if (d.rcount) { countEl.innerHTML = '(<svg class="ppl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)'; countEl.style.display = ''; }
             else { countEl.textContent = ''; countEl.style.display = 'none'; }
           } else { ratingEl.style.display = 'none'; }
           var infoEl = document.getElementById('modalInfo');

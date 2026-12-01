@@ -194,6 +194,7 @@
       .modal-rating .rt { display: inline-flex; align-items: center; gap: 6px; font-size: 1rem; font-weight: 800; }
       .modal-rating .rt-star { color: var(--gold); font-size: 1.15rem; line-height: 1; }
       .modal-rating .rt-count { color: var(--ink-soft); font-weight: 600; font-size: 0.92rem; }
+      .rt-count .ppl { vertical-align: -2px; margin-right: 3px; }
 
       /* ---------- Modal detail kuliner ---------- */
       .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(10, 18, 12, 0.62); display: none; align-items: flex-end; justify-content: center; }
@@ -683,7 +684,7 @@
                 '<span class="kcard-note">Info detail menyusul.</span>' +
               '</span>';
           } else {
-            var ratingHtml = d.rating ? '<span class="kcard-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
+            var ratingHtml = d.rating ? '<span class="kcard-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
             card.innerHTML = media +
               '<span class="kcard-body">' +
                 '<h3>' + d.name + '</h3>' +
@@ -718,7 +719,7 @@
           if (!pending && d.rating) {
             ratingEl.style.display = 'flex';
             document.getElementById('kulModalRatingNum').textContent = d.rating;
-            document.getElementById('kulModalRatingCount').textContent = '(' + d.rcount + ' ulasan Google)';
+            document.getElementById('kulModalRatingCount').innerHTML = d.rcount ? '(<svg class="ppl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)' : '';
           } else { ratingEl.style.display = 'none'; }
           var mapsBtn = document.getElementById('kulModalMaps');
           var titikEl = document.getElementById('kulModalTitik');
