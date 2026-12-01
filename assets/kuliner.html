@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Kuliner khas di Lawang dan kawasan pegunungan Malang Raya — sate kelinci, bakso Malang, dan teh Wonosari untuk oleh-oleh." />
+    <meta name="description" content="Kuliner khas di Lawang dan kawasan pegunungan Malang Raya — nasi empok, bakso Malang, dan teh Wonosari untuk oleh-oleh." />
     <link rel="icon" href="data:," />
     <title>Kuliner — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -271,7 +271,7 @@
         <div class="wrap">
           <div class="kuliner">
             <figure>
-              <img src="kuliner.jpg" alt="Sate kelinci khas Malang disajikan dengan lontong dan sambal" loading="lazy" />
+              <img src="nasi-empok.jpg" alt="Sepiring nasi empok khas Lawang — nasi jagung kuning dengan sayur, lauk goreng, peyek, dan sambal" loading="lazy" />
             </figure>
             <div class="kuliner-body">
               <h2>Tiga pemberhentian untuk perut</h2>
@@ -279,7 +279,7 @@
               <ul class="kuliner-list">
                 <li>
                   <span class="n">1</span>
-                  <div><b>Sate kelinci</b><span>Hidangan khas kawasan pegunungan Malang — daging kelinci bakar dengan bumbu kacang dan lontong.</span></div>
+                  <div><b>Nasi Empok</b><span>Makanan khas Lawang yang mengenyangkan — nasi kuning dari jagung dengan ikan goreng, lodeh nangka, sayur, telur dadar, dan sambal. Salah satu yang antreannya terkenal panjang: <a href="#kuliner-mak-ten" id="makTenLink">Nasi Empok Mak Ten</a> di Jl. Anjasmoro 3B, buka sore pukul 16.30 sampai habis, sekitar Rp10.000 per porsi.</span></div>
                 </li>
                 <li>
                   <span class="n">2</span>
@@ -363,7 +363,7 @@
           </div>
         </div>
         <p class="credits">
-          Kredit foto: Sate kelinci — <a href="https://www.ladiestory.id/daftar-makanan-khas-malang-yang-super-enak-57495" target="_blank" rel="noopener">ladiestory.id</a>.
+          Ilustrasi foto: Nasi empok — gambar dibuat dengan AI (bukan foto asli hidangan).
         </p>
       </div>
     </footer>
@@ -744,6 +744,16 @@
         }
         document.getElementById('kulModalClose').addEventListener('click', closeModal);
         overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+        /* Tautan dari daftar "Tiga pemberhentian untuk perut" — buka detail Nasi Empok Mak Ten */
+        var makTenLink = document.getElementById('makTenLink');
+        if (makTenLink) {
+          makTenLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            var target = null;
+            KUL_ITEMS.forEach(function (d) { if (d.name === 'Nasi Empok Mak Ten') target = d; });
+            if (target) openModal(target);
+          });
+        }
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
       })();
     </script>
