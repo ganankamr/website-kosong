@@ -1,429 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Dua peta Kecamatan Lawang, Kabupaten Malang — peta penuh resmi kecamatan lengkap dengan legenda dan batas desa, serta peta rinci skematik bergaya peta resmi dengan batas desa/kelurahan, jalan utama, legenda, dan kompas." />
-    <link rel="icon" href="data:," />
-    <title>Peta Lawang — Visit Lawang</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #f7f4ec;
-        --bg-soft: #efe9db;
-        --surface: #fffdf8;
-        --ink: #1c2a21;
-        --ink-soft: #4c5a50;
-        --line: #ddd5c2;
-        --pine: #1e4d3a;
-        --pine-deep: #143527;
-        --moss: #5c7a4e;
-        --clay: #c05f2a;
-        --clay-soft: #f3e2d3;
-        --gold: #d9a441;
-        --chip-bg: #ece5d3;
-        --shadow: 0 18px 40px -18px rgba(28, 42, 33, 0.35);
-        --header-bg: rgba(247, 244, 236, 0.92);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #10160f;
-          --bg-soft: #171f16;
-          --surface: #1a241a;
-          --ink: #edf2e6;
-          --ink-soft: #a9b8a4;
-          --line: #2e3d2c;
-          --pine: #7fb894;
-          --pine-deep: #0d1f16;
-          --moss: #93b184;
-          --clay: #e08a52;
-          --clay-soft: #3a2a1e;
-          --gold: #e3b95c;
-          --chip-bg: #232f22;
-          --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
-          --header-bg: rgba(16, 22, 15, 0.92);
-        }
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-      img { display: block; max-width: 100%; }
-      a { color: inherit; }
-      .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
-
-      /* ---------- Header ---------- */
-      header {
-        position: sticky; top: 0; z-index: 50;
-        background: var(--header-bg);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid transparent;
-        transition: border-color 0.25s ease;
-      }
-      header.scrolled { border-bottom-color: var(--line); }
-      .nav {
-        display: flex; align-items: center; gap: 28px;
-        padding-block: 14px;
-      }
-      .brand {
-        display: flex; align-items: center; gap: 10px;
-        font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
-        text-decoration: none; white-space: nowrap;
-      }
-      .brand svg { flex: none; }
-      .brand em {
-        font-family: "Newsreader", Georgia, serif; font-weight: 600;
-        color: var(--clay); letter-spacing: 0;
-      }
-      .nav-links {
-        display: flex; gap: 26px; margin-left: auto;
-        font-size: 0.95rem; font-weight: 600;
-      }
-      .nav-links a { text-decoration: none; color: var(--ink-soft); }
-      .nav-links a:hover { color: var(--pine); }
-      .nav-links a.active { color: var(--pine); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-      .nav-cta {
-        margin-left: 6px; padding: 10px 18px;
-        background: var(--pine); color: #f4f8f1;
-        border-radius: 10px; font-weight: 700; font-size: 0.92rem;
-        text-decoration: none; white-space: nowrap;
-      }
-      @media (prefers-color-scheme: dark) { .nav-cta { color: #0d1f16; } }
-      .nav-cta:hover { filter: brightness(1.1); }
-      @media (max-width: 760px) {
-        .nav-links { display: none; }
-        .nav-cta { margin-left: auto; }
-      }
-
-      /* ---------- Page head ---------- */
-      .page-head { padding-block: 56px 0; }
-      .page-head .kicker {
-        font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
-        color: var(--clay);
-      }
-      .page-head h1 {
-        margin: 10px 0 0; font-size: clamp(2rem, 4.6vw, 3.1rem);
-        line-height: 1.1; font-weight: 800; letter-spacing: -0.028em;
-        max-width: 20ch; text-wrap: balance;
-      }
-      .page-head h1 em {
-        font-family: "Newsreader", Georgia, serif; font-weight: 600; letter-spacing: -0.01em;
-        color: var(--clay);
-      }
-      .page-head p { margin: 14px 0 0; color: var(--ink-soft); max-width: 62ch; }
-
-      /* ---------- Pilihan 2 peta ---------- */
-      .map-tabs {
-        margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px;
-      }
-      .map-tabs a {
-        display: inline-flex; align-items: center; gap: 9px;
-        padding: 10px 16px; border-radius: 999px;
-        border: 1px solid var(--line); background: var(--surface);
-        font-size: 0.92rem; font-weight: 700; text-decoration: none;
-      }
-      .map-tabs a:hover { border-color: var(--moss); }
-      .map-tabs a b {
-        display: grid; place-items: center;
-        width: 24px; height: 24px; border-radius: 50%;
-        background: var(--pine); color: #f4f8f1; font-size: 0.8rem;
-      }
-      @media (prefers-color-scheme: dark) { .map-tabs a b { color: #0d1f16; } }
-      .map-tabs a.gmaps-tab b { background: var(--clay); color: #fff7ec; }
-
-      /* ---------- Blok peta ---------- */
-      .block-head { max-width: 680px; margin-bottom: 22px; }
-      .block-head .kicker {
-        font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
-        color: var(--clay);
-      }
-      .block-head h2 {
-        margin: 8px 0 0; font-size: clamp(1.55rem, 3vw, 2.1rem);
-        line-height: 1.18; font-weight: 800; letter-spacing: -0.022em; text-wrap: balance;
-      }
-      .block-head p { margin: 10px 0 0; color: var(--ink-soft); }
-
-      /* ---------- Peta 1: peta penuh resmi ---------- */
-      .peta-penuh { padding-block: 40px 56px; }
-      .fullmap-figure {
-        margin: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
-        background: #ffffff;
-      }
-      .fullmap-figure a { display: block; }
-      .fullmap-figure img { width: 100%; height: auto; }
-      .fullmap-figure figcaption {
-        padding: 12px 18px; font-size: 0.85rem; color: var(--ink-soft);
-        background: var(--surface); border-top: 1px solid var(--line);
-      }
-      .fullmap-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
-      .btn {
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 11px 18px; border-radius: 10px;
-        font-size: 0.92rem; font-weight: 700; text-decoration: none;
-        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      }
-      .btn:hover { border-color: var(--moss); }
-      .btn.primary { background: var(--pine); border-color: var(--pine); color: #f4f8f1; }
-      @media (prefers-color-scheme: dark) { .btn.primary { color: #0d1f16; } }
-      .btn.primary:hover { filter: brightness(1.1); }
-      .legend-grid {
-        margin-top: 22px; display: grid; gap: 22px;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        align-items: start;
-      }
-      @media (max-width: 820px) { .legend-grid { grid-template-columns: 1fr; } }
-      .legend-card {
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: 14px; padding: 22px;
-      }
-      .legend-card h3 { margin: 0 0 14px; font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
-      .legend-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 0.9rem; }
-      .legend-list li { display: flex; align-items: center; gap: 12px; }
-      .sw { flex: none; width: 38px; display: grid; place-items: center; }
-      .sw-line { display: block; width: 38px; height: 0; }
-      .sw-dash-red { border-top: 3px dashed #c0392b; }
-      .sw-dash-blue { border-top: 3px dashed #2b50c8; }
-      .sw-util { border-top: 3px solid #1c2a21; position: relative; }
-      .sw-rail { border-top: 4px dashed #1c2a21; }
-      .sw-kolektor { border-top: 4px solid #e07b2a; }
-      .sw-lokal { border-top: 3px solid #d43a2a; }
-      .sw-setapak { border-top: 2px dashed #1c2a21; }
-      .sw-box { display: block; width: 26px; height: 16px; border-radius: 3px; border: 1px solid rgba(28,42,33,0.25); }
-      .sw-pemukiman { background: #58b368; }
-      .sw-pegunungan { background: #bfe3ec; }
-      .sw-ladang { background: #f5e663; }
-      .sw-tri {
-        display: block; width: 0; height: 0;
-        border-left: 8px solid transparent; border-right: 8px solid transparent;
-        border-bottom: 14px solid #d43a2a;
-      }
-      .sw-kantor {
-        display: grid; place-items: center; width: 26px; height: 20px;
-        background: #f2c14e; border: 1px solid rgba(28,42,33,0.3); border-radius: 3px;
-        font-size: 0.62rem; font-weight: 800; color: #5a4300;
-      }
-      .area-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-      .area-chips span {
-        padding: 6px 12px; border-radius: 999px;
-        background: var(--chip-bg); font-size: 0.85rem; font-weight: 600;
-      }
-      .legend-card p.note { margin: 14px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
-
-      /* ---------- Peta 2: Peta rinci skematik ---------- */
-      section { padding-block: 34px 72px; }
-      .peta-rinci { background: var(--bg-soft); border-top: 1px solid var(--line); }
-      .schematic-card { background:#fff; border:2px solid #1c2a21; border-radius:6px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.08); }
-      .schematic-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:18px 20px 6px; }
-      .schematic-head h3 { margin:0; font-size:clamp(1.15rem,2.6vw,1.7rem); line-height:1.05; letter-spacing:.02em; font-weight:900; color:#111; text-transform:uppercase; }
-      .schematic-head p { margin:4px 0 0; font-size:.82rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#444; }
-      .schematic-svg { width:100%; height:auto; display:block; }
-      .schematic-foot { display:grid; grid-template-columns:1.1fr .9fr; gap:0; border-top:2px solid #111; }
-      @media(max-width:760px){ .schematic-foot{grid-template-columns:1fr} }
-      .schematic-legend { padding:16px 18px; border-right:1px solid #ddd; }
-      .schematic-legend h4 { margin:0 0 10px; font-size:.95rem; letter-spacing:.08em; }
-      .schematic-legend ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:7px 14px; font-size:.82rem; font-weight:600; color:#222; }
-      @media(max-width:520px){ .schematic-legend ul{grid-template-columns:1fr} }
-      .schematic-info { padding:16px 18px; font-size:.88rem; color:#333; line-height:1.55; background:#fffdf3; }
-      .schematic-info b { color:#111; }
-      .map-note { margin-top: 12px; font-size: 0.85rem; color: var(--ink-soft); }
-      .desa-label { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; letter-spacing:.02em; fill:#1a1a1a; }
-      .neighbor-label { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; letter-spacing:.12em; fill:#555; }
-
-      /* ---------- Footer ---------- */
-      footer {
-        background: var(--pine-deep); color: #cfdcc9;
-        padding-block: 48px 34px; margin-top: 0;
-      }
-      .foot-grid { display: flex; flex-wrap: wrap; gap: 30px 60px; }
-      .foot-brand { max-width: 320px; }
-      .foot-brand .brand { color: #f2f6ec; }
-      .foot-brand p { font-size: 0.92rem; color: #a9bda2; }
-      .foot-col h4 { margin: 0 0 12px; color: #f2f6ec; font-size: 0.95rem; }
-      .foot-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.92rem; }
-      .foot-col a { text-decoration: none; color: #cfdcc9; }
-      .foot-col a:hover { color: #ffffff; text-decoration: underline; }
-      .credits {
-        margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(242, 246, 236, 0.16);
-        font-size: 0.8rem; color: #8fa487; line-height: 1.7;
-      }
-      .credits a { color: #b9cbb2; }
-    </style>
-  </head>
-  <body>
-    <header id="siteHeader">
-      <div class="wrap nav">
-        <a class="brand" href="../index.html" aria-label="Visit Lawang — beranda">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c05f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-          Visit&nbsp;<em>Lawang</em>
-        </a>
-        <nav class="nav-links" aria-label="Navigasi utama">
-          <a href="destinasi.html">Wisata</a>
-          <a href="kuliner.html">Kuliner</a>
-          <a href="sejarah.html">Heritage &amp; Sejarah</a>
-          <a href="acara.html">Acara</a>
-          <a href="sewa.html">Sewa &amp; Rental</a>
-          <a href="peta.html" class="active" aria-current="page">Peta</a>
-          <a href="info.html">Info</a>
-        </nav>
-        <a class="nav-cta" href="../index.html">Beranda</a>
-      </div>
-    </header>
-
-    <main>
-      <div class="wrap page-head">
-        <span class="kicker">Peta Lawang</span>
-        <h1>Dua peta Kecamatan Lawang <em>&amp; sekitarnya</em></h1>
-        <p><b>Peta 1</b> adalah peta penuh resmi kecamatan — gambar asli yang kamu kirim, lengkap dengan legenda aslinya. <b>Peta 2</b> di bawah adalah versi rinci yang digambar ulang dengan gaya yang sama: lebih bersih, huruf lebih besar, dan mudah dibaca untuk banner &amp; petunjuk arah.</p>
-        <div class="map-tabs" aria-label="Pilih peta">
-          <a href="#peta-penuh"><b>1</b> Peta Penuh — Resmi Kecamatan</a>
-          <a href="#peta-rinci"><b>2</b> Peta Rinci — Skematik Bergaya Resmi</a>
-          <a class="gmaps-tab" href="https://www.google.com/maps/search/?api=1&amp;query=Lawang%2C%20Kabupaten%20Malang%2C%20Jawa%20Timur" target="_blank" rel="noopener"><b>G</b> Buka di Google Maps</a>
-        </div>
-      </div>
-
-      <!-- PETA 1: PETA PENUH RESMI -->
-      <section class="peta-penuh" id="peta-penuh" aria-label="Peta penuh resmi Kecamatan Lawang">
-        <div class="wrap">
-          <div class="block-head">
-            <span class="kicker">Peta 1 · Peta Penuh</span>
-            <h2>Peta resmi Kecamatan Lawang, Kabupaten Malang</h2>
-            <p>Peta wilayah lengkap sebagai patokan: batas kecamatan dan desa, jaringan jalan dan rel kereta api, kantor kecamatan dan desa, sampai sebaran pemukiman, pegunungan, dan ladang/sawah. Klik gambar untuk melihatnya lebih besar.</p>
-          </div>
-          <figure class="fullmap-figure">
-            <a href="peta-resmi-lawang.jpg" target="_blank" rel="noopener" aria-label="Buka peta resmi Kecamatan Lawang ukuran penuh di tab baru">
-              <img src="peta-resmi-lawang.jpg" width="1040" height="720" alt="Peta Kecamatan Lawang, Kabupaten Malang: peta wilayah penuh yang menunjukkan batas kecamatan dan desa, jalan kolektor dan lokal, jalur kereta api, kantor kecamatan dan desa, serta wilayah Desa Wonorejo, Turirejo, Ketindan, Kalirejo, Lawang, Bedali, Sumberporong, Mulyoarjo, Sumberngepoh, Sidodadi, Srigading, dan Sidoluhur, berbatasan dengan Kabupaten Pasuruan di utara, Kecamatan Singosari di selatan, dan Kecamatan Jabung di tenggara" />
-            </a>
-            <figcaption>Peta Kecamatan Lawang — Kabupaten Malang. Di utara berbatasan dengan Kabupaten Pasuruan, di selatan dengan Kecamatan Singosari, dan di tenggara dengan Kecamatan Jabung. Arah utara ditunjukkan kompas di kanan atas peta.</figcaption>
-          </figure>
-          <div class="fullmap-actions">
-            <a class="btn primary" href="peta-resmi-lawang.jpg" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-              Lihat ukuran penuh
-            </a>
-            <a class="btn" href="peta-resmi-lawang.jpg" download="peta-kecamatan-lawang.jpg">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-              Unduh peta
-            </a>
-          </div>
-          <div class="legend-grid">
-            <div class="legend-card">
-              <h3>Legenda peta</h3>
-              <ul class="legend-list">
-                <li><span class="sw"><span class="sw-line sw-dash-red"></span></span> Batas Kecamatan Lawang</li>
-                <li><span class="sw"><span class="sw-line sw-dash-blue"></span></span> Batas desa</li>
-                <li><span class="sw"><span class="sw-line sw-util"></span></span> Utilitas</li>
-                <li><span class="sw"><span class="sw-line sw-rail"></span></span> Jalan kereta api</li>
-                <li><span class="sw"><span class="sw-line sw-kolektor"></span></span> Jalan kolektor</li>
-                <li><span class="sw"><span class="sw-line sw-lokal"></span></span> Jalan lokal</li>
-                <li><span class="sw"><span class="sw-line sw-setapak"></span></span> Jalan setapak</li>
-                <li><span class="sw"><span class="sw-tri" aria-hidden="true"></span></span> Titik tinggi</li>
-                <li><span class="sw"><span class="sw-kantor" aria-hidden="true">Kec</span></span> Kantor kecamatan</li>
-                <li><span class="sw"><span class="sw-kantor" aria-hidden="true">Desa</span></span> Kantor desa / kelurahan</li>
-                <li><span class="sw"><span class="sw-box sw-pemukiman"></span></span> Pemukiman</li>
-                <li><span class="sw"><span class="sw-box sw-pegunungan"></span></span> Pegunungan</li>
-                <li><span class="sw"><span class="sw-box sw-ladang"></span></span> Ladang / sawah</li>
-              </ul>
-            </div>
-            <div class="legend-card">
-              <h3>Desa &amp; kelurahan di dalam peta</h3>
-              <div class="area-chips">
-                <span>Desa Wonorejo</span>
-                <span>Desa Turirejo</span>
-                <span>Desa Ketindan</span>
-                <span>Kelurahan Kalirejo</span>
-                <span>Kelurahan Lawang</span>
-                <span>Desa Bedali</span>
-                <span>Desa Sumberporong</span>
-                <span>Desa Mulyoarjo</span>
-                <span>Desa Sumberngepoh</span>
-                <span>Desa Sidodadi</span>
-                <span>Desa Srigading</span>
-                <span>Desa Sidoluhur</span>
-              </div>
-              <p class="note">Total 10 desa dan 2 kelurahan. Gunakan peta penuh ini untuk melihat posisi antar-desa dan batas wilayah; untuk melihat jalan secara rinci dan mencari destinasi, lanjut ke Peta 2 di bawah.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PETA 2: GOOGLE MAPS POLOS -->
-      <section class="peta-rinci" id="peta-rinci" aria-label="Peta rinci Google Maps wilayah Lawang">
-        <div class="wrap">
-          <div class="block-head">
-            <span class="kicker">Peta 2 · Peta Rinci</span>
-            <h2>Peta rinci Google Maps — bisa di-zoom &amp; digeser</h2>
-            <p>Tampilan Google Maps wilayah Lawang untuk melihat jalan dan area sekitar secara rinci. Geser untuk menjelajah, perbesar untuk melihat detail jalan, atau buka langsung di Google Maps untuk tampilan yang lebih luas.</p>
-          </div>
-          <div class="gmaps-frame">
-            <iframe title="Peta rinci Google Maps wilayah Lawang, Kabupaten Malang, Jawa Timur — bisa di-zoom dan digeser" src="https://www.google.com/maps?q=Lawang%2C%20Kabupaten%20Malang%2C%20Jawa%20Timur&amp;z=13&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-          <div class="fullmap-actions">
-            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Lawang%2C%20Kabupaten%20Malang%2C%20Jawa%20Timur" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              Buka di Google Maps
-            </a>
-          </div>
-          <p class="map-note">Peta di atas adalah tampilan Google Maps wilayah Lawang. Gunakan Peta 1 untuk patokan batas wilayah dan desa, dan peta ini untuk melihat jalan secara rinci.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <div class="foot-grid">
-          <div class="foot-brand">
-            <a class="brand" href="../index.html">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-              Visit&nbsp;<em>Lawang</em>
-            </a>
-            <p>Panduan destinasi wisata Kecamatan Lawang, Kabupaten Malang, Jawa Timur — kebun teh, gunung, dan sumber air di kaki Arjuno.</p>
-          </div>
-          <div class="foot-col">
-            <h4>Jelajahi</h4>
-            <ul>
-              <li><a href="../index.html">Beranda</a></li>
-              <li><a href="destinasi.html">Wisata</a></li>
-              <li><a href="kuliner.html">Kuliner</a></li>
-              <li><a href="sejarah.html">Heritage &amp; Sejarah</a></li>
-              <li><a href="acara.html">Acara</a></li>
-              <li><a href="sewa.html">Sewa &amp; Rental</a></li>
-              <li><a href="peta.html">Peta Lawang</a></li>
-              <li><a href="info.html">Info Kunjungan</a></li>
-            </ul>
-          </div>
-          <div class="foot-col">
-            <h4>Destinasi Populer</h4>
-            <ul>
-              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
-              <li><a href="destinasi.html">Bukit Kuneer</a></li>
-              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
-              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
-            </ul>
-          </div>
-        </div>
-        <p class="credits">
-          Peta 1: Peta Kecamatan Lawang, Kabupaten Malang (peta wilayah resmi yang ditampilkan apa adanya, lengkap dengan legenda aslinya). Peta 2: tampilan Google Maps wilayah Lawang, Kabupaten Malang, Jawa Timur.
-        </p>
-      </div>
-    </footer>
-
-    <script>
-      (function () {
-        var header = document.getElementById('siteHeader');
-        window.addEventListener('scroll', function () {
-          header.classList.toggle('scrolled', window.scrollY > 8);
-        }, { passive: true });
-      })();
-    </script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Lawang — Sedang dalam Perawatan</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f6f1e7;
+    color: #1e3d2f;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .card {
+    background: #ffffff;
+    border: 2px solid #c9a227;
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    padding: 48px 32px;
+    box-shadow: 0 8px 32px rgba(30, 61, 47, 0.12);
+  }
+  .mark { font-size: 56px; line-height: 1; margin-bottom: 16px; }
+  h1 {
+    font-size: 26px;
+    color: #1e3d2f;
+    margin-bottom: 8px;
+  }
+  h1 em { color: #b8860b; font-style: normal; }
+  p { font-size: 16px; line-height: 1.6; color: #3d5a4c; }
+  .sub { margin-top: 16px; font-size: 14px; color: #7a8a80; }
+  .foot {
+    margin-top: 24px;
+    font-size: 13px;
+    color: #9aa79e;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">⛰️</div>
+    <h1>Visit <em>Lawang</em> sedang dalam perawatan</h1>
+    <p>Kami sedang memperbaiki informasi di website ini agar lebih akurat untuk Anda.</p>
+    <p class="sub">Silakan kembali lagi segera. Terima kasih atas pengertian Anda.</p>
+  </div>
+  <div class="foot">visitlawang.my.id</div>
+</body>
 </html>

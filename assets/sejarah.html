@@ -1,493 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Heritage & Sejarah Lawang, Malang — perkebunan teh Wonosari warisan era kolonial Belanda, Stasiun Lawang di jalur Malang–Surabaya, Candi Srigading, bangunan kolonial, dan kisah Lawang sebagai kota peristirahatan di kaki Arjuno." />
-    <link rel="icon" href="data:," />
-    <title>Heritage &amp; Sejarah — Visit Lawang</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #f7f4ec; --bg-soft: #efe9db; --surface: #fffdf8;
-        --ink: #1c2a21; --ink-soft: #4c5a50; --line: #ddd5c2;
-        --pine: #1e4d3a; --pine-deep: #143527; --moss: #5c7a4e;
-        --clay: #c05f2a; --clay-soft: #f3e2d3; --gold: #d9a441;
-        --chip-bg: #ece5d3;
-        --shadow: 0 18px 40px -18px rgba(28,42,33,.35);
-        --header-bg: rgba(247,244,236,.92);
-        --warn-bg: #fdf0e2; --warn-line: #e3a05f; --warn-ink: #6b3d10;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #10160f; --bg-soft: #171f16; --surface: #1a241a;
-          --ink: #edf2e6; --ink-soft: #a9b8a4; --line: #2e3d2c;
-          --pine: #7fb894; --pine-deep: #0d1f16; --moss: #93b184;
-          --clay: #e08a52; --clay-soft: #3a2a1e; --gold: #e3b95c;
-          --chip-bg: #232f22; --shadow: 0 18px 40px -18px rgba(0,0,0,.7);
-          --header-bg: rgba(16,22,15,.92);
-          --warn-bg: #3a2a1e; --warn-line: #8a5a2b; --warn-ink: #f0c9a0;
-        }
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
-      img { display:block; max-width:100%; }
-      a { color:inherit; }
-      .wrap { width:min(1180px,100% - 40px); margin-inline:auto; }
-      header { position:sticky; top:0; z-index:50; background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .25s ease; }
-      header.scrolled { border-bottom-color:var(--line); }
-      .nav { display:flex; align-items:center; gap:28px; padding-block:14px; }
-      .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
-      .brand svg { flex:none; }
-      .brand em { font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--clay); letter-spacing:0; }
-      .nav-links { display:flex; gap:26px; margin-left:auto; font-size:.95rem; font-weight:600; }
-      .nav-links a { text-decoration:none; color:var(--ink-soft); }
-      .nav-links a:hover { color:var(--pine); }
-      .nav-links a.active { color:var(--pine); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; }
-      .nav-cta { margin-left:6px; padding:10px 18px; background:var(--pine); color:#f4f8f1; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; white-space:nowrap; }
-      @media (prefers-color-scheme: dark){ .nav-cta{ color:#0d1f16; } }
-      .nav-cta:hover { filter:brightness(1.1); }
-      @media (max-width:760px){ .nav-links{display:none;} .nav-cta{margin-left:auto;} }
-      .page-head { padding-block:56px 0; }
-      .page-head .kicker { font-size:.82rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--clay); }
-      .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
-      .page-head h1 em { font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-.01em; color:var(--clay); }
-      .page-head p { margin:14px 0 0; color:var(--ink-soft); max-width:62ch; }
-      section { padding-block:40px 72px; }
-      .grid { margin-top:34px; display:grid; gap:26px; grid-template-columns:repeat(3,1fr); }
-      @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,1fr);} }
-      @media (max-width:620px){ .grid{ grid-template-columns:1fr;} }
-      .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; width:100%; transition:transform .2s ease,box-shadow .2s ease; }
-      .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
-      .card:focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
-      @media (prefers-reduced-motion: reduce){ .card{transition:none;} .card:hover{transform:none;} html{scroll-behavior:auto;} }
-      .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
-      .card figure img { width:100%; height:100%; object-fit:cover; }
-      .ph { position:relative; aspect-ratio:4/3; display:grid; place-items:center; overflow:hidden; background:linear-gradient(140deg,#6b4423,#b07d4a); color:#f7ecdc; }
-      .ph svg { opacity:.92; }
-      .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
-      .tag { position:absolute; top:12px; left:12px; background:rgba(13,26,18,.82); color:#f2f6ec; font-size:.76rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px; z-index:2; }
-      .tag.on-ph { position:absolute; }
-      .card-body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
-      .card-body h3 { margin:0; font-size:1.22rem; font-weight:800; letter-spacing:-.015em; line-height:1.25; }
-      .card-loc { display:flex; align-items:flex-start; gap:6px; font-size:.88rem; font-weight:600; color:var(--clay); }
-      .card-loc svg { flex:none; margin-top:3px; }
-      .card-body p { margin:0; color:var(--ink-soft); font-size:.95rem; flex:1; }
-      .card-note { font-size:.84rem; font-weight:600; color:var(--warn-ink); background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:9px 12px; }
-      .card-meta { margin-top:10px; padding-top:14px; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.85rem; color:var(--ink-soft); }
-      .card-meta span { display:inline-flex; align-items:center; gap:6px; }
-      .card-meta svg { color:var(--moss); flex:none; }
-      .card-open { margin-top:12px; font-size:.9rem; font-weight:800; color:var(--pine); display:inline-flex; align-items:center; gap:6px; }
-      .card-rating { display:flex; align-items:center; gap:6px; font-size:.92rem; font-weight:700; }
-      .card-rating .rt-star { color:var(--gold); font-size:1.05rem; line-height:1; }
-      .card-rating .rt-count { color:var(--ink-soft); font-weight:600; }
-      .review-link { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:800; color:var(--pine); border:1.5px solid var(--pine); border-radius:9px; padding:7px 13px; text-decoration:none; }
-      .review-link:hover { background:var(--pine); color:#f4f8f1; }
-      @media (prefers-color-scheme: dark){ .review-link:hover{ color:#0d1f16; } }
-      .modal-rating { margin-top:18px; display:none; flex-wrap:wrap; align-items:center; gap:10px 14px; }
-      .modal-rating .rt { display:inline-flex; align-items:center; gap:6px; font-size:1rem; font-weight:800; }
-      .modal-rating .rt-star { color:var(--gold); font-size:1.15rem; line-height:1; }
-      .modal-rating .rt-count { color:var(--ink-soft); font-weight:600; font-size:.92rem; }
-      /* Modal */
-      .modal-overlay { position:fixed; inset:0; z-index:100; background:rgba(10,18,12,.62); display:none; align-items:flex-end; justify-content:center; padding:0; }
-      .modal-overlay.open { display:flex; }
-      @media (min-width:700px){ .modal-overlay{ align-items:center; padding:24px; } }
-      .modal { background:var(--surface); color:var(--ink); width:100%; max-width:680px; max-height:92svh; overflow-y:auto; border-radius:20px 20px 0 0; padding:26px 26px 30px; }
-      @media (min-width:700px){ .modal{ border-radius:20px; } }
-      .modal-top { display:flex; align-items:flex-start; gap:16px; }
-      .modal-top h2 { margin:4px 0 0; font-size:1.6rem; line-height:1.2; font-weight:800; letter-spacing:-.02em; }
-      .modal-cat { font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--clay); }
-      .modal-close { margin-left:auto; flex:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-size:1.15rem; line-height:1; }
-      .modal-loc { margin-top:6px; color:var(--clay); font-weight:600; font-size:.92rem; }
-      .modal-alert { margin-top:16px; background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink); border-radius:12px; padding:12px 14px; font-size:.92rem; font-weight:600; }
-      .modal-desc { margin-top:16px; color:var(--ink-soft); }
-      .modal-desc p { margin:0 0 10px; }
-      .modal-wisata { margin-top:14px; }
-      .modal-wisata a { color:var(--clay); font-weight:700; text-decoration:none; }
-      .modal-wisata a:hover { text-decoration:underline; }
-      .info-list { margin-top:18px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
-      .info-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 16px; font-size:.93rem; }
-      .info-row + .info-row { border-top:1px solid var(--line); }
-      .info-row dt { font-weight:800; color:var(--ink); }
-      .info-row dd { margin:0; color:var(--ink-soft); }
-      @media (max-width:480px){ .info-row{ grid-template-columns:1fr; gap:2px; } }
-      .modal h3.sub { margin:22px 0 8px; font-size:1.02rem; font-weight:800; }
-      .modal .arah { color:var(--ink-soft); font-size:.95rem; margin:0; }
-      .maps-btn { margin-top:22px; display:inline-flex; align-items:center; gap:9px; background:var(--pine); color:#f4f8f1; text-decoration:none; font-weight:800; font-size:.95rem; padding:13px 22px; border-radius:11px; }
-      @media (prefers-color-scheme: dark){ .maps-btn{ color:#0d1f16; } }
-      .maps-btn:hover { filter:brightness(1.1); }
-      .modal-titik { margin:20px 0 0; font-size:.9rem; color:var(--ink-soft); }
-      .modal-titik b { color:var(--ink); }
-      .modal-foot { margin-top:16px; font-size:.82rem; color:var(--ink-soft); }
-      footer { background:var(--pine-deep); color:#cfdcc9; padding-block:48px 34px; margin-top:0; }
-      .foot-grid { display:flex; flex-wrap:wrap; gap:30px 60px; }
-      .foot-brand { max-width:320px; }
-      .foot-brand .brand { color:#f2f6ec; }
-      .foot-brand p { font-size:.92rem; color:#a9bda2; }
-      .foot-col h4 { margin:0 0 12px; color:#f2f6ec; font-size:.95rem; }
-      .foot-col ul { margin:0; padding:0; list-style:none; display:grid; gap:8px; font-size:.92rem; }
-      .foot-col a { text-decoration:none; color:#cfdcc9; }
-      .foot-col a:hover { color:#fff; text-decoration:underline; }
-      .credits { margin-top:38px; padding-top:20px; border-top:1px solid rgba(242,246,236,.16); font-size:.8rem; color:#8fa487; line-height:1.7; }
-      .credits a { color:#b9cbb2; }
-    </style>
-  </head>
-  <body>
-    <header id="siteHeader">
-      <div class="wrap nav">
-        <a class="brand" href="../index.html" aria-label="Visit Lawang — beranda">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c05f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-          Visit&nbsp;<em>Lawang</em>
-        </a>
-        <nav class="nav-links" aria-label="Navigasi utama">
-          <a href="destinasi.html">Wisata</a>
-          <a href="kuliner.html">Kuliner</a>
-          <a href="sejarah.html" class="active" aria-current="page">Heritage &amp; Sejarah</a>
-          <a href="acara.html">Acara</a>
-          <a href="sewa.html">Sewa &amp; Rental</a>
-          <a href="peta.html">Peta</a>
-          <a href="info.html">Info</a>
-        </nav>
-        <a class="nav-cta" href="../index.html">Beranda</a>
-      </div>
-    </header>
-
-    <main>
-      <div class="wrap page-head">
-        <span class="kicker">Heritage &amp; Sejarah</span>
-        <h1>Lawang menyimpan <em>cerita lama</em></h1>
-        <p>Berada di jalur poros Malang–Surabaya dengan udara sejuk khas pegunungan, Lawang sudah ramai sejak era kolonial Belanda — dan sebagian peninggalannya masih bisa kamu lihat sampai hari ini. Klik kartu mana pun untuk membaca cerita lengkapnya.</p>
-      </div>
-
-      <section aria-label="Tempat dan jejak bersejarah di Lawang">
-        <div class="wrap">
-          <div class="grid" id="sejGrid"></div>
-        </div>
-      </section>
-    </main>
-
-    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-      <div class="modal" role="document">
-        <div class="modal-top">
-          <div>
-            <span class="modal-cat" id="modalCat"></span>
-            <h2 id="modalTitle"></h2>
-            <div class="modal-loc" id="modalLoc"></div>
-          </div>
-          <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
-        </div>
-        <div class="modal-alert" id="modalAlert" hidden></div>
-        <div class="modal-desc" id="modalDesc"></div>
-        <p class="modal-wisata" id="modalWisata" hidden><a href="destinasi.html">Lihat di halaman Wisata →</a></p>
-        <dl class="info-list" id="modalInfo"></dl>
-        <div class="modal-rating" id="modalRating">
-          <span class="rt"><span id="modalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="modalRatingCount"></span></span>
-        </div>
-        <h3 class="sub" id="modalArahHead">Arahan &amp; peta</h3>
-        <p class="arah" id="modalArah"></p>
-        <p class="modal-titik" id="modalTitik" hidden></p>
-        <a class="maps-btn" id="modalMaps" href="#" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          Lihat di Google Maps
-        </a>
-        <p class="modal-foot" id="modalFoot">Harga tiket dan jam buka dapat berubah — periksa informasi terbaru di lokasi sebelum berangkat.</p>
-      </div>
-    </div>
-
-    <footer>
-      <div class="wrap">
-        <div class="foot-grid">
-          <div class="foot-brand">
-            <a class="brand" href="../index.html">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-              Visit&nbsp;<em>Lawang</em>
-            </a>
-            <p>Panduan destinasi wisata Kecamatan Lawang, Kabupaten Malang, Jawa Timur — kebun teh, gunung, dan sumber air di kaki Arjuno.</p>
-          </div>
-          <div class="foot-col">
-            <h4>Jelajahi</h4>
-            <ul>
-              <li><a href="../index.html">Beranda</a></li>
-              <li><a href="destinasi.html">Wisata</a></li>
-              <li><a href="kuliner.html">Kuliner</a></li>
-              <li><a href="sejarah.html">Heritage &amp; Sejarah</a></li>
-              <li><a href="acara.html">Acara</a></li>
-              <li><a href="sewa.html">Sewa &amp; Rental</a></li>
-              <li><a href="peta.html">Peta Lawang</a></li>
-              <li><a href="info.html">Info Kunjungan</a></li>
-            </ul>
-          </div>
-          <div class="foot-col">
-            <h4>Destinasi Populer</h4>
-            <ul>
-              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
-              <li><a href="destinasi.html">Bukit Kuneer</a></li>
-              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
-              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
-            </ul>
-          </div>
-        </div>
-        <p class="credits">
-          Ringkasan sejarah disusun dari gambaran umum yang juga disebut di halaman-halaman Visit Lawang. Untuk keterangan resmi dan arsip lengkap, kunjungi pengelola destinasi dan pemerintah Kecamatan Lawang.
-        </p>
-      </div>
-    </footer>
-
-    <script>
-      (function () {
-        var header = document.getElementById('siteHeader');
-        window.addEventListener('scroll', function () {
-          header.classList.toggle('scrolled', window.scrollY > 8);
-        }, { passive: true });
-
-        var ICONS = {
-          kereta: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg>',
-          gunung: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
-          candi: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3l9-5z"/></svg>',
-          bangunan: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4"/><path d="M8 7h2"/><path d="M8 11h2"/><path d="M14 7h2"/><path d="M14 11h2"/></svg>',
-          prasasti: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4.5"/></svg>',
-          gereja: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M10 4h4"/><path d="M4 21v-8l8-5 8 5v8"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/><path d="M2 21h20"/></svg>',
-          masjid: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 1 6 6c0 1.5-1 2.5-2 3H8c-1-.5-2-1.5-2-3a6 6 0 0 1 6-6Z"/><path d="M12 3V1.5"/><path d="M4 21v-9h16v9"/><path d="M2 21h20"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/></svg>',
-          museum: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5H3l9-5z"/><path d="M5 10v8"/><path d="M9.7 10v8"/><path d="M14.3 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/><path d="M3 18h18"/></svg>',
-          makam: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21v-8a6 6 0 0 1 12 0v8"/><path d="M2 21h20"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg>'
-        };
-        var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
-
-        var SEJ = [
-          { id:'wonosari', era:'Era Kolonial', name:'Kebun Teh Wonosari', loc:'Wonosari, Lawang', img:'wonosari.jpg', alt:'Hamparan kebun teh Wonosari yang berundak hijau di Lawang',
-            short:'Perkebunan teh di lereng Arjuno yang dibuka pada masa kolonial Belanda dan terus berproduksi hingga sekarang di bawah pengelolaan PTPN.',
-            desc:['Perkebunan teh di lereng Arjuno ini dibuka pada masa kolonial Belanda dan terus berproduksi hingga sekarang di bawah pengelolaan PTPN. Pabrik pengolahan teh dan hamparan petak tehnya yang berundak adalah peninggalan hidup dari masa itu — kamu bisa menyusurinya lewat tea walk.'],
-            wisata:true },
-          { id:'stasiun', era:'Era Kolonial', name:'Stasiun Lawang', loc:'Di lintas Malang–Surabaya', icon:'kereta',
-            short:'Stasiun kereta api di lintas Malang–Surabaya yang sudah melayani penumpang sejak zaman perkeretaapian Hindia Belanda.',
-            desc:['Stasiun kereta api di lintas Malang–Surabaya ini sudah melayani penumpang sejak zaman perkeretaapian Hindia Belanda. Sampai sekarang stasiun ini tetap menjadi pintu masuk Lawang bagi penumpang kereta dari arah Malang maupun Surabaya.'],
-            arah:'Berada di Jl. Thamrin (Jl. Raya Malang–Surabaya), Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.83677694', lng:'112.69777694', mapsUrl:'https://www.google.com/maps/place/Stasiun+Lawang/data=!4m2!3m1!1s0x2dd62b4ca16c8339:0xcdc71876f2de1520', titik:'Lokasi bangunan' },
-          { id:'peristirahatan', era:'Dulu & Kini', name:'Kota peristirahatan di kaki Arjuno', icon:'gunung',
-            short:'Di ketinggian sekitar 700 mdpl, udara Lawang yang sejuk membuatnya dikenal sebagai tempat peristirahatan sejak masa kolonial.',
-            desc:['Di ketinggian sekitar 700 mdpl, udara Lawang yang sejuk membuatnya dikenal sebagai tempat peristirahatan sejak masa kolonial. Jejak masa itu masih terasa pada bangunan-bangunan tua di sepanjang jalan poros kota — sisanya, suasana tenang khas kota kecil pegunungan yang tidak banyak berubah.'] },
-          { id:'srigading', era:'Abad ke-10 M · Mataram Kuno', name:'Candi Srigading', loc:'Dusun Manggis, Desa Srigading, Lawang', icon:'candi',
-            short:'Candi bata merah abad ke-10 M era Mataram Kuno (Mpu Sindok), bercorak Hindu Siwaistis.',
-            alert:'Situs sejarah dalam pengembangan (masih ekskavasi/cagar budaya), bukan wisata yang sudah beroperasi penuh.',
-            note:'Situs dalam pengembangan (ekskavasi/cagar budaya) — bukan wisata yang beroperasi penuh.',
-            desc:['Candi Srigading adalah candi bata merah dari abad ke-10 Masehi, era Mataram Kuno (Mpu Sindok), dengan corak Hindu Siwaistis.','Statusnya saat ini adalah situs sejarah dalam pengembangan — masih dalam tahap ekskavasi dan berstatus cagar budaya, jadi jangan membayangkannya sebagai objek wisata yang sudah beroperasi penuh.'],
-            info:[['Lokasi','Dusun Manggis, Desa Srigading, Lawang'],['Era','Abad ke-10 M · Mataram Kuno (Mpu Sindok)'],['Tiket & jam','Belum terverifikasi']],
-            arah:'Berada di Dusun Manggis, Desa Srigading, sisi selatan Lawang. Karena statusnya situs cagar budaya dalam pengembangan, hormati batas area ekskavasi dan petunjuk di lokasi.',
-            lat:'-7.875460', lng:'112.720559', pid:'605832752037659', mapsUrl:'https://www.google.com/maps/place/Candi+Srigading+-+Situs+Gumuk/data=!4m2!3m1!1s0x2dd62d86b3813359:0x7f9918c09128ff89', titik:'Lokasi situs', meta:'Abad ke-10 M · Cagar budaya', wisata:true },
-          { id:'kolonial', era:'Era Kolonial', name:'Bangunan Kolonial', loc:'Kawasan pusat Lawang (pin: Hotel Niagara, Jl. Dr. Sutomo No. 63)', icon:'bangunan',
-            short:'Bukan satu bangunan, melainkan kawasan ±300 bangunan era Belanda: Hotel Niagara, Gereja Jago, Stasiun Lawang, Griya Bina, dan RSJ Dr. Radjiman.',
-            desc:['“Bangunan Kolonial” di Lawang bukanlah satu bangunan, melainkan sebuah kawasan berisi ±300 bangunan era Belanda yang tersebar di pusat kota.','Bangunan-bangunan kuncinya antara lain: Hotel Niagara (1914–1918), Gereja Jago (1918), Stasiun Lawang (1887), Griya Bina (1911), dan RSJ Dr. Radjiman Wediodiningrat (1902). Semua bangunan ini masih berfungsi — sebagai hotel, gereja, stasiun, dan rumah sakit — sehingga tidak ada tiket wisata umum; cara menikmatinya adalah berjalan menyusuri kawasan pusat Lawang.'],
-            info:[['Cakupan','Kawasan ±300 bangunan era Belanda'],['Bangunan kunci','Hotel Niagara (1914–1918) · Gereja Jago (1918) · Stasiun Lawang (1887) · Griya Bina (1911) · RSJ Dr. Radjiman Wediodiningrat (1902)'],['Tiket','Tidak ada tiket wisata umum (bangunan masih berfungsi)']],
-            arah:'Titik awal termudah adalah Hotel Niagara di Jl. Dr. Sutomo No. 63 — pin peta pada detail ini menunjuk ke sana. Dari titik itu, Stasiun Lawang, Gereja Jago, dan bangunan kolonial lain di pusat Lawang bisa dijelajahi dengan berjalan kaki.',
-            lat:'-7.828042', lng:'112.698637', titik:'Titik awal kawasan (Hotel Niagara)', meta:'±300 bangunan · Pusat Lawang', wisata:true },
-          { id:'polaman', era:'1359 M · Era Majapahit', name:'Pemandian Polaman', loc:'Jl. Indrokilo, Dusun Polaman, Desa Kalirejo, Lawang', icon:'candi',
-            short:'Petirtaan peninggalan Kediri, Singasari, dan Majapahit — menurut Wikipedia dibangun 1359 M sebagai tempat singgah dan ibadah Raja Hayam Wuruk.',
-            desc:['Pemandian Polaman adalah petirtaan (pemandian suci) peninggalan masa Kediri, Singasari, dan Majapahit. Menurut Wikipedia, pemandian ini dibangun pada 1359 M sebagai tempat singgah dan ibadah Raja Hayam Wuruk.','Tempat ini juga dikaitkan dengan legenda pengasingan Raja Jayakatwang. Di kompleksnya ada tandon air peninggalan Belanda (±1900) dan gua meditasi yang berada beberapa ratus meter dari sumber.'],
-            info:[['Alamat','Jl. Indrokilo, Dusun Polaman, Desa Kalirejo, Lawang'],['Era','Kediri · Singasari · Majapahit (1359 M)'],['Di kompleks','Tandon air peninggalan Belanda (±1900) dan gua meditasi']],
-            arah:'Berada di Jl. Indrokilo, Dusun Polaman, Desa Kalirejo — gunakan tombol Google Maps untuk navigasi ke titiknya. Pemandian ini juga tampil sebagai destinasi di halaman Wisata.',
-            lat:'-7.844802', lng:'112.688879', pid:'1556951892357960', mapsUrl:'https://www.google.com/maps/place/Pemandian+Polaman/data=!4m2!3m1!1s0x2dd62b204cbb97d7:0x92fa087123b50fd7', titik:'Lokasi situs', meta:'Petirtaan kuno · 1359 M', wisata:true },
-          { id:'katiden', era:'1392 & 1395 M · Era Majapahit', name:'Prasasti Katiden I & II', loc:'Ditemukan di Desa Ketindan, Lawang — kini koleksi Museum Nasional Jakarta', icon:'prasasti',
-            short:'Dua lempeng tembaga beraksara Jawa Kuno masa Raja Wikramawardhana — isinya pembebasan pajak bagi warga Katiden yang menjaga hutan dan hewan di Gunung Lejar.',
-            desc:['Prasasti Katiden I dan II adalah dua lempeng tembaga beraksara Jawa Kuno dari masa Raja Wikramawardhana (1389–1429 M): Katiden I bertarikh 1314 Saka/1392 M dan Katiden II 1317 Saka/1395 M.','Isinya adalah pembebasan pajak bagi warga Katiden, dengan kewajiban menjaga hutan dan hewan di Gunung Lejar (anak Gunung Arjuno). Prasasti ini ditemukan di Desa Ketindan (dulu Katiden), Kecamatan Lawang — lokasi penemuan persisnya belum terverifikasi — dan bendanya kini menjadi koleksi Museum Nasional Jakarta (inv. E 65), jadi bukan tempat kunjungan.'],
-            info:[['Koleksi','Museum Nasional Jakarta (inv. E 65)'],['Tarikh','Katiden I: 1314 Saka/1392 M · Katiden II: 1317 Saka/1395 M'],['Asal','Desa Ketindan (Katiden), Kec. Lawang']],
-            meta:'Lempeng tembaga · Museum Nasional' },
-          { id:'linggasutan', era:'929 M · Era Mpu Sindok', name:'Prasasti Linggasutan (Prasasti Lawajati)', loc:'Ditemukan di Desa Lowokjati, Lawang — kini di Museum Nasional Jakarta', icon:'prasasti',
-            short:'Prasasti batu beraksara Kawi dari 851 Saka (929 M) masa Mpu Sindok — menetapkan sima untuk bangunan suci Batara i Walandid, diduga terkait Candi Srigading.',
-            desc:['Prasasti Linggasutan, juga dikenal sebagai Prasasti Lawajati, adalah prasasti batu beraksara Kawi/Jawa Kuno bertarikh 851 Saka (3 September 929 M) dari masa Mpu Sindok.','Prasasti ini menetapkan sima (pembebasan pajak) untuk bangunan suci Batara i Walandid, dan diduga terkait dengan Candi Srigading. Ditemukan di Desa Lowokjati, Kecamatan Lawang; bendanya kini berada di Museum Nasional Jakarta (inv. D103), jadi bukan tempat kunjungan.'],
-            info:[['Koleksi','Museum Nasional Jakarta (inv. D103)'],['Tarikh','851 Saka (3 September 929 M)'],['Asal','Desa Lowokjati, Kec. Lawang']],
-            meta:'Prasasti batu · 929 M' },
-          { id:'niagara', era:'Era Kolonial · ±1913–1914', name:'Hotel Niagara', loc:'Jl. Dr. Sutomo No. 63, Desa Turirejo, Lawang', icon:'bangunan',
-            short:'Awalnya vila keluarga pengusaha Tionghoa Liem Sian Joe rancangan arsitek Brasil Fritz Joseph Pinedo — dijuluki “Hooge Huis te Lawang”, resmi jadi hotel sejak 1964 dan masih beroperasi.',
-            desc:['Hotel Niagara awalnya adalah vila keluarga pengusaha Tionghoa Liem Sian Joe, dirancang arsitek Brasil Fritz Joseph Pinedo. Bangunan ini dibangun sekitar 1913–1914 dan ditempati pada 1918, hingga dijuluki “Hooge Huis te Lawang” (rumah tinggi di Lawang).','Vila ini dijual pada 1960 dan resmi menjadi hotel pada 1964 — dan masih beroperasi sampai sekarang.'],
-            info:[['Alamat','Jl. Dr. Sutomo No. 63, Desa Turirejo, Lawang'],['Dibangun','±1913–1914 (ditempati 1918)'],['Arsitek','Fritz Joseph Pinedo'],['Status','Masih beroperasi sebagai hotel (sejak 1964)']],
-            arah:'Berada di Jl. Dr. Sutomo No. 63, pusat Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.828042', lng:'112.698637', pid:'5096361930473155', mapsUrl:'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e', titik:'Lokasi bangunan', meta:'Vila 1918 · Hotel sejak 1964' },
-          { id:'gereja-jago', era:'Era Kolonial · 1918', name:'Gereja Santa Maria Tak Bernoda (Gereja Jago)', loc:'Jl. Argopuro No. 24/26, Lawang 65211', icon:'gereja',
-            short:'Gereja Katolik tertua di Kabupaten Malang, dibangun 1918 untuk peribadatan orang Belanda — kini bergaya joglo di luar dan Bali di interior setelah pemugaran.',
-            desc:['Gereja Santa Maria Tak Bernoda — dikenal sebagai Gereja Jago — adalah gereja Katolik tertua di Kabupaten Malang. Gereja ini dibangun pada 1918 (arsitek C. Smits) untuk peribadatan orang Belanda di Lawang.','Gereja ini dipugar pada 1973 dan 1993, sehingga kini bergaya joglo di bagian luar dan Bali di interiornya. Hari ulang tahunnya yang ke-105 dirayakan pada 2023.'],
-            info:[['Alamat','Jl. Argopuro No. 24/26, Lawang 65211'],['Dibangun','1918 · arsitek C. Smits'],['Pemugaran','1973 dan 1993']],
-            arah:'Berada di Jl. Argopuro No. 24/26, pusat Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.8370964', lng:'112.6951002', mapsUrl:'https://www.google.com/maps/place/Our+Lady+of+Immaculate+Conception+Catholic+Church,+Lawang/data=!4m2!3m1!1s0x2dd62b5e462eca09:0x12e00bee4fdaa9b7', titik:'Lokasi bangunan',
-            meta:'Gereja Katolik · 1918' },
-          { id:'rsj', era:'Era Kolonial · 1902', name:'RSJ Dr. Radjiman Wediodiningrat', loc:'Jl. Jend. A. Yani No. 15, Desa Sumberporong, Lawang', icon:'bangunan',
-            short:'Dibuka 23 Juni 1902 sebagai Krankzinnigengesticht te Lawang — rumah sakit jiwa tertua kedua di Indonesia, dan masih beroperasi sebagai RSJ tipe A.',
-            desc:['RSJ Dr. Radjiman Wediodiningrat dibuka pada 23 Juni 1902 sebagai Krankzinnigengesticht te Lawang; pembangunannya dimulai sejak 1884. Rumah sakit ini adalah rumah sakit jiwa tertua kedua di Indonesia.','dr. Radjiman Wediodiningrat sendiri pernah bertugas di sini sekitar 1905–1906. Rumah sakit ini masih beroperasi sebagai RSJ tipe A.'],
-            info:[['Alamat','Jl. Jend. A. Yani No. 15, Desa Sumberporong, Lawang'],['Dibuka','23 Juni 1902 (pembangunan sejak 1884)'],['Status','Masih beroperasi · RSJ tipe A']],
-            arah:'Berada di Jl. Jend. A. Yani, Desa Sumberporong — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.824999', lng:'112.715703', pid:'9894717033900295', mapsUrl:'https://www.google.com/maps/place/Kemenkes+RS+Radjiman+Wediodiningrat/data=!4m2!3m1!1s0x2dd7d357f1cc5f01:0x1011d7ec7b8516b9', titik:'Lokasi bangunan', meta:'RS jiwa · sejak 1902' },
-          { id:'griya-bina', era:'Era Kolonial · 1911', name:'Gedung Griya Bina (Gedung Bergzicht)', loc:'Jl. Diponegoro No. 399, Lawang', icon:'bangunan',
-            short:'Gedung kolonial 1911 bernama Bergzicht — dulu panti asuhan putri Protestan, kini gedung pertemuan dan resepsi pernikahan.',
-            desc:['Gedung Griya Bina adalah gedung kolonial yang dibangun pada 1911. Pada masa Belanda gedung ini bernama Bergzicht dan berfungsi sebagai panti asuhan putri Protestan.','Kini gedung ini dipakai sebagai gedung pertemuan dan resepsi pernikahan, dan tercatat juga sebagai Griya Bina GPIB.'],
-            info:[['Alamat','Jl. Diponegoro No. 399, Lawang'],['Dibangun','1911'],['Fungsi kini','Gedung pertemuan / resepsi pernikahan']],
-            arah:'Berada di Jl. Diponegoro No. 399, Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.833209', lng:'112.693535', pid:'1994786534421740', mapsUrl:'https://www.google.com/maps/place/Gedung+Griya+Bina/data=!4m2!3m1!1s0x2dd7d4b5a14de823:0x9bd063e44def4204', titik:'Lokasi bangunan', meta:'Gedung kolonial · 1911' },
-          { id:'denpom', era:'Era Kolonial · 1900-an', name:'Kompleks Denpom Divif 2 Kostrad (Wilhelminapark)', loc:'Tawangsari, Lawang (jalan poros Surabaya–Malang)', icon:'bangunan',
-            short:'Dua gedung kembar di tanah 9.847 m² yang dibangun sebagai Wilhelminapark — tempat peristirahatan 18 rumah Eropa; kini Markas Denpom Divif 2 Kostrad.',
-            desc:['Kompleks ini terdiri dari dua gedung kembar — Gedung Wira Bumi dan Wira Dharma — di atas tanah seluas 9.847 m². Kompleks ini dibangun pada 1900-an sebagai Wilhelminapark, tempat peristirahatan berisi 18 rumah Eropa.','Riwayatnya panjang: pada 1919–1942 sempat menjadi pabrik es, pada 1942–1945 menjadi tempat tawanan Belanda, dan pada 1945–1946 menjadi markas TRI. Kini kompleks ini adalah Markas Denpom Divif 2 Kostrad; warga sipil boleh berkunjung dengan izin. Nomor jalannya belum terverifikasi.'],
-            info:[['Lokasi','Tawangsari, Lawang — sisi kiri jalan poros Surabaya–Malang setelah fly over (nomor jalan belum terverifikasi)'],['Dibangun','1900-an sebagai Wilhelminapark'],['Fungsi kini','Markas Denpom Divif 2 Kostrad (kunjungan sipil dengan izin)']],
-            arah:'Berada di Tawangsari, di sisi kiri jalan poros Surabaya–Malang setelah fly over Lawang. Gunakan titik koordinat di bawah sebagai patokan; kunjungan warga sipil memerlukan izin.',
-            lat:'-7.827163', lng:'112.699719', pid:'5357768977676366', mapsUrl:'https://www.google.com/maps/place/Denpom+Divif+2+Kostrad/data=!4m2!3m1!1s0x2dd7d4b05e0f334b:0x2e7092f00fd82e18', titik:'Lokasi bangunan', meta:'Wilhelminapark · 1900-an' },
-          { id:'gpib', era:'Era Kolonial · 1905', name:'GPIB Jemaat Pelangi Kasih', loc:'Jl. Argopuro, Lawang', icon:'gereja',
-            short:'Gereja Protestan yang dibangun pada 1905 untuk orang Belanda di Lawang.',
-            desc:['GPIB Jemaat Pelangi Kasih adalah gereja Protestan di Jl. Argopuro, Lawang, yang dibangun pada 1905 untuk orang Belanda di Lawang.','Detail arsitektur dan fungsi kini dari gereja ini belum terverifikasi.'],
-            info:[['Alamat','Jl. Argopuro, Lawang'],['Dibangun','1905']],
-            arah:'Berada di Jl. Argopuro, Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.837602', lng:'112.697324', pid:'806394727029975', mapsUrl:'https://www.google.com/maps/place/GPIB+Jemaat+Pelangi+Kasih+Lawang/data=!4m2!3m1!1s0x2dd62b4b7d57174d:0xb6a6028bd321f0b0', titik:'Lokasi bangunan', meta:'Gereja Protestan · 1905' },
-          { id:'sdn-lawang-05', era:'Era Kolonial', name:'SDN Lawang 05', icon:'bangunan',
-            short:'Sekolah era kolonial (abad ke-19/awal 1900-an) yang masuk daftar 10 bangunan bersejarah Lawang.',
-            note:'Entri lemah — tahun berdiri & alamat persis belum terverifikasi, perlu verifikasi sebelum tampil penuh.',
-            desc:['SDN Lawang 05 adalah sekolah era kolonial (abad ke-19/awal 1900-an) yang masuk dalam daftar 10 bangunan bersejarah Lawang menurut skripsi ITN.','Tahun berdiri dan alamat persisnya belum terverifikasi — entri ini ditampilkan sebagai penanda sambil menunggu verifikasi.'],
-            meta:'Sekolah era kolonial' },
-          { id:'kantor-pos', era:'Era Kolonial', name:'Kantor Pos Lawang', icon:'bangunan',
-            short:'Kantor pos era kolonial yang masuk daftar 10 bangunan bersejarah Lawang (klaster abad ke-19).',
-            note:'Entri lemah — alamat & tahun berdiri belum terverifikasi.',
-            desc:['Kantor Pos Lawang adalah kantor pos era kolonial yang masuk dalam daftar 10 bangunan bersejarah Lawang menurut skripsi ITN (klaster abad ke-19).','Alamat dan tahun berdirinya belum terverifikasi. Catatan: Google Places mengembalikan Kantor Pos Ketindan di Jl. Ketindan No. 266 — itu cabang yang berbeda, bukan kantor pos bersejarah ini.'],
-            meta:'Kantor pos era kolonial' },
-          { id:'sdk-fransiskus', era:'Era Kolonial', name:'SDK St. Fransiskus Lawang', icon:'bangunan',
-            short:'Sekolah Dasar Katolik era kolonial yang masuk daftar 10 bangunan bersejarah Lawang.',
-            note:'Entri lemah — tahun berdiri & alamat persis belum terverifikasi.',
-            desc:['SDK St. Fransiskus Lawang adalah Sekolah Dasar Katolik era kolonial yang masuk dalam daftar 10 bangunan bersejarah Lawang menurut skripsi ITN.','Tahun berdiri dan alamat persisnya belum terverifikasi. Catatan: TKK Santo Fransiskus Asisi di Jl. Tawang Argo No. 07 adalah lembaga terkait, bukan SDK ini — jangan dicampur.'],
-            meta:'Sekolah Katolik era kolonial' },
-          { id:'weimar', era:'Era Kolonial', name:'Bekas Hotel Weimar (kini Polsek Lawang)', loc:'Jl. Thamrin No. 11, Lawang', icon:'bangunan',
-            short:'Bangunan yang dulu adalah Hotel Weimar era Belanda — kini menjadi Kepolisian Sektor (Polsek) Lawang.',
-            desc:['Bangunan di Jl. Thamrin No. 11 ini dulunya adalah Hotel Weimar pada era Belanda.','Kini bangunan tersebut dipakai sebagai Kepolisian Sektor (Polsek) Lawang. Tahun pembangunannya belum terverifikasi.'],
-            info:[['Alamat','Jl. Thamrin No. 11, Lawang'],['Fungsi kini','Polsek Lawang']],
-            arah:'Berada di Jl. Thamrin No. 11, pusat Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.834521', lng:'112.697003', pid:'5581536321903250', mapsUrl:'https://www.google.com/maps/place/Polsek+Lawang/data=!4m2!3m1!1s0x2dd7d4b4813f2055:0x774ce459e2b6fe67', titik:'Lokasi bangunan', meta:'Eks Hotel Weimar' },
-          { id:'jalan-suci', era:'Gereja', name:'Gereja Jalan Suci Lawang', loc:'Jl. Slamet Riadi 48A, Lawang', icon:'gereja',
-            short:'Gereja Pekabaran Injil “Jalan Suci” — kantor pusat sinodenya berada di Lawang.',
-            desc:['Gereja Jalan Suci Lawang adalah Gereja Pekabaran Injil “Jalan Suci”, yang kantor pusat sinodenya (Sinode GPI “Jalan Suci”) berada di Lawang.','Tahun berdirinya belum terverifikasi — gereja ini bukan gereja kolonial yang terkonfirmasi.'],
-            info:[['Alamat','Jl. Slamet Riadi 48A, Lawang']],
-            arah:'Berada di Jl. Slamet Riadi 48A, Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.831189', lng:'112.691504', pid:'1048506669997090', mapsUrl:'https://www.google.com/maps/place/Gereja+(PI)+Jalan+Suci+Lawang/data=!4m2!3m1!1s0x2dd7d4ca00b19ee5:0xb8b78ad747c561f1', reviewMapsUrl:'https://www.google.com/maps/place/Gereja+(PI)+Jalan+Suci+Lawang/data=!4m2!3m1!1s0x2dd7d4ca00b19ee5:0xb8b78ad747c561f1', titik:'Lokasi bangunan', meta:'Pusat Sinode GPI “Jalan Suci”', rating:'4,4', rcount:'40' },
-          { id:'babussalam', era:'Masjid', name:"Masjid Jami' Babussalam", loc:'Jl. Kauman, Lawang (di belakang Pasar Lawang)', icon:'masjid',
-            short:"Masjid Jami' di pusat kecamatan, di belakang Pasar Lawang.",
-            desc:["Masjid Jami' Babussalam adalah masjid jami' di Jl. Kauman, pusat Kecamatan Lawang, di belakang Pasar Lawang.",'Tahun berdirinya belum terverifikasi — masjid ini adalah kandidat masjid tua yang masih perlu konfirmasi tahun.'],
-            info:[['Alamat','Jl. Kauman, Lawang (di belakang Pasar Lawang)']],
-            arah:'Berada di Jl. Kauman, tepat di belakang Pasar Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.830643', lng:'112.695685', pid:'616934490001163', mapsUrl:'https://www.google.com/maps/place/Masjid+Jami+Babussalam/data=!4m2!3m1!1s0x2dd7d4b6991c34c3:0xa867ef7930f0ee90', titik:'Lokasi bangunan', meta:"Masjid Jami' · Pusat Lawang" },
-          { id:'ismail', era:'Masjid', name:"Masjid Jami' Ismail Bedali (Masjid Ismail)", loc:'Jl. DR. Cipto No. 110, Bedali, Lawang', icon:'masjid',
-            short:'Masjid besar di jalan nasional kawasan Bedali, Lawang.',
-            desc:["Masjid Jami' Ismail Bedali (Masjid Ismail) adalah masjid besar di jalan nasional, kawasan Bedali, Lawang.",'Tahun berdirinya belum terverifikasi.'],
-            info:[['Alamat','Jl. DR. Cipto No. 110, Bedali, Lawang']],
-            arah:'Berada di Jl. DR. Cipto No. 110, Bedali, di tepi jalan nasional — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.857414', lng:'112.689589', pid:'6622155707808521', mapsUrl:'https://www.google.com/maps/place/MASJID+ISMAIL/data=!4m2!3m1!1s0x2dd7d4b6b1ce203d:0xfdbd373684fc1bcb', titik:'Lokasi bangunan', meta:"Masjid Jami' · Bedali" },
-          { id:'museum-rsj', era:'Museum · 2009', name:'Museum Kesehatan Jiwa', loc:'Jl. Ahmad Yani, Desa Sumberporong, Lawang (di kompleks RSJ)', icon:'museum',
-            short:'Museum kesehatan jiwa pertama dan satu-satunya di Indonesia — 700+ koleksi dari masa Belanda hingga modern, gratis, di kompleks RSJ Dr. Radjiman.',
-            desc:['Museum Kesehatan Jiwa (Museum RSJ Lawang Dr. Radjiman Wediodiningrat) adalah museum kesehatan jiwa pertama dan satu-satunya di Indonesia (NPNM 35.07.K.01.0053), diresmikan pada 23 Juni 2009.','Koleksinya berjumlah 700+ item — alat terapi dan pasung, foto, dokumen, hingga alat musik — dari masa Belanda sampai modern. Museum ini berada di dalam kompleks RSJ Dr. Radjiman Wediodiningrat, Sumberporong.'],
-            info:[['Alamat','Jl. Ahmad Yani, Desa Sumberporong, Lawang (di kompleks RSJ)'],['Tiket','Gratis'],['Jam buka','Senin–Jumat 08.00–15.00'],['Koleksi','700+ item (alat terapi/pasung, foto, dokumen, alat musik)']],
-            arah:'Berada di dalam kompleks RSJ Dr. Radjiman Wediodiningrat, Jl. Ahmad Yani, Sumberporong — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.825150', lng:'112.714379', pid:'619918552887784', mapsUrl:'https://www.google.com/maps/place/Museum+Kesehatan+Jiwa/data=!4m2!3m1!1s0x2dd7d357efc74f87:0x3a89a67255f05cd7', titik:'Lokasi bangunan', meta:'Museum · Gratis' },
-          { id:'sentong', era:'Makam · sejak 1923', name:'Kompleks Makam Sentong', loc:'Desa Turirejo (Sentong Lama) & Desa Wonorejo (Sentong Baru), Lawang', icon:'makam',
-            short:'Kompleks pemakaman etnis Tionghoa di lereng Arjuno — Sentong Lama sejak 1923, Sentong Baru/Raya dibuka sekitar 1977, dengan tradisi Ceng Beng tahunan.',
-            desc:['Kompleks Makam Sentong adalah kompleks pemakaman etnis Tionghoa di lereng Arjuno, Lawang, yang terdiri dari Sentong Lama di Desa Turirejo (timur Pasar Lawang) dan Sentong Baru/Raya di Desa Wonorejo.','Sentong Lama ada sejak 1923, sedangkan Sentong Baru/Raya dibuka sekitar 1977. Tradisi Ceng Beng di sini setiap tahun melibatkan warga Jawa di sekitarnya. Titik peta menunjuk Sentong Lama.'],
-            info:[['Lokasi','Sentong Lama: Desa Turirejo (timur Pasar Lawang) · Sentong Baru/Raya: Desa Wonorejo'],['Sejak','Sentong Lama 1923 · Sentong Baru ±1977']],
-            arah:'Sentong Lama berada di Desa Turirejo, di timur Pasar Lawang — titik koordinat di bawah menunjuk ke sana. Sentong Baru/Raya berada di Desa Wonorejo.',
-            lat:'-7.824215', lng:'112.687596', pid:'601209958293087', mapsUrl:'https://www.google.com/maps/place/Makam+Sentong+Lama/data=!4m2!3m1!1s0x2dd7d5a46efb8749:0x6db1e5af7501448f', titik:'Lokasi situs (Sentong Lama)', meta:'Pemakaman Tionghoa · sejak 1923' },
-          { id:'taman-makam-asri', era:'Makam', name:'Taman Makam Asri Abadi', loc:'Jl. Taman Makam Asri Abadi, Desa Srigading & Sidodadi, Lawang', icon:'makam',
-            short:'Pemakaman Tionghoa seluas 50 hektare dengan gapura merah khas Tionghoa dan pagoda sembilan tingkat (“rumah abu”) di puncak bukit.',
-            desc:['Taman Makam Asri Abadi adalah pemakaman Tionghoa seluas 50 hektare di kawasan Desa Srigading dan Sidodadi, Lawang.','Ciri khasnya adalah gapura merah khas Tionghoa dan pagoda sembilan tingkat — “rumah abu” — di puncak bukitnya. Tahun berdirinya belum terverifikasi.'],
-            info:[['Alamat','Jl. Taman Makam Asri Abadi, area Desa Srigading & Sidodadi, Lawang'],['Luas','50 hektare']],
-            arah:'Berada di Jl. Taman Makam Asri Abadi, kawasan Srigading–Sidodadi — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.861809', lng:'112.722704', pid:'707262965614289', mapsUrl:'https://www.google.com/maps/place/Asri+Abadi+Cemetery+in+Lawang/data=!4m2!3m1!1s0x2dd62b460bf99fbb:0x4c98e5f4947ba9ba', titik:'Lokasi situs', meta:'Pemakaman Tionghoa · 50 ha' },
-          { id:'tmp-lawang', era:'Makam', name:'Taman Makam Pahlawan Lawang', loc:'Kec. Lawang (jalan persis belum terverifikasi)', icon:'makam',
-            short:'Taman makam pahlawan di Kecamatan Lawang.',
-            note:'Entri lemah — tahun pendirian & siapa yang dimakamkan belum terverifikasi, perlu konfirmasi.',
-            desc:['Taman Makam Pahlawan Lawang adalah taman makam pahlawan di Kecamatan Lawang; jalan persisnya belum terverifikasi.','Tahun pendirian dan siapa saja yang dimakamkan di sini belum terverifikasi — entri ini ditampilkan sebagai penanda sambil menunggu konfirmasi.'],
-            arah:'Gunakan titik koordinat di bawah sebagai patokan menuju kawasan Taman Makam Pahlawan Lawang.',
-            lat:'-7.832857', lng:'112.692758', pid:'575772400870323', mapsUrl:'https://www.google.com/maps/place/Taman+Makam+Pahlawan+Lawang/data=!4m2!3m1!1s0x2dd7d4b5993ba307:0x8e6f86df9afd1f49', titik:'Lokasi situs', meta:'Taman makam pahlawan' },
-          { id:'habib-ali', era:'Makam', name:"Makam Habib Ali Bin Muhammad Ba'bud", loc:'Jl. Anjasmoro 21, Lawang', icon:'makam',
-            short:'Makam habib di Jl. Anjasmoro — dapat dijangkau bus LA dengan berjalan kaki sekitar 5 menit dari halte Jl. Slamet Riadi.',
-            note:'Entri lemah — tahun & latar sejarah belum terverifikasi.',
-            desc:["Makam Habib Ali Bin Muhammad Ba'bud berada di Jl. Anjasmoro 21, Lawang.",'Makam ini dapat dijangkau dengan bus LA — turun di halte Jl. Slamet Riadi, lalu berjalan kaki sekitar 5 menit. Tahun dan latar sejarahnya belum terverifikasi.'],
-            info:[['Alamat','Jl. Anjasmoro 21, Lawang'],['Akses','Bus LA, turun halte Jl. Slamet Riadi (±5 menit jalan kaki)']],
-            meta:'Makam habib' }
-        ];
-
-        var grid = document.getElementById('sejGrid');
-        function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : ((d.lat && d.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng : (d.gurl || '#')); }
-        SEJ.forEach(function (d) {
-          var card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'card';
-          card.setAttribute('data-id', d.id);
-          card.setAttribute('aria-haspopup', 'dialog');
-          var media;
-          if (d.img) {
-            media = '<figure><img src="' + d.img + '" alt="' + d.alt + '" loading="lazy" /><span class="tag">' + d.era + '</span></figure>';
-          } else {
-            media = '<div class="ph" aria-hidden="true"><span class="tag on-ph">' + d.era + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
-          }
-          var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
-          var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
-          var metaHtml = d.meta ? '<span class="card-meta"><span>' + d.meta + '</span></span>' : '';
-          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
-          card.innerHTML = media +
-            '<span class="card-body">' +
-              '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + metaHtml + ratingHtml +
-              '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
-            '</span>';
-          card.addEventListener('click', function () { openModal(d); });
-          var reviewLink = card.querySelector('.review-link');
-          if (reviewLink) { reviewLink.addEventListener('click', function (e) { e.stopPropagation(); }); }
-          grid.appendChild(card);
-        });
-
-        /* ---------- Modal ---------- */
-        var overlay = document.getElementById('modalOverlay');
-        var lastFocus = null;
-        function openModal(d) {
-          lastFocus = document.activeElement;
-          document.getElementById('modalCat').textContent = d.era;
-          document.getElementById('modalTitle').textContent = d.name;
-          document.getElementById('modalLoc').textContent = d.loc || '';
-          var alertBox = document.getElementById('modalAlert');
-          if (d.alert) { alertBox.textContent = d.alert; alertBox.hidden = false; } else { alertBox.hidden = true; alertBox.textContent = ''; }
-          document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
-          document.getElementById('modalWisata').hidden = !d.wisata;
-          var ratingEl = document.getElementById('modalRating');
-          if (d.rating) {
-            ratingEl.style.display = 'flex';
-            document.getElementById('modalRatingNum').textContent = d.rating;
-            document.getElementById('modalRatingCount').textContent = '(' + d.rcount + ' ulasan Google)';
-          } else { ratingEl.style.display = 'none'; }
-          var noMaps = !d.lat;
-          var infoEl = document.getElementById('modalInfo');
-          infoEl.innerHTML = (d.info || []).map(function (row) {
-            return '<div class="info-row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
-          }).join('');
-          infoEl.style.display = (!d.info || !d.info.length) ? 'none' : '';
-          document.getElementById('modalArahHead').style.display = noMaps ? 'none' : '';
-          var arahEl = document.getElementById('modalArah');
-          arahEl.textContent = noMaps ? '' : d.arah;
-          arahEl.style.display = noMaps ? 'none' : '';
-          var mapsBtn = document.getElementById('modalMaps');
-          mapsBtn.style.display = noMaps ? 'none' : '';
-          if (!noMaps) { mapsBtn.href = d.mapsUrl ? d.mapsUrl : 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng; }
-          var titikEl = document.getElementById('modalTitik');
-          if (!noMaps && d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + d.titik; titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
-          document.getElementById('modalFoot').style.display = noMaps ? 'none' : '';
-          overlay.hidden = false;
-          overlay.classList.add('open');
-          document.body.style.overflow = 'hidden';
-          document.getElementById('modalClose').focus();
-        }
-        function closeModal() {
-          overlay.classList.remove('open');
-          overlay.hidden = true;
-          document.body.style.overflow = '';
-          if (lastFocus) lastFocus.focus();
-        }
-        document.getElementById('modalClose').addEventListener('click', closeModal);
-        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
-      })();
-    </script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Lawang — Sedang dalam Perawatan</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f6f1e7;
+    color: #1e3d2f;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .card {
+    background: #ffffff;
+    border: 2px solid #c9a227;
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    padding: 48px 32px;
+    box-shadow: 0 8px 32px rgba(30, 61, 47, 0.12);
+  }
+  .mark { font-size: 56px; line-height: 1; margin-bottom: 16px; }
+  h1 {
+    font-size: 26px;
+    color: #1e3d2f;
+    margin-bottom: 8px;
+  }
+  h1 em { color: #b8860b; font-style: normal; }
+  p { font-size: 16px; line-height: 1.6; color: #3d5a4c; }
+  .sub { margin-top: 16px; font-size: 14px; color: #7a8a80; }
+  .foot {
+    margin-top: 24px;
+    font-size: 13px;
+    color: #9aa79e;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">⛰️</div>
+    <h1>Visit <em>Lawang</em> sedang dalam perawatan</h1>
+    <p>Kami sedang memperbaiki informasi di website ini agar lebih akurat untuk Anda.</p>
+    <p class="sub">Silakan kembali lagi segera. Terima kasih atas pengertian Anda.</p>
+  </div>
+  <div class="foot">visitlawang.my.id</div>
+</body>
 </html>
