@@ -181,6 +181,16 @@
       .kcard-body p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; flex: 1; }
       .kcard-note { font-size: 0.84rem; font-weight: 600; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 9px 12px; }
       .kcard-open { margin-top: 4px; font-size: 0.9rem; font-weight: 800; color: var(--pine); display: inline-flex; align-items: center; gap: 6px; }
+      .kcard-rating { display: flex; align-items: center; gap: 6px; font-size: 0.92rem; font-weight: 700; }
+      .kcard-rating .rt-star { color: var(--gold); font-size: 1.05rem; line-height: 1; }
+      .kcard-rating .rt-count { color: var(--ink-soft); font-weight: 600; }
+      .review-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 800; color: var(--pine); border: 1.5px solid var(--pine); border-radius: 9px; padding: 7px 13px; text-decoration: none; }
+      .review-link:hover { background: var(--pine); color: #f4f8f1; }
+      @media (prefers-color-scheme: dark) { .review-link:hover { color: #0d1f16; } }
+      .modal-rating { margin-top: 18px; display: none; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+      .modal-rating .rt { display: inline-flex; align-items: center; gap: 6px; font-size: 1rem; font-weight: 800; }
+      .modal-rating .rt-star { color: var(--gold); font-size: 1.15rem; line-height: 1; }
+      .modal-rating .rt-count { color: var(--ink-soft); font-weight: 600; font-size: 0.92rem; }
 
       /* ---------- Modal detail kuliner ---------- */
       .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(10, 18, 12, 0.62); display: none; align-items: flex-end; justify-content: center; }
@@ -301,6 +311,10 @@
         </div>
         <div class="modal-desc" id="kulModalDesc"></div>
         <dl class="info-list" id="kulModalInfo"></dl>
+        <div class="modal-rating" id="kulModalRating">
+          <span class="rt"><span id="kulModalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="kulModalRatingCount"></span></span>
+          <a class="review-link" id="kulModalReview" href="#" target="_blank" rel="noopener">Lihat review di Google</a>
+        </div>
         <a class="maps-btn" id="kulModalMaps" href="#" target="_blank" rel="noopener">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Buka di Google Maps
@@ -377,12 +391,12 @@
             short: 'Warung es & kue legendaris di Lawang — “Tempat Kecil Dengan Kenikmatan Yang Besar”.',
             desc: ['Mungil (Warung Es dan Kue Mungil / Depot Mungil) adalah warung es & kue legendaris di Lawang, dengan slogan “Tempat Kecil Dengan Kenikmatan Yang Besar”.', 'Menunya bukan cuma kue dan es: tersedia kue basah dan kue kering, es dan aneka minuman, plus makanan berat seperti nasi campur dan ayam. Mungil punya beberapa cabang di Lawang — alamat di bawah adalah cabang depan Pasar Lawang; cabang lain tercatat di Jl. Dr. Sutomo blok A 16-17.'],
             info: [['Alamat', 'Jl. Raya Thamrin 95, Lawang (depan Pasar Lawang)'], ['Telepon', '+62 341 427816'], ['Harga', 'Minuman Rp5.000–20.000 · makanan Rp5.000–75.000 · kue basah Rp8.000 (harga per cabang bisa berbeda)'], ['Jam buka', 'Perlu konfirmasi — sumber berbeda: 07.00–22.00 dan 08.00–21.00']],
-            lat: '-7.830100', lng: '112.697589' },
+            lat: '-7.830100', lng: '112.697589', rating: '3,8', rcount: '16', gurl: 'https://www.google.com/maps/search/?api=1&query=Depot+Mungil+Lawang' },
           { cat: 'legend', name: 'Onde2 HTS',
             short: 'Depot onde-onde legendaris sejak 1927 — didirikan Han Tjwan Sing, kini generasi ketiga.',
             desc: ['Onde2 HTS (Depot HTS / Han Tjwan Sing) adalah depot onde-onde legendaris yang berdiri sejak 1927, didirikan oleh Han Tjwan Sing. Depot ini pindah ke lokasi sekarang pada 1988 dan kini dikelola generasi ketiga.', 'Onde-ondenya khas: kulit ketan putih dan hitam dengan isi kacang hijau, kacang merah, atau kelapa — legit, kenyal, dan tidak keras. Menu lainnya antara lain rawon merah & hitam, garang asem, tim kambing obat, sop buntut/lutut sapi, iga masak pedas, lontong cap go meh, tahu petis, pastel, risol, kroket, lemper, es kelapa kopyor, dan es dawet.'],
             info: [['Alamat', 'Jl. Dr. Wahidin No. 123, Lawang'], ['Harga', 'Onde-onde kecil Rp4.800 · besar Rp9.500 · paket 10 biji Rp48.000 · paket 20 biji Rp90.000 · tahu petis Rp13.000 · pastel Rp12.000 (kisaran Rp4.800–90.000)'], ['Jam buka', 'Perlu konfirmasi — sumber berbeda: 08.00–20.00 dan 07.00–19.00']],
-            lat: '-7.850270', lng: '112.695459' },
+            lat: '-7.850270', lng: '112.695459', rating: '3,5', rcount: '35', gurl: 'https://www.google.com/maps/search/?api=1&query=Depot+HTS+Lawang' },
           { cat: 'legend', name: 'Roti Dewi Sri',
             short: 'Toko roti lawas sejak 1942 dekat Pasar Lawang — oleh-oleh khas Kecamatan Lawang.',
             desc: ['Roti Dewi Sri (Toko Roti Dewi Sri) adalah toko roti lawas yang berdiri sejak 1942, dengan papan nama “Toko Roti Legend”, dekat Pasar Lawang. Toko ini tercatat sebagai oleh-oleh khas Kecamatan Lawang.', 'Roti-roti jadul produksi home industry: roti tawar (bulus, kecil, potong, geret, spesial), roti keju, roti sobek, sus mini, bagelen, roti kering, roti bakar, dan soes kering. Oven vintage besar masih dipakai sampai sekarang; soes kering dan roti keju adalah yang paling disebut pengunjung.'],
@@ -392,7 +406,7 @@
             short: 'Rumah makan Jawa: aneka nasi, rawon, soto, bakso, dan es.',
             desc: ['Janur Kuning (Depot Janur Kuning) adalah rumah makan Jawa dengan menu aneka nasi: nasi campur Bali, nasi rawon, nasi soto ayam/daging, nasi ayam bumbu rujak, nasi ayam penyet, dan nasi kuning khusus hari Minggu.', 'Lauk dan menu lainnya: rawon, soto, kare ayam, empal, lodeh, plus bakso & soto, jus, dan es.'],
             info: [['Alamat', 'Jl. Raya Surabaya–Malang No. 16, Krajan, Turirejo, Lawang — perlu konfirmasi: info lebih baru (Nov 2026) menyebut lokasi di Ruko Istana Lawang No. E1, Jl. Dr. Soetomo, Lawang (kemungkinan pindah atau dua cabang)'], ['Telepon', '+62 341 421237'], ['Harga', 'Kisaran Rp3.750–47.500, ±Rp25.000/orang — berbasis GoFood, bisa berbeda dengan makan di tempat. Contoh: Nasi Campur Bali Daging Rp33.750, Nasi Rawon Rp40.000, Nasi Ayam Penyet Rp38.750'], ['Jam buka', 'Perlu konfirmasi — sumber berbeda: 07.00–21.00 dan 07.00–20.30']],
-            lat: '-7.829264', lng: '112.697778' },
+            lat: '-7.829264', lng: '112.697778', rating: '3,0', rcount: '3', gurl: 'https://www.google.com/maps/search/?api=1&query=Depot+Janur+Kuning+Lawang' },
           { cat: 'legend', name: 'Warung AC Stasiun', pending: true }
         ];
         var CAT_LABEL = {};
@@ -443,14 +457,17 @@
                 '<span class="kcard-note">Info detail menyusul.</span>' +
               '</span>';
           } else {
+            var ratingHtml = d.rating ? '<span class="kcard-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + d.gurl + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
             card.innerHTML = media +
               '<span class="kcard-body">' +
                 '<h3>' + d.name + '</h3>' +
-                (d.short ? '<p>' + d.short + '</p>' : '') +
+                (d.short ? '<p>' + d.short + '</p>' : '') + ratingHtml +
                 '<span class="kcard-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
               '</span>';
           }
           card.addEventListener('click', function () { openModal(d); });
+          var reviewLink = card.querySelector('.review-link');
+          if (reviewLink) { reviewLink.addEventListener('click', function (e) { e.stopPropagation(); }); }
           gridEl.appendChild(card);
           cardEls.push(card);
         });
@@ -471,6 +488,13 @@
             return '<div class="info-row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
           }).join('');
           infoEl.style.display = (!pending && d.info && d.info.length) ? '' : 'none';
+          var ratingEl = document.getElementById('kulModalRating');
+          if (!pending && d.rating) {
+            ratingEl.style.display = 'flex';
+            document.getElementById('kulModalRatingNum').textContent = d.rating;
+            document.getElementById('kulModalRatingCount').textContent = '(' + d.rcount + ' ulasan Google)';
+            document.getElementById('kulModalReview').href = d.gurl;
+          } else { ratingEl.style.display = 'none'; }
           var mapsBtn = document.getElementById('kulModalMaps');
           if (!pending && d.lat && d.lng) {
             mapsBtn.style.display = '';

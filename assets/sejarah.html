@@ -83,6 +83,16 @@
       .card-meta span { display:inline-flex; align-items:center; gap:6px; }
       .card-meta svg { color:var(--moss); flex:none; }
       .card-open { margin-top:12px; font-size:.9rem; font-weight:800; color:var(--pine); display:inline-flex; align-items:center; gap:6px; }
+      .card-rating { display:flex; align-items:center; gap:6px; font-size:.92rem; font-weight:700; }
+      .card-rating .rt-star { color:var(--gold); font-size:1.05rem; line-height:1; }
+      .card-rating .rt-count { color:var(--ink-soft); font-weight:600; }
+      .review-link { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:800; color:var(--pine); border:1.5px solid var(--pine); border-radius:9px; padding:7px 13px; text-decoration:none; }
+      .review-link:hover { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark){ .review-link:hover{ color:#0d1f16; } }
+      .modal-rating { margin-top:18px; display:none; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+      .modal-rating .rt { display:inline-flex; align-items:center; gap:6px; font-size:1rem; font-weight:800; }
+      .modal-rating .rt-star { color:var(--gold); font-size:1.15rem; line-height:1; }
+      .modal-rating .rt-count { color:var(--ink-soft); font-weight:600; font-size:.92rem; }
       /* Modal */
       .modal-overlay { position:fixed; inset:0; z-index:100; background:rgba(10,18,12,.62); display:none; align-items:flex-end; justify-content:center; padding:0; }
       .modal-overlay.open { display:flex; }
@@ -172,6 +182,10 @@
         <div class="modal-desc" id="modalDesc"></div>
         <p class="modal-wisata" id="modalWisata" hidden><a href="destinasi.html">Lihat di halaman Wisata →</a></p>
         <dl class="info-list" id="modalInfo"></dl>
+        <div class="modal-rating" id="modalRating">
+          <span class="rt"><span id="modalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="modalRatingCount"></span></span>
+          <a class="review-link" id="modalReview" href="#" target="_blank" rel="noopener">Lihat review di Google</a>
+        </div>
         <h3 class="sub" id="modalArahHead">Arahan &amp; peta</h3>
         <p class="arah" id="modalArah"></p>
         <a class="maps-btn" id="modalMaps" href="#" target="_blank" rel="noopener">
@@ -239,7 +253,7 @@
           { id:'wonosari', era:'Era Kolonial', name:'Kebun Teh Wonosari', loc:'Wonosari, Lawang', img:'wonosari.jpg', alt:'Hamparan kebun teh Wonosari yang berundak hijau di Lawang',
             short:'Perkebunan teh di lereng Arjuno yang dibuka pada masa kolonial Belanda dan terus berproduksi hingga sekarang di bawah pengelolaan PTPN.',
             desc:['Perkebunan teh di lereng Arjuno ini dibuka pada masa kolonial Belanda dan terus berproduksi hingga sekarang di bawah pengelolaan PTPN. Pabrik pengolahan teh dan hamparan petak tehnya yang berundak adalah peninggalan hidup dari masa itu — kamu bisa menyusurinya lewat tea walk.'],
-            wisata:true },
+            rating:'4,5', rcount:'8.407', gurl:'https://www.google.com/maps/search/?api=1&query=Wonosari+Agro+Tourism+Lawang', wisata:true },
           { id:'stasiun', era:'Era Kolonial', name:'Stasiun Lawang', loc:'Di lintas Malang–Surabaya', icon:'kereta',
             short:'Stasiun kereta api di lintas Malang–Surabaya yang sudah melayani penumpang sejak zaman perkeretaapian Hindia Belanda.',
             desc:['Stasiun kereta api di lintas Malang–Surabaya ini sudah melayani penumpang sejak zaman perkeretaapian Hindia Belanda. Sampai sekarang stasiun ini tetap menjadi pintu masuk Lawang bagi penumpang kereta dari arah Malang maupun Surabaya.'] },
@@ -278,13 +292,16 @@
           var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
           var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
           var metaHtml = d.meta ? '<span class="card-meta"><span>' + d.meta + '</span></span>' : '';
+          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + d.gurl + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
           card.innerHTML = media +
             '<span class="card-body">' +
               '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + metaHtml +
+              '<p>' + d.short + '</p>' + noteHtml + metaHtml + ratingHtml +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
+          var reviewLink = card.querySelector('.review-link');
+          if (reviewLink) { reviewLink.addEventListener('click', function (e) { e.stopPropagation(); }); }
           grid.appendChild(card);
         });
 
@@ -300,6 +317,13 @@
           if (d.alert) { alertBox.textContent = d.alert; alertBox.hidden = false; } else { alertBox.hidden = true; alertBox.textContent = ''; }
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
           document.getElementById('modalWisata').hidden = !d.wisata;
+          var ratingEl = document.getElementById('modalRating');
+          if (d.rating) {
+            ratingEl.style.display = 'flex';
+            document.getElementById('modalRatingNum').textContent = d.rating;
+            document.getElementById('modalRatingCount').textContent = '(' + d.rcount + ' ulasan Google)';
+            document.getElementById('modalReview').href = d.gurl;
+          } else { ratingEl.style.display = 'none'; }
           var noMaps = !d.lat;
           var infoEl = document.getElementById('modalInfo');
           infoEl.innerHTML = (d.info || []).map(function (row) {
