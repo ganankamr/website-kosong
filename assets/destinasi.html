@@ -1,55 +1,615 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visit Lawang — Sedang dalam Perawatan</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #f6f1e7;
-    color: #1e3d2f;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px;
-  }
-  .card {
-    background: #ffffff;
-    border: 2px solid #c9a227;
-    border-radius: 16px;
-    max-width: 560px;
-    width: 100%;
-    padding: 48px 32px;
-    box-shadow: 0 8px 32px rgba(30, 61, 47, 0.12);
-  }
-  .mark { font-size: 56px; line-height: 1; margin-bottom: 16px; }
-  h1 {
-    font-size: 26px;
-    color: #1e3d2f;
-    margin-bottom: 8px;
-  }
-  h1 em { color: #b8860b; font-style: normal; }
-  p { font-size: 16px; line-height: 1.6; color: #3d5a4c; }
-  .sub { margin-top: 16px; font-size: 14px; color: #7a8a80; }
-  .foot {
-    margin-top: 24px;
-    font-size: 13px;
-    color: #9aa79e;
-  }
-</style>
-</head>
-<body>
-  <div class="card">
-    <div class="mark">⛰️</div>
-    <h1>Visit <em>Lawang</em> sedang dalam perawatan</h1>
-    <p>Kami sedang memperbaiki informasi di website ini agar lebih akurat untuk Anda.</p>
-    <p class="sub">Silakan kembali lagi segera. Terima kasih atas pengertian Anda.</p>
-  </div>
-  <div class="foot">visitlawang.my.id</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Destinasi wisata di Lawang, Malang — Gunung Arjuno, Kebun Teh Wonosari, Bukit Kuneer, Lincing, Budug Asu, Sumber Polaman, Parebendo, Candi Srigading, dan lainnya dalam 4 kategori." />
+    <link rel="icon" href="data:," />
+    <title>Destinasi — Visit Lawang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec; --bg-soft: #efe9db; --surface: #fffdf8;
+        --ink: #1c2a21; --ink-soft: #4c5a50; --line: #ddd5c2;
+        --pine: #1e4d3a; --pine-deep: #143527; --moss: #5c7a4e;
+        --clay: #c05f2a; --clay-soft: #f3e2d3; --gold: #d9a441;
+        --chip-bg: #ece5d3;
+        --shadow: 0 18px 40px -18px rgba(28,42,33,.35);
+        --header-bg: rgba(247,244,236,.92);
+        --warn-bg: #fdf0e2; --warn-line: #e3a05f; --warn-ink: #6b3d10;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10160f; --bg-soft: #171f16; --surface: #1a241a;
+          --ink: #edf2e6; --ink-soft: #a9b8a4; --line: #2e3d2c;
+          --pine: #7fb894; --pine-deep: #0d1f16; --moss: #93b184;
+          --clay: #e08a52; --clay-soft: #3a2a1e; --gold: #e3b95c;
+          --chip-bg: #232f22; --shadow: 0 18px 40px -18px rgba(0,0,0,.7);
+          --header-bg: rgba(16,22,15,.92);
+          --warn-bg: #3a2a1e; --warn-line: #8a5a2b; --warn-ink: #f0c9a0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+      img { display:block; max-width:100%; }
+      a { color:inherit; }
+      .wrap { width:min(1180px,100% - 40px); margin-inline:auto; }
+      header { position:sticky; top:0; z-index:50; background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .25s ease; }
+      header.scrolled { border-bottom-color:var(--line); }
+      .nav { display:flex; align-items:center; gap:28px; padding-block:14px; }
+      .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
+      .brand svg { flex:none; }
+      .brand em { font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--clay); letter-spacing:0; }
+      .nav-links { display:flex; gap:26px; margin-left:auto; font-size:.95rem; font-weight:600; }
+      .nav-links a { text-decoration:none; color:var(--ink-soft); }
+      .nav-links a:hover { color:var(--pine); }
+      .nav-links a.active { color:var(--pine); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; }
+      .nav-cta { margin-left:6px; padding:10px 18px; background:var(--pine); color:#f4f8f1; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; white-space:nowrap; }
+      @media (prefers-color-scheme: dark){ .nav-cta{ color:#0d1f16; } }
+      .nav-cta:hover { filter:brightness(1.1); }
+      @media (max-width:760px){ .nav-links{display:none;} .nav-cta{margin-left:auto;} }
+      .page-head { padding-block:56px 0; }
+      .page-head .kicker { font-size:.82rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--clay); }
+      .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
+      .page-head h1 em { font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-.01em; color:var(--clay); }
+      .page-head p { margin:14px 0 0; color:var(--ink-soft); max-width:62ch; }
+      .searchbar { margin-top:30px; display:flex; align-items:center; gap:10px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:8px 8px 8px 18px; max-width:560px; }
+      .searchbar svg { flex:none; color:var(--ink-soft); }
+      .searchbar input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:1rem; color:var(--ink); }
+      .searchbar input::placeholder { color:var(--ink-soft); }
+      .searchbar button { border:0; cursor:pointer; background:var(--clay); color:#fff7ec; font:inherit; font-weight:700; font-size:.95rem; padding:11px 20px; border-radius:9px; }
+      .searchbar button:hover { filter:brightness(1.08); }
+      section { padding-block:40px 72px; }
+      .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+      .chip { border:1px solid var(--line); background:var(--chip-bg); color:var(--ink); font:inherit; font-size:.92rem; font-weight:600; padding:9px 18px; border-radius:999px; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease; }
+      .chip:hover { border-color:var(--moss); }
+      .chip.active { background:var(--pine); border-color:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark){ .chip.active{ color:#0d1f16; } }
+      .grid { margin-top:34px; display:grid; gap:26px; grid-template-columns:repeat(3,1fr); }
+      @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,1fr);} }
+      @media (max-width:620px){ .grid{ grid-template-columns:1fr;} }
+      .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; width:100%; transition:transform .2s ease,box-shadow .2s ease; }
+      .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+      .card:focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
+      @media (prefers-reduced-motion: reduce){ .card{transition:none;} .card:hover{transform:none;} html{scroll-behavior:auto;} }
+      .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
+      .card figure img { width:100%; height:100%; object-fit:cover; }
+      .ph { position:relative; aspect-ratio:4/3; display:grid; place-items:center; overflow:hidden; background:linear-gradient(140deg,var(--pine) 0%,var(--moss) 100%); color:#eef5e6; }
+      .ph.gunung { background:linear-gradient(140deg,#143527,#5c7a4e); }
+      .ph.sumber { background:linear-gradient(140deg,#1d4e5e,#5c8a7a); }
+      .ph.pemandian { background:linear-gradient(140deg,#1e4d6b,#6aa5a0); }
+      .ph.edukasi { background:linear-gradient(140deg,#6b4423,#b07d4a); }
+      .ph.taman { background:linear-gradient(140deg,#2e5d33,#7ba05b); }
+      .ph svg { opacity:.92; }
+      .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
+      .tag { position:absolute; top:12px; left:12px; background:rgba(13,26,18,.82); color:#f2f6ec; font-size:.76rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px; z-index:2; }
+      .tag.on-ph { position:absolute; }
+      .card-body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+      .card-body h3 { margin:0; font-size:1.22rem; font-weight:800; letter-spacing:-.015em; line-height:1.25; }
+      .card-loc { display:flex; align-items:flex-start; gap:6px; font-size:.88rem; font-weight:600; color:var(--clay); }
+      .card-loc svg { flex:none; margin-top:3px; }
+      .card-body p { margin:0; color:var(--ink-soft); font-size:.95rem; flex:1; }
+      .card-note { font-size:.84rem; font-weight:600; color:var(--warn-ink); background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:9px 12px; }
+      .card-meta { margin-top:10px; padding-top:14px; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.85rem; color:var(--ink-soft); }
+      .card-meta span { display:inline-flex; align-items:center; gap:6px; }
+      .card-meta svg { color:var(--moss); flex:none; }
+      .card-open { margin-top:12px; font-size:.9rem; font-weight:800; color:var(--pine); display:inline-flex; align-items:center; gap:6px; }
+      .card-rating { display:flex; align-items:center; gap:6px; font-size:.92rem; font-weight:700; }
+      .card-rating .rt-star { color:var(--gold); font-size:1.05rem; line-height:1; }
+      .card-rating .rt-count { color:var(--ink-soft); font-weight:600; }
+      .review-link { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:800; color:var(--pine); border:1.5px solid var(--pine); border-radius:9px; padding:7px 13px; text-decoration:none; }
+      .review-link:hover { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark){ .review-link:hover{ color:#0d1f16; } }
+      .modal-rating { margin-top:18px; display:none; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+      .modal-rating .rt { display:inline-flex; align-items:center; gap:6px; font-size:1rem; font-weight:800; }
+      .modal-rating .rt-star { color:var(--gold); font-size:1.15rem; line-height:1; }
+      .modal-rating .rt-count { color:var(--ink-soft); font-weight:600; font-size:.92rem; }
+      .empty-msg { display:none; margin-top:34px; padding:34px; border:1px dashed var(--line); border-radius:14px; text-align:center; color:var(--ink-soft); background:var(--surface); }
+      .empty-msg.show { display:block; }
+      .empty-msg b { color:var(--ink); }
+      .footnote { margin-top:30px; font-size:.88rem; color:var(--ink-soft); }
+      /* Modal */
+      .modal-overlay { position:fixed; inset:0; z-index:100; background:rgba(10,18,12,.62); display:none; align-items:flex-end; justify-content:center; padding:0; }
+      .modal-overlay.open { display:flex; }
+      @media (min-width:700px){ .modal-overlay{ align-items:center; padding:24px; } }
+      .modal { background:var(--surface); color:var(--ink); width:100%; max-width:680px; max-height:92svh; overflow-y:auto; border-radius:20px 20px 0 0; padding:26px 26px 30px; }
+      @media (min-width:700px){ .modal{ border-radius:20px; } }
+      .modal-top { display:flex; align-items:flex-start; gap:16px; }
+      .modal-top h2 { margin:4px 0 0; font-size:1.6rem; line-height:1.2; font-weight:800; letter-spacing:-.02em; }
+      .modal-cat { font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--clay); }
+      .modal-close { margin-left:auto; flex:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-size:1.15rem; line-height:1; }
+      .modal-loc { margin-top:6px; color:var(--clay); font-weight:600; font-size:.92rem; }
+      .modal-alert { margin-top:16px; background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink); border-radius:12px; padding:12px 14px; font-size:.92rem; font-weight:600; }
+      .modal-desc { margin-top:16px; color:var(--ink-soft); }
+      .modal-desc p { margin:0 0 10px; }
+      .info-list { margin-top:18px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+      .info-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 16px; font-size:.93rem; }
+      .info-row + .info-row { border-top:1px solid var(--line); }
+      .info-row dt { font-weight:800; color:var(--ink); }
+      .info-row dd { margin:0; color:var(--ink-soft); }
+      @media (max-width:480px){ .info-row{ grid-template-columns:1fr; gap:2px; } }
+      .modal h3.sub { margin:22px 0 8px; font-size:1.02rem; font-weight:800; }
+      .modal .arah { color:var(--ink-soft); font-size:.95rem; margin:0; }
+      .maps-btn { margin-top:22px; display:inline-flex; align-items:center; gap:9px; background:var(--pine); color:#f4f8f1; text-decoration:none; font-weight:800; font-size:.95rem; padding:13px 22px; border-radius:11px; }
+      @media (prefers-color-scheme: dark){ .maps-btn{ color:#0d1f16; } }
+      .maps-btn:hover { filter:brightness(1.1); }
+      .maps-actions { margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; }
+      .maps-actions .maps-btn { margin-top:0; }
+      .maps-btn-pos { background:transparent; color:var(--pine); border:1.5px solid var(--pine); }
+      .maps-btn-pos:hover { background:var(--pine); color:#f4f8f1; filter:none; }
+      @media (prefers-color-scheme: dark){ .maps-btn-pos:hover{ color:#0d1f16; } }
+      .modal-titik { margin:20px 0 0; font-size:.9rem; color:var(--ink-soft); }
+      .modal-titik b { color:var(--ink); }
+      .modal-foot { margin-top:16px; font-size:.82rem; color:var(--ink-soft); }
+      footer { background:var(--pine-deep); color:#cfdcc9; padding-block:48px 34px; margin-top:0; }
+      .foot-grid { display:flex; flex-wrap:wrap; gap:30px 60px; }
+      .foot-brand { max-width:320px; }
+      .foot-brand .brand { color:#f2f6ec; }
+      .foot-brand p { font-size:.92rem; color:#a9bda2; }
+      .foot-col h4 { margin:0 0 12px; color:#f2f6ec; font-size:.95rem; }
+      .foot-col ul { margin:0; padding:0; list-style:none; display:grid; gap:8px; font-size:.92rem; }
+      .foot-col a { text-decoration:none; color:#cfdcc9; }
+      .foot-col a:hover { color:#fff; text-decoration:underline; }
+      .credits { margin-top:38px; padding-top:20px; border-top:1px solid rgba(242,246,236,.16); font-size:.8rem; color:#8fa487; line-height:1.7; }
+      .credits a { color:#b9cbb2; }
+    </style>
+  </head>
+  <body>
+    <header id="siteHeader">
+      <div class="wrap nav">
+        <a class="brand" href="../index.html" aria-label="Visit Lawang — beranda">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c05f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          Visit&nbsp;<em>Lawang</em>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="destinasi.html" class="active" aria-current="page">Wisata</a>
+          <a href="kuliner.html">Kuliner</a>
+          <a href="sejarah.html">Heritage &amp; Sejarah</a>
+          <a href="acara.html">Acara</a>
+          <a href="sewa.html">Sewa &amp; Rental</a>
+          <a href="peta.html">Peta</a>
+          <a href="info.html">Info</a>
+        </nav>
+        <a class="nav-cta" href="../index.html">Beranda</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap page-head">
+        <span class="kicker">Destinasi</span>
+        <h1>Tempat-tempat yang wajib masuk <em>daftar kunjunganmu</em></h1>
+        <p>29 destinasi di Lawang dan sekitarnya dalam 5 kategori — gunung &amp; bukit, sumber &amp; air terjun, pemandian, edukasi, dan taman &amp; agrowisata. Klik kartu mana pun untuk keterangan lengkap, info praktis, dan arahan peta.</p>
+        <form class="searchbar" id="searchForm" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari destinasi… misalnya “kebun teh”" aria-label="Cari destinasi" />
+          <button type="submit">Cari</button>
+        </form>
+      </div>
+
+      <section id="destinasi">
+        <div class="wrap">
+          <div class="chips" id="chips" role="group" aria-label="Filter kategori destinasi">
+            <button class="chip active" type="button" data-filter="semua">Semua</button>
+            <button class="chip" type="button" data-filter="gunung">Gunung &amp; Bukit</button>
+            <button class="chip" type="button" data-filter="sumber">Sumber &amp; Air Terjun</button>
+            <button class="chip" type="button" data-filter="pemandian">Pemandian</button>
+            <button class="chip" type="button" data-filter="edukasi">Edukasi</button>
+            <button class="chip" type="button" data-filter="taman">Taman &amp; Agrowisata</button>
+          </div>
+
+          <div class="grid" id="destGrid"></div>
+
+          <div class="empty-msg" id="emptyMsg">
+            <b>Tidak ada destinasi yang cocok.</b><br />
+            Coba kata kunci lain, atau pilih kategori “Semua”.
+          </div>
+
+          <p class="footnote">Harga tiket dan jam buka dapat berubah — periksa informasi terbaru di lokasi sebelum berangkat.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal" role="document">
+        <div class="modal-top">
+          <div>
+            <span class="modal-cat" id="modalCat"></span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-loc" id="modalLoc"></div>
+          </div>
+          <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
+        </div>
+        <div class="modal-alert" id="modalAlert" hidden></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <dl class="info-list" id="modalInfo"></dl>
+        <div class="modal-rating" id="modalRating">
+          <span class="rt"><span id="modalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="modalRatingCount"></span></span>
+        </div>
+        <h3 class="sub" id="modalArahHead">Arahan &amp; peta</h3>
+        <p class="arah" id="modalArah"></p>
+        <p class="modal-titik" id="modalTitik" hidden></p>
+        <div class="maps-actions">
+          <a class="maps-btn" id="modalMaps" href="#" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Lihat di Google Maps
+          </a>
+          <a class="maps-btn maps-btn-pos" id="modalMapsPos" href="#" target="_blank" rel="noopener" style="display:none">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Pos pendakian di Maps
+          </a>
+        </div>
+        <p class="modal-foot" id="modalFoot">Harga tiket dan jam buka dapat berubah — periksa informasi terbaru di lokasi sebelum berangkat.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="../index.html">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+              Visit&nbsp;<em>Lawang</em>
+            </a>
+            <p>Panduan destinasi wisata Kecamatan Lawang, Kabupaten Malang, Jawa Timur — kebun teh, gunung, dan sumber air di kaki Arjuno.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Jelajahi</h4>
+            <ul>
+              <li><a href="../index.html">Beranda</a></li>
+              <li><a href="destinasi.html">Wisata</a></li>
+              <li><a href="kuliner.html">Kuliner</a></li>
+              <li><a href="sejarah.html">Heritage &amp; Sejarah</a></li>
+              <li><a href="acara.html">Acara</a></li>
+              <li><a href="sewa.html">Sewa &amp; Rental</a></li>
+              <li><a href="peta.html">Peta Lawang</a></li>
+              <li><a href="info.html">Info Kunjungan</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Destinasi Populer</h4>
+            <ul>
+              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
+              <li><a href="destinasi.html">Bukit Kuneer</a></li>
+              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
+              <li><a href="destinasi.html">Sumber Polaman</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="credits">
+          Kredit foto: Bukit Kuneer &amp; Kebun Teh Wonosari — <a href="https://www.laksmimutiara.com/2022/07/bukit-kuneer-lawang.html" target="_blank" rel="noopener">laksmimutiara.com</a> &amp; <a href="https://ptpn1reg5.com/2023/09/18/turis-mancanegara-terpikat-indahnya-panorama-kebun-teh-wonosari-lawang/" target="_blank" rel="noopener">PTPN I Regional 5</a>; Gunung Arjuno — <a href="https://dailyhotels.id/tag/rekomendasi-penginapan/page/2/" target="_blank" rel="noopener">dailyhotels.id</a>. Destinasi lain ditampilkan tanpa foto agar tidak keliru mewakili tempatnya.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', function () {
+          header.classList.toggle('scrolled', window.scrollY > 8);
+        }, { passive: true });
+
+        var CAT_LABEL = { gunung: 'Gunung & Bukit', sumber: 'Sumber & Air Terjun', pemandian: 'Pemandian', edukasi: 'Edukasi', taman: 'Taman & Agrowisata' };
+        var ICONS = {
+          gunung: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
+          sumber: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>',
+          pemandian: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c1.7 0 1.7 1.5 3.4 1.5S7.1 17 8.8 17s1.7 1.5 3.4 1.5 1.7-1.5 3.4-1.5 1.7 1.5 3.4 1.5 1.7-1.5 3 0"/><path d="M2 21c1.7 0 1.7 1.5 3.4 1.5S7.1 21 8.8 21s1.7 1.5 3.4 1.5 1.7-1.5 3.4-1.5 1.7 1.5 3.4 1.5 1.7-1.5 3 0"/><path d="M8 13V5a2 2 0 0 1 4 0"/><path d="M14 13V8a2 2 0 0 1 4 0v5"/></svg>',
+          edukasi: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+          taman: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M12 2 7.5 8.5h2.7L6.5 14h11L13.8 8.5h2.7L12 2z"/></svg>'
+        };
+        var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+        var DEST = [
+          { id:'arjuno', cat:'gunung', name:'Gunung Arjuno', loc:'Pos Pendakian Lawang, Lawang', img:'arjuno.jpg', alt:'Siluet pendaki menyaksikan matahari terbit di atas lautan awan di Gunung Arjuno',
+            short:'Jalur resmi via Lawang menuju puncak 3.339 mdpl. Pendakian 2–3 hari, wajib SIMAKSI — untuk pendaki yang siap fisik dan perbekalan.',
+            desc:['Gunung Arjuno adalah gunung tertinggi kedua di Jawa Timur dengan puncak 3.339 mdpl. Jalur via Lawang adalah salah satu jalur resmi pendakiannya, berangkat dari Pos Pendakian Lawang.','Pendakian umumnya ditempuh 2–3 hari. Setiap pendaki wajib mengurus SIMAKSI (Surat Izin Masuk Kawasan Konservasi) sebelum naik — urus perizinan dan registrasi di Pos Pendakian Lawang.'],
+            info:[['Ketinggian','Puncak 3.339 mdpl'],['Durasi','Pendakian 2–3 hari'],['Perizinan','Wajib SIMAKSI'],['Titik awal','Pos Pendakian Lawang']],
+            arah:'Tombol Maps utama di bawah menunjuk puncak utama Gunung Arjuno (Ogal-Agil) itu sendiri. Untuk berangkat, registrasi dan perizinan pendakian jalur Lawang diproses di Pos Lawang (Pos Pendakian Gunung Arjuno) di Wonorejo — gunakan tombol kedua "Pos pendakian di Maps" untuk navigasi ke pos perizinan tersebut.',
+            lat:'-7.764166', lng:'112.589164', pid:'5315831881848655', mapsUrl:'https://maps.app.goo.gl/PoLonXEwvoZJzEBR7', reviewMapsUrl:'https://maps.app.goo.gl/xiLYHzQ2KA8x3MgY9', titik:'Puncak gunung', posName:'Pos Pendakian Gunung Arjuno', posLat:'-7.806915', posLng:'112.652022', posPid:'660564140401242', posLabel:'Pos Lawang (jalur Lawang)', posMapsUrl:'https://maps.app.goo.gl/aYoStjdXZW8b3N9Y8', meta:'3.339 mdpl · 2–3 hari', rating:'4,3', rcount:'1.188' },
+          { id:'pager-watu', cat:'gunung', name:'Pager Watu', loc:'Desa Wonorejo, Lawang', img:null,
+            short:'Deretan batu hitam raksasa di jalur Arjuno via Lawang — spot foto dan titik pandang ke Puncak Ogal-Agil, Bukit Lincing, dan samar-samar Mahameru.',
+            desc:['Bukit Pager Watu berada di Desa Wonorejo, Lawang, pada ketinggian ±1.300 mdpl. Lokasinya di jalur pendakian Arjuno via Lawang lewat Kebun Teh Wonosari.','Daya tariknya adalah deretan batu hitam raksasa yang menjadi spot foto sekaligus titik pandang: dari sini terlihat Puncak Ogal-Agil Arjuno, Bukit Lincing, dan samar-samar Mahameru saat cuaca cerah.'],
+            info:[['Ketinggian','±1.300 mdpl'],['Jam buka','Buka sepanjang hari'],['Tiket','Belum terverifikasi']],
+            arah:'Tombol Maps utama di bawah menunjuk lokasi Bukit Pager Watu itu sendiri, di wilayah Desa Wonorejo. Untuk berangkat, pendaftaran/perizinan pendakian jalur Arjuno via Lawang diproses di Pos Pendakian Gunung Arjuno (Pos Lawang) di Wonorejo — gunakan tombol kedua "Pos pendakian di Maps" untuk navigasi ke pos tersebut. Dari pos, ikuti jalur pendakian menuju Pos 2 (Lincing).',
+            lat:'-7.794139', lng:'112.618866', pid:'500996242604804', mapsUrl:'https://www.google.com/maps/place/Bukit+Pager+Watu/data=!4m2!3m1!1s0x2e787fcb86a4387f:0x6ec8f8af8322e665', titik:'Lokasi bukit', posName:'Pos Pendakian Gunung Arjuno (Pos Lawang)', posLat:'-7.806915', posLng:'112.652022', posPid:'660564140401242', posLabel:'Pos pendakian', posMapsUrl:'https://maps.app.goo.gl/aYoStjdXZW8b3N9Y8', meta:'±1.300 mdpl · Sepanjang hari' },
+          { id:'lincing', cat:'gunung', name:'Lincing', loc:'Pos Pendakian Gunung Lincing (Basecamp Arjuno via Lawang)', img:null,
+            short:'Sabana ilalang di punggungan Arjuno pada 1.860 mdpl — spot sunrise populer. Saat ini tutup sementara akibat kebakaran hutan.',
+            alert:'TUTUP SEMENTARA akibat kebakaran hutan (per Oktober 2026) — cek status terbaru ke Tahura Raden Soerjo sebelum berangkat.',
+            note:'Tutup sementara — cek status ke Tahura Raden Soerjo sebelum berangkat.',
+            desc:['Lincing — juga dikenal sebagai Sabana / Bukit Lincing — adalah hamparan sabana ilalang di punggungan Gunung Arjuno pada ketinggian 1.860 mdpl. Tempat ini populer sebagai spot menyaksikan matahari terbit (sunrise).','Dalam keadaan beroperasi normal, pendakian ke Lincing memerlukan SIMAKSI dengan kuota maksimal 200 orang per hari. Pos Pendakian Gunung Lincing berada satu kompleks dengan Basecamp Arjuno via Lawang — pos tersebut bisa dibuka lewat tombol kedua "Pos pendakian di Maps" di bawah.'],
+            info:[['Ketinggian','1.860 mdpl'],['Tiket','Rp25.000/orang/hari + asuransi Rp1.000/orang/hari'],['Perizinan','SIMAKSI wajib · kuota maks. 200 orang/hari'],['Jam pos','Layanan pos 07.00–21.00']],
+            arah:'Lincing dicapai lewat jalur pendakian Arjuno via Lawang. Tombol Maps utama di bawah menunjuk puncak Lincing; registrasi dan perizinan dilakukan di Pos Pendakian Gunung Lincing (satu kompleks dengan Basecamp Arjuno via Lawang), dengan jam layanan pos 07.00–21.00 — gunakan tombol kedua "Pos pendakian di Maps" untuk navigasi ke pos tersebut. Karena statusnya tutup sementara, pastikan dulu status terbarunya ke Tahura Raden Soerjo sebelum berangkat.',
+            lat:'-7.787507', lng:'112.616116', pid:'973468197964022', mapsUrl:'https://www.google.com/maps/place/Gn.+Lincing/data=!4m2!3m1!1s0x2e787f630ff3bfe3:0x54c702961484f055', titik:'Puncak gunung', posName:'Pos Pendakian Gunung Lincing', posLat:'-7.806876', posLng:'112.652059', posPid:'1693606334530503', posMapsUrl:'https://www.google.com/maps/place/Pos+Pendakian+Gunung+Lincing/data=!4m2!3m1!1s0x2dd7d500686bf49b:0x2d53823869a1413a', posLabel:'Pos pendakian', meta:'1.860 mdpl · SIMAKSI wajib' },
+          { id:'wonosari', cat:'gunung', name:'Kebun Teh Wonosari', loc:'Wonosari, Lawang', img:'wonosari.jpg', alt:'Hamparan kebun teh Wonosari yang berundak hijau di Lawang',
+            short:'Perkebunan teh di lereng Arjuno: tea walk menyusuri petak teh, edukasi pabrik teh, dan Bukit Kuneer di dalam kawasannya.',
+            desc:['Kebun Teh Wonosari adalah perkebunan teh di lereng Gunung Arjuno, Lawang. Pengunjung bisa mengikuti tea walk menyusuri petak-petak teh dan mengikuti edukasi proses pengolahan teh di pabriknya.','Di dalam kawasan yang sama terdapat Bukit Kuneer, spot pandang favorit dengan jembatan kayu di tengah kebun teh.'],
+            info:[['Tiket','Rp15.000 (weekday) / Rp20.000 (weekend)'],['Jam buka','07.00–17.00'],['Aktivitas','Tea walk, edukasi pabrik teh, Bukit Kuneer']],
+            arah:'Kebun Teh Wonosari adalah patokan utama kawasan wisata sisi barat Lawang — dari pusat Lawang ikuti petunjuk arah ke Wonosari / Kebun Teh Wonosari. Bukit Kuneer, Pager Watu, dan jalur Arjuno via Lawang semuanya berangkat dari kawasan ini.',
+            lat:'-7.820977', lng:'112.648668', pid:'970815768316092', mapsUrl:'https://www.google.com/maps/place/5JHX%2BCVV+Pos+1+Tiket+Wisata+Agro+Wonosari,+Jl.+Tegal+Rejo,+Tegalrejo,+Ketindan,+Kec.+Lawang,+Kabupaten+Malang,+Jawa+Timur+65214/data=!4m2!3m1!1s0x2dd7d50038da3927:0x9321d8bbb6caf70c!18m1!1e1', titik:'Pos loket', meta:'07.00–17.00 · Rp15–20 ribu' },
+          { id:'kuneer', cat:'gunung', name:'Bukit Kuneer', loc:'Kawasan Kebun Teh Wonosari, Lawang', img:'kuneer.jpg', alt:'Pengunjung berjalan di jembatan kayu di tengah kebun teh Bukit Kuneer',
+            short:'Spot pandang di kawasan Kebun Teh Wonosari: jembatan kayu melintasi kebun teh dengan latar Gunung Arjuno. Datang pagi untuk kabut dan cahaya terbaik.',
+            desc:['Bukit Kuneer adalah spot pandang di dalam kawasan Kebun Teh Wonosari. Ikonnya adalah jembatan kayu yang melintasi hamparan kebun teh dengan latar Gunung Arjuno.','Waktu terbaik untuk datang adalah pagi hari, saat kabut tipis masih menggantung dan cahaya paling bagus untuk berfoto.'],
+            info:[['Lokasi','Di dalam kawasan Kebun Teh Wonosari'],['Waktu terbaik','Pagi hari (kabut & cahaya terbaik)']],
+            arah:'Masuk melalui kawasan Kebun Teh Wonosari — Bukit Kuneer berada di dalam kawasan yang sama, mengikuti petunjuk arah di dalam area perkebunan.',
+            lat:'-7.811264', lng:'112.630454', pid:'1501744698247168', mapsUrl:'https://www.google.com/maps/place/Taman+bukit+kuneer/data=!4m2!3m1!1s0x2dd7d500461ef0d7:0x9f555a96b62e990d', titik:'Lokasi bukit — masuk via loket Wonosari', meta:'Di kawasan Wonosari' },
+          { id:'budug-asu', cat:'gunung', name:'Budug Asu', loc:'Pintu masuk via Kebun Teh Wonosari, Lawang', img:null,
+            short:'Bukit sabana ramah pemula pada 1.422 mdpl dengan panorama 360° — Gunung Arjuno, kebun teh Wonosari, dan Semeru saat cerah.',
+            note:'Puncaknya di Desa Gunungrejo, Kecamatan Singosari — pintu masuk populer via Lawang (Kebun Teh Wonosari).',
+            desc:['Puncak Budug Asu (1.422 mdpl) adalah bukit sabana yang ramah untuk pendaki pemula. Dari puncaknya terbentang panorama 360°: Gunung Arjuno, hamparan kebun teh Wonosari, dan Gunung Semeru saat cuaca cerah.','Perlu dicatat dengan jujur: puncak Budug Asu secara administratif berada di Desa Gunungrejo, Kecamatan Singosari. Pintu masuk yang populer justru lewat Lawang, melalui kawasan Kebun Teh Wonosari.'],
+            info:[['Ketinggian','1.422 mdpl'],['Tiket','Pendakian Rp10.000/orang + tiket kawasan (tarif kawasan berubah-ubah, cek di lokasi)'],['Registrasi','Pos Tiket Budug Asu']],
+            arah:'Pintu masuk populer berangkat dari kawasan Kebun Teh Wonosari, Lawang — ikuti petunjuk jalur pendakian Budug Asu dari area perkebunan teh. Tombol Maps utama di bawah menunjuk Puncak Budug Asu; untuk pendaftaran pendakian, gunakan tombol kedua "Pos pendakian di Maps" yang menunjuk Pos Tiket Budug Asu.',
+            lat:'-7.806606', lng:'112.619235', pid:'1665182804093110', mapsUrl:'https://www.google.com/maps/place/Budug+Asu+1422+Mdpl/data=!4m2!3m1!1s0x2e787f877a58d4af:0xcb6aa07d6699a2d1', reviewMapsUrl:'https://www.google.com/maps/place/Budug+Asu+1422+Mdpl/data=!4m2!3m1!1s0x2e787f877a58d4af:0xcb6aa07d6699a2d1', titik:'Puncak', posName:'Pos Tiket Budug Asu', posLat:'-7.808256', posLng:'112.624227', posPid:'1296800381368009', posMapsUrl:'https://www.google.com/maps/place/Pos+Pendakian+Budug+asu/data=!4m2!3m1!1s0x2dd7d5001dc27045:0x4e7cbef529c24992', posLabel:'Pos tiket', meta:'1.422 mdpl · Ramah pemula', rating:'4,7', rcount:'659' },
+          { id:'medon', cat:'gunung', name:'Gunung Medon', loc:'Dusun Turi, Desa Turirejo, Lawang', img:null,
+            short:'Bukit kecil bersejarah ±660 mdpl untuk tektok singkat — disebut dalam Negarakertagama sebagai tempat Hayam Wuruk singgah pada 1359 M.',
+            desc:['Gunung Medon — juga disebut Gunung Wedon — adalah bukit kecil setinggi ±660 mdpl yang cocok untuk pemula dan pendakian singkat (tektok) sekitar ±10–25 menit dari area parkir.','Bukit ini punya nilai sejarah: namanya disebut dalam Kitab Negarakertagama sebagai tempat Hayam Wuruk singgah pada tahun 1359 M.'],
+            info:[['Ketinggian','±660 mdpl'],['Durasi naik','±10–25 menit dari parkir'],['Posko','Posko Pendakian Gunung Wedon, Dukuh Turi RT 1 RW 5, Desa Turirejo'],['Tiket','Tidak ada tarif tiket umum — posko dikelola komunitas, bukan loket komersial']],
+            arah:'Aksesnya melalui Dusun Turi, Desa Turirejo, Lawang. Tombol Maps utama di bawah menunjuk puncak Gunung Medon; sebelum naik, pendaki melapor dulu di Posko Pendakian Gunung Wedon di Dukuh Turi RT 1 RW 5, Desa Turirejo — gunakan tombol kedua "Pos pendakian di Maps" untuk navigasi ke posko komunitas tersebut.',
+            lat:'-7.816383', lng:'112.697771', pid:'396675855886014', mapsUrl:'https://www.google.com/maps/place/Gn.+Medon/data=!4m2!3m1!1s0x2dd7d4bde6c0cb55:0xa5293df0189050c6', titik:'Puncak gunung', posName:'Posko Pendakian Gunung Wedon', posLat:'-7.81666', posLng:'112.690951', posPid:'1332286394872247', posMapsUrl:'https://www.google.com/maps/place/Posko+Pendakian+Gunung+Wedon/data=!4m2!3m1!1s0x2dd7d5a992cf4317:0xbbfb27e7852490bb', posLabel:'Posko pendakian', meta:'±660 mdpl · Tektok singkat' },
+          { id:'supit-urang', cat:'sumber', name:'Air Terjun Supit Urang', loc:'Dusun Persil, Desa Madiredo, Kecamatan Pujon', img:null,
+            short:'Air terjun kembar ±15 m yang masih sangat alami, dicapai dengan trekking ±900 m dari area parkir.',
+            note:'Dusun Persil, Desa Madiredo, Kecamatan PUJON — bukan Lawang; akses via Lawang.',
+            desc:['Air Terjun Supit Urang (Coban Supit Urang) adalah air terjun kembar setinggi ±15 meter yang kondisinya masih sangat alami. Dari area parkir, pengunjung berjalan trekking ±900 meter (sekitar ±20 menit) untuk mencapainya.','Catatan lokasi yang jujur: air terjun ini berada di Dusun Persil, Desa Madiredo, Kecamatan Pujon — bukan di Lawang. Lawang adalah salah satu akses / titik berangkat menuju kawasan ini.'],
+            info:[['Tinggi','±15 m (air terjun kembar)'],['Trekking','±900 m (±20 menit) dari parkir'],['Tiket','Rp5.000–10.000 (belum terverifikasi terbaru)'],['Jam buka','Belum terverifikasi']],
+            arah:'Tujuan akhirnya di Desa Madiredo, Kecamatan Pujon. Dari Lawang, ikuti rute menuju Pujon lalu ke Desa Madirejo — gunakan tombol Google Maps untuk titik koordinat area parkir / air terjunnya, lalu lanjutkan dengan trekking ±900 m.',
+            lat:'-7.791003', lng:'112.460355', pid:'767175827807385', mapsUrl:'https://www.google.com/maps/place/Air+Terjun+Coban+Supit+Urang/data=!4m2!3m1!1s0x2e787c80abdc5cc5:0xe8ec7bbaa05c885b', reviewMapsUrl:'https://www.google.com/maps/place/Air+Terjun+Coban+Supit+Urang/data=!4m2!3m1!1s0x2e787c80abdc5cc5:0xe8ec7bbaa05c885b', titik:'Air terjun', meta:'±15 m · Trekking ±900 m', rating:'4,2', rcount:'31' },
+          { id:'kebanyakan', cat:'sumber', name:'Sumber Kebanyakan', pending:true },
+          { id:'kalibiru', cat:'sumber', name:'Kalibiru', loc:'Belakang Pasar Lawang', img:null, noMaps:true,
+            short:'Kolam mandi warga di belakang Pasar Lawang dengan air sangat jernih kebiru-biruan — bukan wisata resmi.',
+            alert:'BUKAN wisata resmi — fasilitas mandi warga. Info dari 2016; kondisi terkini belum terverifikasi, perlu survei.',
+            note:'BUKAN wisata resmi — fasilitas mandi warga; info dari 2016, kondisi terkini belum terverifikasi, perlu survei.',
+            desc:['Kalibiru adalah kolam mandi warga yang berada ±50 meter di belakang Pasar Lawang, di sebelah Masjid Baiturrahman. Kolam ini dibangun secara swadaya oleh warga bersama Karang Taruna.','Ada 2 kolam terpisah untuk laki-laki dan perempuan. Airnya sangat jernih kebiru-biruan; kolam laki-laki kedalamannya bisa mencapai ±2 meter dan di dalamnya ada beragam ikan air tawar.'],
+            info:[],
+            arah:'',
+            meta:'Fasilitas mandi warga' },
+          { id:'kalisuko', cat:'sumber', name:'Kalisuko', pending:true },
+          { id:'polaman', cat:'sumber', name:'Sumber Polaman', loc:'Jl. Indrokilo No. 188, Dusun Polaman, Desa Kalirejo, Lawang', img:null,
+            short:'Pemandian mata air bersejarah dari 1359 M — tempat singgah Hayam Wuruk, dengan 4 kolam berisi ikan di hutan lindung ±5 hektar. Masuk gratis.',
+            desc:['Sumber Polaman (Pemandian Polaman) adalah pemandian mata air bersejarah yang didirikan pada 1359 M dan dikenal sebagai tempat singgah Raja Hayam Wuruk.','Di dalamnya ada 4 kolam berisi ikan, berada di kawasan hutan lindung seluas ±5 hektar di Dusun Polaman, Desa Kalirejo, Lawang.'],
+            info:[['Alamat','Jl. Indrokilo No. 188, Dusun Polaman, Desa Kalirejo, Lawang'],['Tiket','Masuk GRATIS · parkir ±Rp2.000'],['Jam buka','Buka setiap hari (jam belum terverifikasi)']],
+            arah:'Patokannya Jl. Indrokilo, Kalirejo — Sumber Polaman berada di Dusun Polaman di sepanjang jalan tersebut, tidak jauh dari pemandian lain di kawasan Kalirejo seperti Kalireco dan Asril Park.',
+            lat:'-7.844823', lng:'112.6888171', pid:'1556951892357960', mapsUrl:'https://www.google.com/maps/place/Pemandian+Polaman/data=!4m2!3m1!1s0x2dd62b204cbb97d7:0x92fa087123b50fd7', titik:'Pemandian/kolam', meta:'Gratis · Bersejarah 1359 M' },
+          { id:'parebendo', cat:'pemandian', name:'Parebendo', loc:'Jl. Argotirto No. 24, Desa Ketindan, Lawang', img:null,
+            short:'Pemandian keluarga (nama resmi Pari Bendo): 3–4 kolam, mini waterboom, playground, mini zoo, kolam pancing, dan flying fox.',
+            desc:['Parebendo — nama resminya Pari Bendo — adalah pemandian yang cocok untuk keluarga di Desa Ketindan, Lawang.','Fasilitasnya meliputi 3–4 kolam, mini waterboom, playground, mini zoo, kolam pancing, dan flying fox.'],
+            info:[['Alamat','Jl. Argotirto No. 24, Desa Ketindan, Lawang'],['Tiket','Rp20.000 (Senin–Jumat) / Rp25.000 (Sabtu–Minggu) — harga dapat berubah'],['Jam buka','07.00–17.00 setiap hari']],
+            arah:'Berada di Jl. Argotirto, Desa Ketindan — dari pusat Lawang ikuti arah ke Ketindan. Gunakan tombol Google Maps untuk navigasi langsung ke titiknya.',
+            lat:'-7.83534547', lng:'112.68376533', pid:'1728659184726272', mapsUrl:'https://www.google.com/maps/place/Pari+Bendo/data=!4m2!3m1!1s0x2dd7d514f196e23d:0x318632f615a9e36c', reviewMapsUrl:'https://www.google.com/maps/place/Pari+Bendo/data=!4m2!3m1!1s0x2dd7d514f196e23d:0x318632f615a9e36c', titik:'Pintu masuk', meta:'07.00–17.00 · Keluarga', rating:'4,3', rcount:'2,2 rb' },
+          { id:'asril-park', cat:'pemandian', name:'Asril Park', loc:'Jl. Indrokilo Utara, Kalirejo, Lawang', img:null,
+            short:'Kolam renang lawas sejak 1979 dengan air mata air alami yang dingin dan jernih di kawasan Kalirejo.',
+            desc:['Asril Park (Kolam Renang Asril Park) adalah kolam renang lawas yang sudah ada sejak 1979 di Kalirejo, Lawang.','Daya tariknya adalah air mata air alami yang dingin dan jernih — suasana kolam renang klasik yang sederhana.'],
+            info:[['Alamat','Jl. Indrokilo Utara, Kalirejo, Lawang'],['Tiket','Rp5.000/orang (satu sumber — perlu konfirmasi ulang)'],['Jam buka','Sabtu–Minggu 08.00–15.00 (jam terverifikasi; jam hari kerja belum terverifikasi)']],
+            arah:'Berada di Jl. Indrokilo Utara, Kalirejo — satu kawasan dengan Sumber Polaman dan Kalireco di sepanjang Jl. Indrokilo.',
+            lat:'-7.84067558', lng:'112.69141955', pid:'777868704862091', mapsUrl:'https://www.google.com/maps/place/Kolam+Renang+Asril+Park/data=!4m2!3m1!1s0x2dd62b2eaee96d5d:0x8326e4f70590f1c4', titik:'Pintu masuk', meta:'Sejak 1979 · Air mata air' },
+          { id:'kalireco', cat:'pemandian', name:'Kalireco', loc:'Jl. Sumber Waras 2 No. 97, Kalirejo, Lawang', img:null,
+            short:'Pemandian mata air alami bersejarah dengan air sangat jernih — gratis, cukup sumbangan seikhlasnya. Ada gazebo, mushola, dan warung.',
+            desc:['Kalireco (Pemandian Kalireco) adalah pemandian mata air alami bersejarah di Kalirejo, Lawang, dengan air yang sangat jernih.','Fasilitas pendukungnya antara lain gazebo, mushola, dan warung — cocok untuk berendam santai bersama keluarga.'],
+            info:[['Alamat','Jl. Sumber Waras 2 No. 97, Kalirejo, Lawang'],['Tiket','GRATIS (sumbangan seikhlasnya)'],['Jam buka','08.00–17.00 (jam dapat berubah)']],
+            arah:'Berada di Jl. Sumber Waras 2, Kalirejo — masih di kawasan Jl. Indrokilo, berdekatan dengan Sumber Polaman dan Asril Park.',
+            lat:'-7.842621', lng:'112.701026', pid:'482246221309481', mapsUrl:'https://maps.app.goo.gl/fgfuzAFqBANAuZRUA', reviewMapsUrl:'https://maps.app.goo.gl/fgfuzAFqBANAuZRUA', titik:'Pemandian/kolam', meta:'Gratis · Air sangat jernih', rating:'4,2', rcount:'1.052' },
+          { id:'vnr', cat:'pemandian', name:'VnR', loc:'Desa Ketindan, Lawang (arah Kebun Teh Wonosari)', img:null,
+            short:'VNR Kampoeng Navy di Ketindan: Beach Pool, cottage, kafe, dan spot foto — cocok untuk keluarga dan rombongan.',
+            desc:['VnR (VNR Kampoeng Navy) berada di Desa Ketindan, Lawang, searah menuju Kebun Teh Wonosari.','Di dalamnya ada Beach Pool, cottage, kafe, dan spot foto — cocok untuk keluarga maupun rombongan.'],
+            info:[['Tiket kolam','Rp10.000/orang'],['Jam kawasan','06.00–23.00 (jam kolam belum terverifikasi)']],
+            arah:'Dari pusat Lawang, ikuti arah ke Desa Ketindan menuju Kebun Teh Wonosari — VnR berada di jalur tersebut.',
+            lat:'-7.8363304', lng:'112.67989824', pid:'1141542400679921', mapsUrl:'https://www.google.com/maps/place/VNR/data=!4m2!3m1!1s0x2dd7d5dead308111:0x3bc6332affb2dc0', titik:'Pintu masuk', meta:'Kolam Rp10.000 · Beach Pool' },
+          { id:'srigading', cat:'edukasi', name:'Candi Srigading', loc:'Dusun Manggis, Desa Srigading, Lawang', img:null,
+            short:'Candi bata merah abad ke-10 M era Mataram Kuno (Mpu Sindok), bercorak Hindu Siwaistis.',
+            alert:'Situs sejarah dalam pengembangan (masih ekskavasi/cagar budaya), bukan wisata yang sudah beroperasi penuh.',
+            note:'Situs dalam pengembangan (ekskavasi/cagar budaya) — bukan wisata yang beroperasi penuh.',
+            desc:['Candi Srigading adalah candi bata merah dari abad ke-10 Masehi, era Mataram Kuno (Mpu Sindok), dengan corak Hindu Siwaistis.','Statusnya saat ini adalah situs sejarah dalam pengembangan — masih dalam tahap ekskavasi dan berstatus cagar budaya, jadi jangan membayangkannya sebagai objek wisata yang sudah beroperasi penuh.'],
+            info:[['Lokasi','Dusun Manggis, Desa Srigading, Lawang'],['Era','Abad ke-10 M · Mataram Kuno (Mpu Sindok)'],['Tiket & jam','Belum terverifikasi']],
+            arah:'Berada di Dusun Manggis, Desa Srigading, sisi selatan Lawang. Karena statusnya situs cagar budaya dalam pengembangan, hormati batas area ekskavasi dan petunjuk di lokasi.',
+            lat:'-7.875460', lng:'112.720559', pid:'605832752037659', mapsUrl:'https://www.google.com/maps/place/Candi+Srigading+-+Situs+Gumuk/data=!4m2!3m1!1s0x2dd62d86b3813359:0x7f9918c09128ff89', titik:'Candi', meta:'Abad ke-10 M · Cagar budaya' },
+          { id:'kolonial', cat:'edukasi', name:'Bangunan Kolonial', loc:'Kawasan pusat Lawang (pin: Hotel Niagara, Jl. Dr. Sutomo No. 63)', img:null,
+            short:'Bukan satu bangunan, melainkan kawasan ±300 bangunan era Belanda: Hotel Niagara, Gereja Jago, Stasiun Lawang, Griya Bina, dan RSJ Dr. Radjiman.',
+            desc:['“Bangunan Kolonial” di Lawang bukanlah satu bangunan, melainkan sebuah kawasan berisi ±300 bangunan era Belanda yang tersebar di pusat kota.','Bangunan-bangunan kuncinya antara lain: Hotel Niagara (1914–1918), Gereja Jago (1918), Stasiun Lawang (1887), Griya Bina (1911), dan RSJ Dr. Radjiman Wediodiningrat (1902). Semua bangunan ini masih berfungsi — sebagai hotel, gereja, stasiun, dan rumah sakit — sehingga tidak ada tiket wisata umum; cara menikmatinya adalah berjalan menyusuri kawasan pusat Lawang.'],
+            info:[['Cakupan','Kawasan ±300 bangunan era Belanda'],['Bangunan kunci','Hotel Niagara (1914–1918) · Gereja Jago (1918) · Stasiun Lawang (1887) · Griya Bina (1911) · RSJ Dr. Radjiman Wediodiningrat (1902)'],['Tiket','Tidak ada tiket wisata umum (bangunan masih berfungsi)']],
+            arah:'Titik awal termudah adalah Hotel Niagara di Jl. Dr. Sutomo No. 63 — pin peta pada detail ini menunjuk ke sana. Dari titik itu, Stasiun Lawang, Gereja Jago, dan bangunan kolonial lain di pusat Lawang bisa dijelajahi dengan berjalan kaki.',
+            lat:'-7.828042', lng:'112.698637', titik:'Titik awal kawasan (Hotel Niagara)', meta:'±300 bangunan · Pusat Lawang' },
+          { id:'lagros', cat:'edukasi', name:'La Gros Wisata Textile', loc:'Jl. Indrokilo Selatan No. 28, Lawang', img:null,
+            short:'Wisata tekstil: galeri kain kualitas ekspor plus tur pabrik untuk rombongan (min. 15 orang, min. usia 7 tahun).',
+            desc:['La Gros Wisata Textile (Wisata Textile LaGross) memadukan galeri/toko kain kualitas ekspor dengan tur pabrik tekstil.','Tur pabrik diperuntukkan bagi rombongan minimal 15 orang dengan usia minimal 7 tahun, pada slot pagi dan siang.'],
+            info:[['Alamat','Jl. Indrokilo Selatan No. 28, Lawang'],['Galeri/toko','09.00–21.00 setiap hari'],['Tur pabrik','08.30–10.00 dan 12.00–14.00'],['Paket tur','Rp40.000–60.000/orang (harga dari sumber lama — wajib konfirmasi ke pengelola (0341) 426550)'],['Syarat','Rombongan min. 15 orang · min. usia 7 tahun']],
+            arah:'Berada di Jl. Indrokilo Selatan, Lawang — masih di koridor Jl. Indrokilo yang juga memuat Sumber Polaman dan Kalireco. Untuk tur pabrik rombongan, konfirmasi dulu ke pengelola di (0341) 426550.',
+            lat:'-7.849659', lng:'112.689621', pid:'3337620673227477', mapsUrl:'https://www.google.com/maps/place/Wisata+Textile+LaGross/data=!4m2!3m1!1s0x2dd62b38edd0efcf:0x7078f80083b89476', reviewMapsUrl:'https://www.google.com/maps/place/Wisata+Textile+LaGross/data=!4m2!3m1!1s0x2dd62b38edd0efcf:0x7078f80083b89476', titik:'Pintu masuk / galeri', meta:'Galeri 09.00–21.00 · Tur pabrik', rating:'4,4', rcount:'14' },
+          { id:'petik-madu', cat:'edukasi', name:'Petik Madu', loc:'Jl. Dr. Wahidin No. 8, Kalirejo, Lawang', img:null,
+            short:'Agro Tawon Rimba Raya — agrowisata edukasi lebah sejak 2002 di lahan ±3 hektar: belajar kehidupan lebah, panen madu, dan lebah klanceng.',
+            desc:['Petik Madu adalah nama populer Agro Tawon Rimba Raya, agrowisata edukasi lebah di Kalirejo, Lawang, yang berjalan sejak 2002 di lahan ±3 hektar.','Pengunjung belajar kehidupan lebah, proses panen madu, dan mengenal lebah klanceng. Karena informasi tiket dan jam berbeda-beda antar sumber, detailnya ditulis apa adanya di info praktis — konfirmasi ke pengelola sebelum berangkat.'],
+            info:[['Alamat','Jl. Dr. Wahidin No. 8, Kalirejo, Lawang'],['Tiket','Masuk gratis menurut sebagian besar sumber; sesi edukasi/petik madu berbayar — konfirmasi ke pengelola (0341) 7706622'],['Jam','Jam edukasi umumnya 08.00–15.00 — konfirmasi ke pengelola']],
+            arah:'Berada di Jl. Dr. Wahidin, Kalirejo, Lawang. Hubungi pengelola di (0341) 7706622 untuk memastikan sesi edukasi/petik madu di hari kunjunganmu.',
+            lat:'-7.848840', lng:'112.695285', pid:'5380333288727833', mapsUrl:'https://www.google.com/maps/place/Wisata+Petik+Madu/data=!4m2!3m1!1s0x2dd62b46eb5f6ca3:0x885d1e3a90de6271', reviewMapsUrl:'https://www.google.com/maps/place/Wisata+Petik+Madu/data=!4m2!3m1!1s0x2dd62b46eb5f6ca3:0x885d1e3a90de6271', titik:'Pintu masuk', meta:'Sejak 2002 · Edukasi lebah', rating:'4,1', rcount:'2' },
+          { id:'paralayang', cat:'gunung', name:'Paralayang Sidoluhur (Gunung Tumpuk)', loc:'Dusun Glondongan/Blendongan, Desa Sidoluhur, Lawang', img:null,
+            short:'Bukit paralayang 1.280 mdpl dengan panorama Arjuno dan Bandara Abdurrahman Saleh — masuk gratis, buka 24 jam, bisa camping dan tandem paralayang.',
+            desc:['Paralayang Sidoluhur (Gunung Tumpuk) adalah bukit paralayang setinggi 1.280 mdpl di Desa Sidoluhur, Lawang, yang diresmikan pada 2017/2018.','Dari titik take-off-nya terbentang panorama Gunung Arjuno dan Bandara Abdurrahman Saleh. Masuknya gratis dan buka 24 jam; tersedia area camping, dan tandem paralayang seharga Rp400.000/orang. Titik take-off sekaligus menjadi titik pendaftaran, sehingga pin peta menunjuk ke sana.'],
+            info:[['Ketinggian','1.280 mdpl'],['Tiket masuk','Gratis · buka 24 jam'],['Tandem paralayang','Rp400.000/orang'],['Aktivitas','Camping, panorama Arjuno & Bandara Abdurrahman Saleh']],
+            arah:'Berada di Dusun Glondongan/Blendongan, Desa Sidoluhur, sisi tenggara Lawang. Titik koordinat di bawah adalah titik take-off paralayang, yang sekaligus menjadi titik pendaftarannya.',
+            lat:'-7.884588', lng:'112.747426', pid:'626722573063742', mapsUrl:'https://www.google.com/maps/place/Paralayang+Sidoluhur+Lawang+East+Java/data=!4m2!3m1!1s0x2dd62b5c7237ec9f:0xcd90afdbf4c0055a', titik:'Take-off / titik pendaftaran', meta:'1.280 mdpl · Buka 24 jam' },
+          { id:'mendek', cat:'gunung', name:'Bukit Mendek', loc:'Dusun Mendek, Desa Srigading, Lawang', img:null,
+            short:'Bukit dan dataran tinggi pinus yang sejuk dan berkabut di Desa Srigading — populer di kalangan pelari dan pendaki lokal.',
+            desc:['Bukit Mendek adalah bukit/dataran tinggi pinus di Dusun Mendek, Desa Srigading, Lawang, yang udaranya sejuk dan sering berkabut.','Tempat ini populer di kalangan pelari dan pendaki lokal. Bukit ini terbuka dan tidak memiliki pos atau tiket — aksesnya lewat jalan dusun.'],
+            info:[['Akses','Bukit terbuka — tidak ada pos/tiket, masuk lewat jalan dusun'],['Suasana','Hutan pinus, sejuk & berkabut']],
+            arah:'Berada di Dusun Mendek, Desa Srigading, sisi selatan Lawang. Tidak ada pos pendaftaran — gunakan titik koordinat di bawah sebagai patokan, lalu ikuti jalan dusun setempat.',
+            lat:'-7.866410', lng:'112.752686', pid:'609353121780528', mapsUrl:'https://www.google.com/maps/place/Spot+epic+instagenic+Mendek/data=!4m2!3m1!1s0x2dd62d1554f26c15:0xdc9a53ec91a1823', titik:'Lokasi bukit', meta:'Hutan pinus · Bukit terbuka' },
+          { id:'krabyakan', cat:'sumber', name:'Sumber Krabyakan', loc:'Krajan, Desa Sumber Ngepoh, Lawang', img:null,
+            short:'Kolam mata air alami berundak batu kali dengan 2 kolam, terapi ikan, mandi bola, dan sepeda air — dikelola Pokdarwis Kali Sobra.',
+            alert:'Kondisi menurun: video Oktober 2026 menyebut tempat ini “dulu viral tapi sekarang terbengkalai” — cek kondisi lapangan dulu sebelum berangkat.',
+            note:'Kondisi menurun menurut laporan Oktober 2026 — cek lapangan dulu.',
+            desc:['Sumber Krabyakan (Wisata Air Krabyakan) adalah kolam mata air alami berundak batu kali di Krajan, Desa Sumber Ngepoh (kawasan Perhutani Petak 38F RPH Cowek), dikelola Pokdarwis Kali Sobra.','Di dalamnya ada 2 kolam (dewasa dan anak, kedalaman ±50–100 cm), terapi ikan, mandi bola, dan sepeda air. Angka tiket dan jam di bawah adalah angka lama yang masih perlu konfirmasi.'],
+            info:[['Tiket','±Rp5.000 (angka lama, perlu konfirmasi)'],['Jam buka','08.00–17.00 (perlu konfirmasi)'],['Fasilitas','2 kolam, terapi ikan, mandi bola, sepeda air']],
+            arah:'Berada di Krajan, Desa Sumber Ngepoh, Lawang. Gunakan tombol Google Maps untuk navigasi ke titik koordinatnya, dan cek kondisi terkininya setiba di lokasi.',
+            lat:'-7.842793', lng:'112.720401', pid:'1598400744881793', mapsUrl:'https://www.google.com/maps/place/Wisata+Air+Krabyakan/data=!4m2!3m1!1s0x2dd62ca8c578d1eb:0xa6ee3c203a47ec4', titik:'Kolam', meta:'Kolam mata air · Terapi ikan' },
+          { id:'bess', cat:'pemandian', name:'BeSS Resort and Waterpark Lawang', loc:'Malang Anggun Sejahtera Residence, Krajan Selatan, Desa Sumber Porong, Lawang 65216', img:null,
+            short:'Resort & waterpark di kawasan Malang Anggun Sejahtera: hotel bintang 4 dengan convention, plus rooftop cafe di lantai 5.',
+            desc:['BeSS Resort and Waterpark Lawang adalah resort dan waterpark di Malang Anggun Sejahtera Residence, Desa Sumber Porong, Lawang — utamanya hotel/resort bintang 4 dengan fasilitas convention.','Di dalamnya ada rooftop cafe di lantai 5 yang buka pukul 14.00–22.00, dan kegiatan edukasi kopi yang diadakan berkala.'],
+            info:[['Alamat','Malang Anggun Sejahtera Residence, Krajan Selatan, Desa Sumber Porong, Lawang 65216'],['Fasilitas','Waterpark, hotel bintang 4, convention'],['Rooftop cafe','Lantai 5 · 14.00–22.00']],
+            arah:'Berada di dalam kawasan perumahan Malang Anggun Sejahtera, Desa Sumber Porong — gunakan tombol Google Maps untuk navigasi langsung ke titiknya.',
+            lat:'-7.826773', lng:'112.727471', pid:'463215732446534', mapsUrl:'https://www.google.com/maps/place/BeSS+Resort+and+Waterpark/data=!4m2!3m1!1s0x2dd62831f7a2d477:0x942483d7103641c', reviewMapsUrl:'https://www.google.com/maps/place/BeSS+Resort+and+Waterpark/data=!4m2!3m1!1s0x2dd62831f7a2d477:0x942483d7103641c', titik:'Pintu masuk / lobi', meta:'Resort & waterpark · Hotel bintang 4', rating:'4,4', rcount:'175' },
+          { id:'latar-bale', cat:'edukasi', name:'Wisata Latar Bale (Latar Balai)', loc:'Desa Mulyoarjo, Lawang', img:null,
+            short:'Wisata edukasi pertanian di tengah desa yang dikelilingi sawah, dengan kolam pemandian — diresmikan Bupati Malang pada 8 Januari 2023.',
+            desc:['Wisata Latar Bale (Latar Balai) adalah wisata edukasi pertanian di Desa Mulyoarjo, Lawang, yang lokasinya di tengah desa dan dikelilingi sawah. Di dalamnya juga ada kolam pemandian.','Tempat ini diresmikan oleh Bupati Malang pada 8 Januari 2023, dan pernah menjadi lokasi Festival Jenang serta bazar UMKM. Alamat jalannya belum terverifikasi.'],
+            info:[['Lokasi','Desa Mulyoarjo, Lawang (alamat jalan belum terverifikasi)'],['Fasilitas','Edukasi pertanian, kolam pemandian']],
+            arah:'Berada di Desa Mulyoarjo, Lawang. Karena alamat jalannya belum terverifikasi, gunakan titik koordinat di bawah sebagai patokan dan ikuti petunjuk warga setempat.',
+            lat:'-7.834137', lng:'112.709188', pid:'1166557128366807', mapsUrl:'https://www.google.com/maps/place/Wisata+Latar+Bale/data=!4m2!3m1!1s0x2dd7d5400e8e0053:0xbba100b9a9cee461', titik:'Pintu masuk', meta:'Edukasi pertanian · Kolam pemandian' },
+          { id:'wekk', cat:'edukasi', name:'Wisata Edukasi Kebun Kopi (W.E.K.K)', loc:'Jl. Tegal Rejo No. 22, Lawang', img:null,
+            short:'Edukasi perkebunan kopi Wonosari di 950–1.250 mdpl: tur tanam–panen–roasting, kafe, kolam renang, camping, dan outbound.',
+            desc:['Wisata Edukasi Kebun Kopi (W.E.K.K) adalah wisata edukasi perkebunan kopi Wonosari pada ketinggian 950–1.250 mdpl.','Pengunjung mengikuti tur proses kopi dari tanam, panen, sampai roasting. Fasilitas lainnya: kafe, kolam renang, camping, dan outbound — tempat ini banyak dikunjungi rombongan sekolah.'],
+            info:[['Alamat','Jl. Tegal Rejo No. 22, Lawang'],['Ketinggian','950–1.250 mdpl'],['Jam buka','09.00–17.00'],['Aktivitas','Tur tanam–panen–roasting, kafe, kolam renang, camping, outbound']],
+            arah:'Berada di Jl. Tegal Rejo No. 22, Lawang, di kawasan perkebunan kopi Wonosari. Gunakan tombol Google Maps untuk navigasi ke titiknya.',
+            lat:'-7.829578', lng:'112.673178', pid:'2985963301560421', mapsUrl:'https://www.google.com/maps/place/Wisata+Edukasi+Kebun+Kopi+-+W.E.K.K/data=!4m2!3m1!1s0x2dd7d51607700a39:0xd0cdf74eb2b51185', titik:'Pintu masuk', meta:'Edukasi kopi · 09.00–17.00' },
+          { id:'tlogo-land', cat:'taman', name:'Tlogo Land (Telogo Land / Taman Lawang)', loc:'Jl. Telogorejo RT.01/RW.11, Desa Wonorejo, Lawang 65216', img:null,
+            short:'Taman wisata keluarga di perbukitan dekat Wonosari/Kuneer: outbound, flying fox, jembatan tali, kolam renang, dan camping ground.',
+            desc:['Tlogo Land (Telogo Land / Taman Lawang) adalah taman wisata keluarga di perbukitan Desa Wonorejo, dekat kawasan Wonosari dan Bukit Kuneer.','Fasilitasnya meliputi outbound, flying fox, jembatan tali, sepeda gunung, kolam renang, camping ground, dan gazebo. Tempat ini juga menjadi lokasi acara budaya seperti jaranan dan bantengan.'],
+            info:[['Alamat','Jl. Telogorejo RT.01/RW.11, Desa Wonorejo, Lawang 65216'],['Tiket','±Rp5.000–10.000'],['Jam buka','07.00–17.30'],['Fasilitas','Outbound, flying fox, jembatan tali, sepeda gunung, kolam renang, camping ground, gazebo']],
+            arah:'Berada di Jl. Telogorejo, Desa Wonorejo — masih di kawasan perbukitan yang sama dengan Kebun Teh Wonosari dan Bukit Kuneer. Gunakan tombol Google Maps untuk navigasi ke titiknya.',
+            lat:'-7.827462', lng:'112.681423', pid:'1151218509962310', mapsUrl:'https://www.google.com/maps/place/Tlogo+Land/data=!4m2!3m1!1s0x2dd7d4cfa226181b:0x73416cb11614786c', titik:'Pintu masuk', meta:'Taman keluarga · Outbound' },
+          { id:'taman-segitiga', cat:'taman', name:'Taman Segitiga Lawang (Lapangan Segitiga)', loc:'Jl. Slamet Riadi No. 28–46, Lawang', img:null,
+            short:'Taman kota rindang di pusat Lawang: area bermain anak, lapangan sepak bola dan basket, jogging track, dan deretan penjual jajanan.',
+            note:'Taman kota, bukan destinasi unggulan — kondisinya kurang terawat menurut ulasan (rumput panjang, sampah, ayunan rusak, lampu mati).',
+            desc:['Taman Segitiga Lawang (Lapangan Segitiga) adalah taman kota yang rindang di Jl. Slamet Riadi, pusat Lawang.','Di dalamnya ada area bermain anak, lapangan sepak bola dan basket, serta jogging track, dengan banyak penjual jajanan di sekitarnya. Perlu dicatat: kondisinya kurang terawat menurut ulasan pengunjung — ini taman kota untuk warga, bukan destinasi unggulan.'],
+            info:[['Alamat','Jl. Slamet Riadi No. 28–46, Lawang'],['Fasilitas','Area bermain anak, lapangan sepak bola & basket, jogging track, penjual jajanan']],
+            arah:'Berada di Jl. Slamet Riadi, pusat Lawang — mudah ditemukan dari jalan utama kecamatan. Gunakan tombol Google Maps untuk titik persisnya.',
+            lat:'-7.831147', lng:'112.691293', pid:'827527938215534', mapsUrl:'https://www.google.com/maps/place/Taman+Segitiga/data=!4m2!3m1!1s0x2dd7d4ca008d47c7:0x598d49cb0b354c9c', titik:'Taman kota', meta:'Taman kota · Area bermain anak' },
+          { id:'garden-coffee', cat:'taman', name:'Garden Coffee Park', loc:'Desa Srigading, Lawang', img:null,
+            short:'Taman/kebun kopi di Desa Srigading — disebut situs resmi desa bersama Bukit Mendek dan Coban Supit Urang.',
+            desc:['Garden Coffee Park adalah taman/kebun kopi di Desa Srigading, Lawang.','Tempat ini disebut di situs resmi Desa Srigading bersama Bukit Mendek dan Coban Supit Urang sebagai daya tarik desa. Alamat jalannya belum terverifikasi.'],
+            info:[['Lokasi','Desa Srigading, Lawang (alamat jalan belum terverifikasi)']],
+            arah:'Berada di Desa Srigading, sisi selatan Lawang. Karena alamat jalannya belum terverifikasi, gunakan titik koordinat di bawah sebagai patokan dan ikuti petunjuk warga setempat.',
+            lat:'-7.868455', lng:'112.756426', pid:'1563508907672913', mapsUrl:'https://www.google.com/maps/place/Garden+Coffee+Park/data=!4m2!3m1!1s0x2dd62de923232d97:0x98285ec017a1bac2', titik:'Taman/kebun kopi', meta:'Taman kopi · Desa Srigading' }
+        ];
+
+        var grid = document.getElementById('destGrid');
+        var pinSvg = PIN;
+        function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : ((d.lat && d.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng : (d.gurl || '#')); }
+        DEST.forEach(function (d) {
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'card';
+          card.setAttribute('data-cat', d.cat);
+          card.setAttribute('data-id', d.id);
+          card.setAttribute('data-name', (d.name + ' ' + (d.loc || '') + ' ' + (d.short || '')).toLowerCase());
+          card.setAttribute('aria-haspopup', 'dialog');
+          var media;
+          if (d.img) {
+            media = '<figure><img src="' + d.img + '" alt="' + d.alt + '" loading="lazy" /><span class="tag">' + CAT_LABEL[d.cat] + '</span></figure>';
+          } else {
+            media = '<div class="ph ' + d.cat + '" aria-hidden="true"><span class="tag on-ph">' + CAT_LABEL[d.cat] + '</span>' + ICONS[d.cat] + '<span class="ph-name">' + CAT_LABEL[d.cat] + '</span></div>';
+          }
+          var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
+          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
+          if (d.pending) {
+            card.innerHTML = media +
+              '<span class="card-body">' +
+                '<h3>' + d.name + '</h3>' +
+                '<span class="card-note">Info detail menyusul — lokasi sedang disurvei.</span>' +
+              '</span>';
+          } else {
+            card.innerHTML = media +
+              '<span class="card-body">' +
+                '<h3>' + d.name + '</h3>' +
+                '<span class="card-loc">' + pinSvg + '<span>' + d.loc + '</span></span>' +
+                '<p>' + d.short + '</p>' + noteHtml + ratingHtml +
+                '<span class="card-meta"><span>' + d.meta + '</span></span>' +
+                '<span class="card-open">Lihat detail &amp; peta <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
+              '</span>';
+          }
+          card.addEventListener('click', function () { openModal(d); });
+          var reviewLink = card.querySelector('.review-link');
+          if (reviewLink) { reviewLink.addEventListener('click', function (e) { e.stopPropagation(); }); }
+          grid.appendChild(card);
+        });
+
+        /* ---------- Modal ---------- */
+        var overlay = document.getElementById('modalOverlay');
+        var lastFocus = null;
+        function openModal(d) {
+          lastFocus = document.activeElement;
+          var pending = !!d.pending;
+          document.getElementById('modalCat').textContent = CAT_LABEL[d.cat];
+          document.getElementById('modalTitle').textContent = d.name;
+          document.getElementById('modalLoc').textContent = d.loc || '';
+          var alertBox = document.getElementById('modalAlert');
+          if (d.alert) { alertBox.textContent = d.alert; alertBox.hidden = false; } else { alertBox.hidden = true; alertBox.textContent = ''; }
+          document.getElementById('modalDesc').innerHTML = pending
+            ? '<p>Info detail menyusul — lokasi ini sedang disurvei terlebih dahulu.</p>'
+            : d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+          var noMaps = pending || !!d.noMaps;
+          var infoEl = document.getElementById('modalInfo');
+          infoEl.innerHTML = pending ? '' : (d.info || []).map(function (row) {
+            return '<div class="info-row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
+          }).join('');
+          infoEl.style.display = (pending || !d.info || !d.info.length) ? 'none' : '';
+          var ratingEl = document.getElementById('modalRating');
+          if (!pending && d.rating) {
+            ratingEl.style.display = 'flex';
+            document.getElementById('modalRatingNum').textContent = d.rating;
+            document.getElementById('modalRatingCount').textContent = '(' + d.rcount + ' ulasan Google)';
+          } else { ratingEl.style.display = 'none'; }
+          document.getElementById('modalArahHead').style.display = noMaps ? 'none' : '';
+          var arahEl = document.getElementById('modalArah');
+          arahEl.textContent = noMaps ? '' : d.arah;
+          arahEl.style.display = noMaps ? 'none' : '';
+          var mapsBtn = document.getElementById('modalMaps');
+          mapsBtn.style.display = noMaps ? 'none' : '';
+          if (!noMaps) { mapsBtn.href = d.mapsUrl ? d.mapsUrl : 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng; }
+          var posBtn = document.getElementById('modalMapsPos');
+          var hasPos = !noMaps && d.posLat && d.posLng;
+          posBtn.style.display = hasPos ? '' : 'none';
+          if (hasPos) { posBtn.href = d.posMapsUrl ? d.posMapsUrl : 'https://www.google.com/maps/search/?api=1&query=' + d.posLat + ',' + d.posLng; }
+          var titikEl = document.getElementById('modalTitik');
+          if (!noMaps && d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + d.titik; titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
+          document.getElementById('modalFoot').style.display = noMaps ? 'none' : '';
+          overlay.hidden = false;
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          document.getElementById('modalClose').focus();
+        }
+        function closeModal() {
+          overlay.classList.remove('open');
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus) lastFocus.focus();
+        }
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+        /* ---------- Filter & pencarian ---------- */
+        var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#destGrid .card'));
+        var input = document.getElementById('searchInput');
+        var emptyMsg = document.getElementById('emptyMsg');
+        var activeFilter = 'semua';
+        function applyFilter() {
+          var q = (input.value || '').trim().toLowerCase();
+          var visible = 0;
+          cards.forEach(function (card) {
+            var matchCat = activeFilter === 'semua' || card.getAttribute('data-cat') === activeFilter;
+            var haystack = (card.getAttribute('data-name') + ' ' + card.textContent).toLowerCase();
+            var matchText = !q || haystack.indexOf(q) !== -1;
+            var show = matchCat && matchText;
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          emptyMsg.classList.toggle('show', visible === 0);
+        }
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            activeFilter = chip.getAttribute('data-filter');
+            applyFilter();
+          });
+        });
+        input.addEventListener('input', applyFilter);
+        document.getElementById('searchForm').addEventListener('submit', function (e) { e.preventDefault(); applyFilter(); });
+        var params = new URLSearchParams(window.location.search);
+        var q0 = params.get('q');
+        if (q0) { input.value = q0; applyFilter(); }
+      })();
+    </script>
+  </body>
 </html>

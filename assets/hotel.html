@@ -1,55 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visit Lawang — Sedang dalam Perawatan</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #f6f1e7;
-    color: #1e3d2f;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px;
-  }
-  .card {
-    background: #ffffff;
-    border: 2px solid #c9a227;
-    border-radius: 16px;
-    max-width: 560px;
-    width: 100%;
-    padding: 48px 32px;
-    box-shadow: 0 8px 32px rgba(30, 61, 47, 0.12);
-  }
-  .mark { font-size: 56px; line-height: 1; margin-bottom: 16px; }
-  h1 {
-    font-size: 26px;
-    color: #1e3d2f;
-    margin-bottom: 8px;
-  }
-  h1 em { color: #b8860b; font-style: normal; }
-  p { font-size: 16px; line-height: 1.6; color: #3d5a4c; }
-  .sub { margin-top: 16px; font-size: 14px; color: #7a8a80; }
-  .foot {
-    margin-top: 24px;
-    font-size: 13px;
-    color: #9aa79e;
-  }
-</style>
-</head>
-<body>
-  <div class="card">
-    <div class="mark">⛰️</div>
-    <h1>Visit <em>Lawang</em> sedang dalam perawatan</h1>
-    <p>Kami sedang memperbaiki informasi di website ini agar lebih akurat untuk Anda.</p>
-    <p class="sub">Silakan kembali lagi segera. Terima kasih atas pengertian Anda.</p>
-  </div>
-  <div class="foot">visitlawang.my.id</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Hotel & penginapan di Kecamatan Lawang, Malang — Hotel Niagara yang kolonial, BeSS Resort & Waterpark, hotel budget dekat stasiun, sampai homestay syariah di Sumber Porong." />
+    <link rel="icon" href="data:," />
+    <title>Hotel &amp; Penginapan — Visit Lawang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec; --bg-soft: #efe9db; --surface: #fffdf8;
+        --ink: #1c2a21; --ink-soft: #4c5a50; --line: #ddd5c2;
+        --pine: #1e4d3a; --pine-deep: #143527; --moss: #5c7a4e;
+        --clay: #c05f2a; --clay-soft: #f3e2d3; --gold: #d9a441;
+        --chip-bg: #ece5d3;
+        --shadow: 0 18px 40px -18px rgba(28,42,33,.35);
+        --header-bg: rgba(247,244,236,.92);
+        --warn-bg: #fdf0e2; --warn-line: #e3a05f; --warn-ink: #6b3d10;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10160f; --bg-soft: #171f16; --surface: #1a241a;
+          --ink: #edf2e6; --ink-soft: #a9b8a4; --line: #2e3d2c;
+          --pine: #7fb894; --pine-deep: #0d1f16; --moss: #93b184;
+          --clay: #e08a52; --clay-soft: #3a2a1e; --gold: #e3b95c;
+          --chip-bg: #232f22; --shadow: 0 18px 40px -18px rgba(0,0,0,.7);
+          --header-bg: rgba(16,22,15,.92);
+          --warn-bg: #3a2a1e; --warn-line: #8a5a2b; --warn-ink: #f0c9a0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+      img { display:block; max-width:100%; }
+      a { color:inherit; }
+      .wrap { width:min(1180px,100% - 40px); margin-inline:auto; }
+      header { position:sticky; top:0; z-index:50; background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .25s ease; }
+      header.scrolled { border-bottom-color:var(--line); }
+      .nav { display:flex; align-items:center; gap:28px; padding-block:14px; }
+      .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
+      .brand svg { flex:none; }
+      .brand em { font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--clay); letter-spacing:0; }
+      .nav-links { display:flex; gap:26px; margin-left:auto; font-size:.95rem; font-weight:600; }
+      .nav-links a { text-decoration:none; color:var(--ink-soft); }
+      .nav-links a:hover { color:var(--pine); }
+      .nav-links a.active { color:var(--pine); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; }
+      .nav-cta { margin-left:6px; padding:10px 18px; background:var(--pine); color:#f4f8f1; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; white-space:nowrap; }
+      @media (prefers-color-scheme: dark){ .nav-cta{ color:#0d1f16; } }
+      .nav-cta:hover { filter:brightness(1.1); }
+      @media (max-width:760px){ .nav-links{display:none;} .nav-cta{margin-left:auto;} }
+      .page-head { padding-block:56px 0; }
+      .page-head .kicker { font-size:.82rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--clay); }
+      .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
+      .page-head h1 em { font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-.01em; color:var(--clay); }
+      .page-head p { margin:14px 0 0; color:var(--ink-soft); max-width:62ch; }
+      section { padding-block:40px 72px; }
+      .grid { margin-top:34px; display:grid; gap:26px; grid-template-columns:repeat(3,1fr); }
+      @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,1fr);} }
+      @media (max-width:620px){ .grid{ grid-template-columns:1fr;} }
+      .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; width:100%; transition:transform .2s ease,box-shadow .2s ease; }
+      .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+      .card:focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
+      @media (prefers-reduced-motion: reduce){ .card{transition:none;} .card:hover{transform:none;} html{scroll-behavior:auto;} }
+      .ph { position:relative; aspect-ratio:4/3; display:grid; place-items:center; overflow:hidden; background:linear-gradient(140deg,#33523f,#7d8c5c); color:#eef5e6; }
+      .ph.resort { background:linear-gradient(140deg,#1e4d3a,#4e7d86); }
+      .ph.homestay { background:linear-gradient(140deg,#6b4423,#b07d4a); color:#f7ecdc; }
+      .ph svg { opacity:.92; }
+      .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
+      .tag { position:absolute; top:12px; left:12px; background:rgba(13,26,18,.82); color:#f2f6ec; font-size:.76rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px; z-index:2; }
+      .card-body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+      .card-body h3 { margin:0; font-size:1.22rem; font-weight:800; letter-spacing:-.015em; line-height:1.25; }
+      .card-loc { display:flex; align-items:flex-start; gap:6px; font-size:.88rem; font-weight:600; color:var(--clay); }
+      .card-loc svg { flex:none; margin-top:3px; }
+      .card-body p { margin:0; color:var(--ink-soft); font-size:.95rem; flex:1; }
+      .card-note { font-size:.84rem; font-weight:600; color:var(--warn-ink); background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:9px 12px; }
+      .card-open { margin-top:12px; font-size:.9rem; font-weight:800; color:var(--pine); display:inline-flex; align-items:center; gap:6px; }
+      .card-rating { display:flex; align-items:center; gap:6px; font-size:.92rem; font-weight:700; }
+      .card-rating .rt-star { color:var(--gold); font-size:1.05rem; line-height:1; }
+      .card-rating .rt-count { color:var(--ink-soft); font-weight:600; }
+      .review-link { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:800; color:var(--pine); border:1.5px solid var(--pine); border-radius:9px; padding:7px 13px; text-decoration:none; }
+      .review-link:hover { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark){ .review-link:hover{ color:#0d1f16; } }
+      .modal-rating { margin-top:18px; display:none; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+      .modal-rating .rt { display:inline-flex; align-items:center; gap:6px; font-size:1rem; font-weight:800; }
+      .modal-rating .rt-star { color:var(--gold); font-size:1.15rem; line-height:1; }
+      .modal-rating .rt-count { color:var(--ink-soft); font-weight:600; font-size:.92rem; }
+      /* Modal */
+      .modal-overlay { position:fixed; inset:0; z-index:100; background:rgba(10,18,12,.62); display:none; align-items:flex-end; justify-content:center; padding:0; }
+      .modal-overlay.open { display:flex; }
+      @media (min-width:700px){ .modal-overlay{ align-items:center; padding:24px; } }
+      .modal { background:var(--surface); color:var(--ink); width:100%; max-width:680px; max-height:92svh; overflow-y:auto; border-radius:20px 20px 0 0; padding:26px 26px 30px; }
+      @media (min-width:700px){ .modal{ border-radius:20px; } }
+      .modal-top { display:flex; align-items:flex-start; gap:16px; }
+      .modal-top h2 { margin:4px 0 0; font-size:1.6rem; line-height:1.2; font-weight:800; letter-spacing:-.02em; }
+      .modal-cat { font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--clay); }
+      .modal-close { margin-left:auto; flex:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-size:1.15rem; line-height:1; }
+      .modal-loc { margin-top:6px; color:var(--clay); font-weight:600; font-size:.92rem; }
+      .modal-desc { margin-top:16px; color:var(--ink-soft); }
+      .modal-desc p { margin:0 0 10px; }
+      .info-list { margin-top:18px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+      .info-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 16px; font-size:.93rem; }
+      .info-row + .info-row { border-top:1px solid var(--line); }
+      .info-row dt { font-weight:800; color:var(--ink); }
+      .info-row dd { margin:0; color:var(--ink-soft); }
+      @media (max-width:480px){ .info-row{ grid-template-columns:1fr; gap:2px; } }
+      .maps-btn { margin-top:22px; display:inline-flex; align-items:center; gap:9px; background:var(--pine); color:#f4f8f1; text-decoration:none; font-weight:800; font-size:.95rem; padding:13px 22px; border-radius:11px; }
+      @media (prefers-color-scheme: dark){ .maps-btn{ color:#0d1f16; } }
+      .maps-btn:hover { filter:brightness(1.1); }
+      .modal-titik { margin:20px 0 0; font-size:.9rem; color:var(--ink-soft); }
+      .modal-titik b { color:var(--ink); }
+      .modal-foot { margin-top:16px; font-size:.82rem; color:var(--ink-soft); }
+      footer { background:var(--pine-deep); color:#cfdcc9; padding-block:48px 34px; margin-top:0; }
+      .foot-grid { display:flex; flex-wrap:wrap; gap:30px 60px; }
+      .foot-brand { max-width:320px; }
+      .foot-brand .brand { color:#f2f6ec; }
+      .foot-brand p { font-size:.92rem; color:#a9bda2; }
+      .foot-col h4 { margin:0 0 12px; color:#f2f6ec; font-size:.95rem; }
+      .foot-col ul { margin:0; padding:0; list-style:none; display:grid; gap:8px; font-size:.92rem; }
+      .foot-col a { text-decoration:none; color:#cfdcc9; }
+      .foot-col a:hover { color:#fff; text-decoration:underline; }
+      .credits { margin-top:38px; padding-top:20px; border-top:1px solid rgba(242,246,236,.16); font-size:.8rem; color:#8fa487; line-height:1.7; }
+      .credits a { color:#b9cbb2; }
+    </style>
+  </head>
+  <body>
+    <header id="siteHeader">
+      <div class="wrap nav">
+        <a class="brand" href="../index.html" aria-label="Visit Lawang — beranda">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c05f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          Visit&nbsp;<em>Lawang</em>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="destinasi.html">Wisata</a>
+          <a href="kuliner.html">Kuliner</a>
+          <a href="sejarah.html">Heritage &amp; Sejarah</a>
+          <a href="acara.html">Acara</a>
+          <a href="hotel.html" class="active" aria-current="page">Hotel &amp; Penginapan</a>
+          <a href="sewa.html">Sewa &amp; Rental</a>
+          <a href="peta.html">Peta</a>
+          <a href="info.html">Info</a>
+        </nav>
+        <a class="nav-cta" href="../index.html">Beranda</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap page-head">
+        <span class="kicker">Hotel &amp; Penginapan</span>
+        <h1>Menginap di <em>Lawang</em></h1>
+        <p>Pilihan menginap di Kecamatan Lawang — dari hotel kolonial legendaris dan resort dengan waterpark, sampai guest house dekat stasiun dan homestay syariah untuk keluarga. Diurutkan dari rating Google terbaik; tempat tanpa rating Google tampil tanpa angka. Klik kartu mana pun untuk detail dan tombol Google Maps-nya.</p>
+      </div>
+
+      <section aria-label="Daftar hotel dan penginapan di Lawang">
+        <div class="wrap">
+          <div class="grid" id="hotelGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal" role="document">
+        <div class="modal-top">
+          <div>
+            <span class="modal-cat" id="modalCat"></span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-loc" id="modalLoc"></div>
+          </div>
+          <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
+        </div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <dl class="info-list" id="modalInfo"></dl>
+        <div class="modal-rating" id="modalRating">
+          <span class="rt"><span id="modalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="modalRatingCount"></span></span>
+        </div>
+        <p class="modal-titik" id="modalTitik" hidden></p>
+        <a class="maps-btn" id="modalMaps" href="#" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Lihat di Google Maps
+        </a>
+        <p class="modal-foot">Tarif kamar dan ketersediaan dapat berubah — periksa informasi terbaru lewat Google Maps atau hubungi penginapannya sebelum berangkat.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="../index.html">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+              Visit&nbsp;<em>Lawang</em>
+            </a>
+            <p>Panduan destinasi wisata Kecamatan Lawang, Kabupaten Malang, Jawa Timur — kebun teh, gunung, dan sumber air di kaki Arjuno.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Jelajahi</h4>
+            <ul>
+              <li><a href="../index.html">Beranda</a></li>
+              <li><a href="destinasi.html">Wisata</a></li>
+              <li><a href="kuliner.html">Kuliner</a></li>
+              <li><a href="sejarah.html">Heritage &amp; Sejarah</a></li>
+              <li><a href="acara.html">Acara</a></li>
+              <li><a href="hotel.html">Hotel &amp; Penginapan</a></li>
+              <li><a href="sewa.html">Sewa &amp; Rental</a></li>
+              <li><a href="peta.html">Peta Lawang</a></li>
+              <li><a href="info.html">Info Kunjungan</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Destinasi Populer</h4>
+            <ul>
+              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
+              <li><a href="destinasi.html">Bukit Kuneer</a></li>
+              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
+              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="credits">
+          Daftar penginapan disusun dari data Google untuk Kecamatan Lawang. Rating yang tampil adalah rating Google terverifikasi; penginapan tanpa rating Google tampil tanpa angka.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', function () {
+          header.classList.toggle('scrolled', window.scrollY > 8);
+        }, { passive: true });
+
+        var ICONS = {
+          hotel: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>',
+          resort: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c2 0 2 1.5 4 1.5S8 20 10 20s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M12 3a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5Z"/><path d="M12 3V1.5"/><path d="M12 8v6"/><path d="M7 14h10"/></svg>',
+          homestay: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>'
+        };
+        var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+        /* Urutan: rating Google terbaik dulu, lalu yang tanpa rating Google.
+           mapsUrl/reviewMapsUrl (bila ada) = tautan kartu tempat Google, diprioritaskan untuk tombol Maps & review;
+           tanpa keduanya, tombol jatuh ke tautan koordinat lat/lng; q = pencarian nama tempat (entri tanpa koordinat). */
+        var HOTEL = [
+          { type:'Hotel Kolonial', ph:'hotel', icon:'hotel', name:'Hotel Niagara', loc:'Jl. Dr. Sutomo No. 63, Turirejo, Lawang',
+            short:'Hotel kolonial 5 lantai dengan 26 kamar, taman, dan restoran — dibangun 1914–1918 dan terkenal dengan cerita mistisnya.',
+            desc:['Hotel Niagara adalah hotel kolonial di pusat Lawang yang dibangun pada 1914–1918. Bangunannya 5 lantai dengan 26 kamar, dilengkapi taman dan restoran.','Hotel ini juga terkenal dengan cerita mistisnya — salah satu sisi yang membuatnya sering dibicarakan di luar fungsi penginapannya. Cerita lengkap bangunannya ada di halaman Heritage & Sejarah.'],
+            info:[['Alamat','Jl. Dr. Sutomo No. 63, Turirejo, Lawang'],['Bangunan','Hotel kolonial, dibangun 1914–1918'],['Kamar','26 kamar · 5 lantai'],['Fasilitas','Taman · restoran']],
+            lat:'-7.828042', lng:'112.698637', pid:'5096361930473155', mapsUrl:'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e', reviewMapsUrl:'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e', titik:'Lokasi hotel', rating:'4,4', rcount:'977' },
+          { type:'Resort & Waterpark', ph:'resort', icon:'resort', name:'BeSS Resort and Waterpark Lawang', loc:'Malang Anggun Sejahtera Residence, Sumber Porong, Lawang',
+            short:'Resort dengan waterpark, restoran, kolam renang outdoor, dan ruang meeting di kawasan Sumber Porong.',
+            desc:['BeSS Resort and Waterpark Lawang berada di kawasan Malang Anggun Sejahtera Residence, Desa Sumber Porong.','Fasilitasnya meliputi waterpark, restoran, kolam renang outdoor, dan ruang meeting — pilihan menginap sekaligus rekreasi air untuk keluarga.'],
+            info:[['Alamat','Malang Anggun Sejahtera Residence, Krajan Selatan, Desa Sumber Porong, Lawang 65216'],['Fasilitas','Waterpark · restoran · kolam renang outdoor · ruang meeting']],
+            lat:'-7.826773', lng:'112.727471', pid:'463215732446534', mapsUrl:'https://www.google.com/maps/place/BeSS+Resort+and+Waterpark/data=!4m2!3m1!1s0x2dd62831f7a2d477:0x942483d7103641c', reviewMapsUrl:'https://www.google.com/maps/place/BeSS+Resort+and+Waterpark/data=!4m2!3m1!1s0x2dd62831f7a2d477:0x942483d7103641c', titik:'Lokasi hotel', rating:'4,4', rcount:'175' },
+          { type:'Hotel Budget', ph:'hotel', icon:'hotel', name:'OYO 517 Hotel Arjuna Lawang', loc:'Jl. Dr. Wahidin Sudirohusodo No. 25, Kalirejo, Lawang',
+            short:'Hotel budget bintang 2 dengan 23 kamar — AC, TV, WiFi gratis, dan parkir.',
+            desc:['OYO 517 Hotel Arjuna Lawang (Hotel Arjuna Lawang) adalah hotel budget bintang 2 di kawasan Kalirejo, Lawang.','Hotel ini memiliki 23 kamar dengan AC dan TV, plus WiFi gratis dan area parkir.'],
+            info:[['Alamat','Jl. Dr. Wahidin Sudirohusodo No. 25, Kalirejo, Lawang'],['Kelas','Hotel budget bintang 2'],['Kamar','23 kamar'],['Fasilitas','AC · TV · WiFi gratis · parkir']],
+            lat:'-7.845457', lng:'112.697552', pid:'5234603449993328', mapsUrl:'https://www.google.com/maps/place/Hotel+Arjuna/data=!4m2!3m1!1s0x2dd62b4f53c79787:0x350694b9fede86eb', reviewMapsUrl:'https://www.google.com/maps/place/Hotel+Arjuna/data=!4m2!3m1!1s0x2dd62b4f53c79787:0x350694b9fede86eb', titik:'Lokasi hotel', rating:'4,1', rcount:'16' },
+          { type:'Hotel', ph:'hotel', icon:'hotel', name:'Oak Lawang', loc:'Jl. Tegal Rejo No. 18, Tegalrejo, Ketindan, Lawang 65214',
+            short:'Hotel baru sejak 2025 dengan 28 kamar dan pemandangan Gunung Arjuno — ada kolam renang, playground, dan taman mawar; cocok untuk staycation keluarga.',
+            desc:['Oak Lawang adalah hotel baru (sejak 2025) di kawasan Ketindan, Lawang, dengan 28 kamar dan pemandangan Gunung Arjuno.','Fasilitasnya antara lain kolam renang dan kolam anak, playground, taman mawar, serta sarapan dengan view — cocok untuk staycation keluarga.'],
+            info:[['Alamat','Jl. Tegal Rejo No. 18, Tegalrejo, Ketindan, Lawang 65214'],['Sejak','2025 (hotel baru)'],['Kamar','28 kamar'],['Fasilitas','Kolam renang + kolam anak · playground · taman mawar · sarapan dengan view Gunung Arjuno']],
+            lat:'-7.829152', lng:'112.673592', pid:'1990894954781743', mapsUrl:'https://www.google.com/maps/place/OAK+Lawang/data=!4m2!3m1!1s0x2dd7d5001a3e7ae1:0x97743a061319c1ed', titik:'Lokasi hotel' },
+          { type:'Guest House', ph:'homestay', icon:'homestay', name:'RedDoorz near Stasiun Lawang', loc:'Jl. Mayor Abdullah No. 20, Lawang 65214',
+            short:'Guest house budget 7 kamar, ±1,3 km dari Stasiun Lawang — WiFi gratis, AC, kamar mandi pribadi, parkir, dan resepsionis.',
+            desc:['RedDoorz near Stasiun Lawang adalah guest house budget di Jl. Mayor Abdullah, sekitar 1,3 km dari Stasiun Lawang.','Guest house ini memiliki 7 kamar dengan WiFi gratis, AC, dan kamar mandi pribadi, plus parkir dan resepsionis.'],
+            info:[['Alamat','Jl. Mayor Abdullah No. 20, Lawang 65214'],['Jarak','±1,3 km dari Stasiun Lawang'],['Kamar','7 kamar'],['Fasilitas','WiFi gratis · AC · kamar mandi pribadi · parkir · resepsionis']],
+            lat:'-7.830230', lng:'112.692083', pid:'2047415009298187', mapsUrl:'https://www.google.com/maps/place/RedDoorz+near+Stasiun+Lawang/data=!4m2!3m1!1s0x2dd7d53d32b3efb3:0x349071094ce1f81e', titik:'Lokasi hotel' },
+          { type:'Hotel Budget', ph:'hotel', icon:'hotel', name:'RedDoorz near Wisata Paribendo Lawang', loc:'Jl. Masjid Walisongo, Ketindan, Lawang 65216',
+            short:'Hotel budget 2 lantai, ±180 m dari Wisata Pari Bendo — kamar AC + TV dan dapur bersama; RSUD Lawang 1,8 km.',
+            desc:['RedDoorz near Wisata Paribendo Lawang adalah hotel budget 2 lantai di Ketindan, hanya sekitar 180 m dari Wisata Pari Bendo.','Kamarnya ber-AC dengan TV dan tersedia dapur bersama. RSUD Lawang berjarak sekitar 1,8 km dari sini.'],
+            info:[['Alamat','Jl. Masjid Walisongo, Ketindan, Lawang 65216'],['Jarak','±180 m dari Wisata Pari Bendo · 1,8 km dari RSUD Lawang'],['Fasilitas','Kamar AC + TV · dapur bersama']],
+            lat:'-7.836000', lng:'112.684795', pid:'1158542729328030', mapsUrl:'https://www.google.com/maps/place/RedDoorz+near+Wisata+Paribendo+Lawang/data=!4m2!3m1!1s0x2dd62b335c0bebef:0x909875fb11f7c915', titik:'Lokasi hotel' },
+          { type:'Hotel Melati', ph:'hotel', icon:'hotel', name:'Hotel Sumber Waras Jaya Lawang', loc:'Jl. Sumber Waras No. 36, Lawang 65216',
+            short:'Hotel melati yang tercatat di Sisparnas Kemenparekraf sebagai akomodasi pariwisata terverifikasi Dinas Pariwisata.',
+            desc:['Hotel Sumber Waras Jaya Lawang adalah hotel melati di Jl. Sumber Waras, Lawang.','Hotel ini tercatat di Sisparnas Kemenparekraf sebagai akomodasi pariwisata yang terverifikasi Dinas Pariwisata.'],
+            info:[['Alamat','Jl. Sumber Waras No. 36, Lawang 65216'],['Status','Tercatat di Sisparnas Kemenparekraf (akomodasi pariwisata terverifikasi Dinas Pariwisata)']],
+            lat:'-7.845986', lng:'112.703309', pid:'531588929887636', mapsUrl:'https://www.google.com/maps/place/Hotel+Sumber+Waras+Jaya/data=!4m2!3m1!1s0x2dd62b45009906c5:0x65cfcf1773922be6', titik:'Lokasi hotel' },
+          { type:'Homestay', ph:'homestay', icon:'homestay', name:'Homestay Lawang Malang', loc:'Jl. Anjasmoro No. Gang 1A, Lawang 65211',
+            short:'Homestay berupa rumah tinggal di kawasan Jl. Anjasmoro, Lawang.',
+            desc:['Homestay Lawang Malang adalah homestay/rumah tinggal di Jl. Anjasmoro, Lawang.'],
+            info:[['Alamat','Jl. Anjasmoro No. Gang 1A, Lawang 65211']],
+            lat:'-7.824685', lng:'112.690822', pid:'1129355311905219', mapsUrl:'https://www.google.com/maps/place/Homestay+Lawang+Malang/data=!4m2!3m1!1s0x2dd7d5025a5e5d1d:0xcebf53890c28de2f', titik:'Lokasi hotel' },
+          { type:'Homestay Syariah', ph:'homestay', icon:'homestay', name:'Albirru Homestay Syariah', loc:'Komp. BeSS Resort & Waterpark, Sumber Porong, Lawang 65216',
+            short:'Homestay syariah keluarga: rumah 2 lantai dengan 2–3 kamar tidur, Smart TV + WiFi, dapur, carport, dan taman — sewa harian, mingguan, atau bulanan.',
+            desc:['Albirru Homestay Syariah adalah homestay syariah keluarga di kompleks BeSS Resort & Waterpark, kawasan Malang Anggun Sejahtera, Sumber Porong.','Rumahnya 2 lantai dengan 2–3 kamar tidur, Smart TV + WiFi, dapur, carport, dan taman. Tersedia sewa harian, mingguan, dan bulanan.'],
+            info:[['Alamat','Komp. BeSS Resort & Waterpark, Malang Anggun Sejahtera, Cluster Grand Bromo Village Blok G9 No. 32, Sumber Porong, Lawang 65216'],['Kamar','2–3 kamar tidur · rumah 2 lantai'],['Fasilitas','Smart TV + WiFi · dapur · carport · taman'],['Sewa','Harian · mingguan · bulanan']],
+            lat:'-7.82577127', lng:'112.72687349', pid:'1396232499239800', mapsUrl:'https://www.google.com/maps/place/Albirru+Homestay+Syariah/data=!4m2!3m1!1s0x2dd7d30021a08ca7:0x43d137e08e890250', titik:'Lokasi hotel' },
+          { type:'Homestay Syariah', ph:'homestay', icon:'homestay', name:'MUTI Homestay Syariah', loc:'Malang Anggun Sejahtera, Sumber Porong, Lawang 65216',
+            short:'Holiday home syariah dengan 2 kamar tidur ber-AC, dapur lengkap, teras, dan parkir privat — ada antar-jemput bandara dan sewa sepeda.',
+            note:'Alamat perlu konfirmasi — satu sumber menulis Blok A9 No. 33.',
+            desc:['MUTI Homestay Syariah adalah holiday home syariah di kawasan Malang Anggun Sejahtera, Sumber Porong, Lawang.','Rumahnya memiliki 2 kamar tidur ber-AC, dapur lengkap, teras, dan parkir privat, dengan layanan antar-jemput bandara dan sewa sepeda.'],
+            info:[['Alamat','Malang Anggun Sejahtera, Cluster Bromo Blok G9/33, Sumber Porong, Lawang 65216'],['Catatan alamat','Satu sumber menulis Blok A9 No. 33 — alamat perlu konfirmasi'],['Kamar','2 kamar tidur'],['Fasilitas','AC · dapur lengkap · teras · parkir privat · antar-jemput bandara · sewa sepeda']],
+            q:'MUTI Homestay Syariah Lawang' }
+        ];
+
+        var grid = document.getElementById('hotelGrid');
+        function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : ((d.lat && d.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng : (d.gurl || '#')); }
+        HOTEL.forEach(function (d) {
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'card';
+          card.setAttribute('aria-haspopup', 'dialog');
+          var media = '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
+          var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
+          var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
+          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
+          card.innerHTML = media +
+            '<span class="card-body">' +
+              '<h3>' + d.name + '</h3>' + locHtml +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml +
+              '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
+            '</span>';
+          card.addEventListener('click', function () { openModal(d); });
+          var reviewLink = card.querySelector('.review-link');
+          if (reviewLink) { reviewLink.addEventListener('click', function (e) { e.stopPropagation(); }); }
+          grid.appendChild(card);
+        });
+
+        /* ---------- Modal ---------- */
+        var overlay = document.getElementById('modalOverlay');
+        var lastFocus = null;
+        function openModal(d) {
+          lastFocus = document.activeElement;
+          document.getElementById('modalCat').textContent = d.type;
+          document.getElementById('modalTitle').textContent = d.name;
+          document.getElementById('modalLoc').textContent = d.loc || '';
+          document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+          var ratingEl = document.getElementById('modalRating');
+          if (d.rating) {
+            ratingEl.style.display = 'flex';
+            document.getElementById('modalRatingNum').textContent = d.rating;
+            document.getElementById('modalRatingCount').textContent = '(' + d.rcount + ' ulasan Google)';
+          } else { ratingEl.style.display = 'none'; }
+          var infoEl = document.getElementById('modalInfo');
+          infoEl.innerHTML = (d.info || []).map(function (row) {
+            return '<div class="info-row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
+          }).join('');
+          infoEl.style.display = (!d.info || !d.info.length) ? 'none' : '';
+          var mapsBtn = document.getElementById('modalMaps');
+          var titikEl = document.getElementById('modalTitik');
+          if (d.lat && d.lng) {
+            mapsBtn.style.display = '';
+            mapsBtn.href = d.mapsUrl ? d.mapsUrl : 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng;
+            if (d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + d.titik; titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
+          } else {
+            mapsBtn.style.display = 'none';
+            titikEl.hidden = true; titikEl.innerHTML = '';
+          }
+          overlay.hidden = false;
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          document.getElementById('modalClose').focus();
+        }
+        function closeModal() {
+          overlay.classList.remove('open');
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus) lastFocus.focus();
+        }
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+      })();
+    </script>
+  </body>
 </html>
