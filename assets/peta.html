@@ -236,6 +236,27 @@
       .schematic-info { padding:16px 18px; font-size:.88rem; color:#333; line-height:1.55; background:#fffdf3; }
       .schematic-info b { color:#111; }
       .map-note { margin-top: 12px; font-size: 0.85rem; color: var(--ink-soft); }
+
+      /* ---------- Peta 3: Peta lama ---------- */
+      .peta-lama { border-top: 1px solid var(--line); }
+      .oldmap-figure {
+        margin: 0 auto; max-width: 760px;
+        border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+        background: #ffffff;
+      }
+      .oldmap-figure a { display: block; }
+      .oldmap-figure img { width: 100%; height: auto; }
+      .oldmap-figure figcaption {
+        padding: 12px 18px; font-size: 0.85rem; color: var(--ink-soft);
+        background: var(--surface); border-top: 1px solid var(--line);
+      }
+      .oldmap-actions { justify-content: center; }
+      .oldmap-notes {
+        margin: 22px auto 0; max-width: 760px; display: grid; gap: 22px;
+      }
+      .oldmap-notes p { margin: 0 0 12px; font-size: 0.95rem; color: var(--ink-soft); }
+      .oldmap-notes p:last-child { margin-bottom: 0; }
+      .oldmap-notes b { color: var(--ink); }
       .desa-label { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; letter-spacing:.02em; fill:#1a1a1a; }
       .neighbor-label { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; letter-spacing:.12em; fill:#555; }
 
@@ -376,6 +397,40 @@
           <p class="map-note">Peta di atas adalah tampilan Google Maps wilayah Lawang. Gunakan Peta 1 untuk patokan batas wilayah dan desa, dan peta ini untuk melihat jalan secara rinci.</p>
         </div>
       </section>
+
+      <!-- PETA 3: PETA LAMA LAWANG -->
+      <section class="peta-lama" id="peta-lama" aria-label="Peta lama Lawang dari masa kolonial Belanda">
+        <div class="wrap">
+          <div class="block-head">
+            <span class="kicker">Peta 3 · Peta Lama</span>
+            <h2>Peta Lama Lawang — “Wandelkaart van Lawang en Omstreken”</h2>
+            <p>Referensi peta lama Lawang dari masa kolonial Belanda. Judulnya berbahasa Belanda, <i>Wandelkaart van Lawang en Omstreken</i>, yang artinya “Peta jalan kaki Lawang dan sekitarnya”. Ini foto peta berbingkai — dokumentasi peta lama, bukan peta digital. Fotonya sudah diperjelas, tetapi sebagian tulisan kecilnya masih blur. Klik foto untuk memperbesar.</p>
+          </div>
+          <figure class="oldmap-figure">
+            <a href="peta-lama-lawang.jpg" target="_blank" rel="noopener" aria-label="Buka foto peta lama Lawang ukuran penuh di tab baru">
+              <img src="peta-lama-lawang.jpg" width="1182" height="1270" loading="lazy" alt="Foto peta lama berbingkai berjudul Wandelkaart van Lawang en Omstreken — peta jalan kaki Lawang dan sekitarnya dari masa kolonial Belanda, dikelilingi iklan usaha Lawang zaman itu, dengan sponsor utama Pharmaceutisch Bedrijf Ardjoeno di bagian bawah" />
+            </a>
+            <figcaption>Foto peta lama berbingkai “Wandelkaart van Lawang en Omstreken”. Di dalam peta terlihat peta kecil (inset) di kiri atas dan satu garis utama utara–selatan yang membelah peta; nama-nama tempat kecil di dalamnya masih sulit dibaca karena tulisan di foto ini masih blur.</figcaption>
+          </figure>
+          <div class="fullmap-actions oldmap-actions">
+            <a class="btn primary" href="peta-lama-lawang.jpg" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+              Lihat ukuran penuh
+            </a>
+          </div>
+          <div class="oldmap-notes">
+            <div class="legend-card">
+              <h3>Iklan usaha di sekeliling peta</h3>
+              <p>Seperti lazimnya peta lama, lembar peta ini dikelilingi iklan usaha Lawang pada zamannya. Yang terbaca di foto antara lain: <b>“Lawangsche Bakkerij”</b>, <b>“Het Woningbureau Versluis”</b>, Toko <b>“De Zon”</b>, Toko <b>“Sin”</b>, Toko <b>“Tayo”</b>, <b>“Elite-Talkie”</b>, <b>“Nongkodjadjar”</b>, dan <b>“Lawang Vooruit”</b>.</p>
+              <p>Sponsor utama di bagian bawah peta adalah <b>Pharmaceutisch Bedrijf “Ardjoeno”</b> — usaha apotek/dokter di Heerenstraat, Telefoon No. 25, Lawang.</p>
+            </div>
+            <div class="legend-card">
+              <h3>Cara membaca foto ini</h3>
+              <p>Foto ini adalah dokumentasi peta fisik berbingkai, jadi tampilannya memang tidak setajam peta digital. Judul besar dan iklan-iklan di tepinya terbaca jelas, tetapi nama-nama tempat kecil di dalam peta masih sulit dibaca — karena itu keterangan di halaman ini hanya menyebut yang benar-benar terbaca di foto.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -412,7 +467,7 @@
           </div>
         </div>
         <p class="credits">
-          Peta 1: Peta Kecamatan Lawang, Kabupaten Malang (peta wilayah resmi yang ditampilkan apa adanya, lengkap dengan legenda aslinya). Peta 2: tampilan Google Maps wilayah Lawang, Kabupaten Malang, Jawa Timur.
+          Peta 1: Peta Kecamatan Lawang, Kabupaten Malang (peta wilayah resmi yang ditampilkan apa adanya, lengkap dengan legenda aslinya). Peta 2: tampilan Google Maps wilayah Lawang, Kabupaten Malang, Jawa Timur. Peta 3: foto peta lama berbingkai “Wandelkaart van Lawang en Omstreken” dari masa kolonial Belanda, ditampilkan apa adanya sebagai dokumentasi.
         </p>
       </div>
     </footer>
