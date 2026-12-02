@@ -161,6 +161,79 @@
       .foot-col a:hover { color:#fff; text-decoration:underline; }
       .credits { margin-top:38px; padding-top:20px; border-top:1px solid rgba(242,246,236,.16); font-size:.8rem; color:#8fa487; line-height:1.7; }
       .credits a { color:#b9cbb2; }
+      /* ---------- Layanan darurat melayang (tombol kecil kiri bawah + menu popup) ---------- */
+      .emg { position: fixed; left: 16px; bottom: 16px; z-index: 70; }
+      .emg-btn {
+        width: 52px; height: 52px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: #b91c1c; color: #ffffff;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; white-space: nowrap;
+        font-family: inherit; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: 0 12px 28px -10px rgba(140, 10, 10, 0.65);
+        transition: width 0.7s ease, border-radius 0.7s ease;
+      }
+      .emg-btn svg { flex: none; }
+      .emg-btn:hover { filter: brightness(1.1); }
+      /* Label "Layanan Darurat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .emg-intro dilepas skrip) */
+      .emg-btn.emg-intro { width: 180px; border-radius: 999px; }
+      .emg-label {
+        max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
+        transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.45s ease;
+      }
+      .emg-btn.emg-intro .emg-label { max-width: 124px; margin-left: 8px; opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .emg-btn, .emg-label { transition: none; }
+      }
+      .emg-panel {
+        position: absolute; left: 0; bottom: 64px;
+        width: min(227px, calc(100vw - 32px));
+        max-height: min(72vh, 405px); overflow-y: auto;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 11px;
+        box-shadow: var(--shadow); padding: 3px 5px 8px;
+      }
+      .emg-panel[hidden] { display: none; }
+      .emg-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 8px 6px 2px;
+      }
+      .emg-head h3 { margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: -0.01em; color: #b91c1c; }
+      .emg-close {
+        flex: none; width: 24px; height: 24px; border-radius: 7px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        cursor: pointer; display: grid; place-items: center; padding: 0;
+      }
+      .emg-close:hover { color: var(--ink); }
+      .emg-group {
+        margin: 9px 6px 3px;
+        font-size: 0.58rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .emg-row {
+        display: flex; align-items: center; gap: 8px;
+        padding: 6px; border-radius: 8px; text-decoration: none;
+      }
+      .emg-row:hover { background: var(--bg-soft); }
+      .emg-ic { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+      .emg-ic.call { background: #fbe3e3; color: #b91c1c; }
+      .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
+      .emg-ic svg { width: 12px; height: 12px; }
+      .emg-ic.wa svg { width: 13px; height: 13px; }
+      .emg-close svg { width: 11px; height: 11px; }
+      .emg-txt { display: block; min-width: 0; }
+      .emg-name { display: block; font-size: 0.72rem; font-weight: 700; line-height: 1.3; }
+      .emg-num { display: block; font-size: 0.66rem; color: var(--ink-soft); line-height: 1.35; }
+      .emg-note {
+        margin: 9px 6px 2px; padding-top: 8px;
+        border-top: 1px solid var(--line);
+        font-size: 0.64rem; color: var(--ink-soft); text-align: center;
+      }
+      @media (prefers-color-scheme: dark) {
+        .emg-head h3 { color: #f0837c; }
+        .emg-ic.call { background: #40201f; color: #f0837c; }
+        .emg-ic.wa { background: #173527; color: #4ecf85; }
+      }
     </style>
   </head>
   <body>
@@ -613,6 +686,92 @@
         var params = new URLSearchParams(window.location.search);
         var q0 = params.get('q');
         if (q0) { input.value = q0; applyFilter(); }
+      })();
+    </script>
+    <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
+    <div class="emg">
+      <div class="emg-panel" id="emgPanel" hidden role="dialog" aria-label="Layanan darurat Lawang dan Kabupaten Malang">
+        <div class="emg-head">
+          <h3>Layanan Darurat</h3>
+          <button class="emg-close" id="emgClose" type="button" aria-label="Tutup menu layanan darurat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="emg-group">Polisi</p>
+        <a class="emg-row" href="tel:110">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Polisi</span><span class="emg-num">110</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341426624">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Polsek Lawang</span><span class="emg-num">(0341) 426624</span></span>
+        </a>
+        <p class="emg-group">Ambulans / Medis</p>
+        <a class="emg-row" href="tel:119">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Medis</span><span class="emg-num">119</span></span>
+        </a>
+        <a class="emg-row" href="tel:+623413906868">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">PSC 119 Kab. Malang</span><span class="emg-num">+62 341 3906868</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341420888">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">IGD RS Lawang Medika</span><span class="emg-num">(0341) 420888</span></span>
+        </a>
+        <a class="emg-row" href="tel:+6281130008899">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">RS Lawang Medika</span><span class="emg-num">0811-3000-8899</span></span>
+        </a>
+        <a class="emg-row" href="https://wa.me/628113016177" target="_blank" rel="noopener">
+          <span class="emg-ic wa"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">RSUD Lawang</span><span class="emg-num">0811-3016-177 · WhatsApp</span></span>
+        </a>
+        <p class="emg-group">Pemadam Kebakaran</p>
+        <a class="emg-row" href="tel:113">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Damkar</span><span class="emg-num">113</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341346999">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Damkar Kab. Malang</span><span class="emg-num">(0341) 346999</span></span>
+        </a>
+        <a class="emg-row" href="https://wa.me/6281333990365" target="_blank" rel="noopener">
+          <span class="emg-ic wa"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">WA Damkar Kab. Malang</span><span class="emg-num">0813-3399-0365 · WhatsApp</span></span>
+        </a>
+        <p class="emg-note">110 · 119 · 113 gratis &amp; 24 jam</p>
+      </div>
+      <button class="emg-btn emg-intro" id="emgBtn" type="button" aria-label="Buka menu layanan darurat" aria-expanded="false" aria-controls="emgPanel">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="3" width="6" height="18" rx="1.6"/><rect x="3" y="9" width="18" height="6" rx="1.6"/></svg>
+        <span class="emg-label" aria-hidden="true">Layanan Darurat</span>
+      </button>
+    </div>
+    <script>
+      (function () {
+        var emgBtn = document.getElementById('emgBtn');
+        var emgPanel = document.getElementById('emgPanel');
+        var emgClose = document.getElementById('emgClose');
+        if (!emgBtn || !emgPanel) return;
+        function emgSetOpen(open) {
+          emgPanel.hidden = !open;
+          emgBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (emgBtn.classList.contains('emg-intro')) {
+          var emgReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setTimeout(function () { emgBtn.classList.remove('emg-intro'); }, emgReduce ? 0 : 5000);
+        }
+        emgBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          emgSetOpen(emgPanel.hidden);
+        });
+        if (emgClose) emgClose.addEventListener('click', function () { emgSetOpen(false); emgBtn.focus(); });
+        document.addEventListener('click', function (e) {
+          if (!emgPanel.hidden && !emgPanel.contains(e.target)) emgSetOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !emgPanel.hidden) emgSetOpen(false);
+        });
       })();
     </script>
     <script>
