@@ -6,6 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Info kunjungan ke Lawang, Malang — cara ke sana lewat Stasiun Lawang dan Tol Pandaan–Malang, waktu terbaik berkunjung, dan barang yang perlu dibawa." />
     <link rel="icon" href="data:," />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1e4d3a" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
     <title>Info Kunjungan — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -258,6 +261,13 @@
           header.classList.toggle('scrolled', window.scrollY > 8);
         }, { passive: true });
       })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
     </script>
   </body>
 </html>

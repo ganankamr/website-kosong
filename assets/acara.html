@@ -6,6 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Acara dan kegiatan di Lawang, Malang — tea walk dan tur pabrik di Kebun Teh Wonosari, musim pendakian Gunung Arjuno via Lawang, dan agenda warga Kecamatan Lawang." />
     <link rel="icon" href="data:," />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1e4d3a" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
     <title>Acara — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -266,6 +269,13 @@
           header.classList.toggle('scrolled', window.scrollY > 8);
         }, { passive: true });
       })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
     </script>
   </body>
 </html>

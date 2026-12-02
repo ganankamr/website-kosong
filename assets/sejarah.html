@@ -6,6 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Heritage & Sejarah Lawang, Malang — perkebunan teh Wonosari warisan era kolonial Belanda, Stasiun Lawang di jalur Malang–Surabaya, Candi Srigading, bangunan kolonial, dan kisah Lawang sebagai kota peristirahatan di kaki Arjuno." />
     <link rel="icon" href="data:," />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1e4d3a" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
     <title>Heritage &amp; Sejarah — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -489,6 +492,13 @@
         overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
       })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
     </script>
   </body>
 </html>

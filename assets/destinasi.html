@@ -6,6 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Destinasi wisata di Lawang, Malang — Gunung Arjuno, Kebun Teh Wonosari, Bukit Kuneer, Lincing, Budug Asu, Sumber Polaman, Parebendo, Candi Srigading, dan lainnya dalam 4 kategori." />
     <link rel="icon" href="data:," />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1e4d3a" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
     <title>Destinasi — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -611,6 +614,13 @@
         var q0 = params.get('q');
         if (q0) { input.value = q0; applyFilter(); }
       })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
     </script>
   </body>
 </html>
