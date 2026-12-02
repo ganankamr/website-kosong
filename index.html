@@ -122,7 +122,7 @@
         background: linear-gradient(180deg, rgba(10, 24, 16, 0.42) 0%, rgba(10, 24, 16, 0.18) 45%, rgba(10, 24, 16, 0.55) 100%);
       }
       .hero-inner {
-        padding-block: 26px 24px; width: 100%;
+        padding-block: 64px 24px; width: 100%;
         display: flex; flex-direction: column; gap: 16px;
       }
       .hero-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 40px; }
@@ -348,6 +348,30 @@
         font-size: 0.8rem; color: #8fa487; line-height: 1.7;
       }
       .credits a { color: #b9cbb2; }
+      /* ---------- Counter pengunjung melayang (fixed, kanan atas di bawah tombol "Mulai Jelajah", tetap terlihat saat scroll; ukuran 3/4 dari semula) ---------- */
+      .visitor-float {
+        position: fixed; z-index: 60;
+        top: 84px; right: max(20px, calc((100vw - 1180px) / 2 + 20px));
+        display: flex; align-items: center; gap: 6px;
+        max-width: calc(100vw - 24px);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px 8px 4px 6px;
+        box-shadow: var(--shadow);
+      }
+      .visitor-float img {
+        height: 24px; width: auto; max-width: 40vw; flex: none;
+        border-radius: 3px;
+      }
+      .visitor-float a {
+        font-size: 0.68rem; font-weight: 600; color: var(--pine);
+        text-decoration: none; white-space: nowrap;
+      }
+      .visitor-float a:hover { text-decoration: underline; }
+      @media (max-width: 480px) {
+        .visitor-float { top: 80px; right: 12px; gap: 5px; padding: 3px 7px 3px 5px; }
+        .visitor-float img { height: 20px; max-width: 38vw; }
+        .visitor-float a { font-size: 0.64rem; }
+      }
     </style>
   </head>
   <body>
@@ -558,6 +582,12 @@
         </p>
       </div>
     </footer>
+
+    <!-- Counter pengunjung melayang: fixed di kanan atas di bawah tombol "Mulai Jelajah", tetap terlihat saat scroll -->
+    <div class="visitor-float" role="region" aria-label="Jumlah pengunjung">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https://visitlawang.my.id&amp;label=Pengunjung&amp;style=flat&amp;labelColor=%231e4d3a&amp;countColor=%23d9a441" alt="Jumlah pengunjung situs Visit Lawang" loading="lazy" />
+      <a href="https://visitorbadge.io/status?path=https://visitlawang.my.id" target="_blank" rel="noopener">Lihat statistik</a>
+    </div>
 
     <script>
       (function () {
