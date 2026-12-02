@@ -3,7 +3,7 @@
    - Halaman & aset same-origin: cache-first, fallback ke network (lalu simpan salinannya ke cache).
    - Cross-origin (Google Maps embed, badge visitorbadge.io, font Google): network-only, tidak di-cache.
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v2';
+var CACHE_NAME = 'visit-lawang-v4';
 
 var PRECACHE_URLS = [
   '/',
