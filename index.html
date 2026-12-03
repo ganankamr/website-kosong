@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Visit Lawang — panduan destinasi wisata di Kecamatan Lawang, Kabupaten Malang: kebun teh Wonosari, Bukit Kuneer, jalur Arjuno, Sumber Krabyakan, dan sekitarnya." />
-    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="assets/img-46fd7f1a7a08.png" />
+    <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
-    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/img-46fd7f1a7a08.png" />
     <title>Visit Lawang — Destinasi Wisata Lawang, Malang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -371,6 +371,13 @@
         text-decoration: none; white-space: nowrap;
       }
       .visitor-float a:hover { text-decoration: underline; }
+      /* Cadangan badge pengunjung: teks ini yang tampil bila gambar badge dari visitorbadge.io gagal dimuat (pengaman .img-gagal menyembunyikan gambarnya) */
+      .visitor-fallback {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 0.72rem; font-weight: 700; color: var(--pine);
+        padding-inline: 3px; white-space: nowrap;
+      }
+      .visitor-fallback svg { flex: none; }
       @media (max-width: 480px) {
         .visitor-float { top: 80px; right: 12px; gap: 5px; padding: 3px 7px 3px 5px; }
         .visitor-float img { height: 20px; max-width: 38vw; }
@@ -450,6 +457,14 @@
         .emg-ic.wa { background: #173527; color: #4ecf85; }
       }
     </style>
+    <style>.img-gagal{display:none!important}</style>
+    <script>
+      /* Pengaman foto: gambar yang gagal dimuat disembunyikan agar tidak tampil sebagai ikon rusak + teks alt yang mengambang. */
+      document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
+      }, true);
+    </script>
   </head>
   <body>
     <header id="siteHeader">
@@ -662,7 +677,11 @@
 
     <!-- Counter pengunjung melayang: fixed di kanan atas di bawah tombol "Mulai Jelajah", tetap terlihat saat scroll -->
     <div class="visitor-float" role="region" aria-label="Jumlah pengunjung">
-      <img src="https://api.visitorbadge.io/api/visitors?path=https://visitlawang.my.id&amp;label=Pengunjung&amp;style=flat&amp;labelColor=%231e4d3a&amp;countColor=%23d9a441" alt="Jumlah pengunjung situs Visit Lawang" loading="lazy" />
+      <img src="https://api.visitorbadge.io/api/visitors?path=https://visitlawang.my.id&amp;label=Pengunjung&amp;style=flat&amp;labelColor=%231e4d3a&amp;countColor=%23d9a441" alt="Jumlah pengunjung situs Visit Lawang" loading="lazy" onerror="document.getElementById('visitorFallback').classList.remove('img-gagal')" />
+      <span class="visitor-fallback img-gagal" id="visitorFallback" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Pengunjung
+      </span>
       <a href="https://visitorbadge.io/status?path=https://visitlawang.my.id" target="_blank" rel="noopener">Lihat statistik</a>
     </div>
 
@@ -763,7 +782,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js').catch(function () {});
+          navigator.serviceWorker.register('sw.js').catch(function () {});
         });
       }
     </script>

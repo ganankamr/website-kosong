@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Sewa motor, rental mobil, dan peralatan pendakian di Kecamatan Lawang, Malang — tempat sewa kendaraan dan perlengkapan outdoor untuk wisatawan selama di Lawang." />
-    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="manifest" href="../manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
-    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <title>Sewa &amp; Rental — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,6 +76,8 @@
       .ph.tenda { background:linear-gradient(140deg,#33523f,#7d8c5c); }
       .ph svg { opacity:.92; }
       .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
+      .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
+      .card figure img { width:100%; height:100%; object-fit:cover; }
       .tag { position:absolute; top:12px; left:12px; background:rgba(13,26,18,.82); color:#f2f6ec; font-size:.76rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px; z-index:2; }
       .card-body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
       .card-body h3 { margin:0; font-size:1.22rem; font-weight:800; letter-spacing:-.015em; line-height:1.25; }
@@ -205,6 +207,14 @@
         .emg-ic.wa { background: #173527; color: #4ecf85; }
       }
     </style>
+    <style>.img-gagal{display:none!important}</style>
+    <script>
+      /* Pengaman foto: gambar yang gagal dimuat disembunyikan agar tidak tampil sebagai ikon rusak + teks alt yang mengambang. */
+      document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
+      }, true);
+    </script>
   </head>
   <body>
     <header id="siteHeader">
@@ -330,12 +340,12 @@
             desc:['Arindama adalah tempat sewa motor di Jl. Anjasmoro, Turirejo, Lawang — buka 24 jam.','Kategori Google-nya "Jasa sewa kendaraan segala medan".'],
             info:[['Alamat','Jl. Anjasmoro GG 1a No. 05, Turi, Turirejo, Lawang 65213'],['Telepon','0812-1666-7509'],['Jam buka','Buka 24 jam']],
             lat:'-7.8260037', lng:'112.6991317', mapsUrl:'https://www.google.com/maps/place/sewa+motor+lawang+malang+murah+%7C+Arindama/data=!4m2!3m1!1s0x2dd7d52913b56e8d:0x9b727444d09acad9', reviewMapsUrl:'https://www.google.com/maps/place/sewa+motor+lawang+malang+murah+%7C+Arindama/data=!4m2!3m1!1s0x2dd7d52913b56e8d:0x9b727444d09acad9', titik:'Lokasi sewa motor', rating:'4,2', rcount:'9' },
-          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'TKD Rent Car', loc:'Jl. Anjasmoro GG 1a No. 5, Turirejo, Lawang 65213',
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'TKD Rent Car', img:'sewa-tkd-rent-car.jpg', alt:'Armada TKD Rent Car — Ayla merah dan Innova hitam terparkir', loc:'Jl. Anjasmoro GG 1a No. 5, Turirejo, Lawang 65213',
             short:'Rental mobil lepas kunci atau dengan sopir — mulai Rp250.000/hari.',
             desc:['TKD Rent Car adalah rental mobil di Jl. Anjasmoro, Turirejo, Lawang. Tersedia lepas kunci maupun dengan sopir.','Armada antara lain Ayla, Brio, Avanza, Innova Reborn, Fortuner GR, Hiace, Elf Giga, dan Hiace Premio.'],
             info:[['Alamat','Jl. Anjasmoro GG 1a No. 5, RT.04/RW.01, Turirejo, Lawang 65213'],['Telepon / WA','0823-3495-0494'],['Jam buka','Senin–Sabtu 08.00–23.00 · Minggu 09.00–17.00'],['Layanan','Lepas kunci · dengan sopir'],['Harga mulai','Rp250.000/hari (Ayla) · Brio Rp300.000 · Avanza Rp350.000 · Innova Reborn Rp450.000 · Hiace Rp900.000 · Elf Giga / Hiace Premio Rp1.000.000 · Fortuner GR Rp1.250.000 — harga dapat berubah, konfirmasi ke rental']],
             lat:'-7.8259588', lng:'112.699143', mapsUrl:'https://www.google.com/maps/place/TKD+Rent+Car/data=!4m2!3m1!1s0x2dd7d541477de697:0x914f717fc5706c2c', reviewMapsUrl:'https://www.google.com/maps/place/TKD+Rent+Car/data=!4m2!3m1!1s0x2dd7d541477de697:0x914f717fc5706c2c', titik:'Lokasi rental' },
-          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'VIZA Rent Car And Tour', loc:'Jl. Ketindan No. 25, Ketindan, Lawang 65214',
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'VIZA Rent Car And Tour', img:'sewa-viza-rent-car-and-tour.jpg', alt:'Microbus Isuzu Elf putih corak biru, armada VIZA Rent Car And Tour', loc:'Jl. Ketindan No. 25, Ketindan, Lawang 65214',
             short:'Rental mobil 24 jam di Ketindan — mulai Rp300.000/hari.',
             desc:['VIZA Rent Car And Tour (CV. Viza RentCar) berada di Jl. Ketindan No. 25, sebelah barat Alfamart, Lawang — buka 24 jam.','Armada antara lain Ertiga, Avanza, dan Innova.'],
             info:[['Alamat','Jl. Ketindan No. 25 (sebelah barat Alfamart), Krajan, Ketindan, Lawang 65214'],['Telepon','0823-3471-2002'],['Jam buka','Buka 24 jam'],['Harga mulai','Rp300.000/hari (Ertiga) · Avanza Rp350.000 · Innova Rp450.000 — harga dapat berubah, konfirmasi ke rental'],['Instagram','@vizarentcar']],
@@ -350,18 +360,18 @@
             desc:['Lawang Rent Car and Tours berada di Jl. A Yani No. 580, Sumber Porong, Lawang. Tersedia lepas kunci maupun dengan sopir, plus layanan tur.','Armada antara lain Innova Reborn Facelift, Alphard, Hiace, dan Avanza.'],
             info:[['Alamat','Jl. A Yani No. 580, Krajan Utara, Sumber Porong, Lawang 65212'],['Telepon','0878-5930-1999 · 0822-5080-1999'],['Jam buka','05.30–23.30 setiap hari'],['Layanan','Lepas kunci · dengan sopir · tur']],
             lat:'-7.8247511', lng:'112.7133877', mapsUrl:'https://www.google.com/maps/place/Lawang+Rent+Car+and+Tours/data=!4m2!3m1!1s0x2dd7d4a875d1061d:0xa573454e1fc7b672', reviewMapsUrl:'https://www.google.com/maps/place/Lawang+Rent+Car+and+Tours/data=!4m2!3m1!1s0x2dd7d4a875d1061d:0xa573454e1fc7b672', titik:'Lokasi rental' },
-          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Wanagiri Trans Rent Car and Tour', loc:'Jl. Ngamarto No. 320, Lawang',
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Wanagiri Trans Rent Car and Tour', img:'sewa-wanagiri-trans-rent-car-and-tour.jpg', alt:'Pajero Sport putih, armada Wanagiri Trans Rent Car and Tour', loc:'Jl. Ngamarto No. 320, Lawang',
             short:'Rental mobil dengan sopir, buka 24 jam — Innova, Pajero, Avanza, Hiace, Elf, Alphard, Xpander.',
             desc:['Wanagiri Trans Rent Car and Tour berada di Jl. Ngamarto No. 320, Lawang — buka 24 jam, dengan sopir.','Armada antara lain Innova, Pajero, Avanza, Hiace, Elf, Alphard, dan Xpander.'],
             note:'Nomor telepon kedua (0823-3430-7727) masih perlu konfirmasi.',
             info:[['Alamat','Jl. Ngamarto No. 320, Lawang'],['Telepon','0813-5942-7144'],['Telepon lain','0823-3430-7727 (dari daftar online — belum dikonfirmasi)'],['Jam buka','Buka 24 jam'],['Layanan','Dengan sopir']],
             lat:'-7.836542', lng:'112.6988825', mapsUrl:'https://www.google.com/maps/place/Wanagiri+Trans+Rent+Car+and+Tour/data=!4m2!3m1!1s0x2dd62b20eb4f14ad:0x765c25202f14fc29', reviewMapsUrl:'https://www.google.com/maps/place/Wanagiri+Trans+Rent+Car+and+Tour/data=!4m2!3m1!1s0x2dd62b20eb4f14ad:0x765c25202f14fc29', titik:'Lokasi rental' },
-          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:"ELL'S Rent Car", loc:'Jl. Pandowo No. 278, Lawang',
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:"ELL'S Rent Car", img:'sewa-ells-rent-car.jpg', alt:"Ertiga putih, armada ELL'S Rent Car", loc:'Jl. Pandowo No. 278, Lawang',
             short:'Rental mobil 24 jam — lepas kunci atau dengan sopir.',
             desc:["ELL'S Rent Car berada di Jl. Pandowo No. 278, Lawang — buka 24 jam, lepas kunci maupun dengan sopir.",'Armada antara lain Ertiga, Avanza, dan Innova.'],
             info:[['Alamat','Jl. Pandowo No. 278, Lawang'],['Telepon / WA','0878-1736-7407'],['Jam buka','Buka 24 jam'],['Layanan','Lepas kunci · dengan sopir']],
             lat:'-7.8314324', lng:'112.7015386', mapsUrl:'https://www.google.com/maps/place/ELL%27S+Rent+Car/data=!4m2!3m1!1s0x2dd7d517f5dfec45:0x85502c486e19054b', reviewMapsUrl:'https://www.google.com/maps/place/ELL%27S+Rent+Car/data=!4m2!3m1!1s0x2dd7d517f5dfec45:0x85502c486e19054b', titik:'Lokasi rental' },
-          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'NJR Trans', loc:'Perumahan Sumber Wuni Indah Blok A No. 46, Kalirejo, Lawang',
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'NJR Trans', img:'sewa-njr-trans.jpg', alt:'Armada NJR Trans — lima MPV putih di halaman rumput', loc:'Perumahan Sumber Wuni Indah Blok A No. 46, Kalirejo, Lawang',
             short:'Rental mobil 24 jam — lepas kunci atau dengan sopir.',
             desc:['NJR Trans berada di Perumahan Sumber Wuni Indah Blok A No. 46, Kalirejo, Lawang — buka 24 jam, lepas kunci maupun dengan sopir.','Armada antara lain Ertiga, Innova, Avanza, Xenia, dan Agya.'],
             info:[['Alamat','Perumahan Sumber Wuni Indah Blok A No. 46, Krajan, Kalirejo, Lawang'],['Telepon','0811-3434-567'],['Jam buka','Buka 24 jam'],['Layanan','Lepas kunci · dengan sopir']],
@@ -371,12 +381,12 @@
             desc:['Sedap Malam Rent Car berada di Jl. Sedap Malam No. 32, Setran, Bedali, Lawang — buka 24 jam, lepas kunci maupun dengan sopir.','Armada antara lain Avanza, Innova, dan Xenia.'],
             info:[['Alamat','Jl. Sedap Malam No. 32, Setran, Bedali, Lawang'],['Telepon','0821-4372-9257'],['Jam buka','Buka 24 jam'],['Layanan','Lepas kunci · dengan sopir']],
             lat:'-7.866779', lng:'112.691915', mapsUrl:'https://www.google.com/maps/place/Sedap+Malam+Rent+Car/data=!4m2!3m1!1s0x2dd62b72a92be4bf:0xc12c56e534dc2703', reviewMapsUrl:'https://www.google.com/maps/place/Sedap+Malam+Rent+Car/data=!4m2!3m1!1s0x2dd62b72a92be4bf:0xc12c56e534dc2703', titik:'Lokasi rental' },
-          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Valent Rent car', loc:'Jl. Pandowo, Lawang',
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Valent Rent car', img:'sewa-valent-rent-car.jpg', alt:'HiAce putih tampak depan, armada Valent Rent car', loc:'Jl. Pandowo, Lawang',
             short:'Rental mobil 24 jam — lepas kunci atau dengan sopir.',
             desc:['Valent Rent car berada di Jl. Pandowo, Pakutukan, Lawang — buka 24 jam, lepas kunci maupun dengan sopir.','Armada antara lain Innova, Xenia, Avanza, Brio, Hiace, Pajero Sport, dan Elf Long.'],
             info:[['Alamat','Jl. Pandowo, Pakutukan, Lawang'],['Telepon','0852-3059-2787'],['Jam buka','Buka 24 jam'],['Layanan','Lepas kunci · dengan sopir']],
             lat:'-7.8306878', lng:'112.7008928', mapsUrl:'https://www.google.com/maps/place/Valent+Rent+car/data=!4m2!3m1!1s0x2dd7d5b1c64ae581:0xf3854ce0bc215697', reviewMapsUrl:'https://www.google.com/maps/place/Valent+Rent+car/data=!4m2!3m1!1s0x2dd7d5b1c64ae581:0xf3854ce0bc215697', titik:'Lokasi rental' },
-          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Aditya Travel', loc:'Perumahan Griya Husada No. C5 10, Sumber Porong, Lawang',
+          { type:'Rental Mobil', ph:'mobil', icon:'mobil', name:'Aditya Travel', img:'sewa-aditya-travel.jpg', alt:'Kantor Aditya Travel dengan spanduk "ADITYA TRAVEL" di pagar', loc:'Perumahan Griya Husada No. C5 10, Sumber Porong, Lawang',
             short:'Rental mobil 06.00–21.00 — lepas kunci atau dengan sopir.',
             desc:['Aditya Travel berada di Perumahan Griya Husada No. C5 10, Sumber Porong, Lawang. Tersedia lepas kunci maupun dengan sopir.','Armada antara lain Innova, Elf, Avanza, dan Xenia. Di Google, tempat ini terdaftar sebagai "ADITYA TRAVEL & SATE PADANG MOMMY".'],
             info:[['Alamat','Perumahan Griya Husada No. C5 10, Krajan Timur, Sumber Porong, Lawang'],['Telepon / WA','0813-8706-1934'],['Jam buka','06.00–21.00 setiap hari'],['Layanan','Lepas kunci · dengan sopir']],
@@ -400,7 +410,9 @@
           card.type = 'button';
           card.className = 'card';
           card.setAttribute('aria-haspopup', 'dialog');
-          var media = '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
+          var media = d.img
+            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + d.type + '</span></figure>'
+            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
           var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
           var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
           var countHtml = d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span>' : '';
@@ -554,7 +566,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js').catch(function () {});
+          navigator.serviceWorker.register('../sw.js').catch(function () {});
         });
       }
     </script>

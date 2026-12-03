@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Dua peta Kecamatan Lawang, Kabupaten Malang — peta penuh resmi kecamatan lengkap dengan legenda dan batas desa, serta peta rinci skematik bergaya peta resmi dengan batas desa/kelurahan, jalan utama, legenda, dan kompas." />
-    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="manifest" href="../manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
-    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <title>Peta Lawang — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -356,6 +356,14 @@
         .emg-ic.wa { background: #173527; color: #4ecf85; }
       }
     </style>
+    <style>.img-gagal{display:none!important}</style>
+    <script>
+      /* Pengaman foto: gambar yang gagal dimuat disembunyikan agar tidak tampil sebagai ikon rusak + teks alt yang mengambang. */
+      document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
+      }, true);
+    </script>
   </head>
   <body>
     <header id="siteHeader">
@@ -646,7 +654,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js').catch(function () {});
+          navigator.serviceWorker.register('../sw.js').catch(function () {});
         });
       }
     </script>

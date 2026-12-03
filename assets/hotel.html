@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Hotel & penginapan di Kecamatan Lawang, Malang — Hotel Niagara yang kolonial, BeSS Resort & Waterpark, hotel budget dekat stasiun, sampai homestay syariah di Sumber Porong." />
-    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="manifest" href="../manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
-    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <title>Hotel &amp; Penginapan — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,6 +75,8 @@
       .ph.homestay { background:linear-gradient(140deg,#6b4423,#b07d4a); color:#f7ecdc; }
       .ph svg { opacity:.92; }
       .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
+      .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
+      .card figure img { width:100%; height:100%; object-fit:cover; }
       .tag { position:absolute; top:12px; left:12px; background:rgba(13,26,18,.82); color:#f2f6ec; font-size:.76rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px; z-index:2; }
       .card-body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
       .card-body h3 { margin:0; font-size:1.22rem; font-weight:800; letter-spacing:-.015em; line-height:1.25; }
@@ -204,6 +206,14 @@
         .emg-ic.wa { background: #173527; color: #4ecf85; }
       }
     </style>
+    <style>.img-gagal{display:none!important}</style>
+    <script>
+      /* Pengaman foto: gambar yang gagal dimuat disembunyikan agar tidak tampil sebagai ikon rusak + teks alt yang mengambang. */
+      document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
+      }, true);
+    </script>
   </head>
   <body>
     <header id="siteHeader">
@@ -323,36 +333,43 @@
            tanpa keduanya, tombol jatuh ke tautan koordinat lat/lng; q = pencarian nama tempat (entri tanpa koordinat). */
         var HOTEL = [
           { type:'Hotel Kolonial', ph:'hotel', icon:'hotel', name:'Hotel Niagara', loc:'Jl. Dr. Sutomo No. 63, Turirejo, Lawang',
+            img:'hotel-hotel-niagara.jpg', alt:'Fasad depan Hotel Niagara dengan papan nama "HOTEL NIAGARA"',
             short:'Hotel kolonial 5 lantai dengan 26 kamar, taman, dan restoran — dibangun 1914–1918 dan terkenal dengan cerita mistisnya.',
             desc:['Hotel Niagara adalah hotel kolonial di pusat Lawang yang dibangun pada 1914–1918. Bangunannya 5 lantai dengan 26 kamar, dilengkapi taman dan restoran.','Hotel ini juga terkenal dengan cerita mistisnya — salah satu sisi yang membuatnya sering dibicarakan di luar fungsi penginapannya. Cerita lengkap bangunannya ada di halaman Heritage & Sejarah.'],
             info:[['Alamat','Jl. Dr. Sutomo No. 63, Turirejo, Lawang'],['Bangunan','Hotel kolonial, dibangun 1914–1918'],['Kamar','26 kamar · 5 lantai'],['Fasilitas','Taman · restoran']],
             lat:'-7.828042', lng:'112.698637', pid:'5096361930473155', mapsUrl:'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e', reviewMapsUrl:'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e', titik:'Lokasi hotel', rating:'4,4', rcount:'1.028' },
           { type:'Resort & Waterpark', ph:'resort', icon:'resort', name:'BeSS Resort and Waterpark Lawang', loc:'Malang Anggun Sejahtera Residence, Sumber Porong, Lawang',
+            img:'hotel-bess-resort-and-waterpark-lawang.jpg', alt:'Foto udara kompleks BeSS Resort and Waterpark Lawang dengan kolam renang dan wahana air',
             short:'Resort dengan waterpark, restoran, kolam renang outdoor, dan ruang meeting di kawasan Sumber Porong.',
             desc:['BeSS Resort and Waterpark Lawang berada di kawasan Malang Anggun Sejahtera Residence, Desa Sumber Porong.','Fasilitasnya meliputi waterpark, restoran, kolam renang outdoor, dan ruang meeting — pilihan menginap sekaligus rekreasi air untuk keluarga.'],
             info:[['Alamat','Malang Anggun Sejahtera Residence, Krajan Selatan, Desa Sumber Porong, Lawang 65216'],['Fasilitas','Waterpark · restoran · kolam renang outdoor · ruang meeting']],
             lat:'-7.826773', lng:'112.727471', pid:'463215732446534', mapsUrl:'https://www.google.com/maps/place/BeSS+Resort+and+Waterpark/data=!4m2!3m1!1s0x2dd62831f7a2d477:0x942483d7103641c', reviewMapsUrl:'https://www.google.com/maps/place/BeSS+Resort+and+Waterpark/data=!4m2!3m1!1s0x2dd62831f7a2d477:0x942483d7103641c', titik:'Lokasi hotel', rating:'4,4', rcount:'6.284' },
           { type:'Hotel Budget', ph:'hotel', icon:'hotel', name:'OYO 517 Hotel Arjuna Lawang', loc:'Jl. Dr. Wahidin Sudirohusodo No. 25, Kalirejo, Lawang',
+            img:'hotel-oyo-517-hotel-arjuna-lawang.jpg', alt:'Pintu masuk utama OYO 517 Hotel Arjuna Lawang',
             short:'Hotel budget bintang 2 dengan 23 kamar — AC, TV, WiFi gratis, dan parkir.',
             desc:['OYO 517 Hotel Arjuna Lawang (Hotel Arjuna Lawang) adalah hotel budget bintang 2 di kawasan Kalirejo, Lawang.','Hotel ini memiliki 23 kamar dengan AC dan TV, plus WiFi gratis dan area parkir.'],
             info:[['Alamat','Jl. Dr. Wahidin Sudirohusodo No. 25, Kalirejo, Lawang'],['Kelas','Hotel budget bintang 2'],['Kamar','23 kamar'],['Fasilitas','AC · TV · WiFi gratis · parkir']],
             lat:'-7.845457', lng:'112.697552', pid:'5234603449993328', mapsUrl:'https://www.google.com/maps/place/Hotel+Arjuna/data=!4m2!3m1!1s0x2dd62b4f53c79787:0x350694b9fede86eb', reviewMapsUrl:'https://www.google.com/maps/place/Hotel+Arjuna/data=!4m2!3m1!1s0x2dd62b4f53c79787:0x350694b9fede86eb', titik:'Lokasi hotel', rating:'4,1', rcount:'414' },
           { type:'Hotel', ph:'hotel', icon:'hotel', name:'Oak Lawang', loc:'Jl. Tegal Rejo No. 18, Tegalrejo, Ketindan, Lawang 65214',
+            img:'hotel-oak-lawang.jpg', alt:'Pintu masuk Oak Lawang dengan porte-cochère',
             short:'Hotel baru sejak 2025 dengan 28 kamar dan pemandangan Gunung Arjuno — ada kolam renang, playground, dan taman mawar; cocok untuk staycation keluarga.',
             desc:['Oak Lawang adalah hotel baru (sejak 2025) di kawasan Ketindan, Lawang, dengan 28 kamar dan pemandangan Gunung Arjuno.','Fasilitasnya antara lain kolam renang dan kolam anak, playground, taman mawar, serta sarapan dengan view — cocok untuk staycation keluarga.'],
             info:[['Alamat','Jl. Tegal Rejo No. 18, Tegalrejo, Ketindan, Lawang 65214'],['Sejak','2025 (hotel baru)'],['Kamar','28 kamar'],['Fasilitas','Kolam renang + kolam anak · playground · taman mawar · sarapan dengan view Gunung Arjuno']],
             lat:'-7.829152', lng:'112.673592', pid:'1990894954781743', mapsUrl:'https://www.google.com/maps/place/OAK+Lawang/data=!4m2!3m1!1s0x2dd7d5001a3e7ae1:0x97743a061319c1ed', titik:'Lokasi hotel' },
           { type:'Guest House', ph:'homestay', icon:'homestay', name:'RedDoorz near Stasiun Lawang', loc:'Jl. Mayor Abdullah No. 20, Lawang 65214',
+            img:'hotel-reddoorz-near-stasiun-lawang.jpg', alt:'Kamar RedDoorz near Stasiun Lawang dari listing resmi properti itu',
             short:'Guest house budget 7 kamar, ±1,3 km dari Stasiun Lawang — WiFi gratis, AC, kamar mandi pribadi, parkir, dan resepsionis.',
             desc:['RedDoorz near Stasiun Lawang adalah guest house budget di Jl. Mayor Abdullah, sekitar 1,3 km dari Stasiun Lawang.','Guest house ini memiliki 7 kamar dengan WiFi gratis, AC, dan kamar mandi pribadi, plus parkir dan resepsionis.'],
             info:[['Alamat','Jl. Mayor Abdullah No. 20, Lawang 65214'],['Jarak','±1,3 km dari Stasiun Lawang'],['Kamar','7 kamar'],['Fasilitas','WiFi gratis · AC · kamar mandi pribadi · parkir · resepsionis']],
             lat:'-7.830230', lng:'112.692083', pid:'2047415009298187', mapsUrl:'https://www.google.com/maps/place/RedDoorz+near+Stasiun+Lawang/data=!4m2!3m1!1s0x2dd7d53d32b3efb3:0x349071094ce1f81e', titik:'Lokasi hotel' },
           { type:'Hotel Budget', ph:'hotel', icon:'hotel', name:'RedDoorz near Wisata Paribendo Lawang', loc:'Jl. Masjid Walisongo, Ketindan, Lawang 65216',
+            img:'hotel-reddoorz-near-wisata-paribendo-lawang.jpg', alt:'Eksterior RedDoorz near Wisata Paribendo Lawang (Mutiara Homestay) dengan papan nama RedDoorz',
             short:'Hotel budget 2 lantai, ±180 m dari Wisata Pari Bendo — kamar AC + TV dan dapur bersama; RSUD Lawang 1,8 km.',
             desc:['RedDoorz near Wisata Paribendo Lawang adalah hotel budget 2 lantai di Ketindan, hanya sekitar 180 m dari Wisata Pari Bendo.','Kamarnya ber-AC dengan TV dan tersedia dapur bersama. RSUD Lawang berjarak sekitar 1,8 km dari sini.'],
             info:[['Alamat','Jl. Masjid Walisongo, Ketindan, Lawang 65216'],['Jarak','±180 m dari Wisata Pari Bendo · 1,8 km dari RSUD Lawang'],['Fasilitas','Kamar AC + TV · dapur bersama']],
             lat:'-7.836000', lng:'112.684795', pid:'1158542729328030', mapsUrl:'https://www.google.com/maps/place/RedDoorz+near+Wisata+Paribendo+Lawang/data=!4m2!3m1!1s0x2dd62b335c0bebef:0x909875fb11f7c915', titik:'Lokasi hotel' },
           { type:'Hotel Melati', ph:'hotel', icon:'hotel', name:'Hotel Sumber Waras Jaya Lawang', loc:'Jl. Sumber Waras No. 36, Lawang 65216',
+            img:'hotel-hotel-sumber-waras-jaya-lawang.jpg', alt:'Fasad Hotel Sumber Waras Jaya Lawang dengan papan nama "Sumber Waras HOTEL"',
             short:'Hotel melati yang tercatat di Sisparnas Kemenparekraf sebagai akomodasi pariwisata terverifikasi Dinas Pariwisata.',
             desc:['Hotel Sumber Waras Jaya Lawang adalah hotel melati di Jl. Sumber Waras, Lawang.','Hotel ini tercatat di Sisparnas Kemenparekraf sebagai akomodasi pariwisata yang terverifikasi Dinas Pariwisata.'],
             info:[['Alamat','Jl. Sumber Waras No. 36, Lawang 65216'],['Status','Tercatat di Sisparnas Kemenparekraf (akomodasi pariwisata terverifikasi Dinas Pariwisata)']],
@@ -363,6 +380,7 @@
             info:[['Alamat','Jl. Anjasmoro No. Gang 1A, Lawang 65211']],
             lat:'-7.824685', lng:'112.690822', pid:'1129355311905219', mapsUrl:'https://www.google.com/maps/place/Homestay+Lawang+Malang/data=!4m2!3m1!1s0x2dd7d5025a5e5d1d:0xcebf53890c28de2f', titik:'Lokasi hotel' },
           { type:'Homestay Syariah', ph:'homestay', icon:'homestay', name:'Albirru Homestay Syariah', loc:'Komp. BeSS Resort & Waterpark, Sumber Porong, Lawang 65216',
+            img:'hotel-albirru-homestay-syariah.jpg', alt:'Kamar Albirru Homestay Syariah dari listing properti itu',
             short:'Homestay syariah keluarga: rumah 2 lantai dengan 2–3 kamar tidur, Smart TV + WiFi, dapur, carport, dan taman — sewa harian, mingguan, atau bulanan.',
             desc:['Albirru Homestay Syariah adalah homestay syariah keluarga di kompleks BeSS Resort & Waterpark, kawasan Malang Anggun Sejahtera, Sumber Porong.','Rumahnya 2 lantai dengan 2–3 kamar tidur, Smart TV + WiFi, dapur, carport, dan taman. Tersedia sewa harian, mingguan, dan bulanan.'],
             info:[['Alamat','Komp. BeSS Resort & Waterpark, Malang Anggun Sejahtera, Cluster Grand Bromo Village Blok G9 No. 32, Sumber Porong, Lawang 65216'],['Kamar','2–3 kamar tidur · rumah 2 lantai'],['Fasilitas','Smart TV + WiFi · dapur · carport · taman'],['Sewa','Harian · mingguan · bulanan']],
@@ -382,7 +400,9 @@
           card.type = 'button';
           card.className = 'card';
           card.setAttribute('aria-haspopup', 'dialog');
-          var media = '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
+          var media = d.img
+            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + d.type + '</span></figure>'
+            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
           var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
           var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
           var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
@@ -533,7 +553,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js').catch(function () {});
+          navigator.serviceWorker.register('../sw.js').catch(function () {});
         });
       }
     </script>

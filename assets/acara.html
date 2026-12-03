@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Acara dan kegiatan di Lawang, Malang — tea walk dan tur pabrik di Kebun Teh Wonosari, musim pendakian Gunung Arjuno via Lawang, dan agenda warga Kecamatan Lawang." />
-    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="manifest" href="../manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
-    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <title>Acara — Visit Lawang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -142,6 +142,7 @@
         font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
         padding: 4px 11px; border-radius: 999px;
       }
+      .acara-foto { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
       .acara-item h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
       .acara-item p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
       .acara-item a { color: var(--clay); font-weight: 700; text-decoration: none; }
@@ -245,6 +246,14 @@
         .emg-ic.wa { background: #173527; color: #4ecf85; }
       }
     </style>
+    <style>.img-gagal{display:none!important}</style>
+    <script>
+      /* Pengaman foto: gambar yang gagal dimuat disembunyikan agar tidak tampil sebagai ikon rusak + teks alt yang mengambang. */
+      document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
+      }, true);
+    </script>
   </head>
   <body>
     <header id="siteHeader">
@@ -277,11 +286,13 @@
         <div class="wrap">
           <div class="acara-grid">
             <div class="acara-item">
+              <img class="acara-foto" src="acara-tea-walk-tur-pabrik.jpg" alt="Jembatan kayu di tengah hamparan kebun teh Wonosari, dengan pengunjung berjalan di atasnya" loading="lazy" />
               <span class="kapan">Sepanjang tahun</span>
               <h3>Tea Walk &amp; Tur Pabrik — Kebun Teh Wonosari</h3>
               <p>Kegiatan rutin di kawasan perkebunan: menyusuri petak-petak teh bersama pemandu, melihat proses pengolahan daun teh di pabrik, dan menutupnya dengan secangkir teh hangat. Jadwal dan reservasi mengikuti pengelola kawasan. <a href="destinasi.html">Lihat destinasinya →</a></p>
             </div>
             <div class="acara-item">
+              <img class="acara-foto" src="acara-musim-pendakian-arjuno-via-lawang.jpg" alt="Pendaki di punggungan berumput Gunung Arjuno di atas lautan awan, jalur pendakian via Lawang" loading="lazy" />
               <span class="kapan">Musim kemarau · Apr–Okt</span>
               <h3>Musim Pendakian Arjuno via Lawang</h3>
               <p>Pada musim kemarau jalur pendakian Arjuno dari Lawang berada pada kondisi paling bersahabat: langit cerah, jalur relatif kering, dan peluang lautan awan paling besar. Di luar musim ini, periksa dulu status dan perizinan jalur sebelum berangkat. <a href="info.html">Baca info kunjungan →</a></p>
@@ -433,7 +444,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js').catch(function () {});
+          navigator.serviceWorker.register('../sw.js').catch(function () {});
         });
       }
     </script>
