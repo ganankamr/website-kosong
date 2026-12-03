@@ -172,40 +172,45 @@
       }
       .searchbar button:hover { filter: brightness(1.08); }
 
-      /* ---------- 7 kartu menu berfoto (desktop: Acara = kartu lebar di baris atas, 5 kartu sama besar di baris tengah, Peta lebar penuh terakhir; HP: Peta terakhir lebar penuh) ---------- */
+      /* ---------- 9 kartu menu berfoto (desktop: Acara = kartu lebar di baris atas, 4 kartu sama besar di baris kedua, 3 kartu sama besar di baris ketiga, Peta lebar penuh terakhir; HP: Peta terakhir lebar penuh) ---------- */
       .menu-cards {
         flex: 1; min-height: 400px;
         display: grid; gap: 14px;
-        grid-template-columns: repeat(5, 1fr);
-        grid-template-rows: 1.08fr 1fr 0.92fr;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: 1.08fr 1fr 1fr 0.92fr;
         grid-template-areas:
-          "acara acara acara acara acara"
-          "wisata kuliner sejarah hotel sewa"
-          "peta peta peta peta peta";
+          "acara acara acara acara acara acara acara acara acara acara acara acara"
+          "wisata wisata wisata kuliner kuliner kuliner sejarah sejarah sejarah hotel hotel hotel"
+          "hiburan hiburan hiburan hiburan persewaan persewaan persewaan persewaan belanja belanja belanja belanja"
+          "peta peta peta peta peta peta peta peta peta peta peta peta";
       }
       .mc-wisata { grid-area: wisata; }
       .mc-kuliner { grid-area: kuliner; }
       .mc-sejarah { grid-area: sejarah; }
       .mc-hotel { grid-area: hotel; }
-      .mc-sewa { grid-area: sewa; }
+      .mc-hiburan { grid-area: hiburan; }
+      .mc-persewaan { grid-area: persewaan; }
+      .mc-belanja { grid-area: belanja; }
       .mc-peta { grid-area: peta; }
       .mc-acara { grid-area: acara; }
       @media (max-width: 820px) {
         .menu-cards {
           grid-template-columns: 1fr 1fr;
-          grid-template-rows: 1.4fr 1fr 1fr 1fr 0.95fr;
+          grid-template-rows: 1.4fr 1fr 1fr 1fr 1fr 0.95fr;
           grid-template-areas:
             "acara acara"
             "wisata kuliner"
             "sejarah hotel"
-            "sewa ."
+            "hiburan persewaan"
+            "belanja belanja"
             "peta peta";
-          min-height: 820px;
+          min-height: 960px;
         }
         .mc-wisata { grid-area: wisata; }
         .mc-kuliner { grid-area: kuliner; }
         .mc-sejarah { grid-area: sejarah; }
         .mc-hotel { grid-area: hotel; }
+        .mc-belanja { grid-area: belanja; }
         .mc-peta { grid-area: peta; }
         .mc-acara { grid-area: acara; }
       }
@@ -295,6 +300,34 @@
       .mc-kuliner img.ph.on { opacity: 1; }
       @media (prefers-reduced-motion: reduce) {
         .mc-kuliner img.ph { transition: none; }
+      }
+
+      /* ---------- Label nama tempat + rating & titik penanda slide di dalam kartu Kuliner: baris kecil di bagian bawah foto (di atas judul kartu), isinya berganti mengikuti foto yang tampil; foto pertama (nasi empok) tanpa label rating, tampil seperti sebelumnya ---------- */
+      .mc-kuliner .slide-row {
+        display: flex; align-items: center;
+        min-height: 22px; margin-bottom: 8px;
+      }
+      .mc-kuliner .slide-chip {
+        display: inline-flex; align-items: center; gap: 5px;
+        max-width: 100%; min-width: 0;
+        background: rgba(9, 22, 14, 0.72); color: #f5f8ef;
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.25;
+        padding: 4px 9px; border-radius: 999px;
+        opacity: 0; visibility: hidden; transform: translateY(3px);
+        transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+      }
+      .mc-kuliner .slide-chip.show { opacity: 1; visibility: visible; transform: none; }
+      .mc-kuliner .slide-chip svg { flex: none; color: #ffd98f; }
+      .mc-kuliner .slide-chip-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+      .mc-kuliner .slide-dots { display: flex; align-items: center; gap: 5px; margin-top: 9px; min-height: 6px; }
+      .mc-kuliner .slide-dots .dot {
+        width: 6px; height: 6px; border-radius: 999px;
+        background: rgba(245, 248, 239, 0.45);
+        transition: width 0.35s ease, background-color 0.35s ease;
+      }
+      .mc-kuliner .slide-dots .dot.on { width: 18px; background: #ffd98f; }
+      @media (prefers-reduced-motion: reduce) {
+        .mc-kuliner .slide-chip, .mc-kuliner .slide-dots .dot { transition: none; }
       }
 
       /* ---------- Halaman lain (tautan antar halaman) ---------- */
@@ -483,10 +516,12 @@
         <nav class="nav-links" aria-label="Navigasi utama">
           <a href="assets/destinasi.html">Wisata</a>
           <a href="assets/kuliner.html">Kuliner</a>
-          <a href="assets/sejarah.html">Heritage &amp; Sejarah</a>
+          <a href="assets/belanja.html">Wisata Belanja</a>
+          <a href="assets/hiburan.html">Hiburan Dan Olahraga</a>
+          <a href="assets/sejarah.html">Sejarah</a>
           <a href="assets/acara.html">Acara</a>
           <a href="assets/hotel.html">Hotel &amp; Penginapan</a>
-          <a href="assets/sewa.html">Sewa &amp; Rental</a>
+          <a href="assets/sewa.html">Persewaan</a>
           <a href="assets/peta.html">Peta</a>
           <a href="assets/info.html">Info</a>
         </nav>
@@ -495,7 +530,7 @@
     </header>
 
     <main id="atas">
-      <!-- LAYAR PERTAMA: tagline ringkas + pencarian + 7 kartu menu -->
+      <!-- LAYAR PERTAMA: tagline ringkas + pencarian + 9 kartu menu -->
       <div class="hero">
         <img class="bg" src="assets/img-0837d720aa14.jpg" alt="Jembatan kayu melintasi hamparan kebun teh hijau di Bukit Kuneer, kawasan Kebun Teh Wonosari, Lawang" fetchpriority="high" />
         <div class="wrap hero-inner">
@@ -526,21 +561,25 @@
             </a>
             <a class="menu-card mc-kuliner" href="assets/kuliner.html">
               <img class="ph on" src="assets/nasi-empok.jpg" alt="Sepiring nasi empok — nasi jagung kuning khas Lawang dengan lauk pendamping dan sambal" loading="lazy" />
-              <img class="ph" src="assets/kuliner-de-mooie-koffie.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-partner-coffee-lawang.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-telo-ungu-ketindan-lawang.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-shankara-coffee.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-rumah-bakso-malang.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-gudang-durian-es-teler-creamy-malang.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-soft-ice-brother-s.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-kedai-kopi-teman-seduh-2.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-warung-asih.jpg" alt="" aria-hidden="true" loading="lazy" />
-              <img class="ph" src="assets/kuliner-bakso-senggol-lawang.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-de-mooie-koffie.jpg" alt="" aria-hidden="true" loading="lazy" data-label="de mooie koffie · 4,8" />
+              <img class="ph" src="assets/kuliner-partner-coffee-lawang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Partner Coffee · 4,8" />
+              <img class="ph" src="assets/kuliner-telo-ungu-ketindan-lawang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Telo Ungu Ketindan · 4,8" />
+              <img class="ph" src="assets/kuliner-shankara-coffee.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Shankara Coffee · 4,7" />
+              <img class="ph" src="assets/kuliner-rumah-bakso-malang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Rumah Bakso Malang · 4,6" />
+              <img class="ph" src="assets/kuliner-gudang-durian-es-teler-creamy-malang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Gudang Durian Es Teler Creamy · 4,6" />
+              <img class="ph" src="assets/kuliner-soft-ice-brother-s.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Soft Ice Brother's · 4,6" />
+              <img class="ph" src="assets/kuliner-kedai-kopi-teman-seduh-2.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Teman Seduh · 4,6" />
+              <img class="ph" src="assets/kuliner-warung-asih.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Warung Asih · 4,5" />
+              <img class="ph" src="assets/kuliner-bakso-senggol-lawang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Bakso Senggol · 4,5" />
               <span class="cap">
+                <span class="slide-row" aria-hidden="true">
+                  <span class="slide-chip" id="kulinerChip"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg><span class="slide-chip-txt"></span></span>
+                </span>
                 <span class="cap-title">Kuliner
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
                 <span class="cap-desc">Nasi empok, bakso Malang &amp; teh Wonosari untuk oleh-oleh.</span>
+                <span class="slide-dots" id="kulinerDots" aria-hidden="true"></span>
               </span>
             </a>
             <a class="menu-card mc-acara featured" href="assets/acara.html">
@@ -556,7 +595,7 @@
             <a class="menu-card mc-sejarah" href="assets/sejarah.html">
               <img class="ph" src="assets/wonosari.jpg" alt="Hamparan kebun teh Wonosari yang berundak hijau di Lawang" loading="lazy" />
               <span class="cap">
-                <span class="cap-title">Heritage &amp; Sejarah
+                <span class="cap-title">Sejarah
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
                 <span class="cap-desc">Perkebunan teh kolonial, stasiun tua &amp; kota peristirahatan.</span>
@@ -571,13 +610,31 @@
                 <span class="cap-desc">Hotel kolonial Niagara, resort &amp; waterpark, sampai homestay syariah.</span>
               </span>
             </a>
-            <a class="menu-card mc-sewa" href="assets/sewa.html">
+            <a class="menu-card mc-hiburan" href="assets/hiburan.html">
+              <img class="ph" src="assets/olahraga.jpg" alt="Ilustrasi tempat olahraga dan hiburan di Lawang: lapangan futsal, badminton, meja billiard, dan karaoke keluarga berlatar Gunung Arjuno" loading="lazy" />
+              <span class="cap">
+                <span class="cap-title">Hiburan Dan Olahraga
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+                <span class="cap-desc">Karaoke keluarga, billiard, futsal, sepak bola &amp; badminton — Pop City sampai GOR Pandowo.</span>
+              </span>
+            </a>
+            <a class="menu-card mc-persewaan" href="assets/sewa.html">
               <img class="ph" src="assets/img-a1301538432f.jpg" alt="Ilustrasi deretan mobil dan motor sewaan di depan rumah di kaki Gunung Arjuno, Lawang" loading="lazy" />
               <span class="cap">
-                <span class="cap-title">Sewa &amp; Rental
+                <span class="cap-title">Persewaan
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
                 <span class="cap-desc">Sewa motor dan peralatan pendakian untuk menjelajah Lawang.</span>
+              </span>
+            </a>
+            <a class="menu-card mc-belanja" href="assets/belanja.html">
+              <img class="ph" src="assets/kuliner-telo-ungu-ketindan-lawang.jpg" alt="Bakpao telo ungu dibelah dengan isi ubi ungu terlihat — oleh-oleh khas Telo Ungu Ketindan, Lawang" loading="lazy" />
+              <span class="cap">
+                <span class="cap-title">Wisata Belanja
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+                <span class="cap-desc">Pasar Lawang, jajan pasar &amp; toko oleh-oleh — telo ungu sampai roti jadul.</span>
               </span>
             </a>
             <a class="menu-card mc-peta" href="assets/peta.html">
@@ -668,10 +725,12 @@
             <ul>
               <li><a href="assets/destinasi.html">Wisata</a></li>
               <li><a href="assets/kuliner.html">Kuliner</a></li>
-              <li><a href="assets/sejarah.html">Heritage &amp; Sejarah</a></li>
+              <li><a href="assets/belanja.html">Wisata Belanja</a></li>
+              <li><a href="assets/hiburan.html">Hiburan Dan Olahraga</a></li>
+              <li><a href="assets/sejarah.html">Sejarah</a></li>
               <li><a href="assets/acara.html">Acara</a></li>
               <li><a href="assets/hotel.html">Hotel &amp; Penginapan</a></li>
-              <li><a href="assets/sewa.html">Sewa &amp; Rental</a></li>
+              <li><a href="assets/sewa.html">Persewaan</a></li>
               <li><a href="assets/peta.html">Peta Lawang</a></li>
               <li><a href="assets/info.html">Info Kunjungan</a></li>
             </ul>
@@ -714,6 +773,9 @@
       /* Slider foto di dalam kartu menu Kuliner: tampilan kartu tetap seperti biasa
          (judul & teks tidak berubah) — hanya fotonya yang berganti-ganti (crossfade):
          foto kartu saat ini, lalu foto 10 tempat makan rating Google tertinggi di Lawang.
+         Label kecil nama tempat + rating Google (dari data-label tiap foto) dan titik-titik
+         penanda posisi slide ikut berganti mengikuti foto; foto pertama (nasi empok) tanpa
+         label, tampil seperti sebelumnya.
          Pergantian berhenti saat kursor di atas kartu / fokus di dalamnya / tab disembunyikan;
          mode reduced-motion menonaktifkan pergantian otomatis. */
       (function () {
@@ -721,6 +783,29 @@
         if (!card) return;
         var imgs = Array.prototype.slice.call(card.querySelectorAll('img.ph'));
         if (imgs.length < 2) return;
+        var chip = document.getElementById('kulinerChip');
+        var chipTxt = chip ? chip.querySelector('.slide-chip-txt') : null;
+        var dotsBox = document.getElementById('kulinerDots');
+        var dots = [];
+        if (dotsBox) {
+          for (var d = 0; d < imgs.length; d++) {
+            var dot = document.createElement('span');
+            dot.className = 'dot' + (d === 0 ? ' on' : '');
+            dotsBox.appendChild(dot);
+            dots.push(dot);
+          }
+        }
+        function syncUI(idx) {
+          var label = imgs[idx].getAttribute('data-label');
+          if (chip && chipTxt) {
+            if (label) { chipTxt.textContent = label; chip.classList.add('show'); }
+            else { chip.classList.remove('show'); chipTxt.textContent = ''; }
+          }
+          for (var k = 0; k < dots.length; k++) {
+            if (k === idx) { dots[k].classList.add('on'); } else { dots[k].classList.remove('on'); }
+          }
+        }
+        syncUI(0);
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce) return;
         var i = 0, timer = null;
@@ -728,6 +813,7 @@
           imgs[i].classList.remove('on');
           i = (i + 1) % imgs.length;
           imgs[i].classList.add('on');
+          syncUI(i);
         }
         function start() { if (!timer) { timer = setInterval(showNext, 3400); } }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }

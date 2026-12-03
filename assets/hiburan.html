@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Hiburan Dan Olahraga di Kecamatan Lawang, Malang — karaoke keluarga, billiard, futsal &amp; mini soccer, sepak bola, dan badminton yang terverifikasi di Google Maps: Pop City, WSN Billiard, LaGross Futsal, Stadion Lawang, GOR Pandowo, dan lainnya." />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#1e4d3a" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <title>Hiburan Dan Olahraga — Visit Lawang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec; --bg-soft: #efe9db; --surface: #fffdf8;
+        --ink: #1c2a21; --ink-soft: #4c5a50; --line: #ddd5c2;
+        --pine: #1e4d3a; --pine-deep: #143527; --moss: #5c7a4e;
+        --clay: #c05f2a; --clay-soft: #f3e2d3; --gold: #d9a441;
+        --chip-bg: #ece5d3;
+        --shadow: 0 18px 40px -18px rgba(28,42,33,.35);
+        --header-bg: rgba(247,244,236,.92);
+        --warn-bg: #fdf0e2; --warn-line: #e3a05f; --warn-ink: #6b3d10;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10160f; --bg-soft: #171f16; --surface: #1a241a;
+          --ink: #edf2e6; --ink-soft: #a9b8a4; --line: #2e3d2c;
+          --pine: #7fb894; --pine-deep: #0d1f16; --moss: #93b184;
+          --clay: #e08a52; --clay-soft: #3a2a1e; --gold: #e3b95c;
+          --chip-bg: #232f22; --shadow: 0 18px 40px -18px rgba(0,0,0,.7);
+          --header-bg: rgba(16,22,15,.92);
+          --warn-bg: #3a2a1e; --warn-line: #8a5a2b; --warn-ink: #f0c9a0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+      img { display:block; max-width:100%; }
+      a { color:inherit; }
+      .wrap { width:min(1180px,100% - 40px); margin-inline:auto; }
+      header { position:sticky; top:0; z-index:50; background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .25s ease; }
+      header.scrolled { border-bottom-color:var(--line); }
+      .nav { display:flex; align-items:center; gap:28px; padding-block:14px; }
+      .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
+      .brand svg { flex:none; }
+      .brand-name { display:inline-flex; align-items:baseline; gap:.12em; }
+      .brand em { font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--clay); letter-spacing:0; }
+      .nav-links { display:flex; gap:26px; margin-left:auto; font-size:.95rem; font-weight:600; }
+      .nav-links a { text-decoration:none; color:var(--ink-soft); }
+      .nav-links a:hover { color:var(--pine); }
+      .nav-links a.active { color:var(--pine); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; }
+      .nav-cta { margin-left:6px; padding:10px 18px; background:var(--pine); color:#f4f8f1; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; white-space:nowrap; }
+      @media (prefers-color-scheme: dark){ .nav-cta{ color:#0d1f16; } }
+      .nav-cta:hover { filter:brightness(1.1); }
+      @media (max-width:760px){ .nav-links{display:none;} .nav-cta{margin-left:auto;} }
+      .page-head { padding-block:56px 0; }
+      .page-head .kicker { font-size:.82rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--clay); }
+      .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
+      .page-head h1 em { font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-.01em; color:var(--clay); }
+      .page-head p { margin:14px 0 0; color:var(--ink-soft); max-width:62ch; }
+      section { padding-block:40px 72px; }
+      .grid { margin-top:34px; display:grid; gap:26px; grid-template-columns:repeat(3,1fr); }
+      @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,1fr);} }
+      @media (max-width:620px){ .grid{ grid-template-columns:1fr;} }
+      .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; width:100%; transition:transform .2s ease,box-shadow .2s ease; }
+      .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+      .card:focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
+      @media (prefers-reduced-motion: reduce){ .card{transition:none;} .card:hover{transform:none;} html{scroll-behavior:auto;} }
+      .ph { position:relative; aspect-ratio:4/3; display:grid; place-items:center; overflow:hidden; background:linear-gradient(140deg,#33523f,#7d8c5c); color:#eef5e6; }
+      .ph.motor { background:linear-gradient(140deg,#6b4423,#c05f2a); color:#f7ecdc; }
+      .ph.mobil { background:linear-gradient(140deg,#1e4d3a,#4e7d86); }
+      .ph.tenda { background:linear-gradient(140deg,#33523f,#7d8c5c); }
+      .ph.karaoke { background:linear-gradient(140deg,#5b2a4a,#a03d63); color:#f9e9f1; }
+      .ph.billiard { background:linear-gradient(140deg,#173d2a,#2e7d4f); color:#e9f5ec; }
+      .ph.futsal { background:linear-gradient(140deg,#1e4d3a,#5c7a4e); color:#eef5e6; }
+      .ph.bola { background:linear-gradient(140deg,#274b26,#7d9b4e); color:#f0f6e4; }
+      .ph.badminton { background:linear-gradient(140deg,#6b4423,#c05f2a); color:#f7ecdc; }
+      .pool-note { margin-top:26px; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:12px; padding:18px 20px; color:var(--ink-soft); font-size:.94rem; background:var(--surface); }
+      .pool-note b { color:var(--ink); }
+      .empty-note { margin-top:34px; border:1.5px dashed var(--line); border-radius:14px; padding:26px 22px; text-align:center; color:var(--ink-soft); font-size:.95rem; background:var(--surface); }
+      .chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:6px; }
+      .chip { border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:.88rem; font-weight:700; padding:8px 16px; border-radius:999px; cursor:pointer; }
+      .chip:hover { border-color:var(--pine); color:var(--pine); }
+      .chip.active { background:var(--pine); border-color:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark){ .chip.active{ color:#0d1f16; } }
+      .ph svg { opacity:.92; }
+      .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
+      .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
+      .card figure img { width:100%; height:100%; object-fit:cover; }
+      .tag { position:absolute; top:12px; left:12px; background:rgba(13,26,18,.82); color:#f2f6ec; font-size:.76rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px; z-index:2; }
+      .card-body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+      .card-body h3 { margin:0; font-size:1.22rem; font-weight:800; letter-spacing:-.015em; line-height:1.25; }
+      .card-loc { display:flex; align-items:flex-start; gap:6px; font-size:.88rem; font-weight:600; color:var(--clay); }
+      .card-loc svg { flex:none; margin-top:3px; }
+      .card-body p { margin:0; color:var(--ink-soft); font-size:.95rem; flex:1; }
+      .card-note { font-size:.84rem; font-weight:600; color:var(--warn-ink); background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:9px 12px; }
+      .card-open { margin-top:12px; font-size:.9rem; font-weight:800; color:var(--pine); display:inline-flex; align-items:center; gap:6px; }
+      .card-rating { display:flex; align-items:center; gap:6px; font-size:.92rem; font-weight:700; }
+      .card-rating .rt-star { color:var(--gold); font-size:1.05rem; line-height:1; }
+      .card-rating .rt-count { color:var(--ink-soft); font-weight:600; }
+      .review-link { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:800; color:var(--pine); border:1.5px solid var(--pine); border-radius:9px; padding:7px 13px; text-decoration:none; }
+      .review-link:hover { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark){ .review-link:hover{ color:#0d1f16; } }
+      .modal-rating { margin-top:18px; display:none; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+      .modal-rating .rt { display:inline-flex; align-items:center; gap:6px; font-size:1rem; font-weight:800; }
+      .modal-rating .rt-star { color:var(--gold); font-size:1.15rem; line-height:1; }
+      .modal-rating .rt-count { color:var(--ink-soft); font-weight:600; font-size:.92rem; }
+      .rt-count .ppl { vertical-align:-2px; margin-right:3px; }
+      /* Modal */
+      .modal-overlay { position:fixed; inset:0; z-index:100; background:rgba(10,18,12,.62); display:none; align-items:flex-end; justify-content:center; padding:0; }
+      .modal-overlay.open { display:flex; }
+      @media (min-width:700px){ .modal-overlay{ align-items:center; padding:24px; } }
+      .modal { background:var(--surface); color:var(--ink); width:100%; max-width:680px; max-height:92svh; overflow-y:auto; border-radius:20px 20px 0 0; padding:26px 26px 30px; }
+      @media (min-width:700px){ .modal{ border-radius:20px; } }
+      .modal-top { display:flex; align-items:flex-start; gap:16px; }
+      .modal-top h2 { margin:4px 0 0; font-size:1.6rem; line-height:1.2; font-weight:800; letter-spacing:-.02em; }
+      .modal-cat { font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--clay); }
+      .modal-close { margin-left:auto; flex:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-size:1.15rem; line-height:1; }
+      .modal-loc { margin-top:6px; color:var(--clay); font-weight:600; font-size:.92rem; }
+      .modal-desc { margin-top:16px; color:var(--ink-soft); }
+      .modal-desc p { margin:0 0 10px; }
+      .info-list { margin-top:18px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+      .info-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 16px; font-size:.93rem; }
+      .info-row + .info-row { border-top:1px solid var(--line); }
+      .info-row dt { font-weight:800; color:var(--ink); }
+      .info-row dd { margin:0; color:var(--ink-soft); }
+      @media (max-width:480px){ .info-row{ grid-template-columns:1fr; gap:2px; } }
+      .maps-btn { margin-top:22px; display:inline-flex; align-items:center; gap:9px; background:var(--pine); color:#f4f8f1; text-decoration:none; font-weight:800; font-size:.95rem; padding:13px 22px; border-radius:11px; }
+      @media (prefers-color-scheme: dark){ .maps-btn{ color:#0d1f16; } }
+      .maps-btn:hover { filter:brightness(1.1); }
+      .modal-titik { margin:20px 0 0; font-size:.9rem; color:var(--ink-soft); }
+      .modal-titik b { color:var(--ink); }
+      .modal-foot { margin-top:16px; font-size:.82rem; color:var(--ink-soft); }
+      footer { background:var(--pine-deep); color:#cfdcc9; padding-block:48px 34px; margin-top:0; }
+      .foot-grid { display:flex; flex-wrap:wrap; gap:30px 60px; }
+      .foot-brand { max-width:320px; }
+      .foot-brand .brand { color:#f2f6ec; }
+      .foot-brand p { font-size:.92rem; color:#a9bda2; }
+      .foot-col h4 { margin:0 0 12px; color:#f2f6ec; font-size:.95rem; }
+      .foot-col ul { margin:0; padding:0; list-style:none; display:grid; gap:8px; font-size:.92rem; }
+      .foot-col a { text-decoration:none; color:#cfdcc9; }
+      .foot-col a:hover { color:#fff; text-decoration:underline; }
+      .credits { margin-top:38px; padding-top:20px; border-top:1px solid rgba(242,246,236,.16); font-size:.8rem; color:#8fa487; line-height:1.7; }
+      .credits a { color:#b9cbb2; }
+      /* ---------- Layanan darurat melayang (tombol kecil kiri bawah + menu popup) ---------- */
+      .emg { position: fixed; left: 16px; bottom: 16px; z-index: 70; }
+      .emg-btn {
+        width: 52px; height: 52px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: #b91c1c; color: #ffffff;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; white-space: nowrap;
+        font-family: inherit; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: 0 12px 28px -10px rgba(140, 10, 10, 0.65);
+        transition: width 0.7s ease, border-radius 0.7s ease;
+      }
+      .emg-btn svg { flex: none; }
+      .emg-btn:hover { filter: brightness(1.1); }
+      /* Label "Layanan Darurat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .emg-intro dilepas skrip) */
+      .emg-btn.emg-intro { width: 180px; border-radius: 999px; }
+      .emg-label {
+        max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
+        transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.45s ease;
+      }
+      .emg-btn.emg-intro .emg-label { max-width: 124px; margin-left: 8px; opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .emg-btn, .emg-label { transition: none; }
+      }
+      .emg-panel {
+        position: absolute; left: 0; bottom: 64px;
+        width: min(227px, calc(100vw - 32px));
+        max-height: min(72vh, 405px); overflow-y: auto;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 11px;
+        box-shadow: var(--shadow); padding: 3px 5px 8px;
+      }
+      .emg-panel[hidden] { display: none; }
+      .emg-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 8px 6px 2px;
+      }
+      .emg-head h3 { margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: -0.01em; color: #b91c1c; }
+      .emg-close {
+        flex: none; width: 24px; height: 24px; border-radius: 7px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        cursor: pointer; display: grid; place-items: center; padding: 0;
+      }
+      .emg-close:hover { color: var(--ink); }
+      .emg-group {
+        margin: 9px 6px 3px;
+        font-size: 0.58rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .emg-row {
+        display: flex; align-items: center; gap: 8px;
+        padding: 6px; border-radius: 8px; text-decoration: none;
+      }
+      .emg-row:hover { background: var(--bg-soft); }
+      .emg-ic { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+      .emg-ic.call { background: #fbe3e3; color: #b91c1c; }
+      .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
+      .emg-ic svg { width: 12px; height: 12px; }
+      .emg-ic.wa svg { width: 13px; height: 13px; }
+      .emg-close svg { width: 11px; height: 11px; }
+      .emg-txt { display: block; min-width: 0; }
+      .emg-name { display: block; font-size: 0.72rem; font-weight: 700; line-height: 1.3; }
+      .emg-num { display: block; font-size: 0.66rem; color: var(--ink-soft); line-height: 1.35; }
+      .emg-note {
+        margin: 9px 6px 2px; padding-top: 8px;
+        border-top: 1px solid var(--line);
+        font-size: 0.64rem; color: var(--ink-soft); text-align: center;
+      }
+      @media (prefers-color-scheme: dark) {
+        .emg-head h3 { color: #f0837c; }
+        .emg-ic.call { background: #40201f; color: #f0837c; }
+        .emg-ic.wa { background: #173527; color: #4ecf85; }
+      }
+    </style>
+    <style>.img-gagal{display:none!important}</style>
+    <script>
+      /* Pengaman foto: gambar yang gagal dimuat disembunyikan agar tidak tampil sebagai ikon rusak + teks alt yang mengambang. */
+      document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <header id="siteHeader">
+      <div class="wrap nav">
+        <a class="brand" href="../index.html" aria-label="Visit Lawang — beranda">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c05f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 4.8 12.2 10.6 15.8 7.2 20 19.2H4Z"/></svg>
+          <span class="brand-name">Visit <em>Lawang</em></span>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="destinasi.html">Wisata</a>
+          <a href="kuliner.html">Kuliner</a>
+          <a href="belanja.html">Wisata Belanja</a>
+          <a href="hiburan.html" class="active" aria-current="page">Hiburan Dan Olahraga</a>
+          <a href="sejarah.html">Sejarah</a>
+          <a href="acara.html">Acara</a>
+          <a href="hotel.html">Hotel &amp; Penginapan</a>
+          <a href="sewa.html">Persewaan</a>
+          <a href="peta.html">Peta</a>
+          <a href="info.html">Info</a>
+        </nav>
+        <a class="nav-cta" href="../index.html">Beranda</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap page-head">
+        <span class="kicker">Hiburan Dan Olahraga</span>
+        <h1>Karaoke, billiard, futsal &amp; lapangan bola di <em>Lawang</em></h1>
+        <p>Tempat olahraga dan hiburan di Kecamatan Lawang terbagi dalam lima kategori: <b>Karaoke Keluarga</b>, <b>Billiard</b>, <b>Futsal &amp; Mini Soccer</b>, <b>Sepak Bola</b>, dan <b>Badminton</b>. Setiap tempat di halaman ini sudah dicek keberadaannya di Google Maps — nama, alamat, dan jam buka disalin dari data listing-nya. Info yang belum terkonfirmasi (misalnya rating atau jam buka yang belum tercantum) diberi label <b>perlu verifikasi</b>. Klik kartu mana pun untuk detail dan tombol Google Maps-nya.</p>
+      </div>
+
+      <section aria-label="Daftar tempat hiburan di Lawang">
+        <div class="wrap">
+          <div class="chips" id="hiburanChips" role="group" aria-label="Filter kategori hiburan">
+            <button type="button" class="chip active" data-filter="all">Semua</button>
+            <button type="button" class="chip" data-filter="Karaoke Keluarga">Karaoke Keluarga</button>
+            <button type="button" class="chip" data-filter="Billiard">Billiard</button>
+            <button type="button" class="chip" data-filter="Futsal &amp; Mini Soccer">Futsal &amp; Mini Soccer</button>
+            <button type="button" class="chip" data-filter="Sepak Bola">Sepak Bola</button>
+            <button type="button" class="chip" data-filter="Badminton">Badminton</button>
+          </div>
+          <div class="grid" id="hiburanGrid"></div>
+          <p class="empty-note" id="hiburanEmpty" hidden>Tidak ada tempat pada kategori ini.</p>
+          <p class="pool-note"><b>Soal kolam renang:</b> halaman ini hanya memuat kolam renang yang memenuhi standar lomba/kompetisi. Dari penelusuran di Google Maps, belum ditemukan kolam renang standar kompetisi yang terverifikasi di Lawang — jadi untuk sementara tidak ada entri kolam renang di sini. Kolam renang rekreasi, waterpark, dan pemandian mata air tetap bisa dilihat di halaman <a href="destinasi.html">Wisata</a>.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal" role="document">
+        <div class="modal-top">
+          <div>
+            <span class="modal-cat" id="modalCat"></span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-loc" id="modalLoc"></div>
+          </div>
+          <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
+        </div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <dl class="info-list" id="modalInfo"></dl>
+        <div class="modal-rating" id="modalRating">
+          <span class="rt"><span id="modalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="modalRatingCount"></span></span>
+        </div>
+        <p class="modal-titik" id="modalTitik" hidden></p>
+        <a class="maps-btn" id="modalMaps" href="#" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Lihat di Google Maps
+        </a>
+        <p class="modal-foot">Jam buka dan harga dapat berubah — info bertanda “perlu verifikasi” belum terkonfirmasi di data situs ini; cek langsung ke tempatnya sebelum berangkat.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="../index.html">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 4.8 12.2 10.6 15.8 7.2 20 19.2H4Z"/></svg>
+              <span class="brand-name">Visit <em>Lawang</em></span>
+            </a>
+            <p>Panduan destinasi wisata Kecamatan Lawang, Kabupaten Malang, Jawa Timur — kebun teh, gunung, dan sumber air di kaki Arjuno.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Jelajahi</h4>
+            <ul>
+              <li><a href="../index.html">Beranda</a></li>
+              <li><a href="destinasi.html">Wisata</a></li>
+              <li><a href="kuliner.html">Kuliner</a></li>
+              <li><a href="sejarah.html">Sejarah</a></li>
+              <li><a href="acara.html">Acara</a></li>
+              <li><a href="hotel.html">Hotel &amp; Penginapan</a></li>
+              <li><a href="belanja.html">Wisata Belanja</a></li>
+              <li><a href="hiburan.html">Hiburan Dan Olahraga</a></li>
+              <li><a href="sewa.html">Persewaan</a></li>
+              <li><a href="peta.html">Peta Lawang</a></li>
+              <li><a href="info.html">Info Kunjungan</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Destinasi Populer</h4>
+            <ul>
+              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
+              <li><a href="destinasi.html">Bukit Kuneer</a></li>
+              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
+              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="credits">
+          Daftar tempat di halaman ini disusun dari listing Google Maps yang terverifikasi untuk wilayah Kecamatan Lawang (nama, alamat, dan jam buka sesuai listing). Rating hanya ditampilkan bila terdata; tempat tanpa rating dan info bertanda “perlu verifikasi” belum terkonfirmasi.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', function () {
+          header.classList.toggle('scrolled', window.scrollY > 8);
+        }, { passive: true });
+
+        var ICONS = {
+          karaoke: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/><path d="M8.5 22h7"/></svg>',
+          billiard: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="7"/><circle cx="10" cy="14" r="2.6"/><path d="M15.5 8.5 21 3"/></svg>',
+          bola: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 15 9.4l-1.1 3.5h-3.8L9 9.4 12 7.2Z"/><path d="M12 3.2v4M20.7 9.7l-5.7-.3M17.3 19.5l-3.4-3.1M6.7 19.5l3.4-3.1M3.3 9.7l5.7-.3"/></svg>',
+          badminton: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 3.2 10.4 10M15.4 3.2 13.6 10M12 3v7M6.9 4.4 9.8 10.4M17.1 4.4l-2.9 6"/><path d="M8.2 10.4h7.6l-.8 3.4a3.4 3.4 0 0 1-6 0l-.8-3.4Z"/><path d="M9.8 17.6a3.4 3.4 0 0 0 4.4 0"/></svg>'
+        };
+        var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+        /* Semua entri di bawah ini adalah tempat olahraga & hiburan di Kecamatan Lawang
+           yang keberadaannya terverifikasi lewat listing Google Maps (nama, alamat, jam
+           buka, dan nomor telepon disalin dari data listing). Rating hanya ditampilkan
+           bila terdata dari Google; info yang belum terkonfirmasi ditandai
+           "perlu verifikasi" dan tidak dikarang. Kolam renang TIDAK dimasukkan kecuali
+           berstandar lomba/kompetisi — belum ditemukan yang terverifikasi di Lawang,
+           jadi tidak ada entri kolam renang di halaman ini. */
+        var HIBURAN = [
+          { type:'Karaoke Keluarga', ph:'karaoke', icon:'karaoke', name:'Pop City Karaoke Keluarga',
+            loc:'Jl. DR. Wahidin No. 15, Lawang 65216',
+            short:'Karaoke keluarga di pusat Lawang — tempat nyanyi bareng keluarga dan teman yang buka sampai dini hari.',
+            desc:['Pop City adalah tempat karaoke keluarga di Jl. DR. Wahidin, Lawang, dengan pilihan room untuk rombongan kecil sampai besar.','Tempat ini aktif berpromosi di media sosial dan buka setiap hari dari siang sampai pukul 02.00 dini hari — cocok untuk hiburan malam keluarga maupun acara kumpul teman.'],
+            info:[['Alamat','Jl. DR. Wahidin No. 15, Lawang 65216'],['Jam buka','11.00–02.00 setiap hari'],['Telepon','+62 823-3242-1389']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Pop+City+Karaoke+Keluarga+Lawang', titik:'Gedung karaoke', rating:'4,0', rcount:'224' },
+          { type:'Billiard', ph:'billiard', icon:'billiard', name:'WSN Billiard',
+            loc:'Pasar Lawang Blok A3 No. 3, Jl. Thamrin, Lawang',
+            short:'Tempat billiard di kompleks Pasar Lawang, buka dari tengah hari sampai tengah malam setiap hari.',
+            desc:['WSN Billiard adalah tempat bermain billiard di kompleks Pasar Lawang, Jl. Thamrin — lokasinya strategis di tengah kawasan pasar.','Buka setiap hari pukul 12.00–24.00. Rating Google tempat ini belum terdata, jadi ditandai perlu verifikasi.'],
+            info:[['Alamat','Pasar Lawang Blok A3 No. 3, Jl. Thamrin, Lawang'],['Jam buka','12.00–24.00 setiap hari'],['Telepon','+62 877-8481-9666'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=WSN+Billiard+Lawang', titik:'Kompleks Pasar Lawang',
+            note:'Rating Google: perlu verifikasi.' },
+          { type:'Billiard', ph:'billiard', icon:'billiard', name:'Xplayers Billiard & Cafe',
+            loc:'Jl. DR. Wahidin No. 17, Lawang 65216',
+            short:'Billiard merangkap kafe di Jl. DR. Wahidin — main billiard sambil ngopi, bersebelahan dengan Pop City.',
+            desc:['Xplayers Billiard & Cafe adalah tempat billiard yang digabung dengan kafe di Jl. DR. Wahidin No. 17, Lawang — bersebelahan dengan Pop City Karaoke.','Jam buka dan rating Google tempat ini belum terdata di listing, jadi ditandai perlu verifikasi; hubungi nomor teleponnya untuk memastikan sebelum datang.'],
+            info:[['Alamat','Jl. DR. Wahidin No. 17, Lawang 65216'],['Telepon','+62 812-5210-2737'],['Jam buka','Perlu verifikasi — belum terdata di listing'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Xplayers+Billiard+Cafe+Lawang', titik:'Ruko Jl. DR. Wahidin',
+            note:'Jam buka & rating: perlu verifikasi.' },
+          { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'LaGross Futsal',
+            loc:'Jl. Indrokilo Selatan No. 28, Lawang',
+            short:'Lapangan futsal indoor di Indrokilo — markas latihan Lawang Futsal School, buka dari pagi sampai malam.',
+            desc:['LaGross Futsal adalah lapangan futsal indoor di Jl. Indrokilo Selatan, Lawang, yang bisa disewa untuk main bareng maupun latihan rutin.','Lapangan ini juga menjadi markas latihan Lawang Futsal School, sekolah futsal anak usia 4–16 tahun yang berlatih dua kali seminggu di sini.'],
+            info:[['Alamat','Jl. Indrokilo Selatan No. 28, Lawang'],['Jam buka','07.00–23.00 setiap hari'],['Telepon','(0341) 425601'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=LaGross+Futsal+Lawang', titik:'Lapangan futsal',
+            note:'Rating Google: perlu verifikasi.' },
+          { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'Lapangan Futsal Arjuno',
+            loc:'Jl. Gragal No. 1, Perumahan AL, Ketindan, Lawang',
+            short:'Lapangan futsal di kawasan Perumahan AL Ketindan, buka dari pagi sampai tengah malam.',
+            desc:['Lapangan Futsal Arjuno adalah lapangan futsal di kawasan Perumahan AL (Kampoeng Navy), Ketindan, Lawang.','Buka setiap hari pukul 09.00–00.00 — bisa untuk main santai, sparring antar kampung, maupun latihan rutin. Rating Google tempat ini belum terdata.'],
+            info:[['Alamat','Jl. Gragal No. 1, Perumahan AL, Ketindan, Lawang'],['Jam buka','09.00–00.00 setiap hari'],['Telepon','+62 857-9093-4783'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Lapangan+Futsal+Arjuno+Ketindan+Lawang', titik:'Lapangan futsal',
+            note:'Rating Google: perlu verifikasi.' },
+          { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'GAS Mini Soccer',
+            loc:'Jl. Pilang Raya, Krajan, Sidodadi, Lawang 65216',
+            short:'Lapangan mini soccer rumput sintetis di Sidodadi — dipakai latihan Lawang Futsal School dan main bareng komunitas.',
+            desc:['GAS Mini Soccer adalah lapangan mini soccer berumput sintetis di Jl. Pilang Raya, Sidodadi, Lawang.','Selain disewakan untuk main bareng, lapangan ini dipakai sebagai salah satu tempat latihan Lawang Futsal School. Jam buka resminya belum tercantum di listing — hubungi kontaknya untuk booking.'],
+            info:[['Alamat','Jl. Pilang Raya, Krajan, Sidodadi, Lawang 65216'],['Telepon / WA','+62 813-3399-0279'],['Jam buka','Perlu verifikasi — belum tercantum di listing']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=GAS+Mini+Soccer+Lawang', titik:'Lapangan mini soccer', rating:'4,4', rcount:'79',
+            note:'Jam buka: perlu verifikasi.' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Stadion Lawang',
+            loc:'Jl. Thamrin, Lawang 65216',
+            short:'Lapangan sepak bola utama Lawang di Jl. Thamrin — panggung pertandingan lokal dan tarkam, markas Arela.',
+            desc:['Stadion Lawang adalah lapangan sepak bola utama Kecamatan Lawang di Jl. Thamrin, dengan lapangan rumput berpagar keliling.','Stadion ini rutin dipakai pertandingan persahabatan dan turnamen lokal — antara lain laga Arela, tim kebanggaan Lawang. Belum ada tribun permanen; penonton menonton dari tepi lapangan. Jam buka dan jadwal sewa resminya belum terdata.'],
+            info:[['Alamat','Jl. Thamrin, Lawang 65216'],['Jam buka','Perlu verifikasi — belum terdata'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Stadion+Lawang+Malang', titik:'Lapangan / gerbang stadion',
+            note:'Jam buka & rating: perlu verifikasi.' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Sumber Waras Soccer Field',
+            loc:'Jl. Sumber Waras, Lawang 65216',
+            short:'Lapangan sepak bola di kawasan Sumber Waras, Lawang — untuk main bareng dan latihan tim lokal.',
+            desc:['Sumber Waras Soccer Field adalah lapangan sepak bola di Jl. Sumber Waras, Lawang.','Lapangan ini dipakai warga dan tim lokal untuk bermain dan berlatih. Jam buka, tarif sewa, dan rating Google-nya belum terdata di listing, jadi ditandai perlu verifikasi.'],
+            info:[['Alamat','Jl. Sumber Waras, Lawang 65216'],['Jam buka','Perlu verifikasi — belum terdata'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Sumber+Waras+Soccer+Field+Lawang', titik:'Lapangan',
+            note:'Jam buka & rating: perlu verifikasi.' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Bola Simping',
+            loc:'Simping, Lawang',
+            short:'Lapangan sepak bola kampung di Simping, Lawang — tempat main bola warga dan tim desa.',
+            desc:['Lapangan Bola Simping adalah lapangan sepak bola di kawasan Simping, Lawang, yang dipakai warga untuk bermain bola dan kegiatan olahraga desa.','Alamat jalan lengkap, jam buka, dan rating Google lapangan ini belum terdata di listing, jadi ditandai perlu verifikasi.'],
+            info:[['Alamat','Simping, Lawang (alamat lengkap perlu verifikasi)'],['Jam buka','Perlu verifikasi — belum terdata'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Lapangan+Bola+Simping+Lawang', titik:'Lapangan',
+            note:'Alamat lengkap, jam buka & rating: perlu verifikasi.' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Turirejo MP',
+            loc:'Jl. Veteran Dalam, Turirejo, Lawang 65213',
+            short:'Lapangan sepak bola di Turirejo, Lawang — lapangan desa untuk pertandingan dan latihan tim lokal.',
+            desc:['Lapangan Turirejo MP adalah lapangan sepak bola di Jl. Veteran Dalam, Desa Turirejo, Lawang.','Lapangan ini dipakai untuk pertandingan dan latihan tim-tim lokal Turirejo dan sekitarnya. Jam buka dan rating Google-nya belum terdata di listing.'],
+            info:[['Alamat','Jl. Veteran Dalam, Turirejo, Lawang 65213'],['Jam buka','Perlu verifikasi — belum terdata'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Lapangan+Turirejo+MP+Lawang', titik:'Lapangan',
+            note:'Jam buka & rating: perlu verifikasi.' },
+          { type:'Badminton', ph:'badminton', icon:'badminton', name:'GOR Pandowo Lawang',
+            loc:'Jl. Pandowo No. 21, Pakutukan, Mulyoarjo, Lawang',
+            short:'GOR badminton di Mulyoarjo yang berdiri sejak 2005 — sewa lapangan per jam, ada sewa raket dan jasa senar.',
+            desc:['GOR Pandowo adalah gedung olahraga badminton di Jl. Pandowo No. 21, Mulyoarjo, Lawang, yang beroperasi sejak 2005.','Di sini lapangan bisa disewa per jam (info komunitas: sekitar Rp25.000/jam, dapat berubah), tersedia juga sewa raket, penjualan shuttlecock, dan jasa pasang senar raket. GOR ini rutin dipakai main bareng (mabar) komunitas, misalnya PVJ Badminton tiap Sabtu malam.'],
+            info:[['Alamat','Jl. Pandowo No. 21, Pakutukan, Mulyoarjo, Lawang'],['Jam buka','07.00–22.00 setiap hari'],['Telepon','+62 896-1800-4067'],['Sewa lapangan','±Rp25.000/jam (info komunitas — dapat berubah)'],['Rating','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=GOR+Pandowo+Lawang', titik:'Gedung GOR',
+            note:'Rating Google: perlu verifikasi.' }
+        ];
+
+        var grid = document.getElementById('hiburanGrid');
+
+        var cardEls = [];
+        function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : d.mapsUrl; }
+        HIBURAN.forEach(function (d) {
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'card';
+          card.setAttribute('aria-haspopup', 'dialog');
+          card.setAttribute('data-cat', d.type);
+          var media = d.img
+            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + d.type + '</span></figure>'
+            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
+          var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
+          var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
+          var countHtml = d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span>' : '';
+          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span>' + countHtml + '</span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
+          card.innerHTML = media +
+            '<span class="card-body">' +
+              '<h3>' + d.name + '</h3>' + locHtml +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml +
+              '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
+            '</span>';
+          card.addEventListener('click', function () { openModal(d); });
+          var reviewLink = card.querySelector('.review-link');
+          if (reviewLink) { reviewLink.addEventListener('click', function (e) { e.stopPropagation(); }); }
+          grid.appendChild(card);
+          cardEls.push(card);
+        });
+
+        /* ---------- Filter kategori ---------- */
+        var chipsBox = document.getElementById('hiburanChips');
+        if (chipsBox) {
+          chipsBox.addEventListener('click', function (e) {
+            var btn = e.target.closest ? e.target.closest('.chip') : null;
+            if (!btn) return;
+            var chips = chipsBox.querySelectorAll('.chip');
+            for (var i = 0; i < chips.length; i++) { chips[i].classList.remove('active'); }
+            btn.classList.add('active');
+            var f = btn.getAttribute('data-filter');
+            var visible = 0;
+            cardEls.forEach(function (c) {
+              var show = (f === 'all' || c.getAttribute('data-cat') === f);
+              c.style.display = show ? '' : 'none';
+              if (show) visible++;
+            });
+            var emptyEl = document.getElementById('hiburanEmpty');
+            if (emptyEl) { emptyEl.hidden = visible > 0; }
+          });
+        }
+
+        /* ---------- Modal ---------- */
+        var overlay = document.getElementById('modalOverlay');
+        var lastFocus = null;
+        function openModal(d) {
+          lastFocus = document.activeElement;
+          document.getElementById('modalCat').textContent = d.type;
+          document.getElementById('modalTitle').textContent = d.name;
+          document.getElementById('modalLoc').textContent = d.loc || '';
+          document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+          var ratingEl = document.getElementById('modalRating');
+          if (d.rating) {
+            ratingEl.style.display = 'flex';
+            document.getElementById('modalRatingNum').textContent = d.rating;
+            var countEl = document.getElementById('modalRatingCount');
+            if (d.rcount) { countEl.innerHTML = '(<svg class="ppl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)'; countEl.style.display = ''; }
+            else { countEl.textContent = ''; countEl.style.display = 'none'; }
+          } else { ratingEl.style.display = 'none'; }
+          var infoEl = document.getElementById('modalInfo');
+          infoEl.innerHTML = (d.info || []).map(function (row) {
+            return '<div class="info-row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
+          }).join('');
+          infoEl.style.display = (!d.info || !d.info.length) ? 'none' : '';
+          var mapsBtn = document.getElementById('modalMaps');
+          var titikEl = document.getElementById('modalTitik');
+          if (d.mapsUrl) {
+            mapsBtn.style.display = '';
+            mapsBtn.href = d.mapsUrl;
+            if (d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + d.titik; titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
+          } else {
+            mapsBtn.style.display = 'none';
+            titikEl.hidden = true; titikEl.innerHTML = '';
+          }
+          overlay.hidden = false;
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          document.getElementById('modalClose').focus();
+        }
+        function closeModal() {
+          overlay.classList.remove('open');
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus) lastFocus.focus();
+        }
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+      })();
+    </script>
+    <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
+    <div class="emg">
+      <div class="emg-panel" id="emgPanel" hidden role="dialog" aria-label="Layanan darurat Lawang dan Kabupaten Malang">
+        <div class="emg-head">
+          <h3>Layanan Darurat</h3>
+          <button class="emg-close" id="emgClose" type="button" aria-label="Tutup menu layanan darurat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="emg-group">Polisi</p>
+        <a class="emg-row" href="tel:110">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Polisi</span><span class="emg-num">110</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341426624">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Polsek Lawang</span><span class="emg-num">(0341) 426624</span></span>
+        </a>
+        <p class="emg-group">Ambulans / Medis</p>
+        <a class="emg-row" href="tel:119">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Medis</span><span class="emg-num">119</span></span>
+        </a>
+        <a class="emg-row" href="tel:+623413906868">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">PSC 119 Kab. Malang</span><span class="emg-num">+62 341 3906868</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341420888">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">IGD RS Lawang Medika</span><span class="emg-num">(0341) 420888</span></span>
+        </a>
+        <a class="emg-row" href="tel:+6281130008899">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">RS Lawang Medika</span><span class="emg-num">0811-3000-8899</span></span>
+        </a>
+        <a class="emg-row" href="https://wa.me/628113016177" target="_blank" rel="noopener">
+          <span class="emg-ic wa"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">RSUD Lawang</span><span class="emg-num">0811-3016-177 · WhatsApp</span></span>
+        </a>
+        <p class="emg-group">Pemadam Kebakaran</p>
+        <a class="emg-row" href="tel:113">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Damkar</span><span class="emg-num">113</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341346999">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Damkar Kab. Malang</span><span class="emg-num">(0341) 346999</span></span>
+        </a>
+        <a class="emg-row" href="https://wa.me/6281333990365" target="_blank" rel="noopener">
+          <span class="emg-ic wa"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">WA Damkar Kab. Malang</span><span class="emg-num">0813-3399-0365 · WhatsApp</span></span>
+        </a>
+        <p class="emg-note">110 · 119 · 113 gratis &amp; 24 jam</p>
+      </div>
+      <button class="emg-btn emg-intro" id="emgBtn" type="button" aria-label="Buka menu layanan darurat" aria-expanded="false" aria-controls="emgPanel">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="3" width="6" height="18" rx="1.6"/><rect x="3" y="9" width="18" height="6" rx="1.6"/></svg>
+        <span class="emg-label" aria-hidden="true">Layanan Darurat</span>
+      </button>
+    </div>
+    <script>
+      (function () {
+        var emgBtn = document.getElementById('emgBtn');
+        var emgPanel = document.getElementById('emgPanel');
+        var emgClose = document.getElementById('emgClose');
+        if (!emgBtn || !emgPanel) return;
+        function emgSetOpen(open) {
+          emgPanel.hidden = !open;
+          emgBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (emgBtn.classList.contains('emg-intro')) {
+          var emgReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setTimeout(function () { emgBtn.classList.remove('emg-intro'); }, emgReduce ? 0 : 5000);
+        }
+        emgBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          emgSetOpen(emgPanel.hidden);
+        });
+        if (emgClose) emgClose.addEventListener('click', function () { emgSetOpen(false); emgBtn.focus(); });
+        document.addEventListener('click', function (e) {
+          if (!emgPanel.hidden && !emgPanel.contains(e.target)) emgSetOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !emgPanel.hidden) emgSetOpen(false);
+        });
+      })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('../sw.js').catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
