@@ -1,9 +1,19 @@
 /* Visit Lawang — service worker
    Strategi:
-   - Halaman & aset same-origin: cache-first, fallback ke network (lalu simpan salinannya ke cache).
+   - Halaman (navigasi / dokumen HTML): network-first — selalu coba ambil versi terbaru dari
+     jaringan lebih dulu (dengan revalidasi, jadi tidak kena salinan basi dari cache HTTP),
+     dan salinannya disimpan ke cache sebagai cadangan saat offline. Hasilnya pengunjung
+     cukup me-refresh SATU kali untuk melihat versi terbaru — tidak perlu menutup semua tab.
+     (Strategi lama cache-first untuk halaman membuat refresh selalu disuguhi halaman lama
+     dari cache, jadi versi baru baru tampil setelah semua tab ditutup.)
+   - Aset same-origin lain (foto, CSS, JS): cache-first sambil diperbarui di latar belakang
+     (stale-while-revalidate) — tetap cepat dan bisa offline, dan ikut segar pada muatan berikutnya.
    - Cross-origin (Google Maps embed, badge visitorbadge.io, font Google): network-only, tidak di-cache.
+   - Service worker baru langsung aktif (skipWaiting saat install) dan langsung mengambil alih
+     halaman yang sedang terbuka (clients.claim saat activate); tiap halaman juga memuat ulang
+     dirinya sekali saat pengambilalihan itu terjadi (lihat skrip pendaftaran di halaman).
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v37';
+var CACHE_NAME = 'visit-lawang-v39';
 
 var PRECACHE_URLS = [
   './',
@@ -11,14 +21,14 @@ var PRECACHE_URLS = [
   'manifest.json',
   'assets/destinasi.html',
   'assets/kuliner.html',
+  'assets/belanja.html',
+  'assets/hiburan.html',
   'assets/sejarah.html',
   'assets/acara.html',
   'assets/hotel.html',
   'assets/sewa.html',
   'assets/peta.html',
   'assets/info.html',
-  'assets/belanja.html',
-  'assets/hiburan.html',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
   'assets/icons/icon-maskable-512.png',
@@ -185,6 +195,13 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+/* Halaman boleh meminta service worker baru langsung aktif (cadangan bila ada yang menunggu). */
+self.addEventListener('message', function (event) {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
 
@@ -197,12 +214,17 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
-      if (cached) {
-        return cached;
-      }
-      return fetch(event.request).then(function (response) {
+  var isPage = event.request.mode === 'navigate' ||
+    event.request.destination === 'document' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('/');
+
+  if (isPage) {
+    /* Network-first untuk halaman: refresh selalu mengambil HTML terbaru dari jaringan
+       (cache: 'no-cache' memaksa revalidasi ke server, bukan salinan basi cache HTTP).
+       Cache hanya dipakai bila jaringan gagal (offline). */
+    event.respondWith(
+      fetch(event.request, { cache: 'no-cache' }).then(function (response) {
         if (response && response.status === 200) {
           var copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
@@ -211,11 +233,38 @@ self.addEventListener('fetch', function (event) {
         }
         return response;
       }).catch(function () {
-        // Offline & tidak ada di cache: untuk navigasi, jatuhkan ke beranda.
-        if (event.request.mode === 'navigate') {
+        return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
+          if (cached) {
+            return cached;
+          }
+          // Offline & halaman ini belum pernah tersimpan: jatuhkan ke beranda.
           return caches.match('index.html');
+        });
+      })
+    );
+    return;
+  }
+
+  /* Aset lain (foto, CSS, JS): cache-first + perbarui di latar belakang,
+     supaya tetap cepat/offline tapi ikut segar pada muatan berikutnya. */
+  event.respondWith(
+    caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
+      var network = fetch(event.request).then(function (response) {
+        if (response && response.status === 200) {
+          var copy = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(event.request, copy);
+          });
         }
+        return response;
+      }).catch(function () {
+        return cached;
       });
+      if (cached) {
+        try { event.waitUntil(network); } catch (e) { /* abaikan */ }
+        return cached;
+      }
+      return network;
     })
   );
 });
