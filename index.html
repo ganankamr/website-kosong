@@ -290,6 +290,13 @@
 
       .section-tight { padding-top: 44px; }
 
+      /* ---------- Slider foto di dalam kartu menu Kuliner: tampilan kartu tetap sama (foto awal, judul & teks tidak berubah), hanya fotonya yang berganti-ganti (crossfade) — foto kartu saat ini, lalu foto 10 tempat makan rating Google tertinggi ---------- */
+      .mc-kuliner img.ph { opacity: 0; transition: transform 0.45s ease, opacity 1.1s ease; }
+      .mc-kuliner img.ph.on { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .mc-kuliner img.ph { transition: none; }
+      }
+
       /* ---------- Halaman lain (tautan antar halaman) ---------- */
       .page-links {
         margin-top: 36px; display: grid; gap: 18px;
@@ -518,7 +525,17 @@
               </span>
             </a>
             <a class="menu-card mc-kuliner" href="assets/kuliner.html">
-              <img class="ph" src="assets/nasi-empok.jpg" alt="Sepiring nasi empok — nasi jagung kuning khas Lawang dengan lauk pendamping dan sambal" loading="lazy" />
+              <img class="ph on" src="assets/nasi-empok.jpg" alt="Sepiring nasi empok — nasi jagung kuning khas Lawang dengan lauk pendamping dan sambal" loading="lazy" />
+              <img class="ph" src="assets/kuliner-de-mooie-koffie.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-partner-coffee-lawang.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-telo-ungu-ketindan-lawang.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-shankara-coffee.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-rumah-bakso-malang.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-gudang-durian-es-teler-creamy-malang.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-soft-ice-brother-s.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-kedai-kopi-teman-seduh-2.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-warung-asih.jpg" alt="" aria-hidden="true" loading="lazy" />
+              <img class="ph" src="assets/kuliner-bakso-senggol-lawang.jpg" alt="" aria-hidden="true" loading="lazy" />
               <span class="cap">
                 <span class="cap-title">Kuliner
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -691,6 +708,37 @@
         window.addEventListener('scroll', function () {
           header.classList.toggle('scrolled', window.scrollY > 8);
         }, { passive: true });
+      })();
+    </script>
+    <script>
+      /* Slider foto di dalam kartu menu Kuliner: tampilan kartu tetap seperti biasa
+         (judul & teks tidak berubah) — hanya fotonya yang berganti-ganti (crossfade):
+         foto kartu saat ini, lalu foto 10 tempat makan rating Google tertinggi di Lawang.
+         Pergantian berhenti saat kursor di atas kartu / fokus di dalamnya / tab disembunyikan;
+         mode reduced-motion menonaktifkan pergantian otomatis. */
+      (function () {
+        var card = document.querySelector('.mc-kuliner');
+        if (!card) return;
+        var imgs = Array.prototype.slice.call(card.querySelectorAll('img.ph'));
+        if (imgs.length < 2) return;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        var i = 0, timer = null;
+        function showNext() {
+          imgs[i].classList.remove('on');
+          i = (i + 1) % imgs.length;
+          imgs[i].classList.add('on');
+        }
+        function start() { if (!timer) { timer = setInterval(showNext, 3400); } }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        card.addEventListener('pointerenter', stop);
+        card.addEventListener('pointerleave', start);
+        card.addEventListener('focusin', stop);
+        card.addEventListener('focusout', start);
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) { stop(); } else { start(); }
+        });
+        start();
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
