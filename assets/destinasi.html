@@ -858,8 +858,22 @@
     </script>
     <script>
       if ('serviceWorker' in navigator) {
+        /* Bila service worker baru mengambil alih halaman ini (controllerchange) dan
+           sebelumnya halaman sudah dikendalikan service worker lama, muat ulang sekali
+           saja: versi terbaru langsung tampil tanpa pengunjung menutup semua tab.
+           Pemuat-ulang hanya terjadi bila memang ada pengendali lama, jadi kunjungan
+           pertama (pemasangan awal) tidak ikut memuat ulang. */
+        var swHadController = !!navigator.serviceWorker.controller;
+        var swReloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!swHadController || swReloading) return;
+          swReloading = true;
+          window.location.reload();
+        });
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('../sw.js').catch(function () {});
+          navigator.serviceWorker.register('../sw.js').then(function (reg) {
+            if (reg && reg.update) { reg.update().catch(function () {}); }
+          }).catch(function () {});
         });
       }
     </script>
