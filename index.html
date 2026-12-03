@@ -4,6 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <script>
+      /* Mode malam: pilihan tema tersimpan dibaca sedini mungkin dan dipasang sebagai
+         atribut data-theme di <html>, sebelum halaman digambar (tanpa kedipan tema).
+         Belum ada pilihan tersimpan -> ikuti preferensi sistem perangkat. */
+      (function () {
+        try {
+          var t = localStorage.getItem('visit-lawang-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { /* abaikan: halaman tetap tampil dengan tema bawaan */ }
+      })();
+    </script>
     <meta name="description" content="Visit Lawang — panduan destinasi wisata di Kecamatan Lawang, Kabupaten Malang: kebun teh Wonosari, Bukit Kuneer, jalur Arjuno, Sumber Krabyakan, dan sekitarnya." />
     <link rel="icon" type="image/png" href="assets/img-46fd7f1a7a08.png" />
     <link rel="manifest" href="manifest.json" />
@@ -104,6 +118,43 @@
       }
       @media (prefers-color-scheme: dark) { .nav-cta { color: #0d1f16; } }
       .nav-cta:hover { filter: brightness(1.1); }
+      /* ---------- Toggle mode malam (di kanan "Mulai Jelajah"): tombol bundar kecil menyatu dengan header — permukaan krem/pinus, ikon bulan pinus & matahari emas yang silang-pudar berputar halus saat tema berganti ---------- */
+      header { transition: border-color 0.25s ease, background-color 0.45s ease; }
+      .theme-toggle {
+        position: relative; flex: none;
+        width: 42px; height: 42px; margin-left: 2px; padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: 0 6px 16px -8px rgba(28, 42, 33, 0.35);
+        cursor: pointer;
+        transition: border-color 0.3s ease, background-color 0.45s ease, box-shadow 0.3s ease, transform 0.2s ease;
+      }
+      .theme-toggle:hover {
+        border-color: var(--gold);
+        box-shadow: 0 8px 20px -8px rgba(217, 164, 65, 0.6);
+      }
+      .theme-toggle:active { transform: scale(0.93); }
+      .theme-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .theme-toggle svg {
+        position: absolute; inset: 0; margin: auto;
+        width: 20px; height: 20px;
+        transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.6, 0.05, 0.2, 1);
+      }
+      .theme-toggle .ic-moon { color: var(--pine); opacity: 1; transform: rotate(0deg) scale(1); }
+      .theme-toggle .ic-sun { color: var(--gold); opacity: 0; transform: rotate(90deg) scale(0.4); }
+      :root[data-theme="dark"] .theme-toggle .ic-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+      :root[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+      @media (prefers-reduced-motion: reduce) {
+        .theme-toggle, .theme-toggle svg { transition: none; }
+      }
+      /* HP sempit: rapatkan cluster kanan header agar brand + "Mulai Jelajah" + toggle muat sebaris */
+      @media (max-width: 480px) {
+        .nav { gap: 10px; }
+        .nav-cta { padding: 9px 13px; font-size: 0.88rem; }
+        .theme-toggle { width: 37px; height: 37px; margin-left: 0; }
+        .theme-toggle svg { width: 18px; height: 18px; }
+      }
       @media (max-width: 760px) {
         .nav-links { display: none; }
         .nav-cta { margin-left: auto; }
@@ -491,11 +542,98 @@
         border-top: 1px solid var(--line);
         font-size: 0.64rem; color: var(--ink-soft); text-align: center;
       }
+      /* ---------- Suara Pengunjung melayang (bar kecil di atas tombol darurat, diperkecil jadi 3/4 ukuran awal + popup pratinjau form yang ikut menyesuaikan; fitur belum aktif, belum ada tautan form) ---------- */
+      .sv { position: fixed; left: 16px; bottom: 77px; z-index: 70; }
+      .sv-btn {
+        width: 39px; height: 39px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: #1e4d3a; color: #f4f8f1;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; white-space: nowrap;
+        font-family: inherit; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: 0 12px 28px -10px rgba(20, 53, 39, 0.55);
+        transition: width 0.7s ease, border-radius 0.7s ease;
+      }
+      .sv-btn svg { flex: none; }
+      .sv-btn:hover { filter: brightness(1.12); }
+      /* Label "Suara Pengunjung": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .sv-intro dilepas skrip) */
+      .sv-btn.sv-intro { width: 153px; border-radius: 999px; }
+      .sv-label {
+        max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
+        transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.45s ease;
+      }
+      .sv-btn.sv-intro .sv-label { max-width: 107px; margin-left: 6px; opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .sv-btn, .sv-label { transition: none; }
+      }
+      .sv-panel {
+        position: absolute; left: 0; bottom: 48px;
+        width: min(225px, calc(100vw - 32px));
+        max-height: min(72vh, 405px); overflow-y: auto;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 3px 9px 9px;
+      }
+      .sv-panel[hidden] { display: none; }
+      .sv-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 6px 0 2px;
+      }
+      .sv-head h3 { margin: 0; font-size: 0.64rem; font-weight: 800; letter-spacing: -0.01em; color: var(--pine); }
+      .sv-close {
+        flex: none; width: 18px; height: 18px; border-radius: 5px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        cursor: pointer; display: grid; place-items: center; padding: 0;
+      }
+      .sv-close:hover { color: var(--ink); }
+      .sv-close svg { width: 8px; height: 8px; }
+      .sv-desc { margin: 3px 0 8px; font-size: 0.56rem; color: var(--ink-soft); line-height: 1.5; }
+      .sv-field { margin-bottom: 7px; }
+      .sv-field label { display: block; font-size: 0.51rem; font-weight: 700; margin-bottom: 3px; }
+      .sv-field input, .sv-field textarea {
+        width: 100%; font: inherit; font-size: 0.59rem; color: var(--ink);
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px;
+        padding: 5px 7px; resize: none;
+      }
+      .sv-field input:disabled, .sv-field textarea:disabled { opacity: 0.75; cursor: not-allowed; }
+      .sv-stars { display: flex; gap: 2px; }
+      .sv-star {
+        width: 23px; height: 23px; padding: 2px;
+        background: none; border: 0; color: var(--gold); opacity: 0.55; cursor: not-allowed;
+      }
+      .sv-submit {
+        width: 100%; margin-top: 2px; padding: 7px 9px;
+        background: var(--pine); color: #f4f8f1; border: 0; border-radius: 6px;
+        font: inherit; font-size: 0.6rem; font-weight: 700;
+        opacity: 0.55; cursor: not-allowed;
+      }
+      @media (prefers-color-scheme: dark) { .sv-submit { color: #0d1f16; } }
+      .sv-note {
+        margin: 7px 0 0; padding-top: 6px;
+        border-top: 1px solid var(--line);
+        font-size: 0.48rem; color: var(--ink-soft); text-align: center; line-height: 1.5;
+      }
       @media (prefers-color-scheme: dark) {
         .emg-head h3 { color: #f0837c; }
         .emg-ic.call { background: #40201f; color: #f0837c; }
         .emg-ic.wa { background: #173527; color: #4ecf85; }
       }
+
+      /* ---------- Mode malam manual (toggle di beranda): atribut data-theme di <html> — pilihan tersimpan pengunjung — mengalahkan preferensi sistem; variabel & warna disalin dari palet terang/gelap yang sudah ada di atas ---------- */
+      :root[data-theme="dark"] { color-scheme: dark; --bg: #10160f; --bg-soft: #171f16; --surface: #1a241a; --ink: #edf2e6; --ink-soft: #a9b8a4; --line: #2e3d2c; --pine: #7fb894; --pine-deep: #0d1f16; --moss: #93b184; --clay: #e08a52; --clay-soft: #3a2a1e; --gold: #e3b95c; --chip-bg: #232f22; --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); --header-bg: rgba(16, 22, 15, 0.92); }
+      :root[data-theme="light"] { color-scheme: light; --bg: #f7f4ec; --bg-soft: #efe9db; --surface: #fffdf8; --ink: #1c2a21; --ink-soft: #4c5a50; --line: #ddd5c2; --pine: #1e4d3a; --pine-deep: #143527; --moss: #5c7a4e; --clay: #c05f2a; --clay-soft: #f3e2d3; --gold: #d9a441; --chip-bg: #ece5d3; --shadow: 0 18px 40px -18px rgba(28, 42, 33, 0.35); --header-bg: rgba(247, 244, 236, 0.92); }
+      :root[data-theme="dark"] .nav-cta { color: #0d1f16; }
+      :root[data-theme="light"] .nav-cta { color: #f4f8f1; }
+      :root[data-theme="dark"] .sv-submit { color: #0d1f16; }
+      :root[data-theme="light"] .sv-submit { color: #f4f8f1; }
+      :root[data-theme="dark"] .emg-head h3 { color: #f0837c; }
+      :root[data-theme="light"] .emg-head h3 { color: #b91c1c; }
+      :root[data-theme="dark"] .emg-ic.call { background: #40201f; color: #f0837c; }
+      :root[data-theme="light"] .emg-ic.call { background: #fbe3e3; color: #b91c1c; }
+      :root[data-theme="dark"] .emg-ic.wa { background: #173527; color: #4ecf85; }
+      :root[data-theme="light"] .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
+      body { transition: background-color 0.45s ease, color 0.45s ease; }
+      @media (prefers-reduced-motion: reduce) { body { transition: none; } }
     </style>
     <style>.img-gagal{display:none!important}</style>
     <script>
@@ -526,6 +664,10 @@
           <a href="assets/info.html">Info</a>
         </nav>
         <a class="nav-cta" href="assets/destinasi.html">Mulai Jelajah</a>
+        <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Aktifkan mode malam" title="Aktifkan mode malam">
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
       </div>
     </header>
 
@@ -770,6 +912,32 @@
       })();
     </script>
     <script>
+      /* Toggle mode malam: membalik atribut data-theme di <html> dan menyimpan pilihan
+         pengunjung (localStorage 'visit-lawang-theme') — skrip kecil di <head> tiap
+         halaman membacanya kembali, jadi tema yang dipilih berlaku di seluruh situs
+         dan tetap dipakai pada kunjungan berikutnya. */
+      (function () {
+        var btn = document.getElementById('themeToggle');
+        if (!btn) return;
+        var root = document.documentElement;
+        function sync() {
+          var dark = root.getAttribute('data-theme') === 'dark';
+          btn.setAttribute('aria-checked', dark ? 'true' : 'false');
+          btn.setAttribute('aria-label', dark ? 'Matikan mode malam' : 'Aktifkan mode malam');
+          btn.title = dark ? 'Matikan mode malam' : 'Aktifkan mode malam';
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) { tc.setAttribute('content', dark ? '#0d1f16' : '#1e4d3a'); }
+        }
+        sync();
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('visit-lawang-theme', next); } catch (e) { /* abaikan */ }
+          sync();
+        });
+      })();
+    </script>
+    <script>
       /* Slider foto di dalam kartu menu Kuliner: tampilan kartu tetap seperti biasa
          (judul & teks tidak berubah) — hanya fotonya yang berganti-ganti (crossfade):
          foto kartu saat ini, lalu foto 10 tempat makan rating Google tertinggi di Lawang.
@@ -828,6 +996,42 @@
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
+    <!-- Suara Pengunjung melayang: bar kecil di atas tombol darurat; klik membuka popup pratinjau form masukan (fitur BELUM aktif — belum ada tautan Google Form, semua kolom & tombol kirim nonaktif) -->
+    <div class="sv">
+      <div class="sv-panel" id="svPanel" hidden role="dialog" aria-label="Suara Pengunjung — pratinjau form masukan pengunjung">
+        <div class="sv-head">
+          <h3>Suara Pengunjung</h3>
+          <button class="sv-close" id="svClose" type="button" aria-label="Tutup panel Suara Pengunjung">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="sv-desc">Pernah berkunjung ke Lawang? Ceritakan pengalamanmu, beri saran, atau sampaikan komentar — masukanmu membantu panduan wisata ini jadi lebih baik.</p>
+        <div class="sv-field">
+          <label for="svNama">Nama (opsional)</label>
+          <input id="svNama" type="text" placeholder="Nama kamu" disabled />
+        </div>
+        <div class="sv-field">
+          <label for="svMasukan">Masukan / Saran / Komentar</label>
+          <textarea id="svMasukan" rows="3" placeholder="Tulis masukanmu tentang Lawang…" disabled></textarea>
+        </div>
+        <div class="sv-field">
+          <label>Rating kunjunganmu</label>
+          <div class="sv-stars" role="img" aria-label="Pilihan rating bintang 1 sampai 5">
+            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+          </div>
+        </div>
+        <button class="sv-submit" type="button" disabled>Kirim Masukan</button>
+        <p class="sv-note">Formulir segera hadir — tautan Google Form akan dipasang setelah dibuat</p>
+      </div>
+      <button class="sv-btn sv-intro" id="svBtn" type="button" aria-label="Buka panel Suara Pengunjung" aria-expanded="false" aria-controls="svPanel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><circle cx="8" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+        <span class="sv-label" aria-hidden="true">Suara Pengunjung</span>
+      </button>
+    </div>
     <div class="emg">
       <div class="emg-panel" id="emgPanel" hidden role="dialog" aria-label="Layanan darurat Lawang dan Kabupaten Malang">
         <div class="emg-head">
@@ -910,6 +1114,40 @@
         });
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && !emgPanel.hidden) emgSetOpen(false);
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var svBtn = document.getElementById('svBtn');
+        var svPanel = document.getElementById('svPanel');
+        var svClose = document.getElementById('svClose');
+        if (!svBtn || !svPanel) return;
+        function svSetOpen(open) {
+          svPanel.hidden = !open;
+          svBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (svBtn.classList.contains('sv-intro')) {
+          var svReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setTimeout(function () { svBtn.classList.remove('sv-intro'); }, svReduce ? 0 : 5000);
+        }
+        svBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          /* Panel darurat ditutup dulu agar kedua popup tidak bertumpuk */
+          var emgPanel = document.getElementById('emgPanel');
+          var emgBtn = document.getElementById('emgBtn');
+          if (emgPanel && !emgPanel.hidden) {
+            emgPanel.hidden = true;
+            if (emgBtn) emgBtn.setAttribute('aria-expanded', 'false');
+          }
+          svSetOpen(svPanel.hidden);
+        });
+        if (svClose) svClose.addEventListener('click', function () { svSetOpen(false); svBtn.focus(); });
+        document.addEventListener('click', function (e) {
+          if (!svPanel.hidden && !svPanel.contains(e.target) && !svBtn.contains(e.target)) svSetOpen(false);
+        }, true);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !svPanel.hidden) svSetOpen(false);
         });
       })();
     </script>
