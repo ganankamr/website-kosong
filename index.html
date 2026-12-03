@@ -291,6 +291,13 @@
         display: block; margin-top: 2px;
         font-size: 0.85rem; line-height: 1.45; color: #dfe9d8;
       }
+      /* Kartu Hiburan Dan Olahraga: namanya paling panjang, jadi judulnya membungkus jadi
+         dua baris yang seimbang (bukan satu baris pudar + sisa). Gradasi di balik teks
+         SENGAJA tidak dibuat khusus: kartu ini memakai gradasi standar yang ringan sama
+         seperti kartu lain, supaya foto ilustrasinya tetap terang seperti di situs live
+         (gradasi khusus yang lebih pekat pernah dicoba dan membuat fotonya terlihat gelap). */
+      .mc-hiburan .cap-title { line-height: 1.18; }
+      .mc-hiburan .cap-title-txt { display: block; text-wrap: balance; }
       /* Kartu utama (Acara): lebih lebar, judul & teks lebih besar, ada penanda */
       .menu-card.featured {
         box-shadow: 0 0 0 2px #ffd98f, 0 22px 44px -16px rgba(0, 0, 0, 0.6);
@@ -658,7 +665,7 @@
           <a href="assets/hiburan.html">Hiburan Dan Olahraga</a>
           <a href="assets/sejarah.html">Sejarah</a>
           <a href="assets/acara.html">Acara</a>
-          <a href="assets/hotel.html">Hotel &amp; Penginapan</a>
+          <a href="assets/hotel.html">Penginapan</a>
           <a href="assets/sewa.html">Persewaan</a>
           <a href="assets/peta.html">Peta</a>
           <a href="assets/info.html">Info</a>
@@ -746,7 +753,7 @@
             <a class="menu-card mc-hotel" href="assets/hotel.html">
               <img class="ph" src="assets/hotel.jpg" alt="Ilustrasi hotel kolonial bertingkat dengan taman di kaki gunung, Lawang" loading="lazy" />
               <span class="cap">
-                <span class="cap-title">Hotel &amp; Penginapan
+                <span class="cap-title">Penginapan
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
                 <span class="cap-desc">Hotel kolonial Niagara, resort &amp; waterpark, sampai homestay syariah.</span>
@@ -755,10 +762,10 @@
             <a class="menu-card mc-hiburan" href="assets/hiburan.html">
               <img class="ph" src="assets/olahraga.jpg" alt="Ilustrasi tempat olahraga dan hiburan di Lawang: lapangan futsal, badminton, meja billiard, dan karaoke keluarga berlatar Gunung Arjuno" loading="lazy" />
               <span class="cap">
-                <span class="cap-title">Hiburan Dan Olahraga
+                <span class="cap-title"><span class="cap-title-txt">Hiburan &amp; Olahraga</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
-                <span class="cap-desc">Karaoke keluarga, billiard, futsal, sepak bola &amp; badminton — Pop City sampai GOR Pandowo.</span>
+                <span class="cap-desc">Karaoke, billiard, futsal &amp; badminton — Pop City sampai GOR Pandowo.</span>
               </span>
             </a>
             <a class="menu-card mc-persewaan" href="assets/sewa.html">
@@ -871,7 +878,7 @@
               <li><a href="assets/hiburan.html">Hiburan Dan Olahraga</a></li>
               <li><a href="assets/sejarah.html">Sejarah</a></li>
               <li><a href="assets/acara.html">Acara</a></li>
-              <li><a href="assets/hotel.html">Hotel &amp; Penginapan</a></li>
+              <li><a href="assets/hotel.html">Penginapan</a></li>
               <li><a href="assets/sewa.html">Persewaan</a></li>
               <li><a href="assets/peta.html">Peta Lawang</a></li>
               <li><a href="assets/info.html">Info Kunjungan</a></li>
