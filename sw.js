@@ -3,7 +3,7 @@
    - Halaman & aset same-origin: cache-first, fallback ke network (lalu simpan salinannya ke cache).
    - Cross-origin (Google Maps embed, badge visitorbadge.io, font Google): network-only, tidak di-cache.
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v17';
+var CACHE_NAME = 'visit-lawang-v23';
 
 var PRECACHE_URLS = [
   './',
@@ -49,11 +49,8 @@ var PRECACHE_URLS = [
   'assets/destinasi-latar-bale.jpg',
   'assets/destinasi-petik-madu-2.jpg',
   'assets/destinasi-tlogo-land.jpg',
-  'assets/destinasi-taman-segitiga.jpg',
-  'assets/destinasi-kalireco-2.jpg',
   'assets/kuliner.jpg',
   'assets/kuliner-onde2-hts.jpg',
-  'assets/kuliner-mungil.jpg',
   'assets/kuliner-janur-kuning.jpg',
   'assets/kuliner-depot-sari-rasa.jpg',
   'assets/kuliner-warung-asih.jpg',
@@ -76,7 +73,6 @@ var PRECACHE_URLS = [
   'assets/kuliner-soft-ice-brother-s.jpg',
   'assets/kuliner-gudang-durian-es-teler-creamy-malang.jpg',
   'assets/kuliner-telo-ungu-ketindan-lawang.jpg',
-  'assets/kuliner-agen-kue-kios-biru.jpg',
   'assets/kuliner-kue-lopesz-dan-putu.jpg',
   'assets/kuliner-kue-oleh-oleh-prola.jpg',
   'assets/kuliner-pusat-oleh-oleh-mutiara-boga.jpg',
@@ -126,9 +122,6 @@ var PRECACHE_URLS = [
   'assets/kuliner-rizky-kue-1.jpg',
   'assets/kuliner-rizky-kue-2.jpg',
   'assets/kuliner-rizky-kue-3.jpg',
-  'assets/kuliner-dapoer-ina-cake-lawang-1.jpg',
-  'assets/kuliner-dapoer-ina-cake-lawang-2.jpg',
-  'assets/kuliner-dapoer-ina-cake-lawang-3.jpg',
   'assets/sejarah-stasiun-lawang.jpg',
   'assets/sejarah-kota-peristirahatan-di-kaki-arjuno.jpg',
   'assets/sejarah-pemandian-polaman.jpg',
@@ -152,13 +145,6 @@ var PRECACHE_URLS = [
   'assets/hotel-reddoorz-near-wisata-paribendo-lawang.jpg',
   'assets/hotel-hotel-sumber-waras-jaya-lawang.jpg',
   'assets/hotel-albirru-homestay-syariah.jpg',
-  'assets/sewa-tkd-rent-car.jpg',
-  'assets/sewa-viza-rent-car-and-tour.jpg',
-  'assets/sewa-wanagiri-trans-rent-car-and-tour.jpg',
-  'assets/sewa-ells-rent-car.jpg',
-  'assets/sewa-njr-trans.jpg',
-  'assets/sewa-valent-rent-car.jpg',
-  'assets/sewa-aditya-travel.jpg',
   'assets/purwodadi.jpg',
   'assets/hatch-maps.css',
   'assets/hatch-maps.js',
