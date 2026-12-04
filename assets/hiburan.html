@@ -18,7 +18,7 @@
         } catch (e) { /* abaikan: halaman tetap tampil dengan tema bawaan */ }
       })();
     </script>
-    <meta name="description" content="Hiburan Dan Olahraga di Kecamatan Lawang, Malang — karaoke keluarga, billiard, futsal &amp; mini soccer, sepak bola, dan badminton yang terverifikasi di Google Maps: Pop City, WSN Billiard, LaGross Futsal, Stadion Lawang, GOR Pandowo, dan lainnya." />
+    <meta name="description" content="Hiburan Dan Olahraga di Kecamatan Lawang, Malang — karaoke keluarga, billiard, futsal &amp; mini soccer, sepak bola, badminton, tenis, playground anak, dan gym &amp; fitness: Pop City, WSN Billiard, Stadion Lawang, GOR Pandowo, Ghobed Playground, Heroes Gym, dan lainnya." />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="manifest" href="../manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
@@ -93,6 +93,9 @@
       .ph.futsal { background:linear-gradient(140deg,#1e4d3a,#5c7a4e); color:#eef5e6; }
       .ph.bola { background:linear-gradient(140deg,#274b26,#7d9b4e); color:#f0f6e4; }
       .ph.badminton { background:linear-gradient(140deg,#6b4423,#c05f2a); color:#f7ecdc; }
+      .ph.tenis { background:linear-gradient(140deg,#3d5a1e,#8aa03c); color:#f4f8e4; }
+      .ph.playground { background:linear-gradient(140deg,#8a5a1e,#d9a441); color:#fdf3dd; }
+      .ph.gym { background:linear-gradient(140deg,#1c2a21,#4e5d4a); color:#eef5e6; }
       .pool-note { margin-top:26px; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:12px; padding:18px 20px; color:var(--ink-soft); font-size:.94rem; background:var(--surface); }
       .pool-note b { color:var(--ink); }
       .empty-note { margin-top:34px; border:1.5px dashed var(--line); border-radius:14px; padding:26px 22px; text-align:center; color:var(--ink-soft); font-size:.95rem; background:var(--surface); }
@@ -363,7 +366,7 @@
       <div class="wrap page-head">
         <span class="kicker">Hiburan Dan Olahraga</span>
         <h1>Karaoke, billiard, futsal &amp; lapangan bola di <em>Lawang</em></h1>
-        <p>Tempat olahraga dan hiburan di Kecamatan Lawang terbagi dalam lima kategori: <b>Karaoke Keluarga</b>, <b>Billiard</b>, <b>Futsal &amp; Mini Soccer</b>, <b>Sepak Bola</b>, dan <b>Badminton</b>. Setiap tempat di halaman ini sudah dicek keberadaannya di Google Maps — nama, alamat, dan jam buka disalin dari data listing-nya. Info yang belum terkonfirmasi (misalnya rating atau jam buka yang belum tercantum) diberi label <b>perlu verifikasi</b>. Klik kartu mana pun untuk detail dan tombol Google Maps-nya.</p>
+        <p>Tempat olahraga dan hiburan di Kecamatan Lawang terbagi dalam delapan kategori: <b>Karaoke Keluarga</b>, <b>Billiard</b>, <b>Futsal &amp; Mini Soccer</b>, <b>Sepak Bola</b>, <b>Badminton</b>, <b>Tenis</b>, <b>Playground Anak</b>, dan <b>Gym &amp; Fitness</b>. Sebagian tempat sudah dicek keberadaannya di Google Maps — nama, alamat, dan jam buka disalin dari data listing-nya. Rating dan tautan Google Maps untuk 8 tempat terbaru (tenis, playground anak, gym, dan badminton di Ghobed) sudah terverifikasi dari Google Maps live (4 Des ~23:20 WIB). Info lain yang belum terkonfirmasi (misalnya jam buka atau tarif yang belum tercantum) tetap diberi label <b>perlu verifikasi</b>. Klik kartu mana pun untuk detailnya.</p>
       </div>
 
       <section aria-label="Daftar tempat hiburan di Lawang">
@@ -375,6 +378,9 @@
             <button type="button" class="chip" data-filter="Futsal &amp; Mini Soccer">Futsal &amp; Mini Soccer</button>
             <button type="button" class="chip" data-filter="Sepak Bola">Sepak Bola</button>
             <button type="button" class="chip" data-filter="Badminton">Badminton</button>
+            <button type="button" class="chip" data-filter="Tenis">Tenis</button>
+            <button type="button" class="chip" data-filter="Playground Anak">Playground Anak</button>
+            <button type="button" class="chip" data-filter="Gym &amp; Fitness">Gym &amp; Fitness</button>
           </div>
           <div class="grid" id="hiburanGrid"></div>
           <p class="empty-note" id="hiburanEmpty" hidden>Tidak ada tempat pada kategori ini.</p>
@@ -460,7 +466,10 @@
           karaoke: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/><path d="M8.5 22h7"/></svg>',
           billiard: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="7"/><circle cx="10" cy="14" r="2.6"/><path d="M15.5 8.5 21 3"/></svg>',
           bola: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 15 9.4l-1.1 3.5h-3.8L9 9.4 12 7.2Z"/><path d="M12 3.2v4M20.7 9.7l-5.7-.3M17.3 19.5l-3.4-3.1M6.7 19.5l3.4-3.1M3.3 9.7l5.7-.3"/></svg>',
-          badminton: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 3.2 10.4 10M15.4 3.2 13.6 10M12 3v7M6.9 4.4 9.8 10.4M17.1 4.4l-2.9 6"/><path d="M8.2 10.4h7.6l-.8 3.4a3.4 3.4 0 0 1-6 0l-.8-3.4Z"/><path d="M9.8 17.6a3.4 3.4 0 0 0 4.4 0"/></svg>'
+          badminton: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 3.2 10.4 10M15.4 3.2 13.6 10M12 3v7M6.9 4.4 9.8 10.4M17.1 4.4l-2.9 6"/><path d="M8.2 10.4h7.6l-.8 3.4a3.4 3.4 0 0 1-6 0l-.8-3.4Z"/><path d="M9.8 17.6a3.4 3.4 0 0 0 4.4 0"/></svg>',
+          tenis: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.2a11.5 11.5 0 0 1 0 13.6"/><path d="M18.4 5.2a11.5 11.5 0 0 0 0 13.6"/></svg>',
+          playground: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M7 21V5"/><path d="M4.5 5h5"/><path d="M7 9h6"/><path d="M13 9c0 4.6 2.6 7.6 7.2 9.2"/><path d="M7 13h3.4"/><path d="M7 17h3.4"/></svg>',
+          gym: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11"/><path d="M3.5 9v6"/><path d="M17.5 6.5v11"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/></svg>'
         };
         var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
@@ -492,20 +501,6 @@
             info:[['Alamat','Jl. DR. Wahidin No. 17, Lawang 65216'],['Telepon','+62 812-5210-2737'],['Jam buka','Perlu verifikasi — belum terdata di listing'],['Rating','Perlu verifikasi — belum terdata']],
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Xplayers+Billiard+Cafe+Lawang', titik:'Ruko Jl. DR. Wahidin',
             note:'Jam buka & rating: perlu verifikasi.' },
-          { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'LaGross Futsal',
-            loc:'Jl. Indrokilo Selatan No. 28, Lawang',
-            short:'Lapangan futsal indoor di Indrokilo — markas latihan Lawang Futsal School, buka dari pagi sampai malam.',
-            desc:['LaGross Futsal adalah lapangan futsal indoor di Jl. Indrokilo Selatan, Lawang, yang bisa disewa untuk main bareng maupun latihan rutin.','Lapangan ini juga menjadi markas latihan Lawang Futsal School, sekolah futsal anak usia 4–16 tahun yang berlatih dua kali seminggu di sini.'],
-            info:[['Alamat','Jl. Indrokilo Selatan No. 28, Lawang'],['Jam buka','07.00–23.00 setiap hari'],['Telepon','(0341) 425601'],['Rating','Perlu verifikasi — belum terdata']],
-            mapsUrl:'https://www.google.com/maps/search/?api=1&query=LaGross+Futsal+Lawang', titik:'Lapangan futsal',
-            note:'Rating Google: perlu verifikasi.' },
-          { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'Lapangan Futsal Arjuno',
-            loc:'Jl. Gragal No. 1, Perumahan AL, Ketindan, Lawang',
-            short:'Lapangan futsal di kawasan Perumahan AL Ketindan, buka dari pagi sampai tengah malam.',
-            desc:['Lapangan Futsal Arjuno adalah lapangan futsal di kawasan Perumahan AL (Kampoeng Navy), Ketindan, Lawang.','Buka setiap hari pukul 09.00–00.00 — bisa untuk main santai, sparring antar kampung, maupun latihan rutin. Rating Google tempat ini belum terdata.'],
-            info:[['Alamat','Jl. Gragal No. 1, Perumahan AL, Ketindan, Lawang'],['Jam buka','09.00–00.00 setiap hari'],['Telepon','+62 857-9093-4783'],['Rating','Perlu verifikasi — belum terdata']],
-            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Lapangan+Futsal+Arjuno+Ketindan+Lawang', titik:'Lapangan futsal',
-            note:'Rating Google: perlu verifikasi.' },
           { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'GAS Mini Soccer',
             loc:'Jl. Pilang Raya, Krajan, Sidodadi, Lawang 65216',
             short:'Lapangan mini soccer rumput sintetis di Sidodadi — dipakai latihan Lawang Futsal School dan main bareng komunitas.',
@@ -547,7 +542,59 @@
             desc:['GOR Pandowo adalah gedung olahraga badminton di Jl. Pandowo No. 21, Mulyoarjo, Lawang, yang beroperasi sejak 2005.','Di sini lapangan bisa disewa per jam (info komunitas: sekitar Rp25.000/jam, dapat berubah), tersedia juga sewa raket, penjualan shuttlecock, dan jasa pasang senar raket. GOR ini rutin dipakai main bareng (mabar) komunitas, misalnya PVJ Badminton tiap Sabtu malam.'],
             info:[['Alamat','Jl. Pandowo No. 21, Pakutukan, Mulyoarjo, Lawang'],['Jam buka','07.00–22.00 setiap hari'],['Telepon','+62 896-1800-4067'],['Sewa lapangan','±Rp25.000/jam (info komunitas — dapat berubah)'],['Rating','Perlu verifikasi — belum terdata']],
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=GOR+Pandowo+Lawang', titik:'Gedung GOR',
-            note:'Rating Google: perlu verifikasi.' }
+            note:'Rating Google: perlu verifikasi.' },
+          { type:'Badminton', ph:'badminton', icon:'badminton', name:'Badminton Corner Ghobed',
+            loc:'Kompleks Ghobed Cafe, Jl. A. Yani No.44, Sumberporong, Lawang',
+            short:'Lapangan badminton di kompleks Ghobed Cafe — “badminton corner” indoor berlapangan biru plus lapangan tertutup di sebelah kafe.',
+            desc:['Di kompleks Ghobed Cafe & Resto, Jl. A. Yani, Sumberporong, Lawang, ada fasilitas bulutangkis: lapangan indoor berlapangan biru yang disebut “badminton corner”, plus lapangan tertutup di sebelah kafe — keduanya terlihat di video resmi kafe dan vlog pengunjung tahun 2026.','Fasilitas bulutangkis ini tidak punya listing Google sendiri — rating 4,4 dari 422 ulasan yang tampil di sini adalah milik listing Ghobed Cafe. Nama resmi fasilitas ini, jam sewa, dan tarif sewanya belum terverifikasi — hubungi nomor telepon kafe untuk memastikan sebelum datang.'],
+            info:[['Alamat','Kompleks Ghobed Cafe, Jl. A. Yani No.44, Sumberporong, Lawang'],['Telepon','+62 812-3320-566'],['Jam sewa','Perlu verifikasi — belum terdata']],
+            mapsUrl:'https://www.google.com/maps/place/Ghobed+Cafe/@-7.8237237,112.7101766,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5328a5af8b3:0x4a1ee049f0c6aebd!8m2!3d-7.8237237!4d112.7101766!16s%2Fg%2F11v5bmzy0q', reviewMapsUrl:'https://www.google.com/maps/place/Ghobed+Cafe/@-7.8237237,112.7101766,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5328a5af8b3:0x4a1ee049f0c6aebd!8m2!3d-7.8237237!4d112.7101766!16s%2Fg%2F11v5bmzy0q', titik:'Ghobed Cafe', rating:'4,4', rcount:'422',
+            note:'Nama resmi, jam & tarif sewa: perlu verifikasi.' },
+          { type:'Tenis', ph:'tenis', icon:'tenis', name:'Lapangan Tenis Wonosari',
+            loc:'Kompleks Wisata Agro Wonosari (perbatasan Lawang–Singosari)',
+            short:'Lapangan tenis di kompleks Wisata Agro Wonosari — PTPN mencantumkan 2 lapangan tenis di daftar fasilitas kebun teh ini.',
+            desc:['PTPN mencantumkan “Lapangan Tenis” (2 lapangan) dalam daftar fasilitas rekreasi dan olahraga Wisata Agro Wonosari / Kebun Teh Wonosari.','Soal lokasi perlu jujur: listing Google Maps “tennis court of Wonosari tea plantation” menempatkan lapangan ini di Bodean Putuk, Toyomarto, Kecamatan Singosari — bukan di Lawang. Entri ini tetap dimuat karena kompleks Wisata Agro Wonosari berada di perbatasan Lawang–Singosari (sebagian kebunnya di Desa Wonorejo, Kecamatan Lawang). Rating 4,5 di sini berasal dari listing tersebut, baru dari 2 ulasan. Jam buka kompleks pukul 07.00–17.00, dan itu bukan jam khusus lapangan tenis.'],
+            info:[['Alamat','5JJV+54H, Bodean Putuk, Toyomarto, Kec. Singosari (Kompleks Wisata Agro Wonosari, perbatasan Lawang–Singosari)'],['Jam buka','Kompleks 07.00–17.00 setiap hari (bukan jam khusus lapangan)'],['Lokasi','Di Kec. Singosari menurut listing Google Maps — kompleks di perbatasan Lawang–Singosari']],
+            mapsUrl:'https://www.google.com/maps/place/tennis+court+of+Wonosari+tea+plantation/@-7.8195721,112.6428716,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d540128b619b:0x6d573bf1a6dea1cb!8m2!3d-7.8195721!4d112.6428716!16s%2Fg%2F11f4kvwhxv', reviewMapsUrl:'https://www.google.com/maps/place/tennis+court+of+Wonosari+tea+plantation/@-7.8195721,112.6428716,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d540128b619b:0x6d573bf1a6dea1cb!8m2!3d-7.8195721!4d112.6428716!16s%2Fg%2F11f4kvwhxv', titik:'Lapangan tenis Wonosari', rating:'4,5', rcount:'2',
+            note:'Lokasi di Kec. Singosari menurut Google Maps — kompleks di perbatasan Lawang–Singosari.' },
+          { type:'Playground Anak', ph:'playground', icon:'playground', name:'Ghobed Playground',
+            loc:'Jl. A. Yani No.44, Sumberporong, Lawang 65216',
+            short:'Playground indoor di lantai 3 Ghobed Cafe & Resto — mandi bola, rainbow slide, trampolin, dan climbing wall untuk anak.',
+            desc:['Ghobed Playground adalah playground indoor di lantai 3 Ghobed Cafe & Resto (dulu bernama Gobed Cafe), Jl. A. Yani, Sumberporong, Lawang. Di dalamnya ada mandi bola, rainbow slide, trampolin, climbing wall, area pasir, dan mobil-mobilan.','Jam buka kafe pukul 11.30–21.45 (Sabtu sampai 23.00); jam khusus playground belum terverifikasi. Playground ini tidak punya listing Google sendiri — rating 4,4 dari 422 ulasan yang tampil di sini adalah milik listing Ghobed Cafe. Catatan alamat: nomor No.44 diambil dari papan nama dan video tempat ini, sedangkan Google/Places mencatat No.1 — nomor pastinya perlu verifikasi di lapangan.'],
+            info:[['Alamat','Jl. A. Yani No.44, Sumberporong, Lawang 65216'],['Jam buka','Kafe 11.30–21.45 (Sabtu s.d. 23.00); jam khusus playground perlu verifikasi'],['Telepon','+62 812-3320-566']],
+            mapsUrl:'https://www.google.com/maps/place/Ghobed+Cafe/@-7.8237237,112.7101766,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5328a5af8b3:0x4a1ee049f0c6aebd!8m2!3d-7.8237237!4d112.7101766!16s%2Fg%2F11v5bmzy0q', reviewMapsUrl:'https://www.google.com/maps/place/Ghobed+Cafe/@-7.8237237,112.7101766,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5328a5af8b3:0x4a1ee049f0c6aebd!8m2!3d-7.8237237!4d112.7101766!16s%2Fg%2F11v5bmzy0q', titik:'Ghobed Cafe', rating:'4,4', rcount:'422',
+            note:'Jam khusus playground: perlu verifikasi. Rating dari listing Ghobed Cafe.' },
+          { type:'Playground Anak', ph:'playground', icon:'playground', name:'Ryan Playground',
+            loc:'Ruko Istana Lawang Blok D No.24, Jl. Dr. Soetomo, Lawang 65211',
+            short:'Playground anak di Ruko Istana Lawang — buka dari pagi, khusus hari Minggu sampai malam.',
+            desc:['Ryan Playground adalah tempat bermain anak di Ruko Istana Lawang Blok D No.24, Jl. Dr. Soetomo, Lawang.','Buka setiap hari dari pukul 07.00 — Senin–Sabtu sampai 20.00 dan Minggu sampai 22.00. Isi wahana di dalamnya belum terverifikasi.'],
+            info:[['Alamat','Ruko Istana Lawang Blok D No.24, Jl. Dr. Soetomo, Lawang 65211'],['Jam buka','Senin–Sabtu 07.00–20.00; Minggu 07.00–22.00'],['Telepon','+62 852-5702-0209']],
+            mapsUrl:'https://www.google.com/maps/place/Ryan+Playground/@-7.8270666,112.6990985,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b0ebe0571f:0x705528e7f373e09f!8m2!3d-7.8270666!4d112.6990985!16s%2Fg%2F11g01zx7vc', reviewMapsUrl:'https://www.google.com/maps/place/Ryan+Playground/@-7.8270666,112.6990985,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b0ebe0571f:0x705528e7f373e09f!8m2!3d-7.8270666!4d112.6990985!16s%2Fg%2F11g01zx7vc', titik:'Ryan Playground', rating:'5,0', rcount:'1',
+            note:'Isi wahana: perlu verifikasi.' },
+          { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Heroes Gym Lawang',
+            loc:'Jl. Sumber Suko No.1, Lawang',
+            short:'Gym & fitness di Jl. Sumber Suko — buka setiap hari dari pagi sampai malam.',
+            desc:['Heroes Gym Lawang adalah pusat kebugaran di Jl. Sumber Suko No.1, Lawang, buka setiap hari pukul 06.00–22.00.','Kegiatan dan info terbarunya bisa diikuti lewat Instagram @heroesgymlawang.'],
+            info:[['Alamat','Jl. Sumber Suko No.1, Lawang'],['Jam buka','06.00–22.00 setiap hari'],['Telepon','+62 823-3815-1910'],['Instagram','@heroesgymlawang']],
+            mapsUrl:'https://www.google.com/maps/place/Heroes+Gym+Lawang/@-7.828593,112.6955768,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d52b2d231521:0x851306b0c70808a7!8m2!3d-7.828593!4d112.6955768!16s%2Fg%2F11spzq_3xh', reviewMapsUrl:'https://www.google.com/maps/place/Heroes+Gym+Lawang/@-7.828593,112.6955768,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d52b2d231521:0x851306b0c70808a7!8m2!3d-7.828593!4d112.6955768!16s%2Fg%2F11spzq_3xh', titik:'Heroes Gym Lawang', rating:'4,5', rcount:'21' },
+          { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Power Gym',
+            loc:'Ruko Istana Lawang Blok D, Jl. Dr. Soetomo 16-17 Lt.2, Lawang',
+            short:'Gym di lantai 2 Ruko Istana Lawang, Jl. Dr. Soetomo — satu kompleks ruko dengan Ryan Playground.',
+            desc:['Power Gym adalah pusat kebugaran di lantai 2 Ruko Istana Lawang Blok D, Jl. Dr. Soetomo — satu kompleks ruko dengan Ryan Playground.','Jam bukanya berbeda menurut hari: Minggu 09.00–20.00, Senin/Selasa/Kamis/Jumat 09.00–21.00, dan Rabu/Sabtu 09.00–20.00.'],
+            info:[['Alamat','Ruko Istana Lawang Blok D, Jl. Dr. Soetomo 16-17 Lt.2, Lawang'],['Jam buka','Minggu 09.00–20.00; Sen/Sel/Kam/Jum 09.00–21.00; Rab/Sab 09.00–20.00']],
+            mapsUrl:'https://www.google.com/maps/place/Power+Gym/@-7.8280923,112.6978724,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b12bdcda6f:0x66e0c263a7e4f10c!8m2!3d-7.8280923!4d112.6978724!16s%2Fg%2F11f_j38sp2', reviewMapsUrl:'https://www.google.com/maps/place/Power+Gym/@-7.8280923,112.6978724,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b12bdcda6f:0x66e0c263a7e4f10c!8m2!3d-7.8280923!4d112.6978724!16s%2Fg%2F11f_j38sp2', titik:'Power Gym', rating:'4,7', rcount:'13' },
+          { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Spartan Training Camp and Gym',
+            loc:'Jl. Diponegoro, Ruko Diponegoro No.Kav. D, Lawang',
+            short:'Gym plus latihan Muay Thai di Ruko Diponegoro — buka setiap hari sampai malam.',
+            desc:['Spartan Training Camp and Gym adalah pusat kebugaran di Ruko Diponegoro, Jl. Diponegoro, Lawang, yang juga membuka latihan Muay Thai.','Buka setiap hari pukul 07.00–21.00; info kelas dan jadwalnya ada di Instagram @spartan.trainingcamp.'],
+            info:[['Alamat','Jl. Diponegoro, Ruko Diponegoro No.Kav. D, Lawang'],['Jam buka','07.00–21.00 setiap hari'],['Telepon','+62 851-7323-7588'],['Instagram','@spartan.trainingcamp']],
+            mapsUrl:'https://www.google.com/maps/place/SPARTAN+Training+Camp+%26+Gym/@-7.8329669,112.6965369,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d589cb92710d:0xd1f62d9b42da402d!8m2!3d-7.8329669!4d112.6965369!16s%2Fg%2F11g4jh556q', reviewMapsUrl:'https://www.google.com/maps/place/SPARTAN+Training+Camp+%26+Gym/@-7.8329669,112.6965369,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d589cb92710d:0xd1f62d9b42da402d!8m2!3d-7.8329669!4d112.6965369!16s%2Fg%2F11g4jh556q', titik:'Spartan Training Camp and Gym', rating:'4,8', rcount:'40' },
+          { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Golden Fitness Lawang',
+            loc:'Jl. Thamrin No.5, Lawang',
+            short:'Gym & aerobik di Jl. Thamrin — ada kelas Zumba Senin sampai Sabtu, tutup hari Minggu.',
+            desc:['Golden Fitness Lawang (Golden Gym Aerobic and Fitness) adalah pusat kebugaran di Jl. Thamrin No.5, Lawang.','Selain peralatan fitness, ada kelas Zumba yang dijadwalkan Senin–Sabtu. Tempat ini tutup hari Minggu dan hari libur.'],
+            info:[['Alamat','Jl. Thamrin No.5, Lawang'],['Jam buka','08.00–21.30; tutup Minggu & hari libur'],['Telepon','+62 813-3311-1298'],['Kelas','Zumba Senin–Sabtu']],
+            mapsUrl:'https://www.google.com/maps/place/Golden+Gym+Aerobic+%26+Fitness/@-7.8336151,112.6974381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b4827c9c89:0x5b011fc5716a87f8!8m2!3d-7.8336151!4d112.6974381!16s%2Fg%2F1hm3z1t1h', reviewMapsUrl:'https://www.google.com/maps/place/Golden+Gym+Aerobic+%26+Fitness/@-7.8336151,112.6974381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b4827c9c89:0x5b011fc5716a87f8!8m2!3d-7.8336151!4d112.6974381!16s%2Fg%2F1hm3z1t1h', titik:'Golden Gym Aerobic & Fitness', rating:'4,3', rcount:'60' }
         ];
 
         var grid = document.getElementById('hiburanGrid');
