@@ -18,6 +18,26 @@
         } catch (e) { /* abaikan: halaman tetap tampil dengan tema bawaan */ }
       })();
     </script>
+    <script>
+      /* Bahasa: pilihan bahasa tersimpan dibaca sedini mungkin. Bila English,
+         <html> ditandai data-lang="en" + kelas lang-wait (isi disembunyikan
+         sebentar) supaya tidak ada kedipan Bahasa Indonesia sebelum kamus
+         di assets/lang.js selesai menerjemahkan; kelas dilepas skrip itu
+         sendiri, atau oleh pengaman 1,5 detik di bawah bila skrip gagal. */
+      (function () {
+        try {
+          if (localStorage.getItem('visit-lawang-lang') === 'en') {
+            document.documentElement.setAttribute('lang', 'en');
+            document.documentElement.setAttribute('data-lang', 'en');
+            document.documentElement.classList.add('lang-wait');
+            var st = document.createElement('style');
+            st.textContent = 'html.lang-wait body{visibility:hidden}';
+            document.head.appendChild(st);
+            setTimeout(function () { document.documentElement.classList.remove('lang-wait'); }, 1500);
+          }
+        } catch (e) { /* abaikan: halaman tetap tampil dalam Bahasa Indonesia */ }
+      })();
+    </script>
     <meta name="description" content="Visit Lawang — panduan destinasi wisata di Kecamatan Lawang, Kabupaten Malang: kebun teh Wonosari, Bukit Kuneer, jalur Arjuno, Sumber Krabyakan, dan sekitarnya." />
     <link rel="icon" type="image/png" href="assets/img-46fd7f1a7a08.png" />
     <link rel="manifest" href="manifest.json" />
@@ -1179,5 +1199,6 @@
         });
       }
     </script>
+      <script src="assets/lang.js"></script>
   </body>
 </html>

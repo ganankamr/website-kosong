@@ -18,6 +18,26 @@
         } catch (e) { /* abaikan: halaman tetap tampil dengan tema bawaan */ }
       })();
     </script>
+    <script>
+      /* Bahasa: pilihan bahasa tersimpan dibaca sedini mungkin. Bila English,
+         <html> ditandai data-lang="en" + kelas lang-wait (isi disembunyikan
+         sebentar) supaya tidak ada kedipan Bahasa Indonesia sebelum kamus
+         di assets/lang.js selesai menerjemahkan; kelas dilepas skrip itu
+         sendiri, atau oleh pengaman 1,5 detik di bawah bila skrip gagal. */
+      (function () {
+        try {
+          if (localStorage.getItem('visit-lawang-lang') === 'en') {
+            document.documentElement.setAttribute('lang', 'en');
+            document.documentElement.setAttribute('data-lang', 'en');
+            document.documentElement.classList.add('lang-wait');
+            var st = document.createElement('style');
+            st.textContent = 'html.lang-wait body{visibility:hidden}';
+            document.head.appendChild(st);
+            setTimeout(function () { document.documentElement.classList.remove('lang-wait'); }, 1500);
+          }
+        } catch (e) { /* abaikan: halaman tetap tampil dalam Bahasa Indonesia */ }
+      })();
+    </script>
     <meta name="description" content="Kuliner khas di Lawang dan kawasan pegunungan Malang Raya — nasi empok, bakso Malang, dan teh Wonosari untuk oleh-oleh." />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="manifest" href="../manifest.json" />
@@ -1268,5 +1288,6 @@
         });
       }
     </script>
+      <script src="lang.js"></script>
   </body>
 </html>
