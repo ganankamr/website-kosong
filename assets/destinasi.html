@@ -109,9 +109,6 @@
       .modal-gal figure img { width:100%; height:100%; object-fit:cover; }
       .modal-gal .gal-thumbs { margin-top:8px; }
       .modal-gal .gal-thumb { width:64px; height:48px; }
-      .gal-more { margin-top:12px; display:inline-flex; align-items:center; gap:6px; font-size:.88rem; font-weight:800; color:var(--pine); border:1.5px solid var(--pine); border-radius:9px; padding:8px 14px; text-decoration:none; }
-      .gal-more:hover { background:var(--pine); color:#f4f8f1; }
-      @media (prefers-color-scheme: dark){ .gal-more:hover{ color:#0d1f16; } }
       .ph { position:relative; aspect-ratio:4/3; display:grid; place-items:center; overflow:hidden; background:linear-gradient(140deg,var(--pine) 0%,var(--moss) 100%); color:#eef5e6; }
       .ph.gunung { background:linear-gradient(140deg,#143527,#5c7a4e); }
       .ph.sumber { background:linear-gradient(140deg,#1d4e5e,#5c8a7a); }
@@ -343,8 +340,6 @@
       :root[data-theme="light"] .nav-cta { color: #f4f8f1; }
       :root[data-theme="dark"] .chip.active { color:#0d1f16; }
       :root[data-theme="light"] .chip.active { color: #f4f8f1; }
-      :root[data-theme="dark"] .gal-more:hover { color:#0d1f16; }
-      :root[data-theme="light"] .gal-more:hover { color: #f4f8f1; }
       :root[data-theme="dark"] .review-link:hover { color:#0d1f16; }
       :root[data-theme="light"] .review-link:hover { color: #f4f8f1; }
       :root[data-theme="dark"] .maps-btn { color:#0d1f16; }
@@ -439,11 +434,8 @@
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
         <div class="modal-gal" id="modalGal" hidden>
-          <figure><img id="modalGalMain" src="" alt="" loading="lazy" /></figure>
+          <figure><img id="modalGalMain" alt="" /></figure>
           <div class="gal-thumbs" id="modalGalThumbs"></div>
-          <a class="gal-more" id="modalGalMore" href="#" target="_blank" rel="noopener">Lihat menu lainnya
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
         </div>
         <div class="modal-alert" id="modalAlert" hidden></div>
         <div class="modal-desc" id="modalDesc"></div>
@@ -795,6 +787,7 @@
           if (mPhotos.length) {
             galEl.hidden = false;
             var galMainImg = document.getElementById('modalGalMain');
+            galMainImg.classList.remove('img-gagal');
             galMainImg.src = mPhotos[0].src;
             galMainImg.alt = mPhotos[0].alt;
             var mThumbs = document.getElementById('modalGalThumbs');
@@ -807,6 +800,7 @@
               tb.setAttribute('aria-label', 'Lihat foto ' + (i + 1) + ' dari ' + mPhotos.length);
               tb.innerHTML = '<img src="' + p.src + '" alt="" loading="lazy" />';
               tb.addEventListener('click', function () {
+                galMainImg.classList.remove('img-gagal');
                 galMainImg.src = p.src;
                 galMainImg.alt = p.alt;
                 Array.prototype.forEach.call(mThumbs.children, function (t) { t.classList.remove('active'); });
@@ -814,9 +808,6 @@
               });
               mThumbs.appendChild(tb);
             });
-            var galMore = document.getElementById('modalGalMore');
-            galMore.style.display = noMaps ? 'none' : '';
-            if (!noMaps) { galMore.href = mapsBtn.href; }
           } else { galEl.hidden = true; }
           var posBtn = document.getElementById('modalMapsPos');
           var hasPos = !noMaps && d.posLat && d.posLng;
