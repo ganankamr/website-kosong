@@ -38,7 +38,7 @@
         } catch (e) { /* abaikan: halaman tetap tampil dalam Bahasa Indonesia */ }
       })();
     </script>
-    <meta name="description" content="Dua peta Kecamatan Lawang, Kabupaten Malang — peta penuh resmi kecamatan lengkap dengan legenda dan batas desa, serta peta rinci skematik bergaya peta resmi dengan batas desa/kelurahan, jalan utama, legenda, dan kompas." />
+    <meta name="description" content="Tiga peta Kecamatan Lawang, Kabupaten Malang — peta penuh resmi kecamatan lengkap dengan legenda dan batas desa, tampilan Google Maps yang bisa di-zoom dan digeser untuk melihat jalan secara rinci, serta foto peta lama Lawang dari masa kolonial Belanda." />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="manifest" href="../manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
@@ -257,9 +257,15 @@
       }
       .legend-card p.note { margin: 14px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
 
-      /* ---------- Peta 2: Peta rinci skematik ---------- */
+      /* ---------- Peta 2: Peta rinci Google Maps ---------- */
       section { padding-block: 34px 72px; }
       .peta-rinci { background: var(--bg-soft); border-top: 1px solid var(--line); }
+      .gmaps-frame {
+        border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+        background: #e9eee1; box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+      .gmaps-frame iframe { display: block; width: 100%; height: 540px; border: 0; }
+      @media (max-width: 760px) { .gmaps-frame iframe { height: 400px; } }
       .schematic-card { background:#fff; border:2px solid #1c2a21; border-radius:6px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.08); }
       .schematic-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:18px 20px 6px; }
       .schematic-head h3 { margin:0; font-size:clamp(1.15rem,2.6vw,1.7rem); line-height:1.05; letter-spacing:.02em; font-weight:900; color:#111; text-transform:uppercase; }
@@ -331,12 +337,12 @@
       .emg-btn svg { flex: none; }
       .emg-btn:hover { filter: brightness(1.1); }
       /* Label "Layanan Darurat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .emg-intro dilepas skrip) */
-      .emg-btn.emg-intro { width: 180px; border-radius: 999px; }
+      .emg-btn.emg-intro { width: 212px; border-radius: 999px; }
       .emg-label {
         max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
         transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.45s ease;
       }
-      .emg-btn.emg-intro .emg-label { max-width: 124px; margin-left: 8px; opacity: 1; }
+      .emg-btn.emg-intro .emg-label { max-width: 156px; margin-left: 8px; opacity: 1; }
       @media (prefers-reduced-motion: reduce) {
         .emg-btn, .emg-label { transition: none; }
       }
@@ -515,11 +521,11 @@
     <main>
       <div class="wrap page-head">
         <span class="kicker">Peta Lawang</span>
-        <h1>Dua peta Kecamatan Lawang <em>&amp; sekitarnya</em></h1>
-        <p><b>Peta 1</b> adalah peta penuh resmi kecamatan — gambar asli yang kamu kirim, lengkap dengan legenda aslinya. <b>Peta 2</b> di bawah adalah versi rinci yang digambar ulang dengan gaya yang sama: lebih bersih, huruf lebih besar, dan mudah dibaca untuk banner &amp; petunjuk arah.</p>
+        <h1>Tiga peta Kecamatan Lawang <em>&amp; sekitarnya</em></h1>
+        <p><b>Peta 1</b> adalah peta penuh resmi kecamatan, ditampilkan apa adanya lengkap dengan legenda aslinya. <b>Peta 2</b> adalah tampilan Google Maps wilayah Lawang yang bisa di-zoom dan digeser untuk melihat jalan secara rinci. <b>Peta 3</b> adalah foto peta lama Lawang dari masa kolonial Belanda, ditampilkan sebagai dokumentasi sejarah.</p>
         <div class="map-tabs" aria-label="Pilih peta">
           <a href="#peta-penuh"><b>1</b> Peta Penuh — Resmi Kecamatan</a>
-          <a href="#peta-rinci"><b>2</b> Peta Rinci — Skematik Bergaya Resmi</a>
+          <a href="#peta-rinci"><b>2</b> Peta Rinci — Google Maps</a>
           <a class="gmaps-tab" href="https://www.google.com/maps/search/?api=1&amp;query=Lawang%2C%20Kabupaten%20Malang%2C%20Jawa%20Timur" target="_blank" rel="noopener"><b>G</b> Buka di Google Maps</a>
         </div>
       </div>
