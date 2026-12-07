@@ -96,6 +96,17 @@
       .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
       .page-head h1 em { font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-.01em; color:var(--clay); }
       .page-head p { margin:14px 0 0; color:var(--ink-soft); max-width:62ch; }
+      .searchbar { margin-top:30px; display:flex; align-items:center; gap:10px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:8px 8px 8px 18px; max-width:560px; }
+      .searchbar svg { flex:none; color:var(--ink-soft); }
+      .searchbar input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:1rem; color:var(--ink); }
+      .searchbar input::placeholder { color:var(--ink-soft); }
+      .searchbar button { border:0; cursor:pointer; background:var(--clay); color:#fff7ec; font:inherit; font-weight:700; font-size:.95rem; padding:11px 20px; border-radius:9px; }
+      .searchbar button:hover { filter:brightness(1.08); }
+      /* Saran tag ringkas di bawah kolom pencarian: maks. 5 pil, hanya saat mengetik */
+      .tag-suggest { display:none; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; max-width:560px; }
+      .tag-suggest.show { display:flex; }
+      .tag-suggest .ts-label { font-size:.82rem; font-weight:600; color:var(--ink-soft); margin-right:2px; }
+      .tag-suggest button.tpill { border:0; font-family:inherit; }
       section { padding-block:40px 72px; }
       .grid { margin-top:34px; display:grid; gap:26px; grid-template-columns:repeat(3,1fr); }
       @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,1fr);} }
@@ -470,6 +481,16 @@
       .tpill svg { flex: none; }
       .tag, .ktag { display: inline-flex; align-items: center; gap: 5px; }
       .tag svg, .ktag svg { flex: none; }
+      /* Chip filter kategori: sama seperti halaman Wisata — pil mint membulat dengan ikon garis, chip aktif hijau tua dengan teks krem */
+      .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+      .chip { display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; background:var(--chip-mint); color:var(--chip-ink); font:inherit; font-size:.92rem; font-weight:600; padding:9px 18px 9px 14px; border-radius:999px; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease; }
+      .chip svg { flex:none; }
+      .chip:hover { background:var(--chip-mint-hover); }
+      .chip.active { background:var(--pine); border-color:var(--pine); color:#f4f8f1; }
+      .chip.active:hover { background:var(--pine); border-color:var(--pine); }
+      @media (prefers-color-scheme: dark) { .chip.active { color:#0d1f16; } }
+      :root[data-theme="dark"] .chip.active { color:#0d1f16; }
+      :root[data-theme="light"] .chip.active { color:#f4f8f1; }
     </style>
   </head>
   <body>
@@ -500,12 +521,26 @@
         <span class="kicker">Penginapan</span>
         <h1>Menginap di <em>Lawang</em></h1>
         <p>Pilihan menginap di Kecamatan Lawang — dari hotel kolonial legendaris dan resort dengan waterpark, sampai guest house dekat stasiun dan homestay syariah untuk keluarga. Diurutkan dari rating Google terbaik; tempat tanpa rating Google tampil tanpa angka. Klik kartu mana pun untuk detail dan tombol Google Maps-nya.</p>
+        <form class="searchbar" id="searchForm" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari penginapan… misalnya “kolam renang”" aria-label="Cari penginapan" />
+          <button type="submit">Cari</button>
+        </form>
+        <div class="tag-suggest" id="tagSuggest" role="group" aria-label="Saran tag"></div>
       </div>
 
       <section aria-label="Daftar penginapan di Lawang">
         <div class="wrap">
+          <div class="chips" id="hotelChips" role="group" aria-label="Filter kategori penginapan">
+            <button class="chip active" type="button" data-filter="semua"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Semua</button>
+            <button class="chip" type="button" data-filter="hotel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>Hotel</button>
+            <button class="chip" type="button" data-filter="homestay"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Homestay</button>
+            <button class="chip" type="button" data-filter="guest-house"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Guest House</button>
+            <button class="chip" type="button" data-filter="resort"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20c2 0 2 1.5 4 1.5S8 20 10 20s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M12 3a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5Z"/><path d="M12 3V1.5"/><path d="M12 8v6"/><path d="M7 14h10"/></svg>Resort &amp; Waterpark</button>
+          </div>
                     <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="hotelGrid"></div>
+          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada penginapan yang cocok dengan pencarian atau filter tag ini — coba kata kunci lain atau hapus filter tag.</p>
         </div>
       </section>
     </main>
@@ -725,6 +760,16 @@
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
+        /* ---------- Kategori chip (diturunkan dari type yang sudah tertulis di tiap entri: semua type Hotel* jadi satu chip Hotel, Homestay + Homestay Syariah jadi satu chip Homestay) ---------- */
+        var activeCat = 'semua';
+        function catOf(d) {
+          var t = d.type || '';
+          if (/Resort/.test(t)) return 'resort';
+          if (/Homestay/.test(t)) return 'homestay';
+          if (/Guest House/.test(t)) return 'guest-house';
+          return 'hotel';
+        }
+        function catMatch(card) { return activeCat === 'semua' || card.getAttribute('data-cat') === activeCat; }
         function refreshTagUI() {
           var bar = document.getElementById('tagBar');
           if (bar) { bar.classList.toggle('show', !!activeTag); var nm = document.getElementById('tagBarName'); if (nm) nm.textContent = activeTag; }
@@ -738,6 +783,59 @@
           if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
         }
 
+        /* ---------- Pencarian teks: cocokkan nama, deskripsi, dan tag (pola yang sama seperti halaman Wisata) ---------- */
+        var searchInput = document.getElementById('searchInput');
+        function searchQuery() { return (searchInput.value || '').trim().toLowerCase(); }
+        function searchMatch(card) {
+          var q = searchQuery();
+          if (!q) return true;
+          var haystack = ((card.getAttribute('data-tags') || '').split('|').join(' ') + ' ' + card.textContent).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        }
+
+        /* ---------- Saran tag di bawah kolom pencarian (ringkas: maks. 5 tag paling relevan) ---------- */
+        var tagFreq = {};
+        var allTags = [];
+        Object.keys(TAGS).forEach(function (k) {
+          TAGS[k].forEach(function (t) {
+            if (!tagFreq[t]) { tagFreq[t] = 0; allTags.push(t); }
+            tagFreq[t]++;
+          });
+        });
+        var suggestBox = document.getElementById('tagSuggest');
+        function updateTagSuggest() {
+          if (!suggestBox) return;
+          var q = searchQuery();
+          if (q.length < 2) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
+          var scored = [];
+          allTags.forEach(function (t) {
+            var idx = t.toLowerCase().indexOf(q);
+            if (idx !== -1) scored.push({ t: t, idx: idx, freq: tagFreq[t] });
+          });
+          scored.sort(function (a, b) {
+            if ((a.idx === 0) !== (b.idx === 0)) return a.idx === 0 ? -1 : 1;
+            if (a.idx !== b.idx) return a.idx - b.idx;
+            if (a.freq !== b.freq) return b.freq - a.freq;
+            return a.t < b.t ? -1 : 1;
+          });
+          var top = scored.slice(0, 5);
+          if (!top.length) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
+          suggestBox.innerHTML = '<span class="ts-label">Saran tag:</span>' + top.map(function (s) {
+            return '<button type="button" class="tpill' + (s.t === activeTag ? ' on' : '') + '" data-tag="' + s.t + '">' + tagIcon(s.t) + s.t + '</button>';
+          }).join('');
+          suggestBox.classList.add('show');
+        }
+        if (suggestBox) {
+          suggestBox.addEventListener('click', function (e) {
+            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            if (!pill) return;
+            setTagFilter(pill.getAttribute('data-tag'));
+            updateTagSuggest();
+          });
+        }
+        searchInput.addEventListener('input', function () { refilter(); updateTagSuggest(); });
+        document.getElementById('searchForm').addEventListener('submit', function (e) { e.preventDefault(); refilter(); });
+
         var grid = document.getElementById('hotelGrid');
         function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : ((d.lat && d.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng : (d.gurl || '#')); }
         HOTEL.forEach(function (d) {
@@ -745,6 +843,7 @@
           card.type = 'button';
           card.className = 'card';
           card.setAttribute('aria-haspopup', 'dialog');
+          card.setAttribute('data-cat', catOf(d));
           card.setAttribute('data-tags', tagsOf(d).join('|'));
           var media = d.img
             ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + typeIcon(d.type) + d.type + '</span></figure>'
@@ -813,8 +912,25 @@
         /* ---------- Ketuk pil tag untuk memfilter daftar (ala kategori Google Maps) ---------- */
         function refilter() {
           var cards = grid.querySelectorAll('.card');
-          for (var i = 0; i < cards.length; i++) { cards[i].style.display = tagMatch(cards[i]) ? '' : 'none'; }
+          var visible = 0;
+          for (var i = 0; i < cards.length; i++) {
+            var show = catMatch(cards[i]) && tagMatch(cards[i]) && searchMatch(cards[i]);
+            cards[i].style.display = show ? '' : 'none';
+            if (show) visible++;
+          }
+          var te = document.getElementById('tagEmpty');
+          if (te) { te.hidden = visible > 0; }
         }
+        /* ---------- Ketuk chip kategori untuk menyaring daftar (bekerja bersama pencarian & filter tag) ---------- */
+        var catChips = document.querySelectorAll('#hotelChips .chip');
+        Array.prototype.forEach.call(catChips, function (chip) {
+          chip.addEventListener('click', function () {
+            Array.prototype.forEach.call(catChips, function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            activeCat = chip.getAttribute('data-filter');
+            refilter();
+          });
+        });
         document.getElementById('tagBarClear').addEventListener('click', function () { if (activeTag) setTagFilter(activeTag); });
         grid.addEventListener('click', function (e) {
           var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
@@ -833,6 +949,12 @@
             setTagFilter(t);
           });
         }
+
+        /* ---------- Kata kunci dari alamat (?q=), pola yang sama seperti halaman Wisata ---------- */
+        var params = new URLSearchParams(window.location.search);
+        var q0 = params.get('q');
+        if (q0) { searchInput.value = q0; refilter(); }
+        updateTagSuggest();
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->

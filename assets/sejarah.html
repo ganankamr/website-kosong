@@ -96,6 +96,17 @@
       .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
       .page-head h1 em { font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-.01em; color:var(--clay); }
       .page-head p { margin:14px 0 0; color:var(--ink-soft); max-width:62ch; }
+      .searchbar { margin-top:30px; display:flex; align-items:center; gap:10px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:8px 8px 8px 18px; max-width:560px; }
+      .searchbar svg { flex:none; color:var(--ink-soft); }
+      .searchbar input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:1rem; color:var(--ink); }
+      .searchbar input::placeholder { color:var(--ink-soft); }
+      .searchbar button { border:0; cursor:pointer; background:var(--clay); color:#fff7ec; font:inherit; font-weight:700; font-size:.95rem; padding:11px 20px; border-radius:9px; }
+      .searchbar button:hover { filter:brightness(1.08); }
+      /* Saran tag ringkas di bawah kolom pencarian: maks. 5 pil, hanya saat mengetik */
+      .tag-suggest { display:none; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; max-width:560px; }
+      .tag-suggest.show { display:flex; }
+      .tag-suggest .ts-label { font-size:.82rem; font-weight:600; color:var(--ink-soft); margin-right:2px; }
+      .tag-suggest button.tpill { border:0; font-family:inherit; }
       section { padding-block:40px 72px; }
       .grid { margin-top:34px; display:grid; gap:26px; grid-template-columns:repeat(3,1fr); }
       @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,1fr);} }
@@ -478,6 +489,16 @@
       .tpill svg { flex: none; }
       .tag, .ktag { display: inline-flex; align-items: center; gap: 5px; }
       .tag svg, .ktag svg { flex: none; }
+      /* Chip filter kategori: sama seperti halaman Wisata — pil mint membulat dengan ikon garis, chip aktif hijau tua dengan teks krem */
+      .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+      .chip { display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; background:var(--chip-mint); color:var(--chip-ink); font:inherit; font-size:.92rem; font-weight:600; padding:9px 18px 9px 14px; border-radius:999px; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease; }
+      .chip svg { flex:none; }
+      .chip:hover { background:var(--chip-mint-hover); }
+      .chip.active { background:var(--pine); border-color:var(--pine); color:#f4f8f1; }
+      .chip.active:hover { background:var(--pine); border-color:var(--pine); }
+      @media (prefers-color-scheme: dark) { .chip.active { color:#0d1f16; } }
+      :root[data-theme="dark"] .chip.active { color:#0d1f16; }
+      :root[data-theme="light"] .chip.active { color:#f4f8f1; }
     </style>
   </head>
   <body>
@@ -507,12 +528,27 @@
         <span class="kicker">Sejarah</span>
         <h1>Lawang menyimpan <em>cerita lama</em></h1>
         <p>Berada di jalur poros Malang–Surabaya dengan udara sejuk khas pegunungan, Lawang sudah ramai sejak era kolonial Belanda — dan sebagian peninggalannya masih bisa kamu lihat sampai hari ini. Klik kartu mana pun untuk membaca cerita lengkapnya.</p>
+        <form class="searchbar" id="searchForm" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari tempat bersejarah… misalnya “kolonial”" aria-label="Cari tempat bersejarah" />
+          <button type="submit">Cari</button>
+        </form>
+        <div class="tag-suggest" id="tagSuggest" role="group" aria-label="Saran tag"></div>
       </div>
 
       <section aria-label="Tempat dan jejak bersejarah di Lawang">
         <div class="wrap">
+          <div class="chips" id="sejChips" role="group" aria-label="Filter kategori sejarah">
+            <button class="chip active" type="button" data-filter="semua"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Semua</button>
+            <button class="chip" type="button" data-filter="kolonial"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4"/><path d="M8 7h2"/><path d="M8 11h2"/><path d="M14 7h2"/><path d="M14 11h2"/></svg>Era Kolonial</button>
+            <button class="chip" type="button" data-filter="klasik"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3l9-5z"/></svg>Era Klasik</button>
+            <button class="chip" type="button" data-filter="museum"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5H3l9-5z"/><path d="M5 10v8"/><path d="M9.7 10v8"/><path d="M14.3 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/><path d="M3 18h18"/></svg>Museum</button>
+            <button class="chip" type="button" data-filter="makam"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 21v-8a6 6 0 0 1 12 0v8"/><path d="M2 21h20"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg>Makam</button>
+            <button class="chip" type="button" data-filter="dulu-kini"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Dulu &amp; Kini</button>
+          </div>
                     <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="sejGrid"></div>
+          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada tempat bersejarah yang cocok dengan pencarian atau filter tag ini — coba kata kunci lain atau hapus filter tag.</p>
         </div>
       </section>
     </main>
@@ -799,6 +835,17 @@
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
+        /* ---------- Kategori chip (diturunkan dari era yang sudah tertulis di tiap entri, pengelompokan yang sama seperti eraIcon) ---------- */
+        var activeCat = 'semua';
+        function catOf(d) {
+          var e = d.era || '';
+          if (/Kolonial/.test(e)) return 'kolonial';
+          if (/Majapahit|Mataram|Sindok|Klasik/.test(e)) return 'klasik';
+          if (/Museum/.test(e)) return 'museum';
+          if (e === 'Makam') return 'makam';
+          return 'dulu-kini';
+        }
+        function catMatch(card) { return activeCat === 'semua' || card.getAttribute('data-cat') === activeCat; }
         function refreshTagUI() {
           var bar = document.getElementById('tagBar');
           if (bar) { bar.classList.toggle('show', !!activeTag); var nm = document.getElementById('tagBarName'); if (nm) nm.textContent = activeTag; }
@@ -812,6 +859,59 @@
           if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
         }
 
+        /* ---------- Pencarian teks: cocokkan nama, deskripsi, dan tag (pola yang sama seperti halaman Wisata) ---------- */
+        var searchInput = document.getElementById('searchInput');
+        function searchQuery() { return (searchInput.value || '').trim().toLowerCase(); }
+        function searchMatch(card) {
+          var q = searchQuery();
+          if (!q) return true;
+          var haystack = ((card.getAttribute('data-tags') || '').split('|').join(' ') + ' ' + card.textContent).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        }
+
+        /* ---------- Saran tag di bawah kolom pencarian (ringkas: maks. 5 tag paling relevan) ---------- */
+        var tagFreq = {};
+        var allTags = [];
+        Object.keys(TAGS).forEach(function (k) {
+          TAGS[k].forEach(function (t) {
+            if (!tagFreq[t]) { tagFreq[t] = 0; allTags.push(t); }
+            tagFreq[t]++;
+          });
+        });
+        var suggestBox = document.getElementById('tagSuggest');
+        function updateTagSuggest() {
+          if (!suggestBox) return;
+          var q = searchQuery();
+          if (q.length < 2) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
+          var scored = [];
+          allTags.forEach(function (t) {
+            var idx = t.toLowerCase().indexOf(q);
+            if (idx !== -1) scored.push({ t: t, idx: idx, freq: tagFreq[t] });
+          });
+          scored.sort(function (a, b) {
+            if ((a.idx === 0) !== (b.idx === 0)) return a.idx === 0 ? -1 : 1;
+            if (a.idx !== b.idx) return a.idx - b.idx;
+            if (a.freq !== b.freq) return b.freq - a.freq;
+            return a.t < b.t ? -1 : 1;
+          });
+          var top = scored.slice(0, 5);
+          if (!top.length) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
+          suggestBox.innerHTML = '<span class="ts-label">Saran tag:</span>' + top.map(function (s) {
+            return '<button type="button" class="tpill' + (s.t === activeTag ? ' on' : '') + '" data-tag="' + s.t + '">' + tagIcon(s.t) + s.t + '</button>';
+          }).join('');
+          suggestBox.classList.add('show');
+        }
+        if (suggestBox) {
+          suggestBox.addEventListener('click', function (e) {
+            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            if (!pill) return;
+            setTagFilter(pill.getAttribute('data-tag'));
+            updateTagSuggest();
+          });
+        }
+        searchInput.addEventListener('input', function () { refilter(); updateTagSuggest(); });
+        document.getElementById('searchForm').addEventListener('submit', function (e) { e.preventDefault(); refilter(); });
+
         var grid = document.getElementById('sejGrid');
         function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : ((d.lat && d.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng : (d.gurl || '#')); }
         SEJ.forEach(function (d) {
@@ -819,6 +919,7 @@
           card.type = 'button';
           card.className = 'card';
           card.setAttribute('data-id', d.id);
+          card.setAttribute('data-cat', catOf(d));
           card.setAttribute('data-tags', tagsOf(d).join('|'));
           card.setAttribute('aria-haspopup', 'dialog');
           var media;
@@ -896,8 +997,25 @@
         /* ---------- Ketuk pil tag untuk memfilter daftar (ala kategori Google Maps) ---------- */
         function refilter() {
           var cards = grid.querySelectorAll('.card');
-          for (var i = 0; i < cards.length; i++) { cards[i].style.display = tagMatch(cards[i]) ? '' : 'none'; }
+          var visible = 0;
+          for (var i = 0; i < cards.length; i++) {
+            var show = catMatch(cards[i]) && tagMatch(cards[i]) && searchMatch(cards[i]);
+            cards[i].style.display = show ? '' : 'none';
+            if (show) visible++;
+          }
+          var te = document.getElementById('tagEmpty');
+          if (te) { te.hidden = visible > 0; }
         }
+        /* ---------- Ketuk chip kategori untuk menyaring daftar (bekerja bersama pencarian & filter tag) ---------- */
+        var catChips = document.querySelectorAll('#sejChips .chip');
+        Array.prototype.forEach.call(catChips, function (chip) {
+          chip.addEventListener('click', function () {
+            Array.prototype.forEach.call(catChips, function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            activeCat = chip.getAttribute('data-filter');
+            refilter();
+          });
+        });
         document.getElementById('tagBarClear').addEventListener('click', function () { if (activeTag) setTagFilter(activeTag); });
         grid.addEventListener('click', function (e) {
           var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
@@ -916,6 +1034,12 @@
             setTagFilter(t);
           });
         }
+
+        /* ---------- Kata kunci dari alamat (?q=), pola yang sama seperti halaman Wisata ---------- */
+        var params = new URLSearchParams(window.location.search);
+        var q0 = params.get('q');
+        if (q0) { searchInput.value = q0; refilter(); }
+        updateTagSuggest();
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->

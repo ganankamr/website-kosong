@@ -96,6 +96,17 @@
       .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
       .page-head h1 em { font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-.01em; color:var(--clay); }
       .page-head p { margin:14px 0 0; color:var(--ink-soft); max-width:62ch; }
+      .searchbar { margin-top:30px; display:flex; align-items:center; gap:10px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:8px 8px 8px 18px; max-width:560px; }
+      .searchbar svg { flex:none; color:var(--ink-soft); }
+      .searchbar input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:1rem; color:var(--ink); }
+      .searchbar input::placeholder { color:var(--ink-soft); }
+      .searchbar button { border:0; cursor:pointer; background:var(--clay); color:#fff7ec; font:inherit; font-weight:700; font-size:.95rem; padding:11px 20px; border-radius:9px; }
+      .searchbar button:hover { filter:brightness(1.08); }
+      /* Saran tag ringkas di bawah kolom pencarian: maks. 5 pil, hanya saat mengetik */
+      .tag-suggest { display:none; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; max-width:560px; }
+      .tag-suggest.show { display:flex; }
+      .tag-suggest .ts-label { font-size:.82rem; font-weight:600; color:var(--ink-soft); margin-right:2px; }
+      .tag-suggest button.tpill { border:0; font-family:inherit; }
       section { padding-block:40px 72px; }
       .grid { margin-top:34px; display:grid; gap:26px; grid-template-columns:repeat(3,1fr); }
       @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,1fr);} }
@@ -521,6 +532,12 @@
         <span class="kicker">Wisata Belanja</span>
         <h1>Belanja &amp; oleh-oleh di <em>Lawang</em></h1>
         <p>Tempat belanja di Kecamatan Lawang terbagi dalam tiga kategori: <b>Pasar Tradisional</b>, <b>UMKM</b> (toko oleh-oleh &amp; kue), dan <b>Kerajinan</b> — semua tempat di halaman ini diambil dari data yang sudah ada di situs ini (terutama halaman Kuliner), lengkap dengan foto, alamat, jam buka, dan rating yang sudah terdata. Info yang belum terverifikasi diberi label <b>perlu verifikasi</b>. Kategori Kerajinan untuk saat ini masih kosong — belum ada tempat kerajinan di Lawang yang terverifikasi di data situs ini. Klik kartu mana pun untuk detail dan tombol Google Maps-nya.</p>
+        <form class="searchbar" id="searchForm" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari tempat belanja… misalnya “oleh-oleh”" aria-label="Cari tempat belanja" />
+          <button type="submit">Cari</button>
+        </form>
+        <div class="tag-suggest" id="tagSuggest" role="group" aria-label="Saran tag"></div>
       </div>
 
       <section aria-label="Daftar tempat belanja dan oleh-oleh di Lawang">
@@ -534,7 +551,7 @@
                     <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="belanjaGrid"></div>
           <p class="empty-note" id="belanjaEmpty" hidden>Belum ada tempat kerajinan yang terdata di Lawang — kategori ini masih kosong dan akan diisi begitu ada tempat kerajinan yang terverifikasi.</p>
-          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada tempat yang cocok dengan kombinasi kategori dan tag ini - coba hapus filter tag atau pilih kategori lain.</p>
+          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada tempat yang cocok dengan pencarian, kategori, dan tag ini - coba kata kunci lain, hapus filter tag, atau pilih kategori lain.</p>
         </div>
       </section>
     </main>
@@ -792,6 +809,59 @@
           if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
         }
 
+        /* ---------- Pencarian teks: cocokkan nama, deskripsi, dan tag (pola yang sama seperti halaman Wisata) ---------- */
+        var searchInput = document.getElementById('searchInput');
+        function searchQuery() { return (searchInput.value || '').trim().toLowerCase(); }
+        function searchMatch(card) {
+          var q = searchQuery();
+          if (!q) return true;
+          var haystack = ((card.getAttribute('data-tags') || '').split('|').join(' ') + ' ' + card.textContent).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        }
+
+        /* ---------- Saran tag di bawah kolom pencarian (ringkas: maks. 5 tag paling relevan) ---------- */
+        var tagFreq = {};
+        var allTags = [];
+        Object.keys(TAGS).forEach(function (k) {
+          TAGS[k].forEach(function (t) {
+            if (!tagFreq[t]) { tagFreq[t] = 0; allTags.push(t); }
+            tagFreq[t]++;
+          });
+        });
+        var suggestBox = document.getElementById('tagSuggest');
+        function updateTagSuggest() {
+          if (!suggestBox) return;
+          var q = searchQuery();
+          if (q.length < 2) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
+          var scored = [];
+          allTags.forEach(function (t) {
+            var idx = t.toLowerCase().indexOf(q);
+            if (idx !== -1) scored.push({ t: t, idx: idx, freq: tagFreq[t] });
+          });
+          scored.sort(function (a, b) {
+            if ((a.idx === 0) !== (b.idx === 0)) return a.idx === 0 ? -1 : 1;
+            if (a.idx !== b.idx) return a.idx - b.idx;
+            if (a.freq !== b.freq) return b.freq - a.freq;
+            return a.t < b.t ? -1 : 1;
+          });
+          var top = scored.slice(0, 5);
+          if (!top.length) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
+          suggestBox.innerHTML = '<span class="ts-label">Saran tag:</span>' + top.map(function (s) {
+            return '<button type="button" class="tpill' + (s.t === activeTag ? ' on' : '') + '" data-tag="' + s.t + '">' + tagIcon(s.t) + s.t + '</button>';
+          }).join('');
+          suggestBox.classList.add('show');
+        }
+        if (suggestBox) {
+          suggestBox.addEventListener('click', function (e) {
+            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            if (!pill) return;
+            setTagFilter(pill.getAttribute('data-tag'));
+            updateTagSuggest();
+          });
+        }
+        searchInput.addEventListener('input', function () { refilter(); updateTagSuggest(); });
+        document.getElementById('searchForm').addEventListener('submit', function (e) { e.preventDefault(); refilter(); });
+
         var grid = document.getElementById('belanjaGrid');
         var cardEls = [];
         function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : d.mapsUrl; }
@@ -827,11 +897,11 @@
         function refilter() {
           var visible = 0;
           cardEls.forEach(function (c) {
-            var show = (activeCat === 'all' || c.getAttribute('data-cat') === activeCat) && tagMatch(c);
+            var show = (activeCat === 'all' || c.getAttribute('data-cat') === activeCat) && tagMatch(c) && searchMatch(c);
             c.style.display = show ? '' : 'none';
             if (show) visible++;
           });
-          var kerajinanKosong = (visible === 0 && activeCat === 'Kerajinan' && !activeTag);
+          var kerajinanKosong = (visible === 0 && activeCat === 'Kerajinan' && !activeTag && !searchQuery());
           var emptyEl = document.getElementById('belanjaEmpty');
           if (emptyEl) { emptyEl.hidden = !kerajinanKosong; }
           var tagEmptyEl = document.getElementById('tagEmpty');
@@ -917,6 +987,12 @@
             setTagFilter(t);
           });
         }
+
+        /* ---------- Kata kunci dari alamat (?q=), pola yang sama seperti halaman Wisata ---------- */
+        var params = new URLSearchParams(window.location.search);
+        var q0 = params.get('q');
+        if (q0) { searchInput.value = q0; refilter(); }
+        updateTagSuggest();
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->

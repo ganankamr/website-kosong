@@ -251,6 +251,57 @@
         .searchbar button { padding: 8px 12px; font-size: 0.85rem; }
       }
 
+      /* ---------- Pencarian Beranda lintas menu: saran terkelompok di bawah kotak + hasil lengkap di Beranda ---------- */
+      .searchbar { position: relative; }
+      .search-suggest {
+        position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 60;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: var(--shadow);
+        max-height: min(65vh, 520px); overflow-y: auto;
+        padding: 6px;
+      }
+      .search-suggest[hidden] { display: none; }
+      .ss-head {
+        display: flex; align-items: baseline; gap: 6px;
+        padding: 8px 10px 4px;
+        font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+        color: var(--pine);
+      }
+      .ss-count { color: var(--ink-soft); font-weight: 600; letter-spacing: 0; }
+      .sr-item { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: inherit; }
+      .sr-item:hover, .sr-item:focus-visible { background: var(--bg-soft); }
+      .sr-name { display: block; font-weight: 700; font-size: 0.92rem; line-height: 1.35; }
+      .sr-desc { display: block; margin-top: 1px; font-size: 0.82rem; line-height: 1.45; color: var(--ink-soft); }
+      .search-suggest .sr-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .home-results { padding: 40px 0 4px; scroll-margin-top: 76px; }
+      .home-results[hidden] { display: none; }
+      .hr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .hr-head h2 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.25; }
+      .hr-q { color: var(--clay); }
+      .hr-close {
+        flex: none; display: inline-flex; align-items: center; justify-content: center;
+        width: 36px; height: 36px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        cursor: pointer;
+      }
+      .hr-close:hover { background: var(--bg-soft); }
+      .sr-group { margin-top: 22px; }
+      .sr-group h3 {
+        display: flex; align-items: baseline; gap: 6px;
+        margin: 0 0 8px; font-size: 1.02rem; color: var(--pine);
+      }
+      .sr-group .sr-count { font-size: 0.88rem; }
+      .sr-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+      .sr-list .sr-item + .sr-item { border-top: 1px solid var(--line); }
+      .sr-empty {
+        margin-top: 18px; padding: 22px;
+        background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
+        text-align: center;
+      }
+      .sr-empty h3 { margin: 0 0 6px; font-size: 1.05rem; }
+      .sr-empty p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+
       /* ---------- 9 kartu menu berfoto (desktop: Acara = kartu lebar di baris atas, 4 kartu sama besar di baris kedua, 3 kartu sama besar di baris ketiga, Peta lebar penuh terakhir; HP: Peta terakhir lebar penuh) ---------- */
       .menu-cards {
         flex: 1; min-height: 400px;
@@ -823,10 +874,11 @@
               <h1>Visit Lawang: <em>Teh, Kabut, dan Kuliner</em></h1>
               <p class="lead">Hamparan kebun teh hijau, kabut pagi pegunungan, sumber air sebening kaca, dan kuliner khas warga — semua wisata Lawang dalam satu panduan, ±700 mdpl, ±1 jam dari Kota Malang.</p>
             </div>
-            <form class="searchbar" action="assets/destinasi.html" method="get" role="search">
+            <form class="searchbar" id="homeSearchForm" action="assets/destinasi.html" method="get" role="search">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-              <input name="q" type="search" placeholder="Cari destinasi… misalnya “kebun teh”" aria-label="Cari destinasi" />
+              <input id="homeSearchInput" name="q" type="search" placeholder="Cari di semua menu… misalnya “bakso”" aria-label="Cari di semua menu" autocomplete="off" />
               <button type="submit">Cari</button>
+              <div class="search-suggest" id="homeSuggest" hidden role="listbox" aria-label="Saran pencarian"></div>
             </form>
           </div>
           <nav class="menu-cards" aria-label="Menu utama Visit Lawang">
@@ -929,6 +981,20 @@
           </nav>
         </div>
       </div>
+
+      <!-- HASIL PENCARIAN BERANDA (lintas menu) — tersembunyi sampai pengunjung menekan Cari/Enter;
+           diisi skrip pencarian Beranda, terkelompok per menu -->
+      <section class="home-results" id="homeResults" hidden aria-label="Hasil pencarian">
+        <div class="wrap">
+          <div class="hr-head">
+            <h2>Hasil pencarian <span class="hr-q" id="homeResultsQuery"></span></h2>
+            <button class="hr-close" id="homeResultsClose" type="button" aria-label="Tutup hasil pencarian">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div id="homeResultsBody"></div>
+        </div>
+      </section>
 
       <!-- PETA & INFO -->
       <section class="section-tight" aria-label="Peta dan info kunjungan">
@@ -1073,6 +1139,153 @@
           try { localStorage.setItem('visit-lawang-theme', next); } catch (e) { /* abaikan */ }
           sync();
         });
+      })();
+    </script>
+    <script>
+      /* Pencarian Beranda lintas menu: kotak pencarian di hero kini mencari ke SEMUA
+         halaman daftar (Wisata, Kuliner, Sejarah, Penginapan, Hiburan, Persewaan,
+         Wisata Belanja) sekaligus — bukan hanya Wisata seperti sebelumnya.
+         - Indeks ringkasnya (assets/search-index.js: nama + lokasi + deskripsi singkat
+           + tag tiap tempat, sama seperti yang dicocokkan pencarian di halaman Wisata)
+           dimuat MALAS hanya saat pengunjung menyentuh kotak pencarian, supaya muatan
+           awal Beranda tetap ringan.
+         - Saat mengetik: saran muncul di bawah kotak, terkelompok per menu dengan
+           label + jumlah hasil — SEMUA hasil yang cocok ditampilkan per menu (tanpa
+           batas jumlah); menu tanpa hasil disembunyikan. Panel saran bisa di-scroll
+           di dalam panel (tinggi maks. 65vh) supaya daftar panjang tidak mendorong
+           isi halaman.
+         - Mengetuk saran/hasil membuka halaman menunya dengan ?q= terpasang, jadi
+           daftar di halaman itu langsung tersaring oleh kata yang sama.
+         - Tombol Cari/Enter: daftar hasil lengkap tampil di Beranda (bagian
+           #homeResults), terkelompok per menu; bisa ditutup tombol ×.
+         - Bila indeks gagal dimuat, formulir kembali ke perilaku lama (kirim ke
+           halaman Wisata) supaya pencarian tidak pernah mati total. */
+      (function () {
+        var form = document.getElementById('homeSearchForm');
+        var input = document.getElementById('homeSearchInput');
+        var box = document.getElementById('homeSuggest');
+        var results = document.getElementById('homeResults');
+        var resultsBody = document.getElementById('homeResultsBody');
+        var resultsQuery = document.getElementById('homeResultsQuery');
+        var closeBtn = document.getElementById('homeResultsClose');
+        if (!form || !input || !box || !results || !resultsBody) return;
+
+        var IDX = null;        /* isi window.VL_SEARCH_INDEX setelah dimuat */
+        var loadFailed = false;
+        var loading = false;
+        var waiters = [];
+        function loadIndex(cb) {
+          if (IDX || loadFailed) { cb(); return; }
+          waiters.push(cb);
+          if (loading) return;
+          loading = true;
+          var s = document.createElement('script');
+          s.src = 'assets/search-index.js';
+          s.onload = function () {
+            IDX = window.VL_SEARCH_INDEX || null;
+            if (!IDX) loadFailed = true;
+            flush();
+          };
+          s.onerror = function () { loadFailed = true; flush(); };
+          document.head.appendChild(s);
+        }
+        function flush() {
+          loading = false;
+          var w = waiters; waiters = [];
+          for (var i = 0; i < w.length; i++) w[i]();
+        }
+
+        function hay(it) {
+          return (it[0] + ' ' + it[1] + ' ' + it[2] + ' ' + it[3].split('|').join(' ')).toLowerCase();
+        }
+        function searchAll(q) {
+          q = (q || '').trim().toLowerCase();
+          if (!q || !IDX) return [];
+          var out = [];
+          for (var i = 0; i < IDX.length; i++) {
+            var g = IDX[i], hits = [];
+            for (var j = 0; j < g.items.length; j++) {
+              if (hay(g.items[j]).indexOf(q) !== -1) hits.push(g.items[j]);
+            }
+            if (hits.length) out.push({ menu: g.menu, page: g.page, hits: hits });
+          }
+          return out;
+        }
+        function esc(s) {
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        function itemHtml(page, q, it) {
+          return '<a class="sr-item" href="' + page + '?q=' + encodeURIComponent(q) + '">' +
+            '<span class="sr-name">' + esc(it[0]) + '</span>' +
+            (it[2] ? '<span class="sr-desc">' + esc(it[2]) + '</span>' : '') + '</a>';
+        }
+        function groupHead(menu, count) {
+          return '<span>' + esc(menu) + '</span> <span class="ss-count">(' + count + ')</span>';
+        }
+
+        /* ---------- Saran saat mengetik ---------- */
+        function hideSuggest() { box.hidden = true; box.innerHTML = ''; }
+        function showSuggest() {
+          var q = input.value;
+          if (q.trim().length < 2) { hideSuggest(); return; }
+          loadIndex(function () {
+            if (loadFailed || document.activeElement !== input) { hideSuggest(); return; }
+            if (input.value !== q) return; /* teks sudah berubah lagi; kejadian input berikutnya yang menggambar */
+            var groups = searchAll(q);
+            if (!groups.length) { hideSuggest(); return; }
+            var html = '';
+            for (var i = 0; i < groups.length; i++) {
+              var g = groups[i];
+              html += '<div class="ss-group"><div class="ss-head">' + groupHead(g.menu, g.hits.length) + '</div>';
+              for (var j = 0; j < g.hits.length; j++) html += itemHtml(g.page, q.trim(), g.hits[j]);
+              html += '</div>';
+            }
+            box.innerHTML = html;
+            box.hidden = false;
+          });
+        }
+        input.addEventListener('input', showSuggest);
+        input.addEventListener('focus', function () {
+          loadIndex(function () {});
+          if (input.value.trim().length >= 2) showSuggest();
+        });
+        document.addEventListener('click', function (e) { if (!form.contains(e.target)) hideSuggest(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideSuggest(); });
+
+        /* ---------- Hasil lengkap saat Cari/Enter ---------- */
+        function renderResults(q) {
+          var groups = searchAll(q);
+          resultsQuery.textContent = '“' + q + '”';
+          if (!groups.length) {
+            resultsBody.innerHTML = '<div class="sr-empty"><h3>Tidak ada hasil</h3>' +
+              '<p>Tidak ditemukan tempat yang cocok di semua menu. Coba kata kunci lain — misalnya nama tempat, jenis makanan, atau aktivitas.</p></div>';
+          } else {
+            var html = '';
+            for (var i = 0; i < groups.length; i++) {
+              var g = groups[i];
+              html += '<div class="sr-group"><h3>' + groupHead(g.menu, g.hits.length) + '</h3><div class="sr-list">';
+              for (var j = 0; j < g.hits.length; j++) html += itemHtml(g.page, q, g.hits[j]);
+              html += '</div></div>';
+            }
+            resultsBody.innerHTML = html;
+          }
+          results.hidden = false;
+          results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        form.addEventListener('submit', function (e) {
+          var q = input.value.trim();
+          e.preventDefault();
+          if (!q) return;
+          hideSuggest();
+          loadIndex(function () {
+            if (loadFailed) { /* cadangan: perilaku lama — teruskan ke halaman Wisata */
+              window.location.href = 'assets/destinasi.html' + encodeURIComponent(q);
+              return;
+            }
+            renderResults(q);
+          });
+        });
+        if (closeBtn) closeBtn.addEventListener('click', function () { results.hidden = true; });
       })();
     </script>
     <script>

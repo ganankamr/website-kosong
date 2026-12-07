@@ -161,6 +161,17 @@
         color: var(--clay);
       }
       .page-head p { margin: 14px 0 0; color: var(--ink-soft); max-width: 62ch; }
+      .searchbar { margin-top:30px; display:flex; align-items:center; gap:10px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:8px 8px 8px 18px; max-width:560px; }
+      .searchbar svg { flex:none; color:var(--ink-soft); }
+      .searchbar input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:1rem; color:var(--ink); }
+      .searchbar input::placeholder { color:var(--ink-soft); }
+      .searchbar button { border:0; cursor:pointer; background:var(--clay); color:#fff7ec; font:inherit; font-weight:700; font-size:.95rem; padding:11px 20px; border-radius:9px; }
+      .searchbar button:hover { filter:brightness(1.08); }
+      /* Saran tag ringkas di bawah kolom pencarian: maks. 5 pil, hanya saat mengetik */
+      .tag-suggest { display:none; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; max-width:560px; }
+      .tag-suggest.show { display:flex; }
+      .tag-suggest .ts-label { font-size:.82rem; font-weight:600; color:var(--ink-soft); margin-right:2px; }
+      .tag-suggest button.tpill { border:0; font-family:inherit; }
 
       /* ---------- Kuliner ---------- */
       section { padding-block: 34px 72px; }
@@ -642,6 +653,12 @@
         <span class="kicker">Kuliner</span>
         <h1>Mampir makan <em>sebelum pulang</em></h1>
         <p>Jalur Lawang dan kawasan pegunungan Malang Raya punya deretan kuliner yang sayang dilewatkan — dari hidangan khas pegunungan sampai oleh-oleh langsung dari kebunnya.</p>
+        <form class="searchbar" id="searchForm" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari kuliner… misalnya “kopi”" aria-label="Cari kuliner" />
+          <button type="submit">Cari</button>
+        </form>
+        <div class="tag-suggest" id="tagSuggest" role="group" aria-label="Saran tag"></div>
       </div>
 
       <section aria-label="Kuliner khas Lawang">
@@ -697,7 +714,7 @@
           <div class="chips" id="kulChips" role="group" aria-label="Filter kategori kuliner"></div>
                     <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="kgrid" id="kulGrid"></div>
-          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada tempat kuliner yang cocok dengan kombinasi kategori dan tag ini - coba hapus filter tag atau pilih kategori lain.</p>
+          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada tempat kuliner yang cocok dengan pencarian, kategori, dan tag ini - coba kata kunci lain, hapus filter tag, atau pilih kategori lain.</p>
         </div>
       </section>
     </main>
@@ -1212,6 +1229,59 @@
           refilter();
           if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
         }
+
+        /* ---------- Pencarian teks: cocokkan nama, deskripsi, dan tag (pola yang sama seperti halaman Wisata) ---------- */
+        var searchInput = document.getElementById('searchInput');
+        function searchQuery() { return (searchInput.value || '').trim().toLowerCase(); }
+        function searchMatch(card) {
+          var q = searchQuery();
+          if (!q) return true;
+          var haystack = ((card.getAttribute('data-tags') || '').split('|').join(' ') + ' ' + card.textContent).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        }
+
+        /* ---------- Saran tag di bawah kolom pencarian (ringkas: maks. 5 tag paling relevan) ---------- */
+        var tagFreq = {};
+        var allTags = [];
+        Object.keys(TAGS).forEach(function (k) {
+          TAGS[k].forEach(function (t) {
+            if (!tagFreq[t]) { tagFreq[t] = 0; allTags.push(t); }
+            tagFreq[t]++;
+          });
+        });
+        var suggestBox = document.getElementById('tagSuggest');
+        function updateTagSuggest() {
+          if (!suggestBox) return;
+          var q = searchQuery();
+          if (q.length < 2) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
+          var scored = [];
+          allTags.forEach(function (t) {
+            var idx = t.toLowerCase().indexOf(q);
+            if (idx !== -1) scored.push({ t: t, idx: idx, freq: tagFreq[t] });
+          });
+          scored.sort(function (a, b) {
+            if ((a.idx === 0) !== (b.idx === 0)) return a.idx === 0 ? -1 : 1;
+            if (a.idx !== b.idx) return a.idx - b.idx;
+            if (a.freq !== b.freq) return b.freq - a.freq;
+            return a.t < b.t ? -1 : 1;
+          });
+          var top = scored.slice(0, 5);
+          if (!top.length) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
+          suggestBox.innerHTML = '<span class="ts-label">Saran tag:</span>' + top.map(function (s) {
+            return '<button type="button" class="tpill' + (s.t === activeTag ? ' on' : '') + '" data-tag="' + s.t + '">' + tagIcon(s.t) + s.t + '</button>';
+          }).join('');
+          suggestBox.classList.add('show');
+        }
+        if (suggestBox) {
+          suggestBox.addEventListener('click', function (e) {
+            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            if (!pill) return;
+            setTagFilter(pill.getAttribute('data-tag'));
+            updateTagSuggest();
+          });
+        }
+        searchInput.addEventListener('input', function () { refilter(); updateTagSuggest(); });
+        document.getElementById('searchForm').addEventListener('submit', function (e) { e.preventDefault(); refilter(); });
         var CAT_LABEL = {};
         KUL_CATS.forEach(function (c) { CAT_LABEL[c.id] = c.label; });
 
@@ -1225,7 +1295,7 @@
           curFilter = f;
           var visible = 0;
           cardEls.forEach(function (card) {
-            var show = (f === 'semua' || card.getAttribute('data-cat') === f) && tagMatch(card);
+            var show = (f === 'semua' || card.getAttribute('data-cat') === f) && tagMatch(card) && searchMatch(card);
             card.style.display = show ? '' : 'none';
             if (show) visible++;
           });
@@ -1428,6 +1498,12 @@
             }
           })(miniGals[gi]);
         }
+
+        /* ---------- Kata kunci dari alamat (?q=), pola yang sama seperti halaman Wisata ---------- */
+        var params = new URLSearchParams(window.location.search);
+        var q0 = params.get('q');
+        if (q0) { searchInput.value = q0; refilter(); }
+        updateTagSuggest();
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
