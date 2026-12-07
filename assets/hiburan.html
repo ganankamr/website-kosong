@@ -345,7 +345,7 @@
         text-align: center; text-decoration: underline;
       }
       .sv-fallback[hidden] { display: none; }
-      /* ---------- Usulkan Tempat melayang (bar kecil di atas bar Suara Pengunjung; popup berisi formulir Google "Usulkan Tempat" dalam iframe karena ada upload foto; usulan masuk spreadsheet dan dicek pengelola dulu sebelum ditampilkan) ---------- */
+      /* ---------- Usulkan Tempat melayang (bar kecil di atas bar Suara Pengunjung; popup form asli situs dengan upload foto langsung: kiriman diteruskan ke Apps Script yang menyimpan foto ke Drive dan mencatat usulan sebagai satu baris di spreadsheet, dicek pengelola dulu sebelum ditampilkan) ---------- */
       .ut { position: fixed; left: 16px; bottom: 128px; z-index: 70; }
       .ut-btn {
         width: 39px; height: 39px; border-radius: 50%;
@@ -372,11 +372,10 @@
       .ut-panel {
         position: absolute; left: 0; bottom: 48px;
         width: min(320px, calc(100vw - 32px));
-        height: min(60vh, 520px);
-        display: flex; flex-direction: column;
+        max-height: min(76vh, 620px); overflow-y: auto;
         background: var(--surface); color: var(--ink);
         border: 1px solid var(--line); border-radius: 8px;
-        box-shadow: var(--shadow); padding: 3px 9px 9px;
+        box-shadow: var(--shadow); padding: 3px 12px 12px;
       }
       .ut-panel[hidden] { display: none; }
       .ut-head {
@@ -391,18 +390,41 @@
       }
       .ut-close:hover { color: var(--ink); }
       .ut-close svg { width: 8px; height: 8px; }
-      .ut-desc { margin: 3px 0 4px; font-size: 0.56rem; color: var(--ink-soft); line-height: 1.5; }
-      .ut-note { margin: 0 0 7px; font-size: 0.52rem; color: var(--ink-soft); line-height: 1.5; }
-      .ut-frame {
-        flex: 1; min-height: 0; width: 100%;
-        border: 1px solid var(--line); border-radius: 6px;
-        background: var(--bg-soft);
+      .ut-desc { margin: 3px 0 8px; font-size: 0.56rem; color: var(--ink-soft); line-height: 1.5; }
+      .ut-field { margin-bottom: 8px; }
+      .ut-field label { display: block; font-size: 0.54rem; font-weight: 700; margin-bottom: 3px; }
+      .ut-field input, .ut-field select, .ut-field textarea {
+        width: 100%; font: inherit; font-size: 0.62rem; color: var(--ink);
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px;
+        padding: 6px 8px; resize: none;
       }
-      .ut-open {
-        display: block; margin-top: 6px;
-        font-size: 0.52rem; font-weight: 700; color: var(--pine);
+      .ut-field input[type="file"] { padding: 5px 8px; }
+      .ut-field input:focus, .ut-field select:focus, .ut-field textarea:focus { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 0; }
+      .ut-files { margin: 4px 0 0; font-size: 0.52rem; color: var(--ink-soft); line-height: 1.5; overflow-wrap: anywhere; }
+      .ut-hint { margin: 3px 0 0; font-size: 0.5rem; color: var(--ink-soft); line-height: 1.5; }
+      .ut-submit {
+        width: 100%; margin-top: 2px; padding: 8px 9px;
+        background: var(--pine); color: #f4f8f1; border: 0; border-radius: 6px;
+        font: inherit; font-size: 0.64rem; font-weight: 700;
+        cursor: pointer;
+      }
+      .ut-submit:hover { filter: brightness(1.12); }
+      .ut-submit:disabled { opacity: 0.55; cursor: wait; }
+      @media (prefers-color-scheme: dark) { .ut-submit { color: #0d1f16; } }
+      .ut-status {
+        margin: 7px 0 0; padding-top: 6px;
+        border-top: 1px solid var(--line);
+        font-size: 0.54rem; font-weight: 700; color: var(--pine); text-align: center; line-height: 1.5;
+      }
+      .ut-status[hidden] { display: none; }
+      .ut-status.err { color: #b91c1c; }
+      @media (prefers-color-scheme: dark) { .ut-status.err { color: #f0837c; } }
+      .ut-fallback {
+        display: block; margin-top: 4px;
+        font-size: 0.54rem; font-weight: 700; color: var(--pine);
         text-align: center; text-decoration: underline;
       }
+      .ut-fallback[hidden] { display: none; }
 
       @media (prefers-color-scheme: dark) {
         .emg-head h3 { color: #f0837c; }
@@ -425,6 +447,10 @@
       :root[data-theme="light"] .sv-submit { color: #f4f8f1; }
       :root[data-theme="dark"] .sv-status.err { color: #f0837c; }
       :root[data-theme="light"] .sv-status.err { color: #b91c1c; }
+      :root[data-theme="dark"] .ut-submit { color: #0d1f16; }
+      :root[data-theme="light"] .ut-submit { color: #f4f8f1; }
+      :root[data-theme="dark"] .ut-status.err { color: #f0837c; }
+      :root[data-theme="light"] .ut-status.err { color: #b91c1c; }
       :root[data-theme="dark"] .emg-head h3 { color: #f0837c; }
       :root[data-theme="light"] .emg-head h3 { color: #b91c1c; }
       :root[data-theme="dark"] .emg-ic.call { background: #40201f; color: #f0837c; }
@@ -945,7 +971,7 @@
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
     <!-- Suara Pengunjung melayang: bar kecil di atas tombol darurat; klik membuka popup form masukan aktif — jawaban terkirim ke Google Form "Suara Pengunjung" dan tercatat di spreadsheet -->
-    <!-- Usulkan Tempat melayang: bar kecil di atas bar Suara Pengunjung; klik membuka popup berisi formulir Google "Usulkan Tempat" (iframe, karena ada upload foto) — usulan masuk spreadsheet dan dicek pengelola dulu sebelum ditampilkan -->
+    <!-- Usulkan Tempat melayang: bar kecil di atas bar Suara Pengunjung; klik membuka popup form asli situs dengan upload foto langsung — kiriman diteruskan Apps Script ke spreadsheet dan dicek pengelola dulu sebelum ditampilkan -->
     <div class="ut">
       <div class="ut-panel" id="utPanel" hidden role="dialog" aria-label="Usulkan Tempat — formulir usulan tempat baru">
         <div class="ut-head">
@@ -955,9 +981,55 @@
           </button>
         </div>
         <p class="ut-desc">Tahu tempat wisata, kuliner, situs sejarah, atau tempat menarik lain di Lawang yang belum ada di sini? Usulkan lewat formulir ini — usulanmu dicek pengelola dulu sebelum ditampilkan di website.</p>
-        <p class="ut-note">Catatan: untuk upload foto, formulir Google meminta login akun Google terlebih dahulu.</p>
-        <iframe class="ut-frame" id="utFrame" title="Formulir Usulkan Tempat" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdSy18Qn5fikFpm8FzNpcVxFXXU-vMKSObxWNIr72x7u7ZomA/viewform?embedded=true" loading="lazy"></iframe>
-        <a class="ut-open" href="https://docs.google.com/forms/d/e/1FAIpQLSdSy18Qn5fikFpm8FzNpcVxFXXU-vMKSObxWNIr72x7u7ZomA/viewform" target="_blank" rel="noopener">Buka formulir di tab baru</a>
+        <form id="utForm" novalidate>
+          <div class="ut-field">
+            <label for="utNamaTempat">Nama Tempat</label>
+            <input id="utNamaTempat" type="text" placeholder="Nama tempat yang kamu usulkan" />
+          </div>
+          <div class="ut-field">
+            <label for="utKategori">Kategori</label>
+            <select id="utKategori">
+              <option value="">Pilih kategori…</option>
+              <option value="Wisata">Wisata</option>
+              <option value="Kuliner">Kuliner</option>
+              <option value="Sejarah">Sejarah</option>
+              <option value="Penginapan">Penginapan</option>
+              <option value="Hiburan dan Olahraga">Hiburan dan Olahraga</option>
+              <option value="Persewaan">Persewaan</option>
+              <option value="Wisata Belanja">Wisata Belanja</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="ut-field">
+            <label for="utAlamat">Alamat / Lokasi</label>
+            <input id="utAlamat" type="text" placeholder="Alamat atau patokan lokasinya" />
+          </div>
+          <div class="ut-field">
+            <label for="utLink">Link Google Maps (opsional)</label>
+            <input id="utLink" type="url" inputmode="url" placeholder="Tempel link Google Maps-nya di sini" />
+          </div>
+          <div class="ut-field">
+            <label for="utDeskripsi">Deskripsi Tempat (opsional)</label>
+            <textarea id="utDeskripsi" rows="3" placeholder="Ceritakan sedikit tentang tempat ini…"></textarea>
+          </div>
+          <div class="ut-field">
+            <label for="utFoto">Upload Foto (opsional)</label>
+            <input id="utFoto" type="file" accept="image/*" multiple />
+            <p class="ut-files" id="utFiles">Belum ada foto dipilih</p>
+            <p class="ut-hint">Maks. 7 foto, masing-masing maksimal 5 MB per foto, total semua foto maksimal 25 MB.</p>
+          </div>
+          <div class="ut-field">
+            <label for="utNamaKamu">Nama Kamu (opsional)</label>
+            <input id="utNamaKamu" type="text" placeholder="Nama kamu" autocomplete="name" />
+          </div>
+          <div class="ut-field">
+            <label for="utKontak">Kontak (opsional, mis. WhatsApp)</label>
+            <input id="utKontak" type="text" placeholder="Nomor WhatsApp atau kontak lain" autocomplete="tel" />
+          </div>
+          <button class="ut-submit" id="utSubmit" type="submit">Kirim Usulan</button>
+          <p class="ut-status" id="utStatus" role="status" hidden></p>
+          <a class="ut-fallback" id="utFallback" href="https://docs.google.com/forms/d/e/1FAIpQLSdSy18Qn5fikFpm8FzNpcVxFXXU-vMKSObxWNIr72x7u7ZomA/viewform" target="_blank" rel="noopener" hidden>atau isi lewat formulir Google</a>
+        </form>
       </div>
       <button class="ut-btn ut-intro" id="utBtn" type="button" aria-label="Buka panel Usulkan Tempat" aria-expanded="false" aria-controls="utPanel">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
@@ -1196,15 +1268,10 @@
         var utBtn = document.getElementById('utBtn');
         var utPanel = document.getElementById('utPanel');
         var utClose = document.getElementById('utClose');
-        var utFrame = document.getElementById('utFrame');
         if (!utBtn || !utPanel) return;
         function utSetOpen(open) {
           utPanel.hidden = !open;
           utBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          /* Formulir Google baru dimuat saat panel pertama kali dibuka, supaya halaman tetap ringan */
-          if (open && utFrame && !utFrame.getAttribute('src')) {
-            utFrame.setAttribute('src', utFrame.getAttribute('data-src'));
-          }
         }
         if (utBtn.classList.contains('ut-intro')) {
           var utReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1233,6 +1300,134 @@
         }, true);
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && !utPanel.hidden) utSetOpen(false);
+        });
+
+        /* Form asli situs: isian + foto (dibaca sebagai base64) dikirim sebagai JSON ke
+           Apps Script penerima — foto tersimpan ke folder Drive pemilik dan isian
+           tercatat sebagai satu baris di spreadsheet "Usulkan Tempat". Apps Script tidak
+           mengirim header CORS, jadi dipakai mode no-cors dengan Content-Type text/plain;
+           terkirim tanpa error jaringan dianggap berhasil. */
+        var UT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxUIRfUdBeHRitxe32ldiMJHv1Lz9qviobaTwrPU4t_CZa5MKgF06ieUQAHhxJPLYRWeQ/exec';
+        var utForm = document.getElementById('utForm');
+        var utNamaTempat = document.getElementById('utNamaTempat');
+        var utKategori = document.getElementById('utKategori');
+        var utAlamat = document.getElementById('utAlamat');
+        var utLink = document.getElementById('utLink');
+        var utDeskripsi = document.getElementById('utDeskripsi');
+        var utFoto = document.getElementById('utFoto');
+        var utFiles = document.getElementById('utFiles');
+        var utNamaKamu = document.getElementById('utNamaKamu');
+        var utKontak = document.getElementById('utKontak');
+        var utSubmit = document.getElementById('utSubmit');
+        var utStatus = document.getElementById('utStatus');
+        var utFallback = document.getElementById('utFallback');
+        var UT_MAX_FOTO = 7;
+        var UT_MAX_FOTO_BYTES = 5 * 1024 * 1024;
+        var UT_MAX_TOTAL_BYTES = 25 * 1024 * 1024;
+        function utTrim(s) { return (s || '').replace(/^\s+|\s+$/g, ''); }
+        function utShowStatus(text, isErr) {
+          if (!utStatus) return;
+          utStatus.textContent = text;
+          if (isErr) utStatus.classList.add('err'); else utStatus.classList.remove('err');
+          utStatus.hidden = false;
+        }
+        function utFileError() {
+          if (!utFoto || !utFoto.files) return '';
+          var files = utFoto.files;
+          if (files.length > UT_MAX_FOTO) return 'Maksimal 7 foto, ya.';
+          var total = 0;
+          for (var i = 0; i < files.length; i++) {
+            if (!/^image\//.test(files[i].type)) return 'File yang dipilih harus berupa gambar, ya.';
+            if (files[i].size > UT_MAX_FOTO_BYTES) return 'Setiap foto maksimal 5 MB, ya.';
+            total += files[i].size;
+          }
+          if (total > UT_MAX_TOTAL_BYTES) return 'Total semua foto maksimal 25 MB, ya.';
+          return '';
+        }
+        if (utFoto) utFoto.addEventListener('change', function () {
+          var err = utFileError();
+          if (err) {
+            utFoto.value = '';
+            if (utFiles) utFiles.textContent = 'Belum ada foto dipilih';
+            utShowStatus(err, true);
+            if (utFallback) utFallback.hidden = true;
+            return;
+          }
+          if (utStatus) utStatus.hidden = true;
+          if (!utFiles) return;
+          if (!utFoto.files || !utFoto.files.length) {
+            utFiles.textContent = 'Belum ada foto dipilih';
+            return;
+          }
+          var names = [];
+          for (var i = 0; i < utFoto.files.length; i++) names.push(utFoto.files[i].name);
+          utFiles.textContent = names.join(', ');
+        });
+        function utReadFoto(file) {
+          return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              var hasil = String(reader.result || '');
+              var koma = hasil.indexOf(',');
+              resolve({ name: file.name, type: file.type, data: koma >= 0 ? hasil.slice(koma + 1) : hasil });
+            };
+            reader.onerror = function () { reject(new Error('foto gagal dibaca')); };
+            reader.readAsDataURL(file);
+          });
+        }
+        function utDoneSending() {
+          if (!utSubmit) return;
+          utSubmit.disabled = false;
+          utSubmit.textContent = 'Kirim Usulan';
+        }
+        if (utForm) utForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var namaTempat = utTrim(utNamaTempat ? utNamaTempat.value : '');
+          var kategori = utKategori ? utKategori.value : '';
+          var alamat = utTrim(utAlamat ? utAlamat.value : '');
+          if (!namaTempat || !kategori || !alamat) {
+            utShowStatus('Isi Nama Tempat, Kategori, dan Alamat / Lokasi dulu, ya.', true);
+            if (utFallback) utFallback.hidden = true;
+            return;
+          }
+          var ferr = utFileError();
+          if (ferr) {
+            utShowStatus(ferr, true);
+            if (utFallback) utFallback.hidden = true;
+            return;
+          }
+          utSubmit.disabled = true;
+          utSubmit.textContent = 'Mengirim\u2026';
+          if (utStatus) utStatus.hidden = true;
+          if (utFallback) utFallback.hidden = true;
+          var files = (utFoto && utFoto.files) ? Array.prototype.slice.call(utFoto.files) : [];
+          Promise.all(files.map(utReadFoto)).then(function (foto) {
+            var payload = {
+              'namaTempat': namaTempat,
+              'kategori': kategori,
+              'alamat': alamat,
+              'mapsLink': utTrim(utLink ? utLink.value : ''),
+              'deskripsi': utTrim(utDeskripsi ? utDeskripsi.value : ''),
+              'nama': utTrim(utNamaKamu ? utNamaKamu.value : ''),
+              'kontak': utTrim(utKontak ? utKontak.value : ''),
+              'photos': foto
+            };
+            return fetch(UT_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain' },
+              body: JSON.stringify(payload)
+            });
+          }).then(function () {
+            utShowStatus('Terima kasih! Usulanmu sudah terkirim.', false);
+            utForm.reset();
+            if (utFiles) utFiles.textContent = 'Belum ada foto dipilih';
+            utDoneSending();
+          }).catch(function () {
+            utShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            if (utFallback) utFallback.hidden = false;
+            utDoneSending();
+          });
         });
       })();
     </script>
