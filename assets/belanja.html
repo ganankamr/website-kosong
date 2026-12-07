@@ -253,7 +253,7 @@
         border-top: 1px solid var(--line);
         font-size: 0.64rem; color: var(--ink-soft); text-align: center;
       }
-      /* ---------- Suara Pengunjung melayang (bar kecil di atas tombol darurat, diperkecil jadi 3/4 ukuran awal + popup pratinjau form yang ikut menyesuaikan; fitur belum aktif, belum ada tautan form) ---------- */
+      /* ---------- Suara Pengunjung melayang (bar kecil di atas tombol darurat, diperkecil jadi 3/4 ukuran awal + popup form masukan aktif yang ikut menyesuaikan; jawaban terkirim ke Google Form) ---------- */
       .sv { position: fixed; left: 16px; bottom: 77px; z-index: 70; }
       .sv-btn {
         width: 39px; height: 39px; border-radius: 50%;
@@ -306,24 +306,99 @@
         background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px;
         padding: 5px 7px; resize: none;
       }
-      .sv-field input:disabled, .sv-field textarea:disabled { opacity: 0.75; cursor: not-allowed; }
+      .sv-field input:focus, .sv-field textarea:focus { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 0; }
       .sv-stars { display: flex; gap: 2px; }
       .sv-star {
         width: 23px; height: 23px; padding: 2px;
-        background: none; border: 0; color: var(--gold); opacity: 0.55; cursor: not-allowed;
+        background: none; border: 0; color: var(--gold); opacity: 0.4; cursor: pointer;
+        transition: opacity 0.15s ease, transform 0.15s ease;
       }
+      .sv-star:hover { transform: scale(1.15); }
+      .sv-star.on { opacity: 1; }
+      .sv-star.on svg polygon { fill: currentColor; }
+      .sv-hint { margin: 3px 0 0; font-size: 0.48rem; color: var(--ink-soft); }
       .sv-submit {
         width: 100%; margin-top: 2px; padding: 7px 9px;
         background: var(--pine); color: #f4f8f1; border: 0; border-radius: 6px;
         font: inherit; font-size: 0.6rem; font-weight: 700;
-        opacity: 0.55; cursor: not-allowed;
+        cursor: pointer;
       }
+      .sv-submit:hover { filter: brightness(1.12); }
+      .sv-submit:disabled { opacity: 0.55; cursor: wait; }
       @media (prefers-color-scheme: dark) { .sv-submit { color: #0d1f16; } }
-      .sv-note {
+      .sv-status {
         margin: 7px 0 0; padding-top: 6px;
         border-top: 1px solid var(--line);
-        font-size: 0.48rem; color: var(--ink-soft); text-align: center; line-height: 1.5;
+        font-size: 0.52rem; font-weight: 700; color: var(--pine); text-align: center; line-height: 1.5;
       }
+      .sv-status[hidden] { display: none; }
+      .sv-status.err { color: #b91c1c; }
+      @media (prefers-color-scheme: dark) { .sv-status.err { color: #f0837c; } }
+      .sv-fallback {
+        display: block; margin-top: 4px;
+        font-size: 0.52rem; font-weight: 700; color: var(--pine);
+        text-align: center; text-decoration: underline;
+      }
+      .sv-fallback[hidden] { display: none; }
+      /* ---------- Usulkan Tempat melayang (bar kecil di atas bar Suara Pengunjung; popup berisi formulir Google "Usulkan Tempat" dalam iframe karena ada upload foto; usulan masuk spreadsheet dan dicek pengelola dulu sebelum ditampilkan) ---------- */
+      .ut { position: fixed; left: 16px; bottom: 128px; z-index: 70; }
+      .ut-btn {
+        width: 39px; height: 39px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: #1e4d3a; color: #f4f8f1;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; white-space: nowrap;
+        font-family: inherit; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: 0 12px 28px -10px rgba(20, 53, 39, 0.55);
+        transition: width 0.7s ease, border-radius 0.7s ease;
+      }
+      .ut-btn svg { flex: none; }
+      .ut-btn:hover { filter: brightness(1.12); }
+      /* Label "Usulkan Tempat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .ut-intro dilepas skrip) */
+      .ut-btn.ut-intro { width: 146px; border-radius: 999px; }
+      .ut-label {
+        max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
+        transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.45s ease;
+      }
+      .ut-btn.ut-intro .ut-label { max-width: 100px; margin-left: 6px; opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .ut-btn, .ut-label { transition: none; }
+      }
+      .ut-panel {
+        position: absolute; left: 0; bottom: 48px;
+        width: min(320px, calc(100vw - 32px));
+        height: min(60vh, 520px);
+        display: flex; flex-direction: column;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 3px 9px 9px;
+      }
+      .ut-panel[hidden] { display: none; }
+      .ut-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 6px 0 2px;
+      }
+      .ut-head h3 { margin: 0; font-size: 0.64rem; font-weight: 800; letter-spacing: -0.01em; color: var(--pine); }
+      .ut-close {
+        flex: none; width: 18px; height: 18px; border-radius: 5px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        cursor: pointer; display: grid; place-items: center; padding: 0;
+      }
+      .ut-close:hover { color: var(--ink); }
+      .ut-close svg { width: 8px; height: 8px; }
+      .ut-desc { margin: 3px 0 4px; font-size: 0.56rem; color: var(--ink-soft); line-height: 1.5; }
+      .ut-note { margin: 0 0 7px; font-size: 0.52rem; color: var(--ink-soft); line-height: 1.5; }
+      .ut-frame {
+        flex: 1; min-height: 0; width: 100%;
+        border: 1px solid var(--line); border-radius: 6px;
+        background: var(--bg-soft);
+      }
+      .ut-open {
+        display: block; margin-top: 6px;
+        font-size: 0.52rem; font-weight: 700; color: var(--pine);
+        text-align: center; text-decoration: underline;
+      }
+
       @media (prefers-color-scheme: dark) {
         .emg-head h3 { color: #f0837c; }
         .emg-ic.call { background: #40201f; color: #f0837c; }
@@ -343,6 +418,8 @@
       :root[data-theme="light"] .maps-btn { color: #f4f8f1; }
       :root[data-theme="dark"] .sv-submit { color: #0d1f16; }
       :root[data-theme="light"] .sv-submit { color: #f4f8f1; }
+      :root[data-theme="dark"] .sv-status.err { color: #f0837c; }
+      :root[data-theme="light"] .sv-status.err { color: #b91c1c; }
       :root[data-theme="dark"] .emg-head h3 { color: #f0837c; }
       :root[data-theme="light"] .emg-head h3 { color: #b91c1c; }
       :root[data-theme="dark"] .emg-ic.call { background: #40201f; color: #f0837c; }
@@ -817,9 +894,28 @@
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
-    <!-- Suara Pengunjung melayang: bar kecil di atas tombol darurat; klik membuka popup pratinjau form masukan (fitur BELUM aktif — belum ada tautan Google Form, semua kolom & tombol kirim nonaktif) -->
+    <!-- Suara Pengunjung melayang: bar kecil di atas tombol darurat; klik membuka popup form masukan aktif — jawaban terkirim ke Google Form "Suara Pengunjung" dan tercatat di spreadsheet -->
+    <!-- Usulkan Tempat melayang: bar kecil di atas bar Suara Pengunjung; klik membuka popup berisi formulir Google "Usulkan Tempat" (iframe, karena ada upload foto) — usulan masuk spreadsheet dan dicek pengelola dulu sebelum ditampilkan -->
+    <div class="ut">
+      <div class="ut-panel" id="utPanel" hidden role="dialog" aria-label="Usulkan Tempat — formulir usulan tempat baru">
+        <div class="ut-head">
+          <h3>Usulkan Tempat</h3>
+          <button class="ut-close" id="utClose" type="button" aria-label="Tutup panel Usulkan Tempat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="ut-desc">Tahu tempat wisata, kuliner, situs sejarah, atau tempat menarik lain di Lawang yang belum ada di sini? Usulkan lewat formulir ini — usulanmu dicek pengelola dulu sebelum ditampilkan di website.</p>
+        <p class="ut-note">Catatan: untuk upload foto, formulir Google meminta login akun Google terlebih dahulu.</p>
+        <iframe class="ut-frame" id="utFrame" title="Formulir Usulkan Tempat" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdSy18Qn5fikFpm8FzNpcVxFXXU-vMKSObxWNIr72x7u7ZomA/viewform?embedded=true" loading="lazy"></iframe>
+        <a class="ut-open" href="https://docs.google.com/forms/d/e/1FAIpQLSdSy18Qn5fikFpm8FzNpcVxFXXU-vMKSObxWNIr72x7u7ZomA/viewform" target="_blank" rel="noopener">Buka formulir di tab baru</a>
+      </div>
+      <button class="ut-btn ut-intro" id="utBtn" type="button" aria-label="Buka panel Usulkan Tempat" aria-expanded="false" aria-controls="utPanel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
+        <span class="ut-label" aria-hidden="true">Usulkan Tempat</span>
+      </button>
+    </div>
     <div class="sv">
-      <div class="sv-panel" id="svPanel" hidden role="dialog" aria-label="Suara Pengunjung — pratinjau form masukan pengunjung">
+      <div class="sv-panel" id="svPanel" hidden role="dialog" aria-label="Suara Pengunjung — form masukan pengunjung">
         <div class="sv-head">
           <h3>Suara Pengunjung</h3>
           <button class="sv-close" id="svClose" type="button" aria-label="Tutup panel Suara Pengunjung">
@@ -827,26 +923,30 @@
           </button>
         </div>
         <p class="sv-desc">Pernah berkunjung ke Lawang? Ceritakan pengalamanmu, beri saran, atau sampaikan komentar — masukanmu membantu panduan wisata ini jadi lebih baik.</p>
-        <div class="sv-field">
-          <label for="svNama">Nama (opsional)</label>
-          <input id="svNama" type="text" placeholder="Nama kamu" disabled />
-        </div>
-        <div class="sv-field">
-          <label for="svMasukan">Masukan / Saran / Komentar</label>
-          <textarea id="svMasukan" rows="3" placeholder="Tulis masukanmu tentang Lawang…" disabled></textarea>
-        </div>
-        <div class="sv-field">
-          <label>Rating kunjunganmu</label>
-          <div class="sv-stars" role="img" aria-label="Pilihan rating bintang 1 sampai 5">
-            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
-            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
-            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
-            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
-            <button class="sv-star" type="button" disabled tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+        <form id="svForm" novalidate>
+          <div class="sv-field">
+            <label for="svNama">Nama (opsional)</label>
+            <input id="svNama" type="text" placeholder="Nama kamu" autocomplete="name" />
           </div>
-        </div>
-        <button class="sv-submit" type="button" disabled>Kirim Masukan</button>
-        <p class="sv-note">Formulir segera hadir — tautan Google Form akan dipasang setelah dibuat</p>
+          <div class="sv-field">
+            <label for="svMasukan">Masukan / Saran / Komentar</label>
+            <textarea id="svMasukan" rows="3" placeholder="Tulis masukanmu tentang Lawang…"></textarea>
+          </div>
+          <div class="sv-field">
+            <label>Rating kunjunganmu</label>
+            <div class="sv-stars" role="radiogroup" aria-label="Pilihan rating bintang 1 sampai 5">
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="1" aria-label="Beri rating 1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="2" aria-label="Beri rating 2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="3" aria-label="Beri rating 3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="4" aria-label="Beri rating 4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="5" aria-label="Beri rating 5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            </div>
+            <p class="sv-hint">1 = sangat kurang · 5 = sangat bagus</p>
+          </div>
+          <button class="sv-submit" id="svSubmit" type="submit">Kirim Masukan</button>
+          <p class="sv-status" id="svStatus" role="status" hidden></p>
+          <a class="sv-fallback" id="svFallback" href="https://docs.google.com/forms/d/e/1FAIpQLSeoznr3jxqBItpZ9vHsk-QYqwc4jQOxiQ9wI5TYLCfvvzxWig/viewform" target="_blank" rel="noopener" hidden>atau isi lewat formulir Google</a>
+        </form>
       </div>
       <button class="sv-btn sv-intro" id="svBtn" type="button" aria-label="Buka panel Suara Pengunjung" aria-expanded="false" aria-controls="svPanel">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><circle cx="8" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
@@ -969,6 +1069,120 @@
         }, true);
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && !svPanel.hidden) svSetOpen(false);
+        });
+
+        /* Form aktif: jawaban dikirim ke Google Form "Suara Pengunjung" lewat endpoint
+           formResponse, tanpa pengunjung pindah halaman; jawaban tercatat di spreadsheet
+           pemilik form. ID kolom (entry.*) sesuai struktur form aslinya. */
+        var svForm = document.getElementById('svForm');
+        var svNama = document.getElementById('svNama');
+        var svMasukan = document.getElementById('svMasukan');
+        var svSubmit = document.getElementById('svSubmit');
+        var svStatus = document.getElementById('svStatus');
+        var svFallback = document.getElementById('svFallback');
+        var svStars = svPanel.querySelectorAll('.sv-star');
+        var svRating = 0;
+        var SV_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeoznr3jxqBItpZ9vHsk-QYqwc4jQOxiQ9wI5TYLCfvvzxWig/formResponse';
+        function svPaintStars() {
+          for (var i = 0; i < svStars.length; i++) {
+            var v = i + 1;
+            if (v <= svRating) svStars[i].classList.add('on'); else svStars[i].classList.remove('on');
+            svStars[i].setAttribute('aria-checked', v === svRating ? 'true' : 'false');
+          }
+        }
+        for (var s = 0; s < svStars.length; s++) {
+          svStars[s].addEventListener('click', function () {
+            svRating = parseInt(this.getAttribute('data-v'), 10) || 0;
+            svPaintStars();
+          });
+        }
+        function svShowStatus(text, isErr) {
+          if (!svStatus) return;
+          svStatus.textContent = text;
+          if (isErr) svStatus.classList.add('err'); else svStatus.classList.remove('err');
+          svStatus.hidden = false;
+        }
+        function svDoneSending() {
+          svSubmit.disabled = false;
+          svSubmit.textContent = 'Kirim Masukan';
+        }
+        if (svForm) svForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pesan = svMasukan ? svMasukan.value.replace(/^\s+|\s+$/g, '') : '';
+          if (!pesan || !svRating) {
+            svShowStatus('Tulis masukanmu dan pilih rating 1\u20135 dulu, ya.', true);
+            if (svFallback) svFallback.hidden = true;
+            return;
+          }
+          svSubmit.disabled = true;
+          svSubmit.textContent = 'Mengirim\u2026';
+          if (svStatus) svStatus.hidden = true;
+          if (svFallback) svFallback.hidden = true;
+          var body = new URLSearchParams();
+          body.append('entry.1700125115', svNama ? svNama.value : '');
+          body.append('entry.1812389988', pesan);
+          body.append('entry.380180240', String(svRating));
+          fetch(SV_RESPONSE_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+          }).then(function () {
+            svShowStatus('Terima kasih! Masukanmu sudah terkirim.', false);
+            svForm.reset();
+            svRating = 0;
+            svPaintStars();
+            svDoneSending();
+          }).catch(function () {
+            svShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            if (svFallback) svFallback.hidden = false;
+            svDoneSending();
+          });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var utBtn = document.getElementById('utBtn');
+        var utPanel = document.getElementById('utPanel');
+        var utClose = document.getElementById('utClose');
+        var utFrame = document.getElementById('utFrame');
+        if (!utBtn || !utPanel) return;
+        function utSetOpen(open) {
+          utPanel.hidden = !open;
+          utBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          /* Formulir Google baru dimuat saat panel pertama kali dibuka, supaya halaman tetap ringan */
+          if (open && utFrame && !utFrame.getAttribute('src')) {
+            utFrame.setAttribute('src', utFrame.getAttribute('data-src'));
+          }
+        }
+        if (utBtn.classList.contains('ut-intro')) {
+          var utReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setTimeout(function () { utBtn.classList.remove('ut-intro'); }, utReduce ? 0 : 5000);
+        }
+        utBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          /* Panel Suara Pengunjung & darurat ditutup dulu agar popup tidak bertumpuk */
+          var svPanel = document.getElementById('svPanel');
+          var svBtn = document.getElementById('svBtn');
+          if (svPanel && !svPanel.hidden) {
+            svPanel.hidden = true;
+            if (svBtn) svBtn.setAttribute('aria-expanded', 'false');
+          }
+          var emgPanel = document.getElementById('emgPanel');
+          var emgBtn = document.getElementById('emgBtn');
+          if (emgPanel && !emgPanel.hidden) {
+            emgPanel.hidden = true;
+            if (emgBtn) emgBtn.setAttribute('aria-expanded', 'false');
+          }
+          utSetOpen(utPanel.hidden);
+        });
+        if (utClose) utClose.addEventListener('click', function () { utSetOpen(false); utBtn.focus(); });
+        document.addEventListener('click', function (e) {
+          if (!utPanel.hidden && !utPanel.contains(e.target) && !utBtn.contains(e.target)) utSetOpen(false);
+        }, true);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !utPanel.hidden) utSetOpen(false);
         });
       })();
     </script>
