@@ -251,7 +251,7 @@
         .searchbar button { padding: 8px 12px; font-size: 0.85rem; }
       }
 
-      /* ---------- Pencarian Beranda lintas menu: saran terkelompok di bawah kotak + hasil lengkap di Beranda ---------- */
+      /* ---------- Pencarian Beranda lintas menu: saran terkelompok di bawah kotak; hasil lengkapnya di halaman Hasil Pencarian (assets/cari.html) ---------- */
       .searchbar { position: relative; }
       .search-suggest {
         position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 60;
@@ -274,33 +274,6 @@
       .sr-name { display: block; font-weight: 700; font-size: 0.92rem; line-height: 1.35; }
       .sr-desc { display: block; margin-top: 1px; font-size: 0.82rem; line-height: 1.45; color: var(--ink-soft); }
       .search-suggest .sr-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .home-results { padding: 40px 0 4px; scroll-margin-top: 76px; }
-      .home-results[hidden] { display: none; }
-      .hr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-      .hr-head h2 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.25; }
-      .hr-q { color: var(--clay); }
-      .hr-close {
-        flex: none; display: inline-flex; align-items: center; justify-content: center;
-        width: 36px; height: 36px; border-radius: 50%;
-        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-        cursor: pointer;
-      }
-      .hr-close:hover { background: var(--bg-soft); }
-      .sr-group { margin-top: 22px; }
-      .sr-group h3 {
-        display: flex; align-items: baseline; gap: 6px;
-        margin: 0 0 8px; font-size: 1.02rem; color: var(--pine);
-      }
-      .sr-group .sr-count { font-size: 0.88rem; }
-      .sr-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
-      .sr-list .sr-item + .sr-item { border-top: 1px solid var(--line); }
-      .sr-empty {
-        margin-top: 18px; padding: 22px;
-        background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
-        text-align: center;
-      }
-      .sr-empty h3 { margin: 0 0 6px; font-size: 1.05rem; }
-      .sr-empty p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
 
       /* ---------- 9 kartu menu berfoto (desktop: Acara = kartu lebar di baris atas, 4 kartu sama besar di baris kedua, 3 kartu sama besar di baris ketiga, Peta lebar penuh terakhir; HP: Peta terakhir lebar penuh) ---------- */
       .menu-cards {
@@ -982,20 +955,6 @@
         </div>
       </div>
 
-      <!-- HASIL PENCARIAN BERANDA (lintas menu) — tersembunyi sampai pengunjung menekan Cari/Enter;
-           diisi skrip pencarian Beranda, terkelompok per menu -->
-      <section class="home-results" id="homeResults" hidden aria-label="Hasil pencarian">
-        <div class="wrap">
-          <div class="hr-head">
-            <h2>Hasil pencarian <span class="hr-q" id="homeResultsQuery"></span></h2>
-            <button class="hr-close" id="homeResultsClose" type="button" aria-label="Tutup hasil pencarian">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-            </button>
-          </div>
-          <div id="homeResultsBody"></div>
-        </div>
-      </section>
-
       <!-- PETA & INFO -->
       <section class="section-tight" aria-label="Peta dan info kunjungan">
         <div class="wrap">
@@ -1155,20 +1114,20 @@
            di dalam panel (tinggi maks. 65vh) supaya daftar panjang tidak mendorong
            isi halaman.
          - Mengetuk saran/hasil membuka halaman menunya dengan ?q= terpasang, jadi
-           daftar di halaman itu langsung tersaring oleh kata yang sama.
-         - Tombol Cari/Enter: daftar hasil lengkap tampil di Beranda (bagian
-           #homeResults), terkelompok per menu; bisa ditutup tombol ×.
+           daftar di halaman itu langsung tersaring oleh kata yang sama — plus
+           penanda &t= berisi nama tempat yang dipilih, supaya halaman tujuan
+           langsung menggulir ke kartu tempat itu dan menyorotnya sebentar.
+         - Tombol Cari/Enter: pengunjung dibawa ke halaman hasil pencarian
+           khusus (assets/cari.html?q=...) yang menampilkan daftar hasil lengkap
+           terkelompok per menu, lengkap dengan foto tiap tempat. Beranda sendiri
+           tidak lagi menampilkan daftar hasil.
          - Bila indeks gagal dimuat, formulir kembali ke perilaku lama (kirim ke
            halaman Wisata) supaya pencarian tidak pernah mati total. */
       (function () {
         var form = document.getElementById('homeSearchForm');
         var input = document.getElementById('homeSearchInput');
         var box = document.getElementById('homeSuggest');
-        var results = document.getElementById('homeResults');
-        var resultsBody = document.getElementById('homeResultsBody');
-        var resultsQuery = document.getElementById('homeResultsQuery');
-        var closeBtn = document.getElementById('homeResultsClose');
-        if (!form || !input || !box || !results || !resultsBody) return;
+        if (!form || !input || !box) return;
 
         var IDX = null;        /* isi window.VL_SEARCH_INDEX setelah dimuat */
         var loadFailed = false;
@@ -1215,7 +1174,9 @@
           return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
         function itemHtml(page, q, it) {
-          return '<a class="sr-item" href="' + page + '?q=' + encodeURIComponent(q) + '">' +
+          /* &t=<nama tempat>: penanda kartu tujuan — halaman menu menggulir langsung
+             ke kartu itu dan menyorotnya sebentar (lihat blok "?t=" di tiap halaman menu). */
+          return '<a class="sr-item" href="' + page + '?q=' + encodeURIComponent(q) + '&t=' + encodeURIComponent(it[0]) + '">' +
             '<span class="sr-name">' + esc(it[0]) + '</span>' +
             (it[2] ? '<span class="sr-desc">' + esc(it[2]) + '</span>' : '') + '</a>';
         }
@@ -1252,26 +1213,7 @@
         document.addEventListener('click', function (e) { if (!form.contains(e.target)) hideSuggest(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideSuggest(); });
 
-        /* ---------- Hasil lengkap saat Cari/Enter ---------- */
-        function renderResults(q) {
-          var groups = searchAll(q);
-          resultsQuery.textContent = '“' + q + '”';
-          if (!groups.length) {
-            resultsBody.innerHTML = '<div class="sr-empty"><h3>Tidak ada hasil</h3>' +
-              '<p>Tidak ditemukan tempat yang cocok di semua menu. Coba kata kunci lain — misalnya nama tempat, jenis makanan, atau aktivitas.</p></div>';
-          } else {
-            var html = '';
-            for (var i = 0; i < groups.length; i++) {
-              var g = groups[i];
-              html += '<div class="sr-group"><h3>' + groupHead(g.menu, g.hits.length) + '</h3><div class="sr-list">';
-              for (var j = 0; j < g.hits.length; j++) html += itemHtml(g.page, q, g.hits[j]);
-              html += '</div></div>';
-            }
-            resultsBody.innerHTML = html;
-          }
-          results.hidden = false;
-          results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        /* ---------- Cari/Enter: ke halaman hasil pencarian khusus ---------- */
         form.addEventListener('submit', function (e) {
           var q = input.value.trim();
           e.preventDefault();
@@ -1279,13 +1221,12 @@
           hideSuggest();
           loadIndex(function () {
             if (loadFailed) { /* cadangan: perilaku lama — teruskan ke halaman Wisata */
-              window.location.href = 'assets/destinasi.html' + encodeURIComponent(q);
+              window.location.href = 'assets/destinasi.html?q=' + encodeURIComponent(q);
               return;
             }
-            renderResults(q);
+            window.location.href = 'assets/cari.html?q=' + encodeURIComponent(q);
           });
         });
-        if (closeBtn) closeBtn.addEventListener('click', function () { results.hidden = true; });
       })();
     </script>
     <script>

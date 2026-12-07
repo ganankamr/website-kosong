@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      /* Mode malam: pilihan tema tersimpan dibaca sedini mungkin dan dipasang sebagai
+         atribut data-theme di <html>, sebelum halaman digambar (tanpa kedipan tema).
+         Belum ada pilihan tersimpan -> ikuti preferensi sistem perangkat. */
+      (function () {
+        try {
+          var t = localStorage.getItem('visit-lawang-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { /* abaikan: halaman tetap tampil dengan tema bawaan */ }
+      })();
+    </script>
+    <script>
+      /* Bahasa: pilihan bahasa tersimpan dibaca sedini mungkin. Bila English,
+         <html> ditandai data-lang="en" + kelas lang-wait (isi disembunyikan
+         sebentar) supaya tidak ada kedipan Bahasa Indonesia sebelum kamus
+         di assets/lang.js selesai menerjemahkan; kelas dilepas skrip itu
+         sendiri, atau oleh pengaman 1,5 detik di bawah bila skrip gagal. */
+      (function () {
+        try {
+          if (localStorage.getItem('visit-lawang-lang') === 'en') {
+            document.documentElement.setAttribute('lang', 'en');
+            document.documentElement.setAttribute('data-lang', 'en');
+            document.documentElement.classList.add('lang-wait');
+            var st = document.createElement('style');
+            st.textContent = 'html.lang-wait body{visibility:hidden}';
+            document.head.appendChild(st);
+            setTimeout(function () { document.documentElement.classList.remove('lang-wait'); }, 1500);
+          }
+        } catch (e) { /* abaikan: halaman tetap tampil dalam Bahasa Indonesia */ }
+      })();
+    </script>
+    <meta name="description" content="Hasil pencarian tempat di semua menu Visit Lawang — wisata, kuliner, sejarah, penginapan, hiburan, persewaan, dan wisata belanja di Lawang, Malang." />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#1e4d3a" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <title>Hasil Pencarian — Visit Lawang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --bg-soft: #efe9db;
+        --surface: #fffdf8;
+        --ink: #1c2a21;
+        --ink-soft: #4c5a50;
+        --line: #ddd5c2;
+        --pine: #1e4d3a;
+        --pine-deep: #143527;
+        --moss: #5c7a4e;
+        --clay: #c05f2a;
+        --clay-soft: #f3e2d3;
+        --gold: #d9a441;
+        --chip-bg: #ece5d3;
+        --shadow: 0 18px 40px -18px rgba(28, 42, 33, 0.35);
+        --header-bg: rgba(247, 244, 236, 0.92);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10160f;
+          --bg-soft: #171f16;
+          --surface: #1a241a;
+          --ink: #edf2e6;
+          --ink-soft: #a9b8a4;
+          --line: #2e3d2c;
+          --pine: #7fb894;
+          --pine-deep: #0d1f16;
+          --moss: #93b184;
+          --clay: #e08a52;
+          --clay-soft: #3a2a1e;
+          --gold: #e3b95c;
+          --chip-bg: #232f22;
+          --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+          --header-bg: rgba(16, 22, 15, 0.92);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--header-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.25s ease;
+      }
+      header.scrolled { border-bottom-color: var(--line); }
+      .nav {
+        display: flex; align-items: center; gap: 28px;
+        padding-block: 14px;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+        text-decoration: none; white-space: nowrap;
+      }
+      .brand svg { flex: none; }
+      .brand-name { display: inline-flex; align-items: baseline; gap: 0.12em; }
+      .brand em {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        color: var(--clay); letter-spacing: 0;
+      }
+      .nav-links {
+        display: flex; gap: 26px; margin-left: auto;
+        font-size: 0.95rem; font-weight: 600;
+      }
+      .nav-links a { text-decoration: none; color: var(--ink-soft); }
+      .nav-links a:hover { color: var(--pine); }
+      .nav-links a.active { color: var(--pine); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+      .nav-cta {
+        margin-left: 6px; padding: 10px 18px;
+        background: var(--pine); color: #f4f8f1;
+        border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+        text-decoration: none; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .nav-cta { color: #0d1f16; } }
+      .nav-cta:hover { filter: brightness(1.1); }
+      @media (max-width: 760px) {
+        .nav-links { display: none; }
+        .nav-cta { margin-left: auto; }
+      }
+
+      /* ---------- Page head ---------- */
+      .page-head { padding-block: 56px 0; }
+      .page-head .kicker {
+        font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--clay);
+      }
+      .page-head h1 {
+        margin: 10px 0 0; font-size: clamp(2rem, 4.6vw, 3.1rem);
+        line-height: 1.1; font-weight: 800; letter-spacing: -0.028em;
+        max-width: 20ch; text-wrap: balance;
+      }
+      .page-head h1 em {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600; letter-spacing: -0.01em;
+        color: var(--clay);
+      }
+      .page-head p { margin: 14px 0 0; color: var(--ink-soft); max-width: 62ch; }
+
+      /* ---------- Visit info ---------- */
+      section { padding-block: 34px 72px; }
+      .visit-grid {
+        display: grid; gap: 22px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      @media (max-width: 820px) { .visit-grid { grid-template-columns: 1fr; } }
+      .visit-item { border-top: 3px solid var(--pine); padding-top: 18px; }
+      .visit-item:nth-child(2) { border-top-color: var(--clay); }
+      .visit-item:nth-child(3) { border-top-color: var(--gold); }
+      .visit-item h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 9px; }
+      .visit-item h3 svg { color: var(--moss); flex: none; }
+      .visit-item p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        background: var(--pine-deep); color: #cfdcc9;
+        padding-block: 48px 34px; margin-top: 0;
+      }
+      .foot-grid { display: flex; flex-wrap: wrap; gap: 30px 60px; }
+      .foot-brand { max-width: 320px; }
+      .foot-brand .brand { color: #f2f6ec; }
+      .foot-brand p { font-size: 0.92rem; color: #a9bda2; }
+      .foot-col h4 { margin: 0 0 12px; color: #f2f6ec; font-size: 0.95rem; }
+      .foot-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.92rem; }
+      .foot-col a { text-decoration: none; color: #cfdcc9; }
+      .foot-col a:hover { color: #ffffff; text-decoration: underline; }
+      .credits {
+        margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(242, 246, 236, 0.16);
+        font-size: 0.8rem; color: #8fa487; line-height: 1.7;
+      }
+      .credits a { color: #b9cbb2; }
+      /* ---------- Layanan darurat melayang (tombol kecil kiri bawah + menu popup) ---------- */
+      .emg { position: fixed; left: 16px; bottom: 16px; z-index: 70; }
+      .emg-btn {
+        width: 52px; height: 52px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: #b91c1c; color: #ffffff;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; white-space: nowrap;
+        font-family: inherit; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: 0 12px 28px -10px rgba(140, 10, 10, 0.65);
+        transition: width 0.7s ease, border-radius 0.7s ease;
+      }
+      .emg-btn svg { flex: none; }
+      .emg-btn:hover { filter: brightness(1.1); }
+      /* Label "Layanan Darurat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .emg-intro dilepas skrip) */
+      .emg-btn.emg-intro { width: 212px; border-radius: 999px; }
+      .emg-label {
+        max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
+        transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.45s ease;
+      }
+      .emg-btn.emg-intro .emg-label { max-width: 156px; margin-left: 8px; opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .emg-btn, .emg-label { transition: none; }
+      }
+      .emg-panel {
+        position: absolute; left: 0; bottom: 64px;
+        width: min(227px, calc(100vw - 32px));
+        max-height: min(72vh, 405px); overflow-y: auto;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 11px;
+        box-shadow: var(--shadow); padding: 3px 5px 8px;
+      }
+      .emg-panel[hidden] { display: none; }
+      .emg-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 8px 6px 2px;
+      }
+      .emg-head h3 { margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: -0.01em; color: #b91c1c; }
+      .emg-close {
+        flex: none; width: 24px; height: 24px; border-radius: 7px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        cursor: pointer; display: grid; place-items: center; padding: 0;
+      }
+      .emg-close:hover { color: var(--ink); }
+      .emg-group {
+        margin: 9px 6px 3px;
+        font-size: 0.58rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .emg-row {
+        display: flex; align-items: center; gap: 8px;
+        padding: 6px; border-radius: 8px; text-decoration: none;
+      }
+      .emg-row:hover { background: var(--bg-soft); }
+      .emg-ic { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+      .emg-ic.call { background: #fbe3e3; color: #b91c1c; }
+      .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
+      .emg-ic svg { width: 12px; height: 12px; }
+      .emg-ic.wa svg { width: 13px; height: 13px; }
+      .emg-close svg { width: 11px; height: 11px; }
+      .emg-txt { display: block; min-width: 0; }
+      .emg-name { display: block; font-size: 0.72rem; font-weight: 700; line-height: 1.3; }
+      .emg-num { display: block; font-size: 0.66rem; color: var(--ink-soft); line-height: 1.35; }
+      .emg-note {
+        margin: 9px 6px 2px; padding-top: 8px;
+        border-top: 1px solid var(--line);
+        font-size: 0.64rem; color: var(--ink-soft); text-align: center;
+      }
+      /* ---------- Suara Pengunjung melayang (bar kecil di atas tombol darurat, diperkecil jadi 3/4 ukuran awal + popup form masukan aktif yang ikut menyesuaikan; jawaban terkirim ke Google Form) ---------- */
+      .sv { position: fixed; left: 16px; bottom: 77px; z-index: 70; }
+      .sv-btn {
+        width: 39px; height: 39px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: #1e4d3a; color: #f4f8f1;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; white-space: nowrap;
+        font-family: inherit; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: 0 12px 28px -10px rgba(20, 53, 39, 0.55);
+        transition: width 0.7s ease, border-radius 0.7s ease;
+      }
+      .sv-btn svg { flex: none; }
+      .sv-btn:hover { filter: brightness(1.12); }
+      /* Label "Suara Pengunjung": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .sv-intro dilepas skrip) */
+      .sv-btn.sv-intro { width: 153px; border-radius: 999px; }
+      .sv-label {
+        max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
+        transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.45s ease;
+      }
+      .sv-btn.sv-intro .sv-label { max-width: 107px; margin-left: 6px; opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .sv-btn, .sv-label { transition: none; }
+      }
+      .sv-panel {
+        position: absolute; left: 0; bottom: 48px;
+        width: min(225px, calc(100vw - 32px));
+        max-height: min(72vh, 405px); overflow-y: auto;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 3px 9px 9px;
+      }
+      .sv-panel[hidden] { display: none; }
+      .sv-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 6px 0 2px;
+      }
+      .sv-head h3 { margin: 0; font-size: 0.64rem; font-weight: 800; letter-spacing: -0.01em; color: var(--pine); }
+      .sv-close {
+        flex: none; width: 18px; height: 18px; border-radius: 5px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        cursor: pointer; display: grid; place-items: center; padding: 0;
+      }
+      .sv-close:hover { color: var(--ink); }
+      .sv-close svg { width: 8px; height: 8px; }
+      .sv-desc { margin: 3px 0 8px; font-size: 0.56rem; color: var(--ink-soft); line-height: 1.5; }
+      .sv-field { margin-bottom: 7px; }
+      .sv-field label { display: block; font-size: 0.51rem; font-weight: 700; margin-bottom: 3px; }
+      .sv-field input, .sv-field textarea {
+        width: 100%; font: inherit; font-size: 0.59rem; color: var(--ink);
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px;
+        padding: 5px 7px; resize: none;
+      }
+      .sv-field input:focus, .sv-field textarea:focus { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 0; }
+      .sv-stars { display: flex; gap: 2px; }
+      .sv-star {
+        width: 23px; height: 23px; padding: 2px;
+        background: none; border: 0; color: var(--gold); opacity: 0.4; cursor: pointer;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .sv-star:hover { transform: scale(1.15); }
+      .sv-star.on { opacity: 1; }
+      .sv-star.on svg polygon { fill: currentColor; }
+      .sv-hint { margin: 3px 0 0; font-size: 0.48rem; color: var(--ink-soft); }
+      .sv-submit {
+        width: 100%; margin-top: 2px; padding: 7px 9px;
+        background: var(--pine); color: #f4f8f1; border: 0; border-radius: 6px;
+        font: inherit; font-size: 0.6rem; font-weight: 700;
+        cursor: pointer;
+      }
+      .sv-submit:hover { filter: brightness(1.12); }
+      .sv-submit:disabled { opacity: 0.55; cursor: wait; }
+      @media (prefers-color-scheme: dark) { .sv-submit { color: #0d1f16; } }
+      .sv-status {
+        margin: 7px 0 0; padding-top: 6px;
+        border-top: 1px solid var(--line);
+        font-size: 0.52rem; font-weight: 700; color: var(--pine); text-align: center; line-height: 1.5;
+      }
+      .sv-status[hidden] { display: none; }
+      .sv-status.err { color: #b91c1c; }
+      @media (prefers-color-scheme: dark) { .sv-status.err { color: #f0837c; } }
+      .sv-fallback {
+        display: block; margin-top: 4px;
+        font-size: 0.52rem; font-weight: 700; color: var(--pine);
+        text-align: center; text-decoration: underline;
+      }
+      .sv-fallback[hidden] { display: none; }
+      /* ---------- Usulkan Tempat melayang (bar kecil di atas bar Suara Pengunjung; popup form asli situs dengan upload foto langsung: kiriman diteruskan ke Apps Script yang menyimpan foto ke Drive dan mencatat usulan sebagai satu baris di spreadsheet, dicek pengelola dulu sebelum ditampilkan) ---------- */
+      .ut { position: fixed; left: 16px; bottom: 128px; z-index: 70; }
+      .ut-btn {
+        width: 39px; height: 39px; border-radius: 50%;
+        border: 0; cursor: pointer; padding: 0;
+        background: #1e4d3a; color: #f4f8f1;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; white-space: nowrap;
+        font-family: inherit; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.01em;
+        box-shadow: 0 12px 28px -10px rgba(20, 53, 39, 0.55);
+        transition: width 0.7s ease, border-radius 0.7s ease;
+      }
+      .ut-btn svg { flex: none; }
+      .ut-btn:hover { filter: brightness(1.12); }
+      /* Label "Usulkan Tempat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .ut-intro dilepas skrip) */
+      .ut-btn.ut-intro { width: 146px; border-radius: 999px; }
+      .ut-label {
+        max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
+        transition: max-width 0.7s ease, margin-left 0.7s ease, opacity 0.45s ease;
+      }
+      .ut-btn.ut-intro .ut-label { max-width: 100px; margin-left: 6px; opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .ut-btn, .ut-label { transition: none; }
+      }
+      .ut-panel {
+        position: absolute; left: 0; bottom: 48px;
+        width: min(225px, calc(100vw - 32px));
+        max-height: min(72vh, 405px); overflow-y: auto;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: var(--shadow); padding: 3px 9px 9px;
+      }
+      .ut-panel[hidden] { display: none; }
+      .ut-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 6px 0 2px;
+      }
+      .ut-head h3 { margin: 0; font-size: 0.64rem; font-weight: 800; letter-spacing: -0.01em; color: var(--pine); }
+      .ut-close {
+        flex: none; width: 18px; height: 18px; border-radius: 5px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        cursor: pointer; display: grid; place-items: center; padding: 0;
+      }
+      .ut-close:hover { color: var(--ink); }
+      .ut-close svg { width: 8px; height: 8px; }
+      .ut-desc { margin: 3px 0 8px; font-size: 0.56rem; color: var(--ink-soft); line-height: 1.5; }
+      .ut-field { margin-bottom: 7px; }
+      .ut-field label { display: block; font-size: 0.51rem; font-weight: 700; margin-bottom: 3px; }
+      .ut-field input, .ut-field select, .ut-field textarea {
+        width: 100%; font: inherit; font-size: 0.59rem; color: var(--ink);
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px;
+        padding: 5px 7px; resize: none;
+      }
+      .ut-field input[type="file"] { padding: 5px 7px; }
+      .ut-field input:focus, .ut-field select:focus, .ut-field textarea:focus { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 0; }
+      .ut-files { margin: 3px 0 0; font-size: 0.5rem; color: var(--ink-soft); line-height: 1.5; overflow-wrap: anywhere; }
+      .ut-hint { margin: 3px 0 0; font-size: 0.48rem; color: var(--ink-soft); line-height: 1.5; }
+      .ut-submit {
+        width: 100%; margin-top: 2px; padding: 7px 9px;
+        background: var(--pine); color: #f4f8f1; border: 0; border-radius: 6px;
+        font: inherit; font-size: 0.6rem; font-weight: 700;
+        cursor: pointer;
+      }
+      .ut-submit:hover { filter: brightness(1.12); }
+      .ut-submit:disabled { opacity: 0.55; cursor: wait; }
+      @media (prefers-color-scheme: dark) { .ut-submit { color: #0d1f16; } }
+      .ut-status {
+        margin: 7px 0 0; padding-top: 6px;
+        border-top: 1px solid var(--line);
+        font-size: 0.52rem; font-weight: 700; color: var(--pine); text-align: center; line-height: 1.5;
+      }
+      .ut-status[hidden] { display: none; }
+      .ut-status.err { color: #b91c1c; }
+      @media (prefers-color-scheme: dark) { .ut-status.err { color: #f0837c; } }
+      .ut-fallback {
+        display: block; margin-top: 4px;
+        font-size: 0.52rem; font-weight: 700; color: var(--pine);
+        text-align: center; text-decoration: underline;
+      }
+      .ut-fallback[hidden] { display: none; }
+
+      @media (prefers-color-scheme: dark) {
+        .emg-head h3 { color: #f0837c; }
+        .emg-ic.call { background: #40201f; color: #f0837c; }
+        .emg-ic.wa { background: #173527; color: #4ecf85; }
+      }
+
+      /* ---------- Mode malam manual (toggle di beranda): atribut data-theme di <html> — pilihan tersimpan pengunjung — mengalahkan preferensi sistem; variabel & warna disalin dari palet terang/gelap yang sudah ada di atas ---------- */
+      :root[data-theme="dark"] { color-scheme: dark; --bg: #10160f; --bg-soft: #171f16; --surface: #1a241a; --ink: #edf2e6; --ink-soft: #a9b8a4; --line: #2e3d2c; --pine: #7fb894; --pine-deep: #0d1f16; --moss: #93b184; --clay: #e08a52; --clay-soft: #3a2a1e; --gold: #e3b95c; --chip-bg: #232f22; --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); --header-bg: rgba(16, 22, 15, 0.92); }
+      :root[data-theme="light"] { color-scheme: light; --bg: #f7f4ec; --bg-soft: #efe9db; --surface: #fffdf8; --ink: #1c2a21; --ink-soft: #4c5a50; --line: #ddd5c2; --pine: #1e4d3a; --pine-deep: #143527; --moss: #5c7a4e; --clay: #c05f2a; --clay-soft: #f3e2d3; --gold: #d9a441; --chip-bg: #ece5d3; --shadow: 0 18px 40px -18px rgba(28, 42, 33, 0.35); --header-bg: rgba(247, 244, 236, 0.92); }
+      :root[data-theme="dark"] .nav-cta { color: #0d1f16; }
+      :root[data-theme="light"] .nav-cta { color: #f4f8f1; }
+      :root[data-theme="dark"] .sv-submit { color: #0d1f16; }
+      :root[data-theme="light"] .sv-submit { color: #f4f8f1; }
+      :root[data-theme="dark"] .sv-status.err { color: #f0837c; }
+      :root[data-theme="light"] .sv-status.err { color: #b91c1c; }
+      :root[data-theme="dark"] .ut-submit { color: #0d1f16; }
+      :root[data-theme="light"] .ut-submit { color: #f4f8f1; }
+      :root[data-theme="dark"] .ut-status.err { color: #f0837c; }
+      :root[data-theme="light"] .ut-status.err { color: #b91c1c; }
+      :root[data-theme="dark"] .emg-head h3 { color: #f0837c; }
+      :root[data-theme="light"] .emg-head h3 { color: #b91c1c; }
+      :root[data-theme="dark"] .emg-ic.call { background: #40201f; color: #f0837c; }
+      :root[data-theme="light"] .emg-ic.call { background: #fbe3e3; color: #b91c1c; }
+      :root[data-theme="dark"] .emg-ic.wa { background: #173527; color: #4ecf85; }
+      :root[data-theme="light"] .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
+      body { transition: background-color 0.45s ease, color 0.45s ease; }
+      @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+    
+      /* ---------- Halaman hasil pencarian lintas menu ---------- */
+      .searchbar { margin-top: 26px; display: flex; align-items: center; gap: 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 18px; max-width: 560px; }
+      .searchbar svg { flex: none; color: var(--ink-soft); }
+      .searchbar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1rem; color: var(--ink); }
+      .searchbar input::placeholder { color: var(--ink-soft); }
+      .searchbar button { border: 0; cursor: pointer; background: var(--clay); color: #fff7ec; font: inherit; font-weight: 700; font-size: 0.95rem; padding: 11px 20px; border-radius: 9px; }
+      .searchbar button:hover { filter: brightness(1.08); }
+      .page-head h1 .hr-q { color: var(--clay); font-style: normal; }
+      .cari-body { padding: 30px 0 72px; }
+      .sr-group { margin-top: 26px; }
+      .sr-group:first-child { margin-top: 0; }
+      .sr-group h3 { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px; font-size: 1.05rem; color: var(--pine); }
+      .sr-group .sr-count { font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; }
+      .sr-list { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px; }
+      .sr-item { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 10px; text-decoration: none; color: inherit; }
+      .sr-item:hover, .sr-item:focus-visible { background: var(--bg-soft); }
+      .sr-list .sr-item + .sr-item { border-top: 1px solid var(--line); }
+      .sr-thumb { flex: none; width: 84px; height: 64px; border-radius: 9px; overflow: hidden; background: var(--bg-soft); }
+      .sr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .sr-thumb-empty { display: grid; place-items: center; color: var(--ink-soft); opacity: 0.75; }
+      .sr-txt { min-width: 0; }
+      .sr-name { display: block; font-weight: 700; font-size: 0.98rem; line-height: 1.35; }
+      .sr-desc { display: block; margin-top: 2px; font-size: 0.86rem; line-height: 1.5; color: var(--ink-soft); }
+      .sr-empty { padding: 26px 22px; background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; text-align: center; }
+      .sr-empty h3 { margin: 0 0 6px; font-size: 1.08rem; }
+      .sr-empty p { margin: 0 auto; color: var(--ink-soft); font-size: 0.93rem; max-width: 52ch; }
+      @media (max-width: 560px) {
+        .sr-thumb { width: 72px; height: 56px; }
+        .sr-item { gap: 11px; padding: 9px; }
+      }
+    </style>
+    <style>.img-gagal{display:none!important}</style>
+    <script>
+      /* Pengaman foto: gambar yang gagal dimuat disembunyikan agar tidak tampil sebagai ikon rusak + teks alt yang mengambang. */
+      document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <header id="siteHeader">
+      <div class="wrap nav">
+        <a class="brand" href="../index.html" aria-label="Visit Lawang — beranda">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c05f2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 4.8 12.2 10.6 15.8 7.2 20 19.2H4Z"/></svg>
+          <span class="brand-name">Visit <em>Lawang</em></span>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="destinasi.html">Wisata</a>
+          <a href="kuliner.html">Kuliner</a>
+          <a href="belanja.html">Wisata Belanja</a>
+          <a href="hiburan.html">Hiburan Dan Olahraga</a>
+          <a href="sejarah.html">Sejarah</a>
+          <a href="acara.html">Acara</a>
+          <a href="sewa.html">Persewaan</a>
+          <a href="peta.html">Peta</a>
+          <a href="info.html">Info</a>
+        </nav>
+        <a class="nav-cta" href="../index.html">Beranda</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap page-head">
+        <span class="kicker">Pencarian</span>
+        <h1>Hasil pencarian <span class="hr-q" id="cariQuery"></span></h1>
+        <form class="searchbar" id="cariForm" action="cari.html" method="get" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="cariInput" name="q" type="search" placeholder="Cari di semua menu… misalnya “bakso”" aria-label="Cari di semua menu" autocomplete="off" />
+          <button type="submit">Cari</button>
+        </form>
+      </div>
+
+      <section class="cari-body" aria-label="Hasil pencarian">
+        <div class="wrap">
+          <div id="cariResults"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="../index.html">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 4.8 12.2 10.6 15.8 7.2 20 19.2H4Z"/></svg>
+              <span class="brand-name">Visit <em>Lawang</em></span>
+            </a>
+            <p>Panduan destinasi wisata Kecamatan Lawang, Kabupaten Malang, Jawa Timur — kebun teh, gunung, dan sumber air di kaki Arjuno.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Jelajahi</h4>
+            <ul>
+              <li><a href="../index.html">Beranda</a></li>
+              <li><a href="destinasi.html">Wisata</a></li>
+              <li><a href="kuliner.html">Kuliner</a></li>
+              <li><a href="belanja.html">Wisata Belanja</a></li>
+              <li><a href="hiburan.html">Hiburan Dan Olahraga</a></li>
+              <li><a href="sejarah.html">Sejarah</a></li>
+              <li><a href="acara.html">Acara</a></li>
+              <li><a href="sewa.html">Persewaan</a></li>
+              <li><a href="peta.html">Peta Lawang</a></li>
+              <li><a href="info.html">Info Kunjungan</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Destinasi Populer</h4>
+            <ul>
+              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
+              <li><a href="destinasi.html">Bukit Kuneer</a></li>
+              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
+              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="credits">
+          Harga tiket dan jam buka destinasi dapat berubah — periksa informasi terbaru di lokasi sebelum berangkat.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', function () {
+          header.classList.toggle('scrolled', window.scrollY > 8);
+        }, { passive: true });
+      })();
+    </script>
+    <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
+    <!-- Suara Pengunjung melayang: bar kecil di atas tombol darurat; klik membuka popup form masukan aktif — jawaban terkirim ke Google Form "Suara Pengunjung" dan tercatat di spreadsheet -->
+    <!-- Usulkan Tempat melayang: bar kecil di atas bar Suara Pengunjung; klik membuka popup form asli situs dengan upload foto langsung — kiriman diteruskan Apps Script ke spreadsheet dan dicek pengelola dulu sebelum ditampilkan -->
+    <div class="ut">
+      <div class="ut-panel" id="utPanel" hidden role="dialog" aria-label="Usulkan Tempat — formulir usulan tempat baru">
+        <div class="ut-head">
+          <h3>Usulkan Tempat</h3>
+          <button class="ut-close" id="utClose" type="button" aria-label="Tutup panel Usulkan Tempat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="ut-desc">Tahu tempat wisata, kuliner, situs sejarah, atau tempat menarik lain di Lawang yang belum ada di sini? Usulkan lewat formulir ini — usulanmu dicek pengelola dulu sebelum ditampilkan di website.</p>
+        <form id="utForm" novalidate>
+          <div class="ut-field">
+            <label for="utNamaTempat">Nama Tempat</label>
+            <input id="utNamaTempat" type="text" placeholder="Nama tempat yang kamu usulkan" />
+          </div>
+          <div class="ut-field">
+            <label for="utKategori">Kategori</label>
+            <select id="utKategori">
+              <option value="">Pilih kategori…</option>
+              <option value="Wisata">Wisata</option>
+              <option value="Kuliner">Kuliner</option>
+              <option value="Sejarah">Sejarah</option>
+              <option value="Penginapan">Penginapan</option>
+              <option value="Hiburan dan Olahraga">Hiburan dan Olahraga</option>
+              <option value="Persewaan">Persewaan</option>
+              <option value="Wisata Belanja">Wisata Belanja</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="ut-field">
+            <label for="utAlamat">Alamat / Lokasi</label>
+            <input id="utAlamat" type="text" placeholder="Alamat atau patokan lokasinya" />
+          </div>
+          <div class="ut-field">
+            <label for="utLink">Link Google Maps (opsional)</label>
+            <input id="utLink" type="url" inputmode="url" placeholder="Tempel link Google Maps-nya di sini" />
+          </div>
+          <div class="ut-field">
+            <label for="utDeskripsi">Deskripsi Tempat (opsional)</label>
+            <textarea id="utDeskripsi" rows="3" placeholder="Ceritakan sedikit tentang tempat ini…"></textarea>
+          </div>
+          <div class="ut-field">
+            <label for="utFoto">Upload Foto (opsional)</label>
+            <input id="utFoto" type="file" accept="image/*" multiple />
+            <p class="ut-files" id="utFiles">Belum ada foto dipilih</p>
+            <p class="ut-hint">Maks. 7 foto, masing-masing maksimal 5 MB per foto, total semua foto maksimal 25 MB.</p>
+          </div>
+          <div class="ut-field">
+            <label for="utNamaKamu">Nama Kamu (opsional)</label>
+            <input id="utNamaKamu" type="text" placeholder="Nama kamu" autocomplete="name" />
+          </div>
+          <div class="ut-field">
+            <label for="utKontak">Kontak (opsional, mis. WhatsApp)</label>
+            <input id="utKontak" type="text" placeholder="Nomor WhatsApp atau kontak lain" autocomplete="tel" />
+          </div>
+          <button class="ut-submit" id="utSubmit" type="submit">Kirim Usulan</button>
+          <p class="ut-status" id="utStatus" role="status" hidden></p>
+          <a class="ut-fallback" id="utFallback" href="https://docs.google.com/forms/d/e/1FAIpQLSdSy18Qn5fikFpm8FzNpcVxFXXU-vMKSObxWNIr72x7u7ZomA/viewform" target="_blank" rel="noopener" hidden>atau isi lewat formulir Google</a>
+        </form>
+      </div>
+      <button class="ut-btn ut-intro" id="utBtn" type="button" aria-label="Buka panel Usulkan Tempat" aria-expanded="false" aria-controls="utPanel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
+        <span class="ut-label" aria-hidden="true">Usulkan Tempat</span>
+      </button>
+    </div>
+    <div class="sv">
+      <div class="sv-panel" id="svPanel" hidden role="dialog" aria-label="Suara Pengunjung — form masukan pengunjung">
+        <div class="sv-head">
+          <h3>Suara Pengunjung</h3>
+          <button class="sv-close" id="svClose" type="button" aria-label="Tutup panel Suara Pengunjung">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="sv-desc">Pernah berkunjung ke Lawang? Ceritakan pengalamanmu, beri saran, atau sampaikan komentar — masukanmu membantu panduan wisata ini jadi lebih baik.</p>
+        <form id="svForm" novalidate>
+          <div class="sv-field">
+            <label for="svNama">Nama (opsional)</label>
+            <input id="svNama" type="text" placeholder="Nama kamu" autocomplete="name" />
+          </div>
+          <div class="sv-field">
+            <label for="svMasukan">Masukan / Saran / Komentar</label>
+            <textarea id="svMasukan" rows="3" placeholder="Tulis masukanmu tentang Lawang…"></textarea>
+          </div>
+          <div class="sv-field">
+            <label>Rating kunjunganmu</label>
+            <div class="sv-stars" role="radiogroup" aria-label="Pilihan rating bintang 1 sampai 5">
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="1" aria-label="Beri rating 1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="2" aria-label="Beri rating 2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="3" aria-label="Beri rating 3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="4" aria-label="Beri rating 4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            <button class="sv-star" type="button" role="radio" aria-checked="false" data-v="5" aria-label="Beri rating 5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></button>
+            </div>
+            <p class="sv-hint">1 = sangat kurang · 5 = sangat bagus</p>
+          </div>
+          <button class="sv-submit" id="svSubmit" type="submit">Kirim Masukan</button>
+          <p class="sv-status" id="svStatus" role="status" hidden></p>
+          <a class="sv-fallback" id="svFallback" href="https://docs.google.com/forms/d/e/1FAIpQLSeoznr3jxqBItpZ9vHsk-QYqwc4jQOxiQ9wI5TYLCfvvzxWig/viewform" target="_blank" rel="noopener" hidden>atau isi lewat formulir Google</a>
+        </form>
+      </div>
+      <button class="sv-btn sv-intro" id="svBtn" type="button" aria-label="Buka panel Suara Pengunjung" aria-expanded="false" aria-controls="svPanel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><circle cx="8" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+        <span class="sv-label" aria-hidden="true">Suara Pengunjung</span>
+      </button>
+    </div>
+    <div class="emg">
+      <div class="emg-panel" id="emgPanel" hidden role="dialog" aria-label="Layanan darurat Lawang dan Kabupaten Malang">
+        <div class="emg-head">
+          <h3>Layanan Darurat</h3>
+          <button class="emg-close" id="emgClose" type="button" aria-label="Tutup menu layanan darurat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="emg-group">Polisi</p>
+        <a class="emg-row" href="tel:110">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Polisi</span><span class="emg-num">110</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341426624">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Polsek Lawang</span><span class="emg-num">(0341) 426624</span></span>
+        </a>
+        <p class="emg-group">Ambulans / Medis</p>
+        <a class="emg-row" href="tel:119">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Medis</span><span class="emg-num">119</span></span>
+        </a>
+        <a class="emg-row" href="tel:+623413906868">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">PSC 119 Kab. Malang</span><span class="emg-num">+62 341 3906868</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341420888">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">IGD RS Lawang Medika</span><span class="emg-num">(0341) 420888</span></span>
+        </a>
+        <a class="emg-row" href="tel:+6281130008899">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">RS Lawang Medika</span><span class="emg-num">0811-3000-8899</span></span>
+        </a>
+        <a class="emg-row" href="https://wa.me/628113016177" target="_blank" rel="noopener">
+          <span class="emg-ic wa"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">RSUD Lawang</span><span class="emg-num">0811-3016-177 · WhatsApp</span></span>
+        </a>
+        <p class="emg-group">Pemadam Kebakaran</p>
+        <a class="emg-row" href="tel:113">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Darurat Damkar</span><span class="emg-num">113</span></span>
+        </a>
+        <a class="emg-row" href="tel:+62341346999">
+          <span class="emg-ic call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">Damkar Kab. Malang</span><span class="emg-num">(0341) 346999</span></span>
+        </a>
+        <a class="emg-row" href="https://wa.me/6281333990365" target="_blank" rel="noopener">
+          <span class="emg-ic wa"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+          <span class="emg-txt"><span class="emg-name">WA Damkar Kab. Malang</span><span class="emg-num">0813-3399-0365 · WhatsApp</span></span>
+        </a>
+        <p class="emg-note">110 · 119 · 113 gratis &amp; 24 jam</p>
+      </div>
+      <button class="emg-btn emg-intro" id="emgBtn" type="button" aria-label="Buka menu layanan darurat" aria-expanded="false" aria-controls="emgPanel">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="3" width="6" height="18" rx="1.6"/><rect x="3" y="9" width="18" height="6" rx="1.6"/></svg>
+        <span class="emg-label" aria-hidden="true">Layanan Darurat</span>
+      </button>
+    </div>
+    <script>
+      (function () {
+        var emgBtn = document.getElementById('emgBtn');
+        var emgPanel = document.getElementById('emgPanel');
+        var emgClose = document.getElementById('emgClose');
+        if (!emgBtn || !emgPanel) return;
+        function emgSetOpen(open) {
+          emgPanel.hidden = !open;
+          emgBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (emgBtn.classList.contains('emg-intro')) {
+          var emgReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setTimeout(function () { emgBtn.classList.remove('emg-intro'); }, emgReduce ? 0 : 5000);
+        }
+        emgBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          emgSetOpen(emgPanel.hidden);
+        });
+        if (emgClose) emgClose.addEventListener('click', function () { emgSetOpen(false); emgBtn.focus(); });
+        document.addEventListener('click', function (e) {
+          if (!emgPanel.hidden && !emgPanel.contains(e.target)) emgSetOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !emgPanel.hidden) emgSetOpen(false);
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var svBtn = document.getElementById('svBtn');
+        var svPanel = document.getElementById('svPanel');
+        var svClose = document.getElementById('svClose');
+        if (!svBtn || !svPanel) return;
+        function svSetOpen(open) {
+          svPanel.hidden = !open;
+          svBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (svBtn.classList.contains('sv-intro')) {
+          var svReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setTimeout(function () { svBtn.classList.remove('sv-intro'); }, svReduce ? 0 : 5000);
+        }
+        svBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          /* Panel darurat ditutup dulu agar kedua popup tidak bertumpuk */
+          var emgPanel = document.getElementById('emgPanel');
+          var emgBtn = document.getElementById('emgBtn');
+          if (emgPanel && !emgPanel.hidden) {
+            emgPanel.hidden = true;
+            if (emgBtn) emgBtn.setAttribute('aria-expanded', 'false');
+          }
+          svSetOpen(svPanel.hidden);
+        });
+        if (svClose) svClose.addEventListener('click', function () { svSetOpen(false); svBtn.focus(); });
+        document.addEventListener('click', function (e) {
+          if (!svPanel.hidden && !svPanel.contains(e.target) && !svBtn.contains(e.target)) svSetOpen(false);
+        }, true);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !svPanel.hidden) svSetOpen(false);
+        });
+
+        /* Form aktif: jawaban dikirim ke Google Form "Suara Pengunjung" lewat endpoint
+           formResponse, tanpa pengunjung pindah halaman; jawaban tercatat di spreadsheet
+           pemilik form. ID kolom (entry.*) sesuai struktur form aslinya. */
+        var svForm = document.getElementById('svForm');
+        var svNama = document.getElementById('svNama');
+        var svMasukan = document.getElementById('svMasukan');
+        var svSubmit = document.getElementById('svSubmit');
+        var svStatus = document.getElementById('svStatus');
+        var svFallback = document.getElementById('svFallback');
+        var svStars = svPanel.querySelectorAll('.sv-star');
+        var svRating = 0;
+        var SV_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeoznr3jxqBItpZ9vHsk-QYqwc4jQOxiQ9wI5TYLCfvvzxWig/formResponse';
+        function svPaintStars() {
+          for (var i = 0; i < svStars.length; i++) {
+            var v = i + 1;
+            if (v <= svRating) svStars[i].classList.add('on'); else svStars[i].classList.remove('on');
+            svStars[i].setAttribute('aria-checked', v === svRating ? 'true' : 'false');
+          }
+        }
+        for (var s = 0; s < svStars.length; s++) {
+          svStars[s].addEventListener('click', function () {
+            svRating = parseInt(this.getAttribute('data-v'), 10) || 0;
+            svPaintStars();
+          });
+        }
+        function svShowStatus(text, isErr) {
+          if (!svStatus) return;
+          svStatus.textContent = text;
+          if (isErr) svStatus.classList.add('err'); else svStatus.classList.remove('err');
+          svStatus.hidden = false;
+        }
+        function svDoneSending() {
+          svSubmit.disabled = false;
+          svSubmit.textContent = 'Kirim Masukan';
+        }
+        if (svForm) svForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pesan = svMasukan ? svMasukan.value.replace(/^\s+|\s+$/g, '') : '';
+          if (!pesan || !svRating) {
+            svShowStatus('Tulis masukanmu dan pilih rating 1\u20135 dulu, ya.', true);
+            if (svFallback) svFallback.hidden = true;
+            return;
+          }
+          svSubmit.disabled = true;
+          svSubmit.textContent = 'Mengirim\u2026';
+          if (svStatus) svStatus.hidden = true;
+          if (svFallback) svFallback.hidden = true;
+          var body = new URLSearchParams();
+          body.append('entry.1700125115', svNama ? svNama.value : '');
+          body.append('entry.1812389988', pesan);
+          body.append('entry.380180240', String(svRating));
+          fetch(SV_RESPONSE_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+          }).then(function () {
+            svShowStatus('Terima kasih! Masukanmu sudah terkirim.', false);
+            svForm.reset();
+            svRating = 0;
+            svPaintStars();
+            svDoneSending();
+          }).catch(function () {
+            svShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            if (svFallback) svFallback.hidden = false;
+            svDoneSending();
+          });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var utBtn = document.getElementById('utBtn');
+        var utPanel = document.getElementById('utPanel');
+        var utClose = document.getElementById('utClose');
+        if (!utBtn || !utPanel) return;
+        function utSetOpen(open) {
+          utPanel.hidden = !open;
+          utBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (utBtn.classList.contains('ut-intro')) {
+          var utReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setTimeout(function () { utBtn.classList.remove('ut-intro'); }, utReduce ? 0 : 5000);
+        }
+        utBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          /* Panel Suara Pengunjung & darurat ditutup dulu agar popup tidak bertumpuk */
+          var svPanel = document.getElementById('svPanel');
+          var svBtn = document.getElementById('svBtn');
+          if (svPanel && !svPanel.hidden) {
+            svPanel.hidden = true;
+            if (svBtn) svBtn.setAttribute('aria-expanded', 'false');
+          }
+          var emgPanel = document.getElementById('emgPanel');
+          var emgBtn = document.getElementById('emgBtn');
+          if (emgPanel && !emgPanel.hidden) {
+            emgPanel.hidden = true;
+            if (emgBtn) emgBtn.setAttribute('aria-expanded', 'false');
+          }
+          utSetOpen(utPanel.hidden);
+        });
+        if (utClose) utClose.addEventListener('click', function () { utSetOpen(false); utBtn.focus(); });
+        document.addEventListener('click', function (e) {
+          if (!utPanel.hidden && !utPanel.contains(e.target) && !utBtn.contains(e.target)) utSetOpen(false);
+        }, true);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !utPanel.hidden) utSetOpen(false);
+        });
+
+        /* Form asli situs: isian + foto (dibaca sebagai base64) dikirim sebagai JSON ke
+           Apps Script penerima — foto tersimpan ke folder Drive pemilik dan isian
+           tercatat sebagai satu baris di spreadsheet "Usulkan Tempat". Apps Script tidak
+           mengirim header CORS, jadi dipakai mode no-cors dengan Content-Type text/plain;
+           terkirim tanpa error jaringan dianggap berhasil. */
+        var UT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxUIRfUdBeHRitxe32ldiMJHv1Lz9qviobaTwrPU4t_CZa5MKgF06ieUQAHhxJPLYRWeQ/exec';
+        var utForm = document.getElementById('utForm');
+        var utNamaTempat = document.getElementById('utNamaTempat');
+        var utKategori = document.getElementById('utKategori');
+        var utAlamat = document.getElementById('utAlamat');
+        var utLink = document.getElementById('utLink');
+        var utDeskripsi = document.getElementById('utDeskripsi');
+        var utFoto = document.getElementById('utFoto');
+        var utFiles = document.getElementById('utFiles');
+        var utNamaKamu = document.getElementById('utNamaKamu');
+        var utKontak = document.getElementById('utKontak');
+        var utSubmit = document.getElementById('utSubmit');
+        var utStatus = document.getElementById('utStatus');
+        var utFallback = document.getElementById('utFallback');
+        var UT_MAX_FOTO = 7;
+        var UT_MAX_FOTO_BYTES = 5 * 1024 * 1024;
+        var UT_MAX_TOTAL_BYTES = 25 * 1024 * 1024;
+        function utTrim(s) { return (s || '').replace(/^\s+|\s+$/g, ''); }
+        function utShowStatus(text, isErr) {
+          if (!utStatus) return;
+          utStatus.textContent = text;
+          if (isErr) utStatus.classList.add('err'); else utStatus.classList.remove('err');
+          utStatus.hidden = false;
+        }
+        function utFileError() {
+          if (!utFoto || !utFoto.files) return '';
+          var files = utFoto.files;
+          if (files.length > UT_MAX_FOTO) return 'Maksimal 7 foto, ya.';
+          var total = 0;
+          for (var i = 0; i < files.length; i++) {
+            if (!/^image\//.test(files[i].type)) return 'File yang dipilih harus berupa gambar, ya.';
+            if (files[i].size > UT_MAX_FOTO_BYTES) return 'Setiap foto maksimal 5 MB, ya.';
+            total += files[i].size;
+          }
+          if (total > UT_MAX_TOTAL_BYTES) return 'Total semua foto maksimal 25 MB, ya.';
+          return '';
+        }
+        if (utFoto) utFoto.addEventListener('change', function () {
+          var err = utFileError();
+          if (err) {
+            utFoto.value = '';
+            if (utFiles) utFiles.textContent = 'Belum ada foto dipilih';
+            utShowStatus(err, true);
+            if (utFallback) utFallback.hidden = true;
+            return;
+          }
+          if (utStatus) utStatus.hidden = true;
+          if (!utFiles) return;
+          if (!utFoto.files || !utFoto.files.length) {
+            utFiles.textContent = 'Belum ada foto dipilih';
+            return;
+          }
+          var names = [];
+          for (var i = 0; i < utFoto.files.length; i++) names.push(utFoto.files[i].name);
+          utFiles.textContent = names.join(', ');
+        });
+        function utReadFoto(file) {
+          return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              var hasil = String(reader.result || '');
+              var koma = hasil.indexOf(',');
+              resolve({ name: file.name, type: file.type, data: koma >= 0 ? hasil.slice(koma + 1) : hasil });
+            };
+            reader.onerror = function () { reject(new Error('foto gagal dibaca')); };
+            reader.readAsDataURL(file);
+          });
+        }
+        function utDoneSending() {
+          if (!utSubmit) return;
+          utSubmit.disabled = false;
+          utSubmit.textContent = 'Kirim Usulan';
+        }
+        if (utForm) utForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var namaTempat = utTrim(utNamaTempat ? utNamaTempat.value : '');
+          var kategori = utKategori ? utKategori.value : '';
+          var alamat = utTrim(utAlamat ? utAlamat.value : '');
+          if (!namaTempat || !kategori || !alamat) {
+            utShowStatus('Isi Nama Tempat, Kategori, dan Alamat / Lokasi dulu, ya.', true);
+            if (utFallback) utFallback.hidden = true;
+            return;
+          }
+          var ferr = utFileError();
+          if (ferr) {
+            utShowStatus(ferr, true);
+            if (utFallback) utFallback.hidden = true;
+            return;
+          }
+          utSubmit.disabled = true;
+          utSubmit.textContent = 'Mengirim\u2026';
+          if (utStatus) utStatus.hidden = true;
+          if (utFallback) utFallback.hidden = true;
+          var files = (utFoto && utFoto.files) ? Array.prototype.slice.call(utFoto.files) : [];
+          Promise.all(files.map(utReadFoto)).then(function (foto) {
+            var payload = {
+              'namaTempat': namaTempat,
+              'kategori': kategori,
+              'alamat': alamat,
+              'mapsLink': utTrim(utLink ? utLink.value : ''),
+              'deskripsi': utTrim(utDeskripsi ? utDeskripsi.value : ''),
+              'nama': utTrim(utNamaKamu ? utNamaKamu.value : ''),
+              'kontak': utTrim(utKontak ? utKontak.value : ''),
+              'photos': foto
+            };
+            return fetch(UT_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain' },
+              body: JSON.stringify(payload)
+            });
+          }).then(function () {
+            utShowStatus('Terima kasih! Usulanmu sudah terkirim.', false);
+            utForm.reset();
+            if (utFiles) utFiles.textContent = 'Belum ada foto dipilih';
+            utDoneSending();
+          }).catch(function () {
+            utShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            if (utFallback) utFallback.hidden = false;
+            utDoneSending();
+          });
+        });
+      })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        /* Bila service worker baru mengambil alih halaman ini (controllerchange) dan
+           sebelumnya halaman sudah dikendalikan service worker lama, muat ulang sekali
+           saja: versi terbaru langsung tampil tanpa pengunjung menutup semua tab.
+           Pemuat-ulang hanya terjadi bila memang ada pengendali lama, jadi kunjungan
+           pertama (pemasangan awal) tidak ikut memuat ulang. */
+        var swHadController = !!navigator.serviceWorker.controller;
+        var swReloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!swHadController || swReloading) return;
+          swReloading = true;
+          window.location.reload();
+        });
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('../sw.js').then(function (reg) {
+            if (reg && reg.update) { reg.update().catch(function () {}); }
+          }).catch(function () {});
+        });
+      }
+    </script>
+    <script src="search-index.js"></script>
+    <script>
+      /* Halaman hasil pencarian lintas menu: query datang dari ?q= di alamat
+         (dari kotak pencarian Beranda atau kotak pencarian di halaman ini).
+         Hasil dikelompokkan per menu — sama seperti pencarian Beranda — tetapi
+         tiap hasil kini menampilkan FOTO tempat itu sendiri (field ke-5 indeks;
+         tempat tanpa foto tampil dengan kotak netral, tidak pernah foto tempat
+         lain). Mengetuk hasil membuka halaman menunya dengan ?q= + penanda &t=
+         nama tempat, jadi halaman tujuan langsung menggulir ke kartunya. */
+      (function () {
+        var box = document.getElementById('cariResults');
+        var qEl = document.getElementById('cariQuery');
+        var input = document.getElementById('cariInput');
+        if (!box) return;
+        var q = '';
+        try { q = (new URLSearchParams(window.location.search).get('q') || '').trim(); } catch (e) { q = ''; }
+        if (input && q) input.value = q;
+        if (qEl) qEl.textContent = q ? '“' + q + '”' : '';
+        if (q) { try { document.title = 'Hasil pencarian “' + q + '” — Visit Lawang'; } catch (e) {} }
+
+        function esc(s) {
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function hay(it) {
+          return (it[0] + ' ' + it[1] + ' ' + it[2] + ' ' + it[3].split('|').join(' ')).toLowerCase();
+        }
+        var PIN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+        function itemHtml(page, it) {
+          /* page di indeks berbentuk "assets/kuliner.html" (relatif ke Beranda);
+             halaman ini berada di folder yang sama, jadi awalan itu dibuang. */
+          var href = String(page).replace(/^assets\//, '') + '?q=' + encodeURIComponent(q) + '&t=' + encodeURIComponent(it[0]);
+          var thumb = it[4]
+            ? '<span class="sr-thumb"><img src="' + esc(it[4]) + '" alt="" loading="lazy" /></span>'
+            : '<span class="sr-thumb sr-thumb-empty">' + PIN + '</span>';
+          return '<a class="sr-item" href="' + esc(href) + '">' + thumb +
+            '<span class="sr-txt"><span class="sr-name">' + esc(it[0]) + '</span>' +
+            (it[2] ? '<span class="sr-desc">' + esc(it[2]) + '</span>' : '') + '</span></a>';
+        }
+
+        var IDX = window.VL_SEARCH_INDEX || null;
+        if (!q) {
+          box.innerHTML = '<div class="sr-empty"><h3>Mau cari apa?</h3>' +
+            '<p>Ketik nama tempat, jenis makanan, atau aktivitas di kotak pencarian di atas, lalu tekan Cari.</p></div>';
+          return;
+        }
+        if (!IDX) {
+          box.innerHTML = '<div class="sr-empty"><h3>Tidak ada hasil</h3>' +
+            '<p>Tidak ditemukan tempat yang cocok di semua menu. Coba kata kunci lain — misalnya nama tempat, jenis makanan, atau aktivitas.</p></div>';
+          return;
+        }
+        var needle = q.toLowerCase();
+        var groups = [];
+        for (var i = 0; i < IDX.length; i++) {
+          var g = IDX[i], hits = [];
+          for (var j = 0; j < g.items.length; j++) {
+            if (hay(g.items[j]).indexOf(needle) !== -1) hits.push(g.items[j]);
+          }
+          if (hits.length) groups.push({ menu: g.menu, page: g.page, hits: hits });
+        }
+        if (!groups.length) {
+          box.innerHTML = '<div class="sr-empty"><h3>Tidak ada hasil</h3>' +
+            '<p>Tidak ditemukan tempat yang cocok di semua menu. Coba kata kunci lain — misalnya nama tempat, jenis makanan, atau aktivitas.</p></div>';
+          return;
+        }
+        var html = '';
+        for (var a = 0; a < groups.length; a++) {
+          var gr = groups[a];
+          html += '<div class="sr-group"><h3><span>' + esc(gr.menu) + '</span> <span class="sr-count">(' + gr.hits.length + ')</span></h3><div class="sr-list">';
+          for (var b = 0; b < gr.hits.length; b++) html += itemHtml(gr.page, gr.hits[b]);
+          html += '</div></div>';
+        }
+        box.innerHTML = html;
+      })();
+    </script>
+      <script src="lang.js"></script>
+  </body>
+</html>

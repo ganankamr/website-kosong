@@ -128,6 +128,9 @@
       .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; width:100%; transition:transform .2s ease,box-shadow .2s ease; }
       .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
       .card:focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
+      /* Sorotan kartu tujuan dari pencarian Beranda (penanda ?t=): garis emas + pijar halus yang memudar */
+      .card.vl-spot { outline:3px solid var(--gold); outline-offset:3px; box-shadow:0 0 0 6px rgba(217,164,65,.30), var(--shadow); transition:outline-color 1.1s ease, box-shadow 1.1s ease; }
+      .card.vl-spot.vl-out { outline-color:transparent; box-shadow:var(--shadow); }
       @media (prefers-reduced-motion: reduce){ .card{transition:none;} .card:hover{transform:none;} html{scroll-behavior:auto;} }
       .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
       .card figure img { width:100%; height:100%; object-fit:cover; }
@@ -1309,6 +1312,38 @@
         var q0 = params.get('q');
         if (q0) { input.value = q0; applyFilter(); }
         updateTagSuggest();
+
+        /* ---------- Kartu tujuan dari pencarian Beranda (penanda &t= di alamat) ----------
+           Beranda mengirim nama tempat yang dipilih pengunjung; setelah daftar tersaring
+           oleh ?q= seperti biasa, gulir ke kartu itu (tengah layar) dan sorot sebentar.
+           Tanpa penanda / nama tidak ketemu / kartu ikut tersaring: tidak ada guliran paksa. */
+        var t0 = params.get('t');
+        if (t0) {
+          var spotGrid = document.getElementById('destGrid');
+          var spotCard = null;
+          if (spotGrid) {
+            var want = t0.replace(/\s+/g, ' ').trim();
+            var spotKids = spotGrid.children;
+            for (var si = 0; si < spotKids.length; si++) {
+              var sh3 = spotKids[si].querySelector('h3');
+              if (sh3 && sh3.textContent.replace(/\s+/g, ' ').trim() === want && spotKids[si].style.display !== 'none') { spotCard = spotKids[si]; break; }
+            }
+          }
+          if (spotCard) {
+            var reduceSpot = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            setTimeout(function () {
+              spotCard.scrollIntoView({ block: 'center', behavior: reduceSpot ? 'auto' : 'smooth' });
+              spotCard.classList.add('vl-spot');
+              setTimeout(function () { spotCard.classList.add('vl-out'); }, 2600);
+              setTimeout(function () { spotCard.classList.remove('vl-spot', 'vl-out'); }, 3900);
+            }, 120);
+            /* Koreksi sekali bila foto yang telat dimuat menggeser kartu keluar layar */
+            window.addEventListener('load', function () {
+              var r = spotCard.getBoundingClientRect();
+              if (r.bottom < 0 || r.top > window.innerHeight) spotCard.scrollIntoView({ block: 'center' });
+            });
+          }
+        }
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
