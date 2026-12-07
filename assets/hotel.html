@@ -361,6 +361,13 @@
         if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
       }, true);
     </script>
+      <style>
+      /* Ikon kecil pada pil tag & lencana kategori: sebaris dengan label, warna mengikuti teks (aman mode malam) */
+      .tpill { gap: 5px; }
+      .tpill svg { flex: none; }
+      .tag, .ktag { display: inline-flex; align-items: center; gap: 5px; }
+      .tag svg, .ktag svg { flex: none; }
+    </style>
   </head>
   <body>
     <header id="siteHeader">
@@ -567,7 +574,52 @@
         };
         var activeTag = '';
         function tagsOf(d) { return TAGS[d.id || d.name] || []; }
-        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + t + '</span>'; }).join(''); }
+        /* ---------- Ikon kecil pil tag & lencana kategori ----------
+           SVG garis inline (tanpa file/font baru), dipetakan dari MAKNA tag: tag sekelompok
+           memakai ikon yang sama; ikon lencana = ikon chip kategori halaman ini. */
+        var P = {
+          'tag': '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+          'bed': '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+          'building': '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4"/><path d="M8 7h2"/><path d="M8 11h2"/><path d="M14 7h2"/><path d="M14 11h2"/>',
+          'car': '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 3A3.6 3.6 0 0 0 2 12.4V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+          'home': '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+          'image': '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+          'pot': '<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>',
+          'resort': '<path d="M2 20c2 0 2 1.5 4 1.5S8 20 10 20s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M12 3a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5Z"/><path d="M12 3V1.5"/><path d="M12 8v6"/><path d="M7 14h10"/>',
+          'smile': '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
+          'snowflake': '<path d="M12 2v20"/><path d="m4.93 4.93 14.14 14.14"/><path d="M2 12h20"/><path d="m19.07 4.93-14.14 14.14"/><path d="m9 4 3 3 3-3"/><path d="m9 20 3-3 3 3"/>',
+          'train': '<rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/>',
+          'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+          'utensils': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+          'waves': '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+          'wifi': '<path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M12 20h.01"/>'
+        };
+        var TAG_PATHS = {
+          'AC': P.snowflake,
+          'Dapur': P.pot,
+          'Dekat Stasiun': P.train,
+          'Guest House': P.home,
+          'Homestay': P.home,
+          'Homestay Syariah': P.home,
+          'Hotel': P.bed,
+          'Hotel Budget': P.bed,
+          'Hotel Kolonial': P.building,
+          'Hotel Melati': P.bed,
+          'Kolam Anak': P.waves,
+          'Kolam Renang': P.waves,
+          'Parkir': P.car,
+          'Pemandangan': P.image,
+          'Ramah Anak': P.smile,
+          'Resort': P.resort,
+          'Restoran': P.utensils,
+          'Ruang Meeting': P.users,
+          'Waterpark': P.waves,
+          'Wi-Fi': P.wifi
+        };
+        function svgIco(p) { return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>'; }
+        function tagIcon(t) { return svgIco(TAG_PATHS[t] || P.tag); }
+        function typeIcon(t) { var p = P.bed; if (/Resort/.test(t)) { p = P.resort; } else if (/Homestay|Guest House/.test(t)) { p = P.home; } else if (/Kolonial/.test(t)) { p = P.building; } return svgIco(p); }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
         function refreshTagUI() {
@@ -592,8 +644,8 @@
           card.setAttribute('aria-haspopup', 'dialog');
           card.setAttribute('data-tags', tagsOf(d).join('|'));
           var media = d.img
-            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + d.type + '</span></figure>'
-            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
+            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + typeIcon(d.type) + d.type + '</span></figure>'
+            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + typeIcon(d.type) + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
           var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
           var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
           var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span></span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';

@@ -362,6 +362,13 @@
         if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
       }, true);
     </script>
+      <style>
+      /* Ikon kecil pada pil tag & lencana kategori: sebaris dengan label, warna mengikuti teks (aman mode malam) */
+      .tpill { gap: 5px; }
+      .tpill svg { flex: none; }
+      .tag, .ktag { display: inline-flex; align-items: center; gap: 5px; }
+      .tag svg, .ktag svg { flex: none; }
+    </style>
   </head>
   <body>
     <header id="siteHeader">
@@ -519,7 +526,29 @@
         };
         var activeTag = '';
         function tagsOf(d) { return TAGS[d.id || d.name] || []; }
-        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + t + '</span>'; }).join(''); }
+        /* ---------- Ikon kecil pil tag & lencana kategori ----------
+           SVG garis inline (tanpa file/font baru), dipetakan dari MAKNA tag: tag sekelompok
+           memakai ikon yang sama; ikon lencana = ikon chip kategori halaman ini. */
+        var P = {
+          'tag': '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+          'car': '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 3A3.6 3.6 0 0 0 2 12.4V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+          'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+          'motor': '<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 9.5 9h4l4.5 8.5"/><path d="M9.5 9 8 5.5H5.5"/><path d="M13.5 9 15 5.5h2.5"/><path d="M9.5 17.5h5"/>',
+          'mountain': '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+          'tent': '<path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/>'
+        };
+        var TAG_PATHS = {
+          'Buka 24 Jam': P.clock,
+          'Camping': P.tent,
+          'Peralatan Gunung': P.mountain,
+          'Sewa Motor': P.motor,
+          'Sewa Tenda': P.tent,
+          'Toko Alat Kemah': P.tent
+        };
+        function svgIco(p) { return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>'; }
+        function tagIcon(t) { return svgIco(TAG_PATHS[t] || P.tag); }
+        function typeIcon(t) { var p = P.mountain; if (/Motor/.test(t)) { p = P.motor; } else if (/Mobil/.test(t)) { p = P.car; } return svgIco(p); }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
         function refreshTagUI() {
@@ -544,8 +573,8 @@
           card.setAttribute('aria-haspopup', 'dialog');
           card.setAttribute('data-tags', tagsOf(d).join('|'));
           var media = d.img
-            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + d.type + '</span></figure>'
-            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
+            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + typeIcon(d.type) + d.type + '</span></figure>'
+            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + typeIcon(d.type) + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
           var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
           var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
           var countHtml = d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span>' : '';

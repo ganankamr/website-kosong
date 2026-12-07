@@ -504,6 +504,13 @@
         if (t && t.tagName === 'IMG') { t.classList.add('img-gagal'); }
       }, true);
     </script>
+      <style>
+      /* Ikon kecil pada pil tag & lencana kategori: sebaris dengan label, warna mengikuti teks (aman mode malam) */
+      .tpill { gap: 5px; }
+      .tpill svg { flex: none; }
+      .tag, .ktag { display: inline-flex; align-items: center; gap: 5px; }
+      .tag svg, .ktag svg { flex: none; }
+    </style>
   </head>
   <body>
     <header id="siteHeader">
@@ -1036,7 +1043,58 @@
         };
         var activeTag = '';
         function tagsOf(d) { return TAGS[d.id || d.name] || []; }
-        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + t + '</span>'; }).join(''); }
+        /* ---------- Ikon kecil pil tag & lencana kategori ----------
+           SVG garis inline (tanpa file/font baru), dipetakan dari MAKNA tag: tag sekelompok
+           memakai ikon yang sama; ikon lencana = ikon chip kategori halaman ini. */
+        var P = {
+          'tag': '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+          'bag': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+          'book': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+          'bowl': '<path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.41 1.2-1 1.5-.58.3-.72.65-.75 1.14"/>',
+          'bread': '<path d="M12 3C6.6 3 3 5.7 3 9.4c0 1.9 1 3.5 2.7 4.5V19a2 2 0 0 0 2 2h8.6a2 2 0 0 0 2-2v-5.1c1.7-1 2.7-2.6 2.7-4.5C21 5.7 17.4 3 12 3Z"/><path d="m8.6 7.8-1.1 2.7"/><path d="m12.6 7.8-1.1 2.7"/><path d="m16.6 7.8-1.1 2.7"/>',
+          'cake': '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M2 21h20"/><path d="M7 7v4"/><path d="M12 7v4"/><path d="M17 7v4"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/>',
+          'car': '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 3A3.6 3.6 0 0 0 2 12.4V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+          'coffee': '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2"/><path d="M11 2v2"/>',
+          'flame': '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c-1.38 0-2.5-1.12-2.5-2.5 0-1.5.55-2.5 1-3.5 1.45-3.05 1-6.5 1-6.5 3 2 6 5.5 6 9a7.5 7.5 0 1 1-15 0c0-2 1-4 2.5-5.5.5 1 1 2 2 3.5Z"/>',
+          'icecream': '<circle cx="12" cy="8" r="4.5"/><path d="m8.6 11.2 3.4 8.8 3.4-8.8"/>',
+          'mic': '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+          'music': '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+          'utensils': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+          'waves': '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+          'wifi': '<path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M12 20h.01"/>'
+        };
+        var TAG_PATHS = {
+          'Bakso': P.bowl,
+          'Depot': P.utensils,
+          'Edukasi': P.book,
+          'Es': P.icecream,
+          'Es Krim': P.icecream,
+          'Kafe': P.coffee,
+          'Karaoke': P.mic,
+          'Kebab': P.utensils,
+          'Kedai Kopi': P.coffee,
+          'Kolam Renang': P.waves,
+          'Kopi': P.coffee,
+          'Kue': P.cake,
+          'Masakan Jawa': P.utensils,
+          'Masakan Padang': P.utensils,
+          'Mie Ayam': P.bowl,
+          'Musik Live': P.music,
+          'Oleh-oleh': P.bag,
+          'Parkir': P.car,
+          'Restoran': P.utensils,
+          'Rumah Makan': P.utensils,
+          'Sate': P.flame,
+          'Tahu Campur': P.bowl,
+          'Toko Kue': P.cake,
+          'Toko Roti': P.bread,
+          'Warung': P.utensils,
+          'Wi-Fi': P.wifi
+        };
+        function svgIco(p) { return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>'; }
+        function tagIcon(t) { return svgIco(TAG_PATHS[t] || P.tag); }
+        function catIcon(cat) { var s = CHIP_ICONS[cat] || CHIP_ICONS.semua; return s.replace('width="17" height="17"', 'width="13" height="13"'); }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
         function refreshTagUI() {
@@ -1113,9 +1171,9 @@
                 return '<img src="' + p.src + '" alt="" loading="lazy" />';
               }).join('') + '</span>';
             }
-            media = '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="ktag">' + CAT_LABEL[d.cat] + '</span>' + strip + '</figure>';
+            media = '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="ktag">' + catIcon(d.cat) + CAT_LABEL[d.cat] + '</span>' + strip + '</figure>';
           } else {
-            media = '<span class="kph ' + d.cat + '" aria-hidden="true"><span class="ktag">' + CAT_LABEL[d.cat] + '</span>' + (KUL_ICONS[d.cat] || '') + '</span>';
+            media = '<span class="kph ' + d.cat + '" aria-hidden="true"><span class="ktag">' + catIcon(d.cat) + CAT_LABEL[d.cat] + '</span>' + (KUL_ICONS[d.cat] || '') + '</span>';
           }
           if (d.pending) {
             card.innerHTML = media +
