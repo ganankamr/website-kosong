@@ -117,6 +117,15 @@
       .chip:hover { border-color:var(--pine); color:var(--pine); }
       .chip.active { background:var(--pine); border-color:var(--pine); color:#f4f8f1; }
       @media (prefers-color-scheme: dark){ .chip.active{ color:#0d1f16; } }
+      /* ---------- Chip filter kategori: pil mint turunan pinus + ikon ---------- */
+      :root { --chip-mint: #ddefe1; --chip-mint-hover: #c9e4cd; --chip-ink: #1e4d3a; }
+      @media (prefers-color-scheme: dark) { :root { --chip-mint: #22402e; --chip-mint-hover: #2d523c; --chip-ink: #a9d8bb; } }
+      :root[data-theme="dark"] { --chip-mint: #22402e; --chip-mint-hover: #2d523c; --chip-ink: #a9d8bb; }
+      :root[data-theme="light"] { --chip-mint: #ddefe1; --chip-mint-hover: #c9e4cd; --chip-ink: #1e4d3a; }
+      .chip { display: inline-flex; align-items: center; gap: 8px; border-color: transparent; background: var(--chip-mint); color: var(--chip-ink); padding-left: 14px; }
+      .chip svg { flex: none; }
+      .chip:hover { border-color: transparent; background: var(--chip-mint-hover); color: var(--chip-ink); }
+      .chip.active:hover { background: var(--pine); border-color: var(--pine); }
       .ph svg { opacity:.92; }
       .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
       .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
@@ -342,6 +351,28 @@
       :root[data-theme="light"] .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
       body { transition: background-color 0.45s ease, color 0.45s ease; }
       @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+      /* ---------- Tag kategori & fitur per kartu: pil mint ala Google Maps; ketuk pil untuk memfilter daftar ---------- */
+      :root { --chip-mint:#ddefe1; --chip-mint-hover:#c9e4cd; --chip-ink:#1e4d3a; }
+      @media (prefers-color-scheme: dark) { :root { --chip-mint:#22402e; --chip-mint-hover:#2d523c; --chip-ink:#a9d8bb; } }
+      :root[data-theme="dark"] { --chip-mint:#22402e; --chip-mint-hover:#2d523c; --chip-ink:#a9d8bb; }
+      :root[data-theme="light"] { --chip-mint:#ddefe1; --chip-mint-hover:#c9e4cd; --chip-ink:#1e4d3a; }
+      .card-tags { display:flex; flex-wrap:wrap; gap:6px; }
+      .tpill { display:inline-flex; align-items:center; background:var(--chip-mint); color:var(--chip-ink); font-size:.78rem; font-weight:700; line-height:1.35; padding:4px 11px; border-radius:999px; cursor:pointer; transition:background .15s ease, color .15s ease; }
+      .tpill:hover { background:var(--chip-mint-hover); }
+      .tpill.on { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark) { .tpill.on { color:#0d1f16; } }
+      :root[data-theme="dark"] .tpill.on { color:#0d1f16; }
+      :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
+      .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+      .modal-tags:empty { display:none; }
+      .tagbar { display:none; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:24px; padding:11px 16px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); font-size:.92rem; color:var(--ink-soft); scroll-margin-top:96px; }
+      .tagbar.show { display:flex; }
+      .tagbar b { color:var(--ink); }
+      .tagbar button { margin-left:auto; border:0; cursor:pointer; background:var(--pine); color:#f4f8f1; font:inherit; font-weight:700; font-size:.85rem; padding:7px 15px; border-radius:999px; }
+      @media (prefers-color-scheme: dark) { .tagbar button { color:#0d1f16; } }
+      :root[data-theme="dark"] .tagbar button { color:#0d1f16; }
+      :root[data-theme="light"] .tagbar button { color:#f4f8f1; }
+      .tag-empty { margin-top:26px; padding:26px; border:1px dashed var(--line); border-radius:14px; text-align:center; color:var(--ink-soft); background:var(--surface); font-size:.95rem; }
     </style>
     <style>.img-gagal{display:none!important}</style>
     <script>
@@ -385,13 +416,15 @@
       <section aria-label="Daftar tempat belanja dan oleh-oleh di Lawang">
         <div class="wrap">
           <div class="chips" id="belanjaChips" role="group" aria-label="Filter kategori wisata belanja">
-            <button type="button" class="chip active" data-filter="all">Semua</button>
-            <button type="button" class="chip" data-filter="Pasar Tradisional">Pasar Tradisional</button>
-            <button type="button" class="chip" data-filter="UMKM">UMKM</button>
-            <button type="button" class="chip" data-filter="Kerajinan">Kerajinan</button>
+            <button type="button" class="chip active" data-filter="all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Semua</button>
+            <button type="button" class="chip" data-filter="Pasar Tradisional"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>Pasar Tradisional</button>
+            <button type="button" class="chip" data-filter="UMKM"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>UMKM</button>
+            <button type="button" class="chip" data-filter="Kerajinan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Kerajinan</button>
           </div>
+                    <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="belanjaGrid"></div>
           <p class="empty-note" id="belanjaEmpty" hidden>Belum ada tempat kerajinan yang terdata di Lawang — kategori ini masih kosong dan akan diisi begitu ada tempat kerajinan yang terverifikasi.</p>
+          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada tempat yang cocok dengan kombinasi kategori dan tag ini - coba hapus filter tag atau pilih kategori lain.</p>
         </div>
       </section>
     </main>
@@ -403,6 +436,7 @@
             <span class="modal-cat" id="modalCat"></span>
             <h2 id="modalTitle"></h2>
             <div class="modal-loc" id="modalLoc"></div>
+            <div class="modal-tags" id="modalTags"></div>
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
@@ -582,6 +616,48 @@
             note:'Rating Google: perlu verifikasi.' }
         ];
 
+        /* ---------- Tag kategori & fitur per tempat ----------
+           Dua lapis: JENIS tempat (Kafe, Air Terjun, Toko Kue, Gunung, ...) dan FITUR/fasilitas
+           (Spot Foto, Camping, Wi-Fi, Ramah Anak, ...). Isinya hanya dari data yang sudah tertulis
+           di entri masing-masing (kategori, deskripsi, info fasilitas) - tidak ditambah dari luar
+           data situs. Ketuk pil tag pada kartu atau modal untuk memfilter daftar seperti di Google Maps.
+           Kamus tag diringkas (efisiensi): satu kosakata bersama antar halaman, tag hidangan
+           spesifik dan fitur yang hanya dipakai satu entri dihapus, tag sejenis digabung. */
+        var TAGS = {
+          'Pasar Lawang': ['Pasar Tradisional'],
+          'Pasar Lawang Pagi (Sentra Jajan Pasar)': ['Pasar Tradisional', 'Jajan Pasar'],
+          'Telo Ungu Ketindan Lawang (Pusat Oleh-Oleh)': ['Oleh-oleh', 'Kedai Kopi'],
+          'Roti Dewi Sri': ['Toko Roti', 'Oleh-oleh'],
+          'Onde2 HTS': ['Oleh-oleh'],
+          'Rindu Malang Kue & Oleh-oleh': ['Toko Roti', 'Oleh-oleh'],
+          'Pusat Oleh-oleh Mutiara Boga': ['Oleh-oleh'],
+          'Kue Oleh-oleh Prola': ['Toko Kue', 'Oleh-oleh'],
+          'Toko Kue Mubarokah': ['Toko Kue'],
+          'Agen Kue Kios Biru': ['Toko Kue'],
+          'Kue Wardhani': ['Toko Kue'],
+          'Rizky Kue': ['Toko Kue', 'Jajan Pasar'],
+          'Kue LopeSz dan Putu': ['Toko Kue'],
+          'Dapoer Ina Cake Lawang': ['Toko Kue'],
+          "Lawang D'Donuts": ['Toko Roti']
+        };
+        var activeTag = '';
+        function tagsOf(d) { return TAGS[d.id || d.name] || []; }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + t + '</span>'; }).join(''); }
+        function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
+        function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
+        function refreshTagUI() {
+          var bar = document.getElementById('tagBar');
+          if (bar) { bar.classList.toggle('show', !!activeTag); var nm = document.getElementById('tagBarName'); if (nm) nm.textContent = activeTag; }
+          var pills = document.querySelectorAll('.tpill');
+          for (var i = 0; i < pills.length; i++) { pills[i].classList.toggle('on', !!activeTag && pills[i].getAttribute('data-tag') === activeTag); }
+        }
+        function setTagFilter(tag) {
+          activeTag = (tag === activeTag) ? '' : tag;
+          refreshTagUI();
+          refilter();
+          if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
+        }
+
         var grid = document.getElementById('belanjaGrid');
         var cardEls = [];
         function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : d.mapsUrl; }
@@ -591,6 +667,7 @@
           card.className = 'card';
           card.setAttribute('aria-haspopup', 'dialog');
           card.setAttribute('data-cat', d.type);
+          card.setAttribute('data-tags', tagsOf(d).join('|'));
           var media = d.img
             ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + d.type + '</span></figure>'
             : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
@@ -601,7 +678,7 @@
           card.innerHTML = media +
             '<span class="card-body">' +
               '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + ratingHtml +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -611,7 +688,21 @@
           cardEls.push(card);
         });
 
-        /* ---------- Filter kategori ---------- */
+        /* ---------- Filter kategori + tag ---------- */
+        var activeCat = 'all';
+        function refilter() {
+          var visible = 0;
+          cardEls.forEach(function (c) {
+            var show = (activeCat === 'all' || c.getAttribute('data-cat') === activeCat) && tagMatch(c);
+            c.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          var kerajinanKosong = (visible === 0 && activeCat === 'Kerajinan' && !activeTag);
+          var emptyEl = document.getElementById('belanjaEmpty');
+          if (emptyEl) { emptyEl.hidden = !kerajinanKosong; }
+          var tagEmptyEl = document.getElementById('tagEmpty');
+          if (tagEmptyEl) { tagEmptyEl.hidden = !(visible === 0 && !kerajinanKosong); }
+        }
         var chipsBox = document.getElementById('belanjaChips');
         if (chipsBox) {
           chipsBox.addEventListener('click', function (e) {
@@ -620,15 +711,8 @@
             var chips = chipsBox.querySelectorAll('.chip');
             for (var i = 0; i < chips.length; i++) { chips[i].classList.remove('active'); }
             btn.classList.add('active');
-            var f = btn.getAttribute('data-filter');
-            var visible = 0;
-            cardEls.forEach(function (c) {
-              var show = (f === 'all' || c.getAttribute('data-cat') === f);
-              c.style.display = show ? '' : 'none';
-              if (show) visible++;
-            });
-            var emptyEl = document.getElementById('belanjaEmpty');
-            if (emptyEl) { emptyEl.hidden = visible > 0; }
+            activeCat = btn.getAttribute('data-filter');
+            refilter();
           });
         }
 
@@ -640,6 +724,7 @@
           document.getElementById('modalCat').textContent = d.type;
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
+          document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
           var ratingEl = document.getElementById('modalRating');
           if (d.rating) {
@@ -678,6 +763,26 @@
         document.getElementById('modalClose').addEventListener('click', closeModal);
         overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+        /* ---------- Ketuk pil tag untuk memfilter daftar (ala kategori Google Maps) ---------- */
+        document.getElementById('tagBarClear').addEventListener('click', function () { if (activeTag) setTagFilter(activeTag); });
+        grid.addEventListener('click', function (e) {
+          var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+          if (!pill) return;
+          e.stopPropagation();
+          e.preventDefault();
+          setTagFilter(pill.getAttribute('data-tag'));
+        }, true);
+        var modalTagsEl = document.getElementById('modalTags');
+        if (modalTagsEl) {
+          modalTagsEl.addEventListener('click', function (e) {
+            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            if (!pill) return;
+            var t = pill.getAttribute('data-tag');
+            closeModal();
+            setTagFilter(t);
+          });
+        }
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->

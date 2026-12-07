@@ -330,6 +330,28 @@
       :root[data-theme="light"] .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
       body { transition: background-color 0.45s ease, color 0.45s ease; }
       @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+      /* ---------- Tag kategori & fitur per kartu: pil mint ala Google Maps; ketuk pil untuk memfilter daftar ---------- */
+      :root { --chip-mint:#ddefe1; --chip-mint-hover:#c9e4cd; --chip-ink:#1e4d3a; }
+      @media (prefers-color-scheme: dark) { :root { --chip-mint:#22402e; --chip-mint-hover:#2d523c; --chip-ink:#a9d8bb; } }
+      :root[data-theme="dark"] { --chip-mint:#22402e; --chip-mint-hover:#2d523c; --chip-ink:#a9d8bb; }
+      :root[data-theme="light"] { --chip-mint:#ddefe1; --chip-mint-hover:#c9e4cd; --chip-ink:#1e4d3a; }
+      .card-tags { display:flex; flex-wrap:wrap; gap:6px; }
+      .tpill { display:inline-flex; align-items:center; background:var(--chip-mint); color:var(--chip-ink); font-size:.78rem; font-weight:700; line-height:1.35; padding:4px 11px; border-radius:999px; cursor:pointer; transition:background .15s ease, color .15s ease; }
+      .tpill:hover { background:var(--chip-mint-hover); }
+      .tpill.on { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark) { .tpill.on { color:#0d1f16; } }
+      :root[data-theme="dark"] .tpill.on { color:#0d1f16; }
+      :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
+      .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+      .modal-tags:empty { display:none; }
+      .tagbar { display:none; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:24px; padding:11px 16px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); font-size:.92rem; color:var(--ink-soft); scroll-margin-top:96px; }
+      .tagbar.show { display:flex; }
+      .tagbar b { color:var(--ink); }
+      .tagbar button { margin-left:auto; border:0; cursor:pointer; background:var(--pine); color:#f4f8f1; font:inherit; font-weight:700; font-size:.85rem; padding:7px 15px; border-radius:999px; }
+      @media (prefers-color-scheme: dark) { .tagbar button { color:#0d1f16; } }
+      :root[data-theme="dark"] .tagbar button { color:#0d1f16; }
+      :root[data-theme="light"] .tagbar button { color:#f4f8f1; }
+      .tag-empty { margin-top:26px; padding:26px; border:1px dashed var(--line); border-radius:14px; text-align:center; color:var(--ink-soft); background:var(--surface); font-size:.95rem; }
     </style>
     <style>.img-gagal{display:none!important}</style>
     <script>
@@ -372,6 +394,7 @@
 
       <section aria-label="Daftar penginapan di Lawang">
         <div class="wrap">
+                    <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="hotelGrid"></div>
         </div>
       </section>
@@ -384,6 +407,7 @@
             <span class="modal-cat" id="modalCat"></span>
             <h2 id="modalTitle"></h2>
             <div class="modal-loc" id="modalLoc"></div>
+            <div class="modal-tags" id="modalTags"></div>
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
@@ -522,6 +546,43 @@
             q:'MUTI Homestay Syariah Lawang' }
         ];
 
+        /* ---------- Tag kategori & fitur per tempat ----------
+           Dua lapis: JENIS tempat (Kafe, Air Terjun, Toko Kue, Gunung, ...) dan FITUR/fasilitas
+           (Spot Foto, Camping, Wi-Fi, Ramah Anak, ...). Isinya hanya dari data yang sudah tertulis
+           di entri masing-masing (kategori, deskripsi, info fasilitas) - tidak ditambah dari luar
+           data situs. Ketuk pil tag pada kartu atau modal untuk memfilter daftar seperti di Google Maps.
+           Kamus tag diringkas (efisiensi): satu kosakata bersama antar halaman, tag hidangan
+           spesifik dan fitur yang hanya dipakai satu entri dihapus, tag sejenis digabung. */
+        var TAGS = {
+          'Hotel Niagara': ['Hotel Kolonial', 'Restoran'],
+          'BeSS Resort and Waterpark Lawang': ['Resort', 'Waterpark', 'Restoran', 'Kolam Renang', 'Ruang Meeting'],
+          'OYO 517 Hotel Arjuna Lawang': ['Hotel Budget', 'AC', 'Wi-Fi', 'Parkir'],
+          'Oak Lawang': ['Hotel', 'Kolam Renang', 'Kolam Anak', 'Ramah Anak', 'Pemandangan'],
+          'RedDoorz near Stasiun Lawang': ['Guest House', 'Wi-Fi', 'AC', 'Parkir', 'Dekat Stasiun'],
+          'RedDoorz near Wisata Paribendo Lawang': ['Hotel Budget', 'AC', 'Dapur'],
+          'Hotel Sumber Waras Jaya Lawang': ['Hotel Melati'],
+          'Homestay Lawang Malang': ['Homestay'],
+          'Albirru Homestay Syariah': ['Homestay Syariah', 'Wi-Fi', 'Dapur'],
+          'MUTI Homestay Syariah': ['Homestay Syariah', 'AC', 'Dapur', 'Parkir']
+        };
+        var activeTag = '';
+        function tagsOf(d) { return TAGS[d.id || d.name] || []; }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + t + '</span>'; }).join(''); }
+        function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
+        function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
+        function refreshTagUI() {
+          var bar = document.getElementById('tagBar');
+          if (bar) { bar.classList.toggle('show', !!activeTag); var nm = document.getElementById('tagBarName'); if (nm) nm.textContent = activeTag; }
+          var pills = document.querySelectorAll('.tpill');
+          for (var i = 0; i < pills.length; i++) { pills[i].classList.toggle('on', !!activeTag && pills[i].getAttribute('data-tag') === activeTag); }
+        }
+        function setTagFilter(tag) {
+          activeTag = (tag === activeTag) ? '' : tag;
+          refreshTagUI();
+          refilter();
+          if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
+        }
+
         var grid = document.getElementById('hotelGrid');
         function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : ((d.lat && d.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng : (d.gurl || '#')); }
         HOTEL.forEach(function (d) {
@@ -529,6 +590,7 @@
           card.type = 'button';
           card.className = 'card';
           card.setAttribute('aria-haspopup', 'dialog');
+          card.setAttribute('data-tags', tagsOf(d).join('|'));
           var media = d.img
             ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + d.type + '</span></figure>'
             : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
@@ -538,7 +600,7 @@
           card.innerHTML = media +
             '<span class="card-body">' +
               '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + ratingHtml +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -555,6 +617,7 @@
           document.getElementById('modalCat').textContent = d.type;
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
+          document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
           var ratingEl = document.getElementById('modalRating');
           if (d.rating) {
@@ -591,6 +654,30 @@
         document.getElementById('modalClose').addEventListener('click', closeModal);
         overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+        /* ---------- Ketuk pil tag untuk memfilter daftar (ala kategori Google Maps) ---------- */
+        function refilter() {
+          var cards = grid.querySelectorAll('.card');
+          for (var i = 0; i < cards.length; i++) { cards[i].style.display = tagMatch(cards[i]) ? '' : 'none'; }
+        }
+        document.getElementById('tagBarClear').addEventListener('click', function () { if (activeTag) setTagFilter(activeTag); });
+        grid.addEventListener('click', function (e) {
+          var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+          if (!pill) return;
+          e.stopPropagation();
+          e.preventDefault();
+          setTagFilter(pill.getAttribute('data-tag'));
+        }, true);
+        var modalTagsEl = document.getElementById('modalTags');
+        if (modalTagsEl) {
+          modalTagsEl.addEventListener('click', function (e) {
+            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            if (!pill) return;
+            var t = pill.getAttribute('data-tag');
+            closeModal();
+            setTagFilter(t);
+          });
+        }
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->

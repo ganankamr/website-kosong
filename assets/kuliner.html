@@ -209,6 +209,15 @@
       .chip:hover { border-color: var(--moss); }
       .chip.active { background: var(--pine); border-color: var(--pine); color: #f4f8f1; }
       @media (prefers-color-scheme: dark) { .chip.active { color: #0d1f16; } }
+      /* ---------- Chip filter kategori: pil mint turunan pinus + ikon ---------- */
+      :root { --chip-mint: #ddefe1; --chip-mint-hover: #c9e4cd; --chip-ink: #1e4d3a; }
+      @media (prefers-color-scheme: dark) { :root { --chip-mint: #22402e; --chip-mint-hover: #2d523c; --chip-ink: #a9d8bb; } }
+      :root[data-theme="dark"] { --chip-mint: #22402e; --chip-mint-hover: #2d523c; --chip-ink: #a9d8bb; }
+      :root[data-theme="light"] { --chip-mint: #ddefe1; --chip-mint-hover: #c9e4cd; --chip-ink: #1e4d3a; }
+      .chip { display: inline-flex; align-items: center; gap: 8px; border-color: transparent; background: var(--chip-mint); color: var(--chip-ink); padding-left: 14px; }
+      .chip svg { flex: none; }
+      .chip:hover { border-color: transparent; background: var(--chip-mint-hover); color: var(--chip-ink); }
+      .chip.active:hover { background: var(--pine); border-color: var(--pine); }
       .kgrid { margin-top: 30px; display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); }
       @media (max-width: 980px) { .kgrid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 620px) { .kgrid { grid-template-columns: 1fr; } }
@@ -464,6 +473,28 @@
       :root[data-theme="light"] .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
       body { transition: background-color 0.45s ease, color 0.45s ease; }
       @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+      /* ---------- Tag kategori & fitur per kartu: pil mint ala Google Maps; ketuk pil untuk memfilter daftar ---------- */
+      :root { --chip-mint:#ddefe1; --chip-mint-hover:#c9e4cd; --chip-ink:#1e4d3a; }
+      @media (prefers-color-scheme: dark) { :root { --chip-mint:#22402e; --chip-mint-hover:#2d523c; --chip-ink:#a9d8bb; } }
+      :root[data-theme="dark"] { --chip-mint:#22402e; --chip-mint-hover:#2d523c; --chip-ink:#a9d8bb; }
+      :root[data-theme="light"] { --chip-mint:#ddefe1; --chip-mint-hover:#c9e4cd; --chip-ink:#1e4d3a; }
+      .card-tags { display:flex; flex-wrap:wrap; gap:6px; }
+      .tpill { display:inline-flex; align-items:center; background:var(--chip-mint); color:var(--chip-ink); font-size:.78rem; font-weight:700; line-height:1.35; padding:4px 11px; border-radius:999px; cursor:pointer; transition:background .15s ease, color .15s ease; }
+      .tpill:hover { background:var(--chip-mint-hover); }
+      .tpill.on { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark) { .tpill.on { color:#0d1f16; } }
+      :root[data-theme="dark"] .tpill.on { color:#0d1f16; }
+      :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
+      .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+      .modal-tags:empty { display:none; }
+      .tagbar { display:none; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:24px; padding:11px 16px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); font-size:.92rem; color:var(--ink-soft); scroll-margin-top:96px; }
+      .tagbar.show { display:flex; }
+      .tagbar b { color:var(--ink); }
+      .tagbar button { margin-left:auto; border:0; cursor:pointer; background:var(--pine); color:#f4f8f1; font:inherit; font-weight:700; font-size:.85rem; padding:7px 15px; border-radius:999px; }
+      @media (prefers-color-scheme: dark) { .tagbar button { color:#0d1f16; } }
+      :root[data-theme="dark"] .tagbar button { color:#0d1f16; }
+      :root[data-theme="light"] .tagbar button { color:#f4f8f1; }
+      .tag-empty { margin-top:26px; padding:26px; border:1px dashed var(--line); border-radius:14px; text-align:center; color:var(--ink-soft); background:var(--surface); font-size:.95rem; }
     </style>
     <style>.img-gagal{display:none!important}</style>
     <script>
@@ -554,7 +585,9 @@
             <h2>Kuliner per kategori</h2>
           </div>
           <div class="chips" id="kulChips" role="group" aria-label="Filter kategori kuliner"></div>
+                    <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="kgrid" id="kulGrid"></div>
+          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada tempat kuliner yang cocok dengan kombinasi kategori dan tag ini - coba hapus filter tag atau pilih kategori lain.</p>
         </div>
       </section>
     </main>
@@ -568,6 +601,7 @@
           </div>
           <button class="modal-close" id="kulModalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
+        <div class="modal-tags" id="kulModalTags"></div>
         <div class="modal-gal" id="kulModalGal" hidden>
           <img class="mgal-main" id="kulModalGalMain" alt="" loading="lazy" />
           <div class="mgal-thumbs" id="kulModalGalThumbs" role="group" aria-label="Galeri foto tempat ini"></div>
@@ -657,6 +691,11 @@
         var KUL_ICONS = {
           legend: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
           kekinian: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2"/><path d="M11 2v2"/></svg>'
+        };
+        var CHIP_ICONS = {
+          semua: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>',
+          legend: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/></svg>',
+          kekinian: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"/><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"/><path d=\"M7 2v2\"/><path d=\"M11 2v2\"/></svg>'
         };
         var KUL_ITEMS = [
           { cat: 'legend', name: 'Onde2 HTS',
@@ -929,6 +968,89 @@
             info: [['Alamat', 'Krajan, Ketindan, Kec. Lawang 65216'], ['Fasilitas', 'Kolam renang, edukasi kambing, edukasi alpukat, jalur offroad'], ['Jam buka', 'Belum terverifikasi']],
             lat: '-7.8354732', lng: '112.6811501', mapsUrl:'https://www.google.com/maps/place/Ketindan+Trad,+Krajan,+Ketindan,+Kec.+Lawang,+Kabupaten+Malang,+Jawa+Timur+65216/@-7.8237299,112.6568949,14z/data=!4m6!3m5!1s0x2dd7d59ba518e069:0x905edb1ec169b1ed!8m2!3d-7.8354732!4d112.6811501!16s%2Fg%2F11khpg4pm6', reviewMapsUrl:'https://www.google.com/maps/place/Ketindan+Trad,+Krajan,+Ketindan,+Kec.+Lawang,+Kabupaten+Malang,+Jawa+Timur+65216/@-7.8237299,112.6568949,14z/data=!4m6!3m5!1s0x2dd7d59ba518e069:0x905edb1ec169b1ed!8m2!3d-7.8354732!4d112.6811501!16s%2Fg%2F11khpg4pm6', titik: 'Lokasi tempat', rating: '4,4', rcount: '131' }
         ];
+
+        /* ---------- Tag kategori & fitur per tempat ----------
+           Dua lapis: JENIS tempat (Kafe, Air Terjun, Toko Kue, Gunung, ...) dan FITUR/fasilitas
+           (Spot Foto, Camping, Wi-Fi, Ramah Anak, ...). Isinya hanya dari data yang sudah tertulis
+           di entri masing-masing (kategori, deskripsi, info fasilitas) - tidak ditambah dari luar
+           data situs. Ketuk pil tag pada kartu atau modal untuk memfilter daftar seperti di Google Maps.
+           Kamus tag diringkas (efisiensi): satu kosakata bersama antar halaman, tag hidangan
+           spesifik dan fitur yang hanya dipakai satu entri dihapus, tag sejenis digabung. */
+        var TAGS = {
+          'Onde2 HTS': ['Depot'],
+          'Roti Dewi Sri': ['Toko Roti', 'Oleh-oleh'],
+          'Warung Ilham': ['Warung'],
+          'Mungil': ['Warung', 'Kue', 'Es'],
+          'Janur Kuning': ['Rumah Makan', 'Masakan Jawa'],
+          'Depot Sari Rasa': ['Depot'],
+          'Warung Asih': ['Warung', 'Masakan Jawa'],
+          'Nasi Empok Mak Ten': ['Warung'],
+          'Depot Banyuwangi': ['Depot'],
+          'Depot Priangan Lawang': ['Depot'],
+          'Depot Sari Nikmat': ['Depot'],
+          'Depot Al Haq Lawang View': ['Rumah Makan', 'Masakan Jawa'],
+          'Rumah Makan Padang Minang Saiyo': ['Rumah Makan', 'Masakan Padang'],
+          'Rumah Makan Citra Minang': ['Rumah Makan', 'Masakan Padang'],
+          'Rumah Makan Padang Takana Juo': ['Rumah Makan', 'Masakan Padang'],
+          'Masakan Padang MM Tawang Sari': ['Rumah Makan', 'Masakan Padang'],
+          'Ampera Goyang Lidah': ['Rumah Makan'],
+          'Ampera Rizqi Minang': ['Rumah Makan', 'Masakan Padang'],
+          'R.M Masakan Padang Lawang': ['Rumah Makan', 'Masakan Padang'],
+          'Warung Sate Gule Kambing Bu Tutik': ['Warung', 'Sate'],
+          'Warung Lawas Bu Koes (Lalapan)': ['Warung', 'Masakan Jawa'],
+          'Warung Mak Sut Lawang': ['Warung'],
+          'Warung Mak Nur Pujasera Lawang': ['Warung'],
+          'Warung Lapangan (Lalapan & Bakso)': ['Warung', 'Bakso'],
+          'Warung Hiroza Lawang': ['Warung'],
+          'Rumah Bakso Malang': ['Bakso'],
+          'Bakso Senggol Lawang': ['Bakso'],
+          'Bakso Solo & Mie Ayam Lawang': ['Bakso', 'Mie Ayam'],
+          'Cak Kribo Mie Ayam Bakso Solo': ['Mie Ayam', 'Bakso'],
+          'Ayam Geprek Bangsus': ['Warung'],
+          'Kebab Razaak': ['Kebab'],
+          'Warung Bunda Nasi Goreng Jawa': ['Warung', 'Masakan Jawa'],
+          'Tahu Campur Cak Mbang': ['Tahu Campur'],
+          'Sate Ayam Madura': ['Sate'],
+          'Shankara Coffee': ['Kafe', 'Kopi'],
+          'Xanax Coffee': ['Kafe', 'Kopi', 'Musik Live', 'Karaoke'],
+          'Partner Coffee Lawang': ['Kafe', 'Kopi'],
+          'Benefit Coffee Lawang Malang': ['Kafe', 'Kopi', 'Wi-Fi'],
+          'Lumia Coffee and Eatery': ['Kafe', 'Kopi', 'Wi-Fi', 'Parkir', 'Musik Live'],
+          'Ghobed Cafe': ['Kafe'],
+          'de mooie koffie': ['Kafe', 'Kopi'],
+          'Kedai Kopi Teman Seduh': ['Kedai Kopi', 'Kopi'],
+          "Soft Ice Brother's": ['Kafe', 'Es Krim'],
+          'Gudang Durian Es Teler Creamy Malang': ['Es'],
+          'Telo Ungu Ketindan Lawang (Pusat Oleh-Oleh)': ['Oleh-oleh', 'Kedai Kopi'],
+          'Rizky Kue': ['Toko Kue'],
+          "Lawang D'Donuts": ['Toko Roti'],
+          'Toko Kue Mubarokah': ['Toko Kue'],
+          'Agen Kue Kios Biru': ['Toko Kue'],
+          'Kue LopeSz dan Putu': ['Toko Kue'],
+          'Kue Wardhani': ['Toko Kue'],
+          'Kue Oleh-oleh Prola': ['Toko Kue', 'Oleh-oleh'],
+          'Pusat Oleh-oleh Mutiara Boga': ['Oleh-oleh'],
+          'Dapoer Ina Cake Lawang': ['Toko Kue'],
+          'Rindu Malang Kue & Oleh-oleh': ['Toko Roti', 'Oleh-oleh'],
+          'Ketindan Trad': ['Restoran', 'Kolam Renang', 'Edukasi']
+        };
+        var activeTag = '';
+        function tagsOf(d) { return TAGS[d.id || d.name] || []; }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + t + '</span>'; }).join(''); }
+        function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
+        function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
+        function refreshTagUI() {
+          var bar = document.getElementById('tagBar');
+          if (bar) { bar.classList.toggle('show', !!activeTag); var nm = document.getElementById('tagBarName'); if (nm) nm.textContent = activeTag; }
+          var pills = document.querySelectorAll('.tpill');
+          for (var i = 0; i < pills.length; i++) { pills[i].classList.toggle('on', !!activeTag && pills[i].getAttribute('data-tag') === activeTag); }
+        }
+        function setTagFilter(tag) {
+          activeTag = (tag === activeTag) ? '' : tag;
+          refreshTagUI();
+          refilter();
+          if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
+        }
         var CAT_LABEL = {};
         KUL_CATS.forEach(function (c) { CAT_LABEL[c.id] = c.label; });
 
@@ -937,17 +1059,26 @@
         var gridEl = document.getElementById('kulGrid');
         var chipBtns = [];
         var cardEls = [];
+        var curFilter = 'semua';
         function applyFilter(f) {
+          curFilter = f;
+          var visible = 0;
           cardEls.forEach(function (card) {
-            card.style.display = (f === 'semua' || card.getAttribute('data-cat') === f) ? '' : 'none';
+            var show = (f === 'semua' || card.getAttribute('data-cat') === f) && tagMatch(card);
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
           });
+          var te = document.getElementById('tagEmpty');
+          if (te) { te.hidden = visible > 0; }
         }
+        function refilter() { applyFilter(curFilter); }
         [{ id: 'semua', label: 'Semua' }].concat(KUL_CATS).forEach(function (c, i) {
           var b = document.createElement('button');
           b.type = 'button';
           b.className = 'chip' + (i === 0 ? ' active' : '');
           b.setAttribute('data-filter', c.id);
-          b.textContent = c.label;
+          b.innerHTML = CHIP_ICONS[c.id] || CHIP_ICONS.semua;
+          b.appendChild(document.createTextNode(c.label));
           b.addEventListener('click', function () {
             chipBtns.forEach(function (x) { x.classList.remove('active'); });
             b.classList.add('active');
@@ -971,6 +1102,7 @@
           card.type = 'button';
           card.className = 'kcard';
           card.setAttribute('data-cat', d.cat);
+          card.setAttribute('data-tags', tagsOf(d).join('|'));
           card.setAttribute('aria-haspopup', 'dialog');
           var media;
           if (d.img) {
@@ -996,7 +1128,7 @@
             card.innerHTML = media +
               '<span class="kcard-body">' +
                 '<h3>' + d.name + '</h3>' +
-                (d.short ? '<p>' + d.short + '</p>' : '') + ratingHtml +
+                (d.short ? '<p>' + d.short + '</p>' : '') + ratingHtml + tagsHtml(d) +
                 '<span class="kcard-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
               '</span>';
           }
@@ -1015,6 +1147,7 @@
           var pending = !!d.pending;
           document.getElementById('kulModalCat').textContent = CAT_LABEL[d.cat];
           document.getElementById('kulModalTitle').textContent = d.name;
+          document.getElementById('kulModalTags').innerHTML = pending ? '' : pillsHtml(tagsOf(d));
           /* Galeri foto: foto utama + thumbnail klik; tautan "Lihat menu lainnya" memakai URL Google place yang sama dengan tombol Maps (d.mapsUrl) */
           var galEl = document.getElementById('kulModalGal');
           var galPhotos = pending ? [] : photosOf(d);
@@ -1095,6 +1228,26 @@
           });
         }
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+        /* ---------- Ketuk pil tag untuk memfilter daftar (ala kategori Google Maps) ---------- */
+        document.getElementById('tagBarClear').addEventListener('click', function () { if (activeTag) setTagFilter(activeTag); });
+        gridEl.addEventListener('click', function (e) {
+          var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+          if (!pill) return;
+          e.stopPropagation();
+          e.preventDefault();
+          setTagFilter(pill.getAttribute('data-tag'));
+        }, true);
+        var modalTagsEl = document.getElementById('kulModalTags');
+        if (modalTagsEl) {
+          modalTagsEl.addEventListener('click', function (e) {
+            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            if (!pill) return;
+            var t = pill.getAttribute('data-tag');
+            closeModal();
+            setTagFilter(t);
+          });
+        }
 
         /* ---------- Mini galeri di daftar "Tiga pemberhentian" (Bakso Malang & Teh Wonosari) ---------- */
         var miniGals = document.querySelectorAll('.mini-gal');

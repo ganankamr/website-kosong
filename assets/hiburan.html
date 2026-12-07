@@ -122,6 +122,15 @@
       .chip:hover { border-color:var(--pine); color:var(--pine); }
       .chip.active { background:var(--pine); border-color:var(--pine); color:#f4f8f1; }
       @media (prefers-color-scheme: dark){ .chip.active{ color:#0d1f16; } }
+      /* ---------- Chip filter kategori: pil mint turunan pinus + ikon ---------- */
+      :root { --chip-mint: #ddefe1; --chip-mint-hover: #c9e4cd; --chip-ink: #1e4d3a; }
+      @media (prefers-color-scheme: dark) { :root { --chip-mint: #22402e; --chip-mint-hover: #2d523c; --chip-ink: #a9d8bb; } }
+      :root[data-theme="dark"] { --chip-mint: #22402e; --chip-mint-hover: #2d523c; --chip-ink: #a9d8bb; }
+      :root[data-theme="light"] { --chip-mint: #ddefe1; --chip-mint-hover: #c9e4cd; --chip-ink: #1e4d3a; }
+      .chip { display: inline-flex; align-items: center; gap: 8px; border-color: transparent; background: var(--chip-mint); color: var(--chip-ink); padding-left: 14px; }
+      .chip svg { flex: none; }
+      .chip:hover { border-color: transparent; background: var(--chip-mint-hover); color: var(--chip-ink); }
+      .chip.active:hover { background: var(--pine); border-color: var(--pine); }
       .ph svg { opacity:.92; }
       .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
       .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
@@ -347,6 +356,28 @@
       :root[data-theme="light"] .emg-ic.wa { background: #dcf3e3; color: #128c4a; }
       body { transition: background-color 0.45s ease, color 0.45s ease; }
       @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+      /* ---------- Tag kategori & fitur per kartu: pil mint ala Google Maps; ketuk pil untuk memfilter daftar ---------- */
+      :root { --chip-mint:#ddefe1; --chip-mint-hover:#c9e4cd; --chip-ink:#1e4d3a; }
+      @media (prefers-color-scheme: dark) { :root { --chip-mint:#22402e; --chip-mint-hover:#2d523c; --chip-ink:#a9d8bb; } }
+      :root[data-theme="dark"] { --chip-mint:#22402e; --chip-mint-hover:#2d523c; --chip-ink:#a9d8bb; }
+      :root[data-theme="light"] { --chip-mint:#ddefe1; --chip-mint-hover:#c9e4cd; --chip-ink:#1e4d3a; }
+      .card-tags { display:flex; flex-wrap:wrap; gap:6px; }
+      .tpill { display:inline-flex; align-items:center; background:var(--chip-mint); color:var(--chip-ink); font-size:.78rem; font-weight:700; line-height:1.35; padding:4px 11px; border-radius:999px; cursor:pointer; transition:background .15s ease, color .15s ease; }
+      .tpill:hover { background:var(--chip-mint-hover); }
+      .tpill.on { background:var(--pine); color:#f4f8f1; }
+      @media (prefers-color-scheme: dark) { .tpill.on { color:#0d1f16; } }
+      :root[data-theme="dark"] .tpill.on { color:#0d1f16; }
+      :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
+      .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+      .modal-tags:empty { display:none; }
+      .tagbar { display:none; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:24px; padding:11px 16px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); font-size:.92rem; color:var(--ink-soft); scroll-margin-top:96px; }
+      .tagbar.show { display:flex; }
+      .tagbar b { color:var(--ink); }
+      .tagbar button { margin-left:auto; border:0; cursor:pointer; background:var(--pine); color:#f4f8f1; font:inherit; font-weight:700; font-size:.85rem; padding:7px 15px; border-radius:999px; }
+      @media (prefers-color-scheme: dark) { .tagbar button { color:#0d1f16; } }
+      :root[data-theme="dark"] .tagbar button { color:#0d1f16; }
+      :root[data-theme="light"] .tagbar button { color:#f4f8f1; }
+      .tag-empty { margin-top:26px; padding:26px; border:1px dashed var(--line); border-radius:14px; text-align:center; color:var(--ink-soft); background:var(--surface); font-size:.95rem; }
     </style>
     <style>.img-gagal{display:none!important}</style>
     <script>
@@ -390,16 +421,17 @@
       <section aria-label="Daftar tempat hiburan di Lawang">
         <div class="wrap">
           <div class="chips" id="hiburanChips" role="group" aria-label="Filter kategori hiburan">
-            <button type="button" class="chip active" data-filter="all">Semua</button>
-            <button type="button" class="chip" data-filter="Karaoke Keluarga">Karaoke Keluarga</button>
-            <button type="button" class="chip" data-filter="Billiard">Billiard</button>
-            <button type="button" class="chip" data-filter="Futsal &amp; Mini Soccer">Futsal &amp; Mini Soccer</button>
-            <button type="button" class="chip" data-filter="Sepak Bola">Sepak Bola</button>
-            <button type="button" class="chip" data-filter="Badminton">Badminton</button>
-            <button type="button" class="chip" data-filter="Tenis">Tenis</button>
-            <button type="button" class="chip" data-filter="Playground Anak">Playground Anak</button>
-            <button type="button" class="chip" data-filter="Gym &amp; Fitness">Gym &amp; Fitness</button>
+            <button type="button" class="chip active" data-filter="all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Semua</button>
+            <button type="button" class="chip" data-filter="Karaoke Keluarga"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Karaoke Keluarga</button>
+            <button type="button" class="chip" data-filter="Billiard"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5"/></svg>Billiard</button>
+            <button type="button" class="chip" data-filter="Futsal &amp; Mini Soccer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5"/><path d="M20 21V5"/><path d="M4 5h16"/><path d="M4 10h16"/><path d="M9.3 5v5"/><path d="M14.6 5v5"/></svg>Futsal &amp; Mini Soccer</button>
+            <button type="button" class="chip" data-filter="Sepak Bola"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="12 8.2 15.1 10.5 13.9 14.1 10.1 14.1 8.9 10.5"/><path d="M12 2v6.2"/><path d="M21.4 8.6l-6.3 1.9"/><path d="M18.1 20.4l-4.2-6.3"/><path d="M5.9 20.4l4.2-6.3"/><path d="M2.6 8.6l6.3 1.9"/></svg>Sepak Bola</button>
+            <button type="button" class="chip" data-filter="Badminton"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3l3.6 9.2h4.8L18 3"/><path d="M6 3h12"/><path d="M10.2 3l.9 9.2"/><path d="M13.8 3l-.9 9.2"/><path d="M9.6 12.2a2.9 2.9 0 0 0 4.8 0"/></svg>Badminton</button>
+            <button type="button" class="chip" data-filter="Tenis"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M19.2 13.2a7.6 7.6 0 0 0-5.9-7.4"/><path d="M4.8 10.8a7.6 7.6 0 0 1 5.9 7.4"/></svg>Tenis</button>
+            <button type="button" class="chip" data-filter="Playground Anak"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Playground Anak</button>
+            <button type="button" class="chip" data-filter="Gym &amp; Fitness"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11"/><path d="M3.5 9v6"/><path d="M17.5 6.5v11"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/></svg>Gym &amp; Fitness</button>
           </div>
+                    <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="hiburanGrid"></div>
           <p class="empty-note" id="hiburanEmpty" hidden>Tidak ada tempat pada kategori ini.</p>
         </div>
@@ -413,6 +445,7 @@
             <span class="modal-cat" id="modalCat"></span>
             <h2 id="modalTitle"></h2>
             <div class="modal-loc" id="modalLoc"></div>
+            <div class="modal-tags" id="modalTags"></div>
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
@@ -614,6 +647,50 @@
             mapsUrl:'https://www.google.com/maps/place/Golden+Gym+Aerobic+%26+Fitness/@-7.8336151,112.6974381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b4827c9c89:0x5b011fc5716a87f8!8m2!3d-7.8336151!4d112.6974381!16s%2Fg%2F1hm3z1t1h', reviewMapsUrl:'https://www.google.com/maps/place/Golden+Gym+Aerobic+%26+Fitness/@-7.8336151,112.6974381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b4827c9c89:0x5b011fc5716a87f8!8m2!3d-7.8336151!4d112.6974381!16s%2Fg%2F1hm3z1t1h', titik:'Golden Gym Aerobic & Fitness', rating:'4,3', rcount:'60' }
         ];
 
+        /* ---------- Tag kategori & fitur per tempat ----------
+           Dua lapis: JENIS tempat (Kafe, Air Terjun, Toko Kue, Gunung, ...) dan FITUR/fasilitas
+           (Spot Foto, Camping, Wi-Fi, Ramah Anak, ...). Isinya hanya dari data yang sudah tertulis
+           di entri masing-masing (kategori, deskripsi, info fasilitas) - tidak ditambah dari luar
+           data situs. Ketuk pil tag pada kartu atau modal untuk memfilter daftar seperti di Google Maps.
+           Kamus tag diringkas (efisiensi): satu kosakata bersama antar halaman, tag hidangan
+           spesifik dan fitur yang hanya dipakai satu entri dihapus, tag sejenis digabung. */
+        var TAGS = {
+          'Pop City Karaoke Keluarga': ['Karaoke Keluarga', 'Hiburan Malam'],
+          'WSN Billiard': ['Billiard'],
+          'Xplayers Billiard & Cafe': ['Billiard', 'Kafe'],
+          'GAS Mini Soccer': ['Mini Soccer', 'Rumput Sintetis'],
+          'Stadion Lawang': ['Stadion', 'Sepak Bola'],
+          'Sumber Waras Soccer Field': ['Sepak Bola', 'Lapangan'],
+          'Lapangan Bola Simping': ['Sepak Bola', 'Lapangan'],
+          'Lapangan Turirejo MP': ['Sepak Bola', 'Lapangan'],
+          'GOR Pandowo Lawang': ['Badminton', 'Sewa Lapangan'],
+          'Badminton Corner Ghobed': ['Badminton', 'Indoor', 'Kafe'],
+          'Lapangan Tenis Wonosari': ['Tenis', 'Lapangan'],
+          'Ghobed Playground': ['Playground Anak', 'Indoor'],
+          'Ryan Playground': ['Playground Anak'],
+          'Heroes Gym Lawang': ['Gym & Fitness'],
+          'Power Gym': ['Gym & Fitness'],
+          'Spartan Training Camp and Gym': ['Gym & Fitness', 'Muay Thai'],
+          'Golden Fitness Lawang': ['Gym & Fitness', 'Zumba', 'Aerobik']
+        };
+        var activeTag = '';
+        function tagsOf(d) { return TAGS[d.id || d.name] || []; }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + t + '</span>'; }).join(''); }
+        function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
+        function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
+        function refreshTagUI() {
+          var bar = document.getElementById('tagBar');
+          if (bar) { bar.classList.toggle('show', !!activeTag); var nm = document.getElementById('tagBarName'); if (nm) nm.textContent = activeTag; }
+          var pills = document.querySelectorAll('.tpill');
+          for (var i = 0; i < pills.length; i++) { pills[i].classList.toggle('on', !!activeTag && pills[i].getAttribute('data-tag') === activeTag); }
+        }
+        function setTagFilter(tag) {
+          activeTag = (tag === activeTag) ? '' : tag;
+          refreshTagUI();
+          refilter();
+          if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
+        }
+
         var grid = document.getElementById('hiburanGrid');
 
         var cardEls = [];
@@ -624,6 +701,7 @@
           card.className = 'card';
           card.setAttribute('aria-haspopup', 'dialog');
           card.setAttribute('data-cat', d.type);
+          card.setAttribute('data-tags', tagsOf(d).join('|'));
           var media = d.img
             ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + d.type + '</span></figure>'
             : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
@@ -634,7 +712,7 @@
           card.innerHTML = media +
             '<span class="card-body">' +
               '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + ratingHtml +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -644,7 +722,18 @@
           cardEls.push(card);
         });
 
-        /* ---------- Filter kategori ---------- */
+        /* ---------- Filter kategori + tag ---------- */
+        var activeCat = 'all';
+        function refilter() {
+          var visible = 0;
+          cardEls.forEach(function (c) {
+            var show = (activeCat === 'all' || c.getAttribute('data-cat') === activeCat) && tagMatch(c);
+            c.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          var emptyEl = document.getElementById('hiburanEmpty');
+          if (emptyEl) { emptyEl.hidden = visible > 0; }
+        }
         var chipsBox = document.getElementById('hiburanChips');
         if (chipsBox) {
           chipsBox.addEventListener('click', function (e) {
@@ -653,15 +742,8 @@
             var chips = chipsBox.querySelectorAll('.chip');
             for (var i = 0; i < chips.length; i++) { chips[i].classList.remove('active'); }
             btn.classList.add('active');
-            var f = btn.getAttribute('data-filter');
-            var visible = 0;
-            cardEls.forEach(function (c) {
-              var show = (f === 'all' || c.getAttribute('data-cat') === f);
-              c.style.display = show ? '' : 'none';
-              if (show) visible++;
-            });
-            var emptyEl = document.getElementById('hiburanEmpty');
-            if (emptyEl) { emptyEl.hidden = visible > 0; }
+            activeCat = btn.getAttribute('data-filter');
+            refilter();
           });
         }
 
@@ -673,6 +755,7 @@
           document.getElementById('modalCat').textContent = d.type;
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
+          document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
           var ratingEl = document.getElementById('modalRating');
           if (d.rating) {
@@ -711,6 +794,26 @@
         document.getElementById('modalClose').addEventListener('click', closeModal);
         overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+        /* ---------- Ketuk pil tag untuk memfilter daftar (ala kategori Google Maps) ---------- */
+        document.getElementById('tagBarClear').addEventListener('click', function () { if (activeTag) setTagFilter(activeTag); });
+        grid.addEventListener('click', function (e) {
+          var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+          if (!pill) return;
+          e.stopPropagation();
+          e.preventDefault();
+          setTagFilter(pill.getAttribute('data-tag'));
+        }, true);
+        var modalTagsEl = document.getElementById('modalTags');
+        if (modalTagsEl) {
+          modalTagsEl.addEventListener('click', function (e) {
+            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            if (!pill) return;
+            var t = pill.getAttribute('data-tag');
+            closeModal();
+            setTagFilter(t);
+          });
+        }
       })();
     </script>
     <!-- Layanan darurat melayang: tombol kecil di kiri bawah; klik membuka menu nomor darurat (telepon / WhatsApp sekali ketuk) -->
