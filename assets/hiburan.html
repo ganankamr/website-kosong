@@ -504,6 +504,7 @@
       :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
       .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
       .modal-tags:empty { display:none; }
+      .modal-tags .tpill { padding:7px 14px; text-decoration:none; }
       /* ---------- Fasilitas: baris sendiri dengan chip outline netral + ikon kecil — sengaja beda dari pil tag mint, dan tidak bisa diklik untuk filter ---------- */
       .card-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
       .fas-label { font-size:.8rem; font-weight:700; color:var(--ink); }
@@ -899,6 +900,7 @@
         var CAT_PATHS = { 'Karaoke Keluarga': P.mic, 'Billiard': P.billiard, 'Futsal & Mini Soccer': P.goal, 'Sepak Bola': P.ball, 'Badminton': P.shuttle, 'Tenis': P.tennis, 'Playground Anak': P.smile, 'Gym & Fitness': P.dumbbell };
         function typeIcon(t) { return svgIco(CAT_PATHS[t] || P.tag); }
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + escAttr(t) + '">' + tagIcon(t) + esc(t) + '</span>'; }).join(''); }
+        function modalPillsHtml(list) { return list.map(function (t) { return '<a class="tpill" data-tag="' + escAttr(t) + '" href="?tag=' + encodeURIComponent(t) + '">' + tagIcon(t) + esc(t) + '</a>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
         function fasOf(d) { return d.fas || []; }
@@ -1082,7 +1084,7 @@
           document.getElementById('modalCat').textContent = d.type;
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
-          document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
+          document.getElementById('modalTags').innerHTML = modalPillsHtml(tagsOf(d));
           document.getElementById('modalFas').innerHTML = fasModalHtml(d);
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
           var galEl = document.getElementById('modalGal');
@@ -1148,8 +1150,9 @@
         var modalTagsEl = document.getElementById('modalTags');
         if (modalTagsEl) {
           modalTagsEl.addEventListener('click', function (e) {
-            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            var pill = (e.target && e.target.closest) ? e.target.closest('[data-tag]') : null;
             if (!pill) return;
+            e.preventDefault();
             var t = pill.getAttribute('data-tag');
             closeModal();
             setTagFilter(t);

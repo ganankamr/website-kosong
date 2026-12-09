@@ -618,6 +618,7 @@
       :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
       .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
       .modal-tags:empty { display:none; }
+      .modal-tags .tpill { padding:7px 14px; text-decoration:none; }
       /* ---------- Fasilitas: baris sendiri dengan chip outline netral + ikon kecil — sengaja beda dari pil tag mint, dan tidak bisa diklik untuk filter ---------- */
       .card-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
       .fas-label { font-size:.8rem; font-weight:700; color:var(--ink); }
@@ -1413,6 +1414,7 @@
         function tagIcon(t) { return svgIco(TAG_PATHS[t] || P.tag); }
         function catIcon(cat) { var s = CHIP_ICONS[cat] || CHIP_ICONS.semua; return s.replace('width="17" height="17"', 'width="13" height="13"'); }
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + escAttr(t) + '">' + tagIcon(t) + esc(t) + '</span>'; }).join(''); }
+        function modalPillsHtml(list) { return list.map(function (t) { return '<a class="tpill" data-tag="' + escAttr(t) + '" href="?tag=' + encodeURIComponent(t) + '">' + tagIcon(t) + esc(t) + '</a>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
         var FAS_PATHS = { 'Edukasi Kambing': P.book, 'Edukasi Alpukat': P.book, 'Jalur Offroad': P.car };
@@ -1629,7 +1631,7 @@
           var pending = !!d.pending;
           document.getElementById('kulModalCat').textContent = CAT_LABEL[d.cat];
           document.getElementById('kulModalTitle').textContent = d.name;
-          document.getElementById('kulModalTags').innerHTML = pending ? '' : pillsHtml(tagsOf(d));
+          document.getElementById('kulModalTags').innerHTML = pending ? '' : modalPillsHtml(tagsOf(d));
           document.getElementById('kulModalFas').innerHTML = pending ? '' : fasModalHtml(d);
           /* Galeri foto: foto utama + thumbnail klik; tautan "Lihat menu lainnya" memakai URL Google place yang sama dengan tombol Maps (d.mapsUrl) */
           var galEl = document.getElementById('kulModalGal');
@@ -1725,8 +1727,9 @@
         var modalTagsEl = document.getElementById('kulModalTags');
         if (modalTagsEl) {
           modalTagsEl.addEventListener('click', function (e) {
-            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            var pill = (e.target && e.target.closest) ? e.target.closest('[data-tag]') : null;
             if (!pill) return;
+            e.preventDefault();
             var t = pill.getAttribute('data-tag');
             closeModal();
             setTagFilter(t);

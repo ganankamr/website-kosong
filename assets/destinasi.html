@@ -526,6 +526,7 @@
       :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
       .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
       .modal-tags:empty { display:none; }
+      .modal-tags .tpill { padding:7px 14px; text-decoration:none; }
       /* ---------- Fasilitas: baris sendiri dengan chip outline netral + ikon kecil — sengaja beda dari pil tag mint, dan tidak bisa diklik untuk filter ---------- */
       .card-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
       .fas-label { font-size:.8rem; font-weight:700; color:var(--ink); }
@@ -1128,6 +1129,7 @@
         var CAT_PATHS = { gunung: P.mountain, sumber: P.droplet, pemandian: P.waves, edukasi: P.book, taman: P.leaf };
         function catIcon(k) { return svgIco(CAT_PATHS[k] || P.tag); }
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + escAttr(t) + '">' + tagIcon(t) + esc(t) + '</span>'; }).join(''); }
+        function modalPillsHtml(list) { return list.map(function (t) { return '<a class="tpill" data-tag="' + escAttr(t) + '" href="?tag=' + encodeURIComponent(t) + '">' + tagIcon(t) + esc(t) + '</a>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
         var FAS_PATHS = { 'Hotel Bintang 4': P.bed, 'Convention': P.users, 'Rooftop Cafe': P.coffee, 'Pos Pendakian': P.flag, 'Posko Pendakian': P.flag, 'Pos Tiket': P.ticket, 'Kolam Mandi': P.waves, 'Kolam Pemandian': P.waves, 'Kolam Renang (Beach Pool)': P.waves, 'Kolam Anak': P.waves, 'Mini Waterboom': P.waves, 'Playground': P.smile, 'Taman Bermain': P.smile, 'Mushola': P.church, 'Warung': P.coffee, 'Cottage': P.home, 'Kabin': P.home, 'Kapel': P.church, 'Aula Pertemuan': P.users, 'Pendopo': P.home, 'Area Kemah': P.tent, 'Area Camping': P.tent, 'Area Parkir': P.car, 'Listrik': P.zap, 'Halaman Rumput': P.leaf, 'Jembatan Tali': P.route, 'Jogging Track': P.route, 'Tandem Paralayang': P.wind, 'Mandi Bola': P.smile, 'Sepeda Air': P.waves };
@@ -1239,7 +1241,7 @@
           document.getElementById('modalCat').textContent = CAT_LABEL[d.cat];
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
-          document.getElementById('modalTags').innerHTML = pending ? '' : pillsHtml(tagsOf(d));
+          document.getElementById('modalTags').innerHTML = pending ? '' : modalPillsHtml(tagsOf(d));
           document.getElementById('modalFas').innerHTML = pending ? '' : fasModalHtml(d);
           var alertBox = document.getElementById('modalAlert');
           if (d.alert) { alertBox.textContent = d.alert; alertBox.hidden = false; } else { alertBox.hidden = true; alertBox.textContent = ''; }
@@ -1350,8 +1352,9 @@
         var modalTagsEl = document.getElementById('modalTags');
         if (modalTagsEl) {
           modalTagsEl.addEventListener('click', function (e) {
-            var pill = (e.target && e.target.closest) ? e.target.closest('.tpill') : null;
+            var pill = (e.target && e.target.closest) ? e.target.closest('[data-tag]') : null;
             if (!pill) return;
+            e.preventDefault();
             var t = pill.getAttribute('data-tag');
             closeModal();
             setTagFilter(t);
