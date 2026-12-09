@@ -278,6 +278,11 @@
       }
       .gmaps-frame iframe { display: block; width: 100%; height: 540px; border: 0; }
       @media (max-width: 760px) { .gmaps-frame iframe { height: 400px; } }
+      .gmaps-facade { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 540px; padding: 24px; text-align: center; background: var(--bg-soft); }
+      .gmaps-facade svg { width: 46px; height: 46px; color: var(--pine); }
+      .gmaps-facade-title { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+      .gmaps-facade-note { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+      @media (max-width: 760px) { .gmaps-facade { min-height: 400px; } }
       .schematic-card { background:#fff; border:2px solid #1c2a21; border-radius:6px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.08); }
       .schematic-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:18px 20px 6px; }
       .schematic-head h3 { margin:0; font-size:clamp(1.15rem,2.6vw,1.7rem); line-height:1.05; letter-spacing:.02em; font-weight:900; color:#111; text-transform:uppercase; }
@@ -720,8 +725,31 @@
             <p>Tampilan Google Maps wilayah Lawang untuk melihat jalan dan area sekitar secara rinci. Geser untuk menjelajah, perbesar untuk melihat detail jalan, atau buka langsung di Google Maps untuk tampilan yang lebih luas.</p>
           </div>
           <div class="gmaps-frame">
-            <iframe title="Peta rinci Google Maps wilayah Lawang, Kabupaten Malang, Jawa Timur — bisa di-zoom dan digeser" src="https://www.google.com/maps?q=Lawang%2C%20Kabupaten%20Malang%2C%20Jawa%20Timur&amp;z=13&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="gmaps-facade" id="gmapsFacade">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <p class="gmaps-facade-title">Peta Google Maps</p>
+              <p class="gmaps-facade-note">Peta Google dimuat saat diketuk — halaman jadi lebih cepat dibuka.</p>
+              <button type="button" class="btn primary" id="gmapsLoadBtn" aria-label="Muat peta Google Maps wilayah Lawang">Muat Peta</button>
+            </div>
           </div>
+          <script>
+            (function () {
+              var btn = document.getElementById('gmapsLoadBtn');
+              if (!btn) return;
+              btn.addEventListener('click', function () {
+                var frame = btn.closest('.gmaps-frame');
+                if (!frame || frame.querySelector('iframe')) return;
+                var f = document.createElement('iframe');
+                f.title = 'Peta rinci Google Maps wilayah Lawang, Kabupaten Malang, Jawa Timur — bisa di-zoom dan digeser';
+                f.src = 'https://www.google.com/maps?q=Lawang%2C%20Kabupaten%20Malang%2C%20Jawa%20Timur&z=13&output=embed';
+                f.loading = 'lazy';
+                f.allowFullscreen = true;
+                f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+                while (frame.firstChild) frame.removeChild(frame.firstChild);
+                frame.appendChild(f);
+              });
+            })();
+          </script>
           <div class="fullmap-actions">
             <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Lawang%2C%20Kabupaten%20Malang%2C%20Jawa%20Timur" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
