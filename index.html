@@ -38,7 +38,19 @@
         } catch (e) { /* abaikan: halaman tetap tampil dalam Bahasa Indonesia */ }
       })();
     </script>
-    <meta name="description" content="Visit Lawang — panduan destinasi wisata di Kecamatan Lawang, Kabupaten Malang: kebun teh Wonosari, Bukit Kuneer, jalur Arjuno, Sumber Krabyakan, dan sekitarnya." />
+    <meta name="description" content="Visit Lawang — panduan wisata Kecamatan Lawang, Malang: kebun teh Wonosari, Bukit Kuneer, jalur pendakian Arjuno, dan sumber air di kaki gunung." />
+    <link rel="canonical" href="https://visitlawang.my.id/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Visit Lawang — Destinasi Wisata Lawang, Malang" />
+    <meta property="og:description" content="Visit Lawang — panduan wisata Kecamatan Lawang, Malang: kebun teh Wonosari, Bukit Kuneer, jalur pendakian Arjuno, dan sumber air di kaki gunung." />
+    <meta property="og:url" content="https://visitlawang.my.id/" />
+    <meta property="og:image" content="https://visitlawang.my.id/assets/hero.jpg" />
+    <meta property="og:site_name" content="Visit Lawang" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Visit Lawang — Destinasi Wisata Lawang, Malang" />
+    <meta name="twitter:description" content="Visit Lawang — panduan wisata Kecamatan Lawang, Malang: kebun teh Wonosari, Bukit Kuneer, jalur pendakian Arjuno, dan sumber air di kaki gunung." />
+    <meta name="twitter:image" content="https://visitlawang.my.id/assets/hero.jpg" />
     <link rel="icon" type="image/png" href="assets/img-46fd7f1a7a08.png" />
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
@@ -516,6 +528,11 @@
         height: 24px; width: auto; max-width: 40vw; flex: none;
         border-radius: 3px;
       }
+      /* Badge bahasa yang tidak aktif harus benar-benar hilang: aturan global
+         img{display:block} di atas menimpa display:none bawaan atribut [hidden],
+         jadi tanpa aturan ini badge EN (tanpa src) tampil sebagai gambar rusak
+         di mode ID, dan badge ID ikut tampil di mode EN. */
+      .visitor-float img[hidden] { display: none !important; }
       .visitor-float a {
         font-size: 0.68rem; font-weight: 600; color: var(--pine);
         text-decoration: none; white-space: nowrap;
@@ -836,7 +853,7 @@
     <main id="atas">
       <!-- LAYAR PERTAMA: tagline ringkas + pencarian + 9 kartu menu -->
       <div class="hero">
-        <img class="bg" src="assets/img-0837d720aa14.jpg" alt="Jembatan kayu melintasi hamparan kebun teh hijau di Bukit Kuneer, kawasan Kebun Teh Wonosari, Lawang" fetchpriority="high" />
+        <img decoding="async" class="bg" src="assets/img-c311e088432a.jpg" alt="Jembatan kayu melintasi hamparan kebun teh hijau di Bukit Kuneer, kawasan Kebun Teh Wonosari, Lawang" fetchpriority="high" />
         <div class="wrap hero-inner">
           <div class="hero-top">
             <div class="hero-txt">
@@ -856,7 +873,7 @@
           </div>
           <nav class="menu-cards" aria-label="Menu utama Visit Lawang">
             <a class="menu-card mc-wisata" href="assets/destinasi.html">
-              <img class="ph" src="assets/kuneer.jpg" alt="Pengunjung berjalan di jembatan kayu di tengah kebun teh Bukit Kuneer" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/kuneer.jpg" alt="Pengunjung berjalan di jembatan kayu di tengah kebun teh Bukit Kuneer" loading="lazy" />
               <span class="cap">
                 <span class="cap-title">Wisata
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -865,17 +882,17 @@
               </span>
             </a>
             <a class="menu-card mc-kuliner" href="assets/kuliner.html">
-              <img class="ph on" src="assets/nasi-empok.jpg" alt="Sepiring nasi empok — nasi jagung kuning khas Lawang dengan lauk pendamping dan sambal" loading="lazy" />
-              <img class="ph" src="assets/kuliner-de-mooie-maps-1.jpg" alt="" aria-hidden="true" loading="lazy" data-label="de mooie koffie · 4,8" />
-              <img class="ph" src="assets/kuliner-partner-maps-1.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Partner Coffee · 4,8" />
-              <img class="ph" src="assets/kuliner-telo-ungu-ketindan-lawang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Telo Ungu Ketindan · 4,8" />
-              <img class="ph" src="assets/kuliner-shankara-maps-1.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Shankara Coffee · 4,7" />
-              <img class="ph" src="assets/kuliner-rumah-bakso-malang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Rumah Bakso Malang · 4,6" />
-              <img class="ph" src="assets/kuliner-gudang-durian-es-teler-creamy-malang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Gudang Durian Es Teler Creamy · 4,6" />
-              <img class="ph" src="assets/kuliner-soft-ice-maps-1.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Soft Ice Brother's · 4,6" />
-              <img class="ph" src="assets/kuliner-teman-seduh-maps-1.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Teman Seduh · 4,6" />
-              <img class="ph" src="assets/kuliner-warung-asih.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Warung Asih · 4,5" />
-              <img class="ph" src="assets/kuliner-bakso-senggol-lawang.jpg" alt="" aria-hidden="true" loading="lazy" data-label="Bakso Senggol · 4,5" />
+              <img decoding="async" class="ph on" src="assets/nasi-empok.jpg" alt="Sepiring nasi empok — nasi jagung kuning khas Lawang dengan lauk pendamping dan sambal" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/kuliner-de-mooie-maps-1.jpg" alt="de mooie koffie" loading="lazy" data-label="de mooie koffie · 4,8" />
+              <img decoding="async" class="ph" src="assets/kuliner-partner-maps-1.jpg" alt="Partner Coffee" loading="lazy" data-label="Partner Coffee · 4,8" />
+              <img decoding="async" class="ph" src="assets/kuliner-telo-ungu-ketindan-lawang.jpg" alt="Telo Ungu Ketindan" loading="lazy" data-label="Telo Ungu Ketindan" />
+              <img decoding="async" class="ph" src="assets/kuliner-shankara-maps-1.jpg" alt="Shankara Coffee" loading="lazy" data-label="Shankara Coffee · 4,7" />
+              <img decoding="async" class="ph" src="assets/kuliner-rumah-bakso-malang.jpg" alt="Rumah Bakso Malang" loading="lazy" data-label="Rumah Bakso Malang · 4,6" />
+              <img decoding="async" class="ph" src="assets/kuliner-gudang-durian-es-teler-creamy-malang.jpg" alt="Gudang Durian Es Teler Creamy" loading="lazy" data-label="Gudang Durian Es Teler Creamy" />
+              <img decoding="async" class="ph" src="assets/kuliner-soft-ice-maps-1.jpg" alt="Soft Ice Brother's" loading="lazy" data-label="Soft Ice Brother's · 4,6" />
+              <img decoding="async" class="ph" src="assets/kuliner-teman-seduh-maps-1.jpg" alt="Teman Seduh" loading="lazy" data-label="Teman Seduh · 4,6" />
+              <img decoding="async" class="ph" src="assets/kuliner-warung-asih.jpg" alt="Warung Asih" loading="lazy" data-label="Warung Asih · 4,5" />
+              <img decoding="async" class="ph" src="assets/kuliner-bakso-senggol-lawang.jpg" alt="Bakso Senggol" loading="lazy" data-label="Bakso Senggol · 4,5" />
               <span class="cap">
                 <span class="slide-row" aria-hidden="true">
                   <span class="slide-chip" id="kulinerChip"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg><span class="slide-chip-txt"></span></span>
@@ -888,7 +905,7 @@
               </span>
             </a>
             <a class="menu-card mc-acara featured" href="assets/acara.html">
-              <img class="ph" src="assets/arjuno.jpg" alt="Siluet pendaki menyaksikan matahari terbit di atas lautan awan di Gunung Arjuno" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/arjuno.jpg" alt="Siluet pendaki menyaksikan matahari terbit di atas lautan awan di Gunung Arjuno" loading="lazy" />
               <span class="cap">
                 <span class="cap-badge">Menu utama</span>
                 <span class="cap-title">Acara
@@ -898,7 +915,7 @@
               </span>
             </a>
             <a class="menu-card mc-sejarah" href="assets/sejarah.html">
-              <img class="ph" src="assets/wonosari.jpg" alt="Hamparan kebun teh Wonosari yang berundak hijau di Lawang" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/wonosari.jpg" alt="Hamparan kebun teh Wonosari yang berundak hijau di Lawang" loading="lazy" />
               <span class="cap">
                 <span class="cap-title">Sejarah
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -907,7 +924,7 @@
               </span>
             </a>
             <a class="menu-card mc-hotel" href="assets/hotel.html">
-              <img class="ph" src="assets/hotel.jpg" alt="Ilustrasi hotel kolonial bertingkat dengan taman di kaki gunung, Lawang" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/hotel.jpg" alt="Ilustrasi hotel kolonial bertingkat dengan taman di kaki gunung, Lawang" loading="lazy" />
               <span class="cap">
                 <span class="cap-title">Penginapan
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -916,7 +933,7 @@
               </span>
             </a>
             <a class="menu-card mc-hiburan" href="assets/hiburan.html">
-              <img class="ph" src="assets/olahraga.jpg" alt="Ilustrasi tempat olahraga dan hiburan di Lawang: lapangan futsal, badminton, meja billiard, dan karaoke keluarga berlatar Gunung Arjuno" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/olahraga.jpg" alt="Ilustrasi tempat olahraga dan hiburan di Lawang: lapangan futsal, badminton, meja billiard, dan karaoke keluarga berlatar Gunung Arjuno" loading="lazy" />
               <span class="cap">
                 <span class="cap-title"><span class="cap-title-txt">Hiburan &amp; Olahraga</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -925,7 +942,7 @@
               </span>
             </a>
             <a class="menu-card mc-persewaan" href="assets/sewa.html">
-              <img class="ph" src="assets/img-a1301538432f.jpg" alt="Ilustrasi deretan mobil dan motor sewaan di depan rumah di kaki Gunung Arjuno, Lawang" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/img-a1301538432f.jpg" alt="Ilustrasi deretan mobil dan motor sewaan di depan rumah di kaki Gunung Arjuno, Lawang" loading="lazy" />
               <span class="cap">
                 <span class="cap-title">Persewaan
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -934,7 +951,7 @@
               </span>
             </a>
             <a class="menu-card mc-belanja" href="assets/belanja.html">
-              <img class="ph" src="assets/kuliner-telo-ungu-ketindan-lawang.jpg" alt="Bakpao telo ungu dibelah dengan isi ubi ungu terlihat — oleh-oleh khas Telo Ungu Ketindan, Lawang" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/kuliner-telo-ungu-ketindan-lawang.jpg" alt="Bakpao telo ungu dibelah dengan isi ubi ungu terlihat — oleh-oleh khas Telo Ungu Ketindan, Lawang" loading="lazy" />
               <span class="cap">
                 <span class="cap-title">Wisata Belanja
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -943,7 +960,7 @@
               </span>
             </a>
             <a class="menu-card mc-peta" href="assets/peta.html">
-              <img class="ph" src="assets/img-45b3e113321a.png" alt="Peta Kecamatan Lawang dan posisi destinasi wisata di sekitarnya" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/img-45b3e113321a.png" alt="Peta Kecamatan Lawang dan posisi destinasi wisata di sekitarnya" loading="lazy" />
               <span class="cap">
                 <span class="cap-title">Peta
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -1043,10 +1060,10 @@
           <div class="foot-col">
             <h4>Destinasi Populer</h4>
             <ul>
-              <li><a href="assets/destinasi.html">Kebun Teh Wonosari</a></li>
-              <li><a href="assets/destinasi.html">Bukit Kuneer</a></li>
-              <li><a href="assets/destinasi.html">Gunung Arjuno via Lawang</a></li>
-              <li><a href="assets/destinasi.html">Sumber Krabyakan</a></li>
+              <li><a href="assets/destinasi.html?q=Kebun%20Teh%20Wonosari&amp;t=Kebun%20Teh%20Wonosari">Kebun Teh Wonosari</a></li>
+              <li><a href="assets/destinasi.html?q=Bukit%20Kuneer&amp;t=Bukit%20Kuneer">Bukit Kuneer</a></li>
+              <li><a href="assets/destinasi.html?q=Gunung%20Arjuno&amp;t=Gunung%20Arjuno">Gunung Arjuno via Lawang</a></li>
+              <li><a href="assets/destinasi.html?q=Sumber%20Krabyakan&amp;t=Sumber%20Krabyakan">Sumber Krabyakan</a></li>
             </ul>
           </div>
         </div>
@@ -1058,7 +1075,8 @@
 
     <!-- Counter pengunjung melayang: fixed di kanan atas di bawah tombol "Mulai Jelajah", tetap terlihat saat scroll -->
     <div class="visitor-float" role="region" aria-label="Jumlah pengunjung">
-      <img src="https://api.visitorbadge.io/api/visitors?path=https://visitlawang.my.id&amp;label=Pengunjung&amp;style=flat&amp;labelColor=%231e4d3a&amp;countColor=%23d9a441" alt="Jumlah pengunjung situs Visit Lawang" loading="lazy" onerror="document.getElementById('visitorFallback').classList.remove('img-gagal')" />
+      <img id="visitorBadgeId" src="https://api.visitorbadge.io/api/visitors?path=https://visitlawang.my.id&amp;label=Pengunjung&amp;style=flat&amp;labelColor=%231e4d3a&amp;countColor=%23d9a441" alt="Jumlah pengunjung situs Visit Lawang" loading="lazy" decoding="async" onerror="document.getElementById('visitorFallback').classList.remove('img-gagal')" />
+      <img id="visitorBadgeEn" data-src="https://api.visitorbadge.io/api/visitors?path=https://visitlawang.my.id&amp;label=Visitors&amp;style=flat&amp;labelColor=%231e4d3a&amp;countColor=%23d9a441" alt="Visit Lawang site visitor count" loading="lazy" decoding="async" hidden onerror="document.getElementById('visitorFallback').classList.remove('img-gagal')" />
       <span class="visitor-fallback img-gagal" id="visitorFallback" aria-hidden="true">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
         Pengunjung
@@ -1154,6 +1172,18 @@
           for (var i = 0; i < w.length; i++) w[i]();
         }
 
+        function searchTokens(q) {
+          return (q || '').trim().toLowerCase().split(/\s+/).filter(function (w) { return !!w; });
+        }
+        function haystackMatches(haystack, q) {
+          var tokens = searchTokens(q);
+          if (!tokens.length) return true;
+          var hay = (haystack || '').toLowerCase();
+          for (var i = 0; i < tokens.length; i++) {
+            if (hay.indexOf(tokens[i]) === -1) return false;
+          }
+          return true;
+        }
         function hay(it) {
           return (it[0] + ' ' + it[1] + ' ' + it[2] + ' ' + it[3].split('|').join(' ')).toLowerCase();
         }
@@ -1164,14 +1194,14 @@
           for (var i = 0; i < IDX.length; i++) {
             var g = IDX[i], hits = [];
             for (var j = 0; j < g.items.length; j++) {
-              if (hay(g.items[j]).indexOf(q) !== -1) hits.push(g.items[j]);
+              if (haystackMatches(hay(g.items[j]), q)) hits.push(g.items[j]);
             }
             if (hits.length) out.push({ menu: g.menu, page: g.page, hits: hits });
           }
           return out;
         }
         function esc(s) {
-          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
         function itemHtml(page, q, it) {
           /* &t=<nama tempat>: penanda kartu tujuan — halaman menu menggulir langsung
@@ -1562,19 +1592,32 @@
           body.append('entry.1700125115', svNama ? svNama.value : '');
           body.append('entry.1812389988', pesan);
           body.append('entry.380180240', String(svRating));
+          var svCtl = ('AbortController' in window) ? new AbortController() : null;
+          var svTimer = null;
+          if (svCtl) {
+            svTimer = setTimeout(function () { svCtl.abort(); }, 20000);
+          }
           fetch(SV_RESPONSE_URL, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: body.toString()
+            body: body.toString(),
+            signal: svCtl ? svCtl.signal : undefined
           }).then(function () {
-            svShowStatus('Terima kasih! Masukanmu sudah terkirim.', false);
+            if (svTimer) clearTimeout(svTimer);
+            svShowStatus('Terima kasih! Masukanmu terkirim tetapi belum terkonfirmasi — bila ragu, gunakan tautan formulir.', false);
+            if (svFallback) svFallback.hidden = false;
             svForm.reset();
             svRating = 0;
             svPaintStars();
             svDoneSending();
-          }).catch(function () {
-            svShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+          }).catch(function (err) {
+            if (svTimer) clearTimeout(svTimer);
+            if (err && err.name === 'AbortError') {
+              svShowStatus('Pengiriman melewati batas waktu (20 detik) — masukanmu mungkin belum terkirim. Coba lagi atau gunakan tautan formulir.', true);
+            } else {
+              svShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            }
             if (svFallback) svFallback.hidden = false;
             svDoneSending();
           });
@@ -1718,6 +1761,7 @@
           utSubmit.textContent = 'Mengirim\u2026';
           if (utStatus) utStatus.hidden = true;
           if (utFallback) utFallback.hidden = true;
+          var utTimer = null;
           var files = (utFoto && utFoto.files) ? Array.prototype.slice.call(utFoto.files) : [];
           Promise.all(files.map(utReadFoto)).then(function (foto) {
             var payload = {
@@ -1730,19 +1774,31 @@
               'kontak': utTrim(utKontak ? utKontak.value : ''),
               'photos': foto
             };
+            var utCtl = ('AbortController' in window) ? new AbortController() : null;
+            if (utCtl) {
+              utTimer = setTimeout(function () { utCtl.abort(); }, 20000);
+            }
             return fetch(UT_SCRIPT_URL, {
               method: 'POST',
               mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain' },
-              body: JSON.stringify(payload)
+              body: JSON.stringify(payload),
+              signal: utCtl ? utCtl.signal : undefined
             });
           }).then(function () {
-            utShowStatus('Terima kasih! Usulanmu sudah terkirim.', false);
+            if (utTimer) clearTimeout(utTimer);
+            utShowStatus('Terima kasih! Usulanmu terkirim tetapi belum terkonfirmasi — bila ragu, gunakan tautan formulir.', false);
+            if (utFallback) utFallback.hidden = false;
             utForm.reset();
             if (utFiles) utFiles.textContent = 'Belum ada foto dipilih';
             utDoneSending();
-          }).catch(function () {
-            utShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+          }).catch(function (err) {
+            if (utTimer) clearTimeout(utTimer);
+            if (err && err.name === 'AbortError') {
+              utShowStatus('Pengiriman melewati batas waktu (20 detik) — usulanmu mungkin belum terkirim. Coba lagi atau gunakan tautan formulir.', true);
+            } else {
+              utShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            }
             if (utFallback) utFallback.hidden = false;
             utDoneSending();
           });

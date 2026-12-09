@@ -38,7 +38,19 @@
         } catch (e) { /* abaikan: halaman tetap tampil dalam Bahasa Indonesia */ }
       })();
     </script>
-    <meta name="description" content="Hiburan Dan Olahraga di Kecamatan Lawang, Malang — karaoke keluarga, billiard, futsal &amp; mini soccer, sepak bola, badminton, tenis, playground anak, dan gym &amp; fitness: Pop City, WSN Billiard, Stadion Lawang, GOR Pandowo, Ghobed Playground, Heroes Gym, dan lainnya." />
+    <meta name="description" content="Hiburan dan olahraga di Lawang, Malang — karaoke keluarga, billiard, futsal, mini soccer, badminton, tenis, playground anak, dan gym &amp; fitness." />
+    <link rel="canonical" href="https://visitlawang.my.id/assets/hiburan.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Hiburan Dan Olahraga — Visit Lawang" />
+    <meta property="og:description" content="Hiburan dan olahraga di Lawang, Malang — karaoke keluarga, billiard, futsal, mini soccer, badminton, tenis, playground anak, dan gym &amp; fitness." />
+    <meta property="og:url" content="https://visitlawang.my.id/assets/hiburan.html" />
+    <meta property="og:image" content="https://visitlawang.my.id/assets/olahraga.jpg" />
+    <meta property="og:site_name" content="Visit Lawang" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hiburan Dan Olahraga — Visit Lawang" />
+    <meta name="twitter:description" content="Hiburan dan olahraga di Lawang, Malang — karaoke keluarga, billiard, futsal, mini soccer, badminton, tenis, playground anak, dan gym &amp; fitness." />
+    <meta name="twitter:image" content="https://visitlawang.my.id/assets/olahraga.jpg" />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="manifest" href="../manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
@@ -180,6 +192,10 @@
       .modal-close { margin-left:auto; flex:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-size:1.15rem; line-height:1; }
       .modal-loc { margin-top:6px; color:var(--clay); font-weight:600; font-size:.92rem; }
       .modal-desc { margin-top:16px; color:var(--ink-soft); }
+      .modal-gal { margin-top:18px; }
+      .modal-gal[hidden] { display:none; }
+      .modal-gal figure { margin:0; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:var(--bg-soft); }
+      .modal-gal figure img { width:100%; height:100%; object-fit:cover; display:block; }
       .modal-desc p { margin:0 0 10px; }
       .info-list { margin-top:18px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
       .info-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 16px; font-size:.93rem; }
@@ -187,6 +203,7 @@
       .info-row dt { font-weight:800; color:var(--ink); }
       .info-row dd { margin:0; color:var(--ink-soft); }
       @media (max-width:480px){ .info-row{ grid-template-columns:1fr; gap:2px; } }
+      button.maps-btn, button.mgal-more { border:0; cursor:pointer; font:inherit; }
       .maps-btn { margin-top:22px; display:inline-flex; align-items:center; gap:9px; background:var(--pine); color:#f4f8f1; text-decoration:none; font-weight:800; font-size:.95rem; padding:13px 22px; border-radius:11px; }
       @media (prefers-color-scheme: dark){ .maps-btn{ color:#0d1f16; } }
       .maps-btn:hover { filter:brightness(1.1); }
@@ -570,7 +587,7 @@
           </div>
                     <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="hiburanGrid"></div>
-          <p class="empty-note" id="hiburanEmpty" hidden>Tidak ada tempat yang cocok dengan kombinasi kategori, tag, dan kata kunci ini.</p>
+          <p class="empty-note" id="emptyMsg" hidden></p>
         </div>
       </section>
     </main>
@@ -587,16 +604,19 @@
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
+        <div class="modal-gal" id="modalGal" hidden>
+          <figure><img decoding="async" id="modalGalMain" alt="" loading="lazy" /></figure>
+        </div>
         <div class="modal-desc" id="modalDesc"></div>
         <dl class="info-list" id="modalInfo"></dl>
         <div class="modal-rating" id="modalRating">
           <span class="rt"><span id="modalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="modalRatingCount"></span></span>
         </div>
         <p class="modal-titik" id="modalTitik" hidden></p>
-        <a class="maps-btn" id="modalMaps" href="#" target="_blank" rel="noopener">
+        <button type="button" class="maps-btn" id="modalMaps">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Lihat di Google Maps
-        </a>
+        </button>
         <p class="modal-foot">Jam buka dan harga dapat berubah — info bertanda “perlu verifikasi” belum terkonfirmasi di data situs ini; cek langsung ke tempatnya sebelum berangkat.</p>
       </div>
     </div>
@@ -630,10 +650,10 @@
           <div class="foot-col">
             <h4>Destinasi Populer</h4>
             <ul>
-              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
-              <li><a href="destinasi.html">Bukit Kuneer</a></li>
-              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
-              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
+              <li><a href="destinasi.html?q=Kebun%20Teh%20Wonosari&amp;t=Kebun%20Teh%20Wonosari">Kebun Teh Wonosari</a></li>
+              <li><a href="destinasi.html?q=Bukit%20Kuneer&amp;t=Bukit%20Kuneer">Bukit Kuneer</a></li>
+              <li><a href="destinasi.html?q=Gunung%20Arjuno&amp;t=Gunung%20Arjuno">Gunung Arjuno via Lawang</a></li>
+              <li><a href="destinasi.html?q=Sumber%20Krabyakan&amp;t=Sumber%20Krabyakan">Sumber Krabyakan</a></li>
             </ul>
           </div>
         </div>
@@ -670,12 +690,14 @@
            jadi tidak ada entri kolam renang di halaman ini. */
         var HIBURAN = [
           { type:'Karaoke Keluarga', ph:'karaoke', icon:'karaoke', name:'Pop City Karaoke Keluarga',
+            img:'hiburan-pop-city-karaoke-keluarga-maps-1.jpg', alt:'Tampak depan Pop City Karaoke Keluarga di malam hari, papan nama POP CITY menyala dan deretan motor terparkir di depan pintu masuk',
             loc:'Jl. DR. Wahidin No. 15, Lawang 65216',
             short:'Karaoke keluarga di pusat Lawang — tempat nyanyi bareng keluarga dan teman yang buka sampai dini hari.',
             desc:['Pop City adalah tempat karaoke keluarga di Jl. DR. Wahidin, Lawang, dengan pilihan room untuk rombongan kecil sampai besar.','Tempat ini aktif berpromosi di media sosial dan buka setiap hari dari siang sampai pukul 02.00 dini hari — cocok untuk hiburan malam keluarga maupun acara kumpul teman.'],
             info:[['Alamat','Jl. DR. Wahidin No. 15, Lawang 65216'],['Jam buka','11.00–02.00 setiap hari'],['Telepon','+62 823-3242-1389']],
-            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Pop+City+Karaoke+Keluarga+Lawang', titik:'Gedung karaoke', rating:'4,0', rcount:'224' },
+            mapsUrl:'https://www.google.com/maps/search/?api=1&query=Pop+City+Karaoke+Keluarga+Lawang', titik:'Gedung karaoke', rating:'4,0', rcount:'224' , lat:'-7.843814', lng:'112.69796', reviewMapsUrl:'https://www.google.com/maps/search/?api=1&query=Pop+City+Karaoke+Keluarga+Lawang' },
           { type:'Billiard', ph:'billiard', icon:'billiard', name:'WSN Billiard',
+            img:'hiburan-wsn-billiard-maps-1.jpg', alt:'Meja billiard kosong dengan bola tersusun segitiga di ruang billiard',
             loc:'Pasar Lawang Blok A3 No. 3, Jl. Thamrin, Lawang',
             short:'Tempat billiard di kompleks Pasar Lawang, buka dari tengah hari sampai tengah malam setiap hari.',
             desc:['WSN Billiard adalah tempat bermain billiard di kompleks Pasar Lawang, Jl. Thamrin — lokasinya strategis di tengah kawasan pasar.','Buka setiap hari pukul 12.00–24.00. Rating Google tempat ini belum terdata, jadi ditandai perlu verifikasi.'],
@@ -691,20 +713,23 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Xplayers+Billiard+Cafe+Lawang', titik:'Ruko Jl. DR. Wahidin',
             note:'Jam buka & rating: perlu verifikasi.' },
           { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'GAS Mini Soccer',
+            img:'hiburan-gas-mini-soccer-maps-1.jpg', alt:'Lapangan mini soccer rumput sintetis GAS Mini Soccer di Sidodadi, Lawang, dilihat dari atas dengan pagar keliling',
             loc:'Jl. Pilang Raya, Krajan, Sidodadi, Lawang 65216',
             short:'Lapangan mini soccer rumput sintetis di Sidodadi — dipakai latihan Lawang Futsal School dan main bareng komunitas.',
             desc:['GAS Mini Soccer adalah lapangan mini soccer berumput sintetis di Jl. Pilang Raya, Sidodadi, Lawang.','Selain disewakan untuk main bareng, lapangan ini dipakai sebagai salah satu tempat latihan Lawang Futsal School. Jam buka resminya belum tercantum di listing — hubungi kontaknya untuk booking.'],
             info:[['Alamat','Jl. Pilang Raya, Krajan, Sidodadi, Lawang 65216'],['Telepon / WA','+62 813-3399-0279'],['Jam buka','Perlu verifikasi — belum tercantum di listing']],
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=GAS+Mini+Soccer+Lawang', titik:'Lapangan mini soccer', rating:'4,4', rcount:'79',
-            note:'Jam buka: perlu verifikasi.' },
+            note:'Jam buka: perlu verifikasi.' , lat:'-7.852488', lng:'112.713222', reviewMapsUrl:'https://www.google.com/maps/search/?api=1&query=GAS+Mini+Soccer+Lawang' },
           { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Stadion Lawang',
+            img:'hiburan-stadion-lawang-maps-1.jpg', alt:'Lapangan rumput Stadion Lawang dengan dua gawang dan pemain kecil di kejauhan',
             loc:'Jl. Thamrin, Lawang 65216',
             short:'Lapangan sepak bola utama Lawang di Jl. Thamrin — panggung pertandingan lokal dan tarkam, markas Arela.',
             desc:['Stadion Lawang adalah lapangan sepak bola utama Kecamatan Lawang di Jl. Thamrin, dengan lapangan rumput berpagar keliling.','Stadion ini rutin dipakai pertandingan persahabatan dan turnamen lokal — antara lain laga Arela, tim kebanggaan Lawang. Belum ada tribun permanen; penonton menonton dari tepi lapangan. Jam buka dan jadwal sewa resminya belum terdata.'],
             info:[['Alamat','Jl. Thamrin, Lawang 65216'],['Jam buka','Perlu verifikasi — belum terdata'],['Rating','Perlu verifikasi — belum terdata']],
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Stadion+Lawang+Malang', titik:'Lapangan / gerbang stadion',
-            note:'Jam buka & rating: perlu verifikasi.' },
+            note:'Jam buka & rating: perlu verifikasi.' , rating:'4,3' },
           { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Sumber Waras Soccer Field',
+            img:'hiburan-sumber-waras-soccer-field-maps-1.jpg', alt:'Lapangan rumput Sumber Waras Soccer Field yang kosong di siang hari dengan garis putih',
             loc:'Jl. Sumber Waras, Lawang 65216',
             short:'Lapangan sepak bola di kawasan Sumber Waras, Lawang — untuk main bareng dan latihan tim lokal.',
             desc:['Sumber Waras Soccer Field adalah lapangan sepak bola di Jl. Sumber Waras, Lawang.','Lapangan ini dipakai warga dan tim lokal untuk bermain dan berlatih. Jam buka, tarif sewa, dan rating Google-nya belum terdata di listing, jadi ditandai perlu verifikasi.'],
@@ -712,6 +737,7 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Sumber+Waras+Soccer+Field+Lawang', titik:'Lapangan',
             note:'Jam buka & rating: perlu verifikasi.' },
           { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Bola Simping',
+            img:'hiburan-lapangan-bola-simping-maps-1.jpg', alt:'Lapangan bola Simping yang bertanah dan berumput dengan pemain kecil di kejauhan',
             loc:'Simping, Lawang',
             short:'Lapangan sepak bola kampung di Simping, Lawang — tempat main bola warga dan tim desa.',
             desc:['Lapangan Bola Simping adalah lapangan sepak bola di kawasan Simping, Lawang, yang dipakai warga untuk bermain bola dan kegiatan olahraga desa.','Alamat jalan lengkap, jam buka, dan rating Google lapangan ini belum terdata di listing, jadi ditandai perlu verifikasi.'],
@@ -719,6 +745,7 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Lapangan+Bola+Simping+Lawang', titik:'Lapangan',
             note:'Alamat lengkap, jam buka & rating: perlu verifikasi.' },
           { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Turirejo MP',
+            img:'hiburan-lapangan-turirejo-mp-maps-1.jpg', alt:'Lapangan rumput Turirejo MP dengan gunung di latar belakang dan gawang di sisi kiri',
             loc:'Jl. Veteran Dalam, Turirejo, Lawang 65213',
             short:'Lapangan sepak bola di Turirejo, Lawang — lapangan desa untuk pertandingan dan latihan tim lokal.',
             desc:['Lapangan Turirejo MP adalah lapangan sepak bola di Jl. Veteran Dalam, Desa Turirejo, Lawang.','Lapangan ini dipakai untuk pertandingan dan latihan tim-tim lokal Turirejo dan sekitarnya. Jam buka dan rating Google-nya belum terdata di listing.'],
@@ -757,6 +784,7 @@
             mapsUrl:'https://www.google.com/maps/place/Ghobed+Cafe/@-7.8237237,112.7101766,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5328a5af8b3:0x4a1ee049f0c6aebd!8m2!3d-7.8237237!4d112.7101766!16s%2Fg%2F11v5bmzy0q', reviewMapsUrl:'https://www.google.com/maps/place/Ghobed+Cafe/@-7.8237237,112.7101766,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5328a5af8b3:0x4a1ee049f0c6aebd!8m2!3d-7.8237237!4d112.7101766!16s%2Fg%2F11v5bmzy0q', titik:'Ghobed Cafe', rating:'4,4', rcount:'422',
             note:'Jam khusus playground: perlu verifikasi. Rating dari listing Ghobed Cafe.' },
           { type:'Playground Anak', ph:'playground', icon:'playground', name:'Ryan Playground',
+            img:'hiburan-ryan-playground-maps-1.jpg', alt:'Area playground anak Ryan Playground dengan rumput sintetis hijau, pohon sakura merah muda, dan wahana mobil-mobilan',
             loc:'Ruko Istana Lawang Blok D No.24, Jl. Dr. Soetomo, Lawang 65211',
             short:'Playground anak di Ruko Istana Lawang — buka dari pagi, khusus hari Minggu sampai malam.',
             desc:['Ryan Playground adalah tempat bermain anak di Ruko Istana Lawang Blok D No.24, Jl. Dr. Soetomo, Lawang.','Buka setiap hari dari pukul 07.00 — Senin–Sabtu sampai 20.00 dan Minggu sampai 22.00. Isi wahana di dalamnya belum terverifikasi.'],
@@ -764,18 +792,21 @@
             mapsUrl:'https://www.google.com/maps/place/Ryan+Playground/@-7.8270666,112.6990985,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b0ebe0571f:0x705528e7f373e09f!8m2!3d-7.8270666!4d112.6990985!16s%2Fg%2F11g01zx7vc', reviewMapsUrl:'https://www.google.com/maps/place/Ryan+Playground/@-7.8270666,112.6990985,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b0ebe0571f:0x705528e7f373e09f!8m2!3d-7.8270666!4d112.6990985!16s%2Fg%2F11g01zx7vc', titik:'Ryan Playground', rating:'5,0', rcount:'1',
             note:'Isi wahana: perlu verifikasi.' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Heroes Gym Lawang',
+            img:'hiburan-heroes-gym-lawang-maps-1.jpg', alt:'Deretan alat fitness di dalam Heroes Gym Lawang dengan langit-langit tinggi',
             loc:'Jl. Sumber Suko No.1, Lawang',
             short:'Gym & fitness di Jl. Sumber Suko — buka setiap hari dari pagi sampai malam.',
             desc:['Heroes Gym Lawang adalah pusat kebugaran di Jl. Sumber Suko No.1, Lawang, buka setiap hari pukul 06.00–22.00.','Kegiatan dan info terbarunya bisa diikuti lewat Instagram @heroesgymlawang.'],
             info:[['Alamat','Jl. Sumber Suko No.1, Lawang'],['Jam buka','06.00–22.00 setiap hari'],['Telepon','+62 823-3815-1910'],['Instagram','@heroesgymlawang']],
             mapsUrl:'https://www.google.com/maps/place/Heroes+Gym+Lawang/@-7.828593,112.6955768,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d52b2d231521:0x851306b0c70808a7!8m2!3d-7.828593!4d112.6955768!16s%2Fg%2F11spzq_3xh', reviewMapsUrl:'https://www.google.com/maps/place/Heroes+Gym+Lawang/@-7.828593,112.6955768,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d52b2d231521:0x851306b0c70808a7!8m2!3d-7.828593!4d112.6955768!16s%2Fg%2F11spzq_3xh', titik:'Heroes Gym Lawang', rating:'4,5', rcount:'21' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Power Gym',
+            img:'hiburan-power-gym-maps-1.jpg', alt:'Cermin besar dengan logo bulat merah \'POWER FITNESS GYM\' di dalam Power Gym',
             loc:'Ruko Istana Lawang Blok D, Jl. Dr. Soetomo 16-17 Lt.2, Lawang',
             short:'Gym di lantai 2 Ruko Istana Lawang, Jl. Dr. Soetomo — satu kompleks ruko dengan Ryan Playground.',
             desc:['Power Gym adalah pusat kebugaran di lantai 2 Ruko Istana Lawang Blok D, Jl. Dr. Soetomo — satu kompleks ruko dengan Ryan Playground.','Jam bukanya berbeda menurut hari: Minggu 09.00–20.00, Senin/Selasa/Kamis/Jumat 09.00–21.00, dan Rabu/Sabtu 09.00–20.00.'],
             info:[['Alamat','Ruko Istana Lawang Blok D, Jl. Dr. Soetomo 16-17 Lt.2, Lawang'],['Jam buka','Minggu 09.00–20.00; Sen/Sel/Kam/Jum 09.00–21.00; Rab/Sab 09.00–20.00']],
             mapsUrl:'https://www.google.com/maps/place/Power+Gym/@-7.8280923,112.6978724,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b12bdcda6f:0x66e0c263a7e4f10c!8m2!3d-7.8280923!4d112.6978724!16s%2Fg%2F11f_j38sp2', reviewMapsUrl:'https://www.google.com/maps/place/Power+Gym/@-7.8280923,112.6978724,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b12bdcda6f:0x66e0c263a7e4f10c!8m2!3d-7.8280923!4d112.6978724!16s%2Fg%2F11f_j38sp2', titik:'Power Gym', rating:'4,7', rcount:'13' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Spartan Training Camp and Gym',
+            img:'hiburan-spartan-training-camp-gym-maps-1.jpg', alt:'Sudut ruangan Spartan Training Camp and Gym dengan mural \'SPARTAN GYM\' di dinding dan bangku beban di depan',
             fas:['Latihan Muay Thai'],
             loc:'Jl. Diponegoro, Ruko Diponegoro No.Kav. D, Lawang',
             short:'Gym plus latihan Muay Thai di Ruko Diponegoro — buka setiap hari sampai malam.',
@@ -783,6 +814,7 @@
             info:[['Alamat','Jl. Diponegoro, Ruko Diponegoro No.Kav. D, Lawang'],['Jam buka','07.00–21.00 setiap hari'],['Telepon','+62 851-7323-7588'],['Instagram','@spartan.trainingcamp']],
             mapsUrl:'https://www.google.com/maps/place/SPARTAN+Training+Camp+%26+Gym/@-7.8329669,112.6965369,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d589cb92710d:0xd1f62d9b42da402d!8m2!3d-7.8329669!4d112.6965369!16s%2Fg%2F11g4jh556q', reviewMapsUrl:'https://www.google.com/maps/place/SPARTAN+Training+Camp+%26+Gym/@-7.8329669,112.6965369,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d589cb92710d:0xd1f62d9b42da402d!8m2!3d-7.8329669!4d112.6965369!16s%2Fg%2F11g4jh556q', titik:'Spartan Training Camp and Gym', rating:'4,8', rcount:'40' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Golden Fitness Lawang',
+            img:'hiburan-golden-fitness-lawang-maps-1.jpg', alt:'Tampak depan Golden Gym Aerobic & Fitness dengan papan nama besar di atas pintu masuk dan motor terparkir di depan',
             fas:['Kelas Zumba'],
             loc:'Jl. Thamrin No.5, Lawang',
             short:'Gym & aerobik di Jl. Thamrin — ada kelas Zumba Senin sampai Sabtu, tutup hari Minggu.',
@@ -859,14 +891,18 @@
           'Zumba': P.music
         };
         function svgIco(p) { return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>'; }
+        function esc(s) {
+          return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function escAttr(s) { return esc(s); }
         function tagIcon(t) { return svgIco(TAG_PATHS[t] || P.tag); }
         var CAT_PATHS = { 'Karaoke Keluarga': P.mic, 'Billiard': P.billiard, 'Futsal & Mini Soccer': P.goal, 'Sepak Bola': P.ball, 'Badminton': P.shuttle, 'Tenis': P.tennis, 'Playground Anak': P.smile, 'Gym & Fitness': P.dumbbell };
         function typeIcon(t) { return svgIco(CAT_PATHS[t] || P.tag); }
-        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + escAttr(t) + '">' + tagIcon(t) + esc(t) + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
         function fasOf(d) { return d.fas || []; }
-        function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + tagIcon(f) + f + '</span>'; }).join(''); }
+        function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + tagIcon(f) + esc(f) + '</span>'; }).join(''); }
         function fasHtml(d) { var f = fasOf(d); return f.length ? '<span class="card-fas"><span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) + '</span>' : ''; }
         function fasModalHtml(d) { var f = fasOf(d); return f.length ? '<span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
@@ -876,21 +912,51 @@
           var pills = document.querySelectorAll('.tpill');
           for (var i = 0; i < pills.length; i++) { pills[i].classList.toggle('on', !!activeTag && pills[i].getAttribute('data-tag') === activeTag); }
         }
+        function syncFilterUrl() {
+          try {
+            var u = new URLSearchParams(window.location.search);
+            var catVal = activeCat;
+            if (catVal !== 'all') u.set('cat', catVal); else u.delete('cat');
+            if (activeTag) u.set('tag', activeTag); else u.delete('tag');
+            var qs = u.toString();
+            history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+          } catch (e) {}
+        }
         function setTagFilter(tag) {
           activeTag = (tag === activeTag) ? '' : tag;
+          if (activeTag) {
+            activeCat = 'all';
+            var allChips = chipsBox.querySelectorAll('.chip');
+            for (var i = 0; i < allChips.length; i++) { allChips[i].classList.remove('active'); }
+            var semuaChip = document.querySelector('#hiburanChips .chip[data-filter="all"]');
+            if (semuaChip) semuaChip.classList.add('active');
+          }
           refreshTagUI();
+          syncFilterUrl();
           refilter();
           if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
         }
 
         /* ---------- Pencarian teks: cocokkan nama, deskripsi, dan tag (pola yang sama seperti halaman Wisata) ---------- */
         var searchInput = document.getElementById('searchInput');
+        function searchTokens(q) {
+          return (q || '').trim().toLowerCase().split(/\s+/).filter(function (w) { return !!w; });
+        }
+        function haystackMatches(haystack, q) {
+          var tokens = searchTokens(q);
+          if (!tokens.length) return true;
+          var hay = (haystack || '').toLowerCase();
+          for (var i = 0; i < tokens.length; i++) {
+            if (hay.indexOf(tokens[i]) === -1) return false;
+          }
+          return true;
+        }
         function searchQuery() { return (searchInput.value || '').trim().toLowerCase(); }
         function searchMatch(card) {
           var q = searchQuery();
           if (!q) return true;
-          var haystack = ((card.getAttribute('data-tags') || '').split('|').join(' ') + ' ' + card.textContent).toLowerCase();
-          return haystack.indexOf(q) !== -1;
+          var haystack = (card.getAttribute('data-name') || '') + ' ' + (card.getAttribute('data-desc') || '') + ' ' + ((card.getAttribute('data-tags') || '').split('|').join(' '));
+          return haystackMatches(haystack, q);
         }
 
         /* ---------- Saran tag di bawah kolom pencarian (ringkas: maks. 5 tag paling relevan) ---------- */
@@ -921,7 +987,7 @@
           var top = scored.slice(0, 5);
           if (!top.length) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
           suggestBox.innerHTML = '<span class="ts-label">Saran tag:</span>' + top.map(function (s) {
-            return '<button type="button" class="tpill' + (s.t === activeTag ? ' on' : '') + '" data-tag="' + s.t + '">' + tagIcon(s.t) + s.t + '</button>';
+            return '<button type="button" class="tpill' + (s.t === activeTag ? ' on' : '') + '" data-tag="' + escAttr(s.t) + '">' + tagIcon(s.t) + esc(s.t) + '</button>';
           }).join('');
           suggestBox.classList.add('show');
         }
@@ -947,17 +1013,19 @@
           card.setAttribute('aria-haspopup', 'dialog');
           card.setAttribute('data-cat', d.type);
           card.setAttribute('data-tags', tagsOf(d).join('|'));
+          card.setAttribute('data-name', (d.name + ' ' + (d.loc || '') + ' ' + (d.short || '')).toLowerCase());
+          card.setAttribute('data-desc', ((d.desc || []).join(' ')).toLowerCase());
           var media = d.img
-            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + typeIcon(d.type) + d.type + '</span></figure>'
-            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + typeIcon(d.type) + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
-          var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
-          var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
-          var countHtml = d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span>' : '';
-          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span>' + countHtml + '</span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
+            ? '<figure><img decoding="async" src="' + escAttr(d.img) + '" alt="' + escAttr(d.alt || '') + '" loading="lazy" /><span class="tag">' + typeIcon(d.type) + esc(d.type) + '</span></figure>'
+            : '<div class="ph ' + escAttr(d.ph) + '" aria-hidden="true"><span class="tag">' + typeIcon(d.type) + esc(d.type) + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + esc(d.name) + '</span></div>';
+          var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + esc(d.loc) + '</span></span>' : '';
+          var noteHtml = d.note ? '<span class="card-note">' + esc(d.note) + '</span>' : '';
+          var countHtml = d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + esc(d.rcount) + ' ulasan Google)</span>' : '';
+          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + esc(d.rating) + '</span><span class="rt-star" aria-hidden="true">★</span>' + countHtml + '</span><a class="review-link" href="' + escAttr(reviewUrl(d)) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
           card.innerHTML = media +
             '<span class="card-body">' +
-              '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) + fasHtml(d) +
+              '<h3>' + esc(d.name) + '</h3>' + locHtml +
+              '<p>' + esc(d.short) + '</p>' + noteHtml + ratingHtml + tagsHtml(d) + fasHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -969,6 +1037,18 @@
 
         /* ---------- Filter kategori + tag ---------- */
         var activeCat = 'all';
+        function emptyText() {
+          var parts = [];
+          var activeChipEl = document.querySelector('.chip.active');
+          var catLabel = activeChipEl ? activeChipEl.textContent.replace(/\s+/g, ' ').trim() : '';
+          var catVal = (typeof activeFilter !== 'undefined') ? activeFilter : ((typeof curFilter !== 'undefined') ? curFilter : activeCat);
+          if (catVal !== 'semua' && catVal !== 'all' && catLabel) parts.push('kategori \u201c' + catLabel + '\u201d');
+          if (activeTag) parts.push('tag \u201c' + activeTag + '\u201d');
+          var q = (typeof searchQuery === 'function') ? searchQuery() : ((input.value || '').trim().toLowerCase());
+          if (q) parts.push('pencarian \u201c' + q + '\u201d');
+          if (!parts.length) return 'Tidak ada tempat yang cocok.';
+          return 'Tidak ada tempat yang cocok dengan ' + parts.join(', ') + '. Coba kata kunci lain, hapus filter tag, atau pilih kategori lain.';
+        }
         function refilter() {
           var visible = 0;
           cardEls.forEach(function (c) {
@@ -976,18 +1056,20 @@
             c.style.display = show ? '' : 'none';
             if (show) visible++;
           });
-          var emptyEl = document.getElementById('hiburanEmpty');
-          if (emptyEl) { emptyEl.hidden = visible > 0; }
+          var emptyEl = document.getElementById('emptyMsg');
+          if (emptyEl) { emptyEl.textContent = emptyText(); emptyEl.hidden = visible > 0; }
         }
         var chipsBox = document.getElementById('hiburanChips');
         if (chipsBox) {
           chipsBox.addEventListener('click', function (e) {
             var btn = e.target.closest ? e.target.closest('.chip') : null;
             if (!btn) return;
+            if (activeTag) setTagFilter(activeTag);
             var chips = chipsBox.querySelectorAll('.chip');
             for (var i = 0; i < chips.length; i++) { chips[i].classList.remove('active'); }
             btn.classList.add('active');
             activeCat = btn.getAttribute('data-filter');
+            syncFilterUrl();
             refilter();
           });
         }
@@ -1002,28 +1084,41 @@
           document.getElementById('modalLoc').textContent = d.loc || '';
           document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
           document.getElementById('modalFas').innerHTML = fasModalHtml(d);
-          document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+          document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+          var galEl = document.getElementById('modalGal');
+          var galMainImg = document.getElementById('modalGalMain');
+          if (d.img) {
+            galEl.hidden = false;
+            galMainImg.classList.remove('img-gagal');
+            galMainImg.src = d.img;
+            galMainImg.alt = d.alt || '';
+          } else {
+            galEl.hidden = true;
+            galMainImg.removeAttribute('src');
+            galMainImg.alt = '';
+          }
           var ratingEl = document.getElementById('modalRating');
           if (d.rating) {
             ratingEl.style.display = 'flex';
             document.getElementById('modalRatingNum').textContent = d.rating;
             var countEl = document.getElementById('modalRatingCount');
-            if (d.rcount) { countEl.innerHTML = '(<svg class="ppl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)'; countEl.style.display = ''; }
+            if (d.rcount) { countEl.innerHTML = '(<svg class="ppl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + esc(d.rcount) + ' ulasan Google)'; countEl.style.display = ''; }
             else { countEl.textContent = ''; countEl.style.display = 'none'; }
           } else { ratingEl.style.display = 'none'; }
           var infoEl = document.getElementById('modalInfo');
           infoEl.innerHTML = (d.info || []).map(function (row) {
-            return '<div class="info-row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
+            return '<div class="info-row"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
           }).join('');
           infoEl.style.display = (!d.info || !d.info.length) ? 'none' : '';
           var mapsBtn = document.getElementById('modalMaps');
           var titikEl = document.getElementById('modalTitik');
           if (d.mapsUrl) {
             mapsBtn.style.display = '';
-            mapsBtn.href = d.mapsUrl;
-            if (d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + d.titik; titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
+            mapsBtn.onclick = function () { window.open(d.mapsUrl, '_blank', 'noopener'); };
+            if (d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + esc(d.titik); titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
           } else {
             mapsBtn.style.display = 'none';
+            mapsBtn.onclick = null;
             titikEl.hidden = true; titikEl.innerHTML = '';
           }
           overlay.hidden = false;
@@ -1064,23 +1159,39 @@
         /* ---------- Kata kunci dari alamat (?q=), pola yang sama seperti halaman Wisata ---------- */
         var params = new URLSearchParams(window.location.search);
         var q0 = params.get('q');
-        if (q0) { searchInput.value = q0; refilter(); }
+        var cat0 = params.get('cat');
+        if (cat0) {
+          var catChip0 = document.querySelector('#hiburanChips .chip[data-filter="' + cat0 + '"]');
+          if (catChip0) { var allChips0 = chipsBox.querySelectorAll('.chip'); for (var i = 0; i < allChips0.length; i++) { allChips0[i].classList.remove('active'); } catChip0.classList.add('active'); activeCat = cat0; }
+        }
+        var tag0 = params.get('tag');
+        if (tag0) {
+          activeCat = 'all';
+          var allChips1 = chipsBox.querySelectorAll('.chip');
+          for (var j = 0; j < allChips1.length; j++) { allChips1[j].classList.remove('active'); }
+          var semuaChip0 = document.querySelector('#hiburanChips .chip[data-filter="all"]');
+          if (semuaChip0) semuaChip0.classList.add('active');
+          activeTag = tag0; refreshTagUI();
+        }
+        if (q0) { searchInput.value = q0; }
+        refilter();
         updateTagSuggest();
 
         /* ---------- Kartu tujuan dari pencarian Beranda (penanda &t= di alamat) ----------
            Beranda mengirim nama tempat yang dipilih pengunjung; setelah daftar tersaring
-           oleh ?q= seperti biasa, gulir ke kartu itu (tengah layar) dan sorot sebentar.
+           oleh ?q= seperti biasa, gulir ke kartu itu (tengah layar), sorot sebentar, lalu
+           buka modal detailnya otomatis (seolah kartu diketuk pengunjung sendiri).
            Tanpa penanda / nama tidak ketemu / kartu ikut tersaring: tidak ada guliran paksa. */
         var t0 = params.get('t');
         if (t0) {
           var spotGrid = document.getElementById('hiburanGrid');
           var spotCard = null;
           if (spotGrid) {
-            var want = t0.replace(/\s+/g, ' ').trim();
+            var want = t0.replace(/\s+/g, ' ').trim().toLowerCase();
             var spotKids = spotGrid.children;
             for (var si = 0; si < spotKids.length; si++) {
               var sh3 = spotKids[si].querySelector('h3');
-              if (sh3 && sh3.textContent.replace(/\s+/g, ' ').trim() === want && spotKids[si].style.display !== 'none') { spotCard = spotKids[si]; break; }
+              if (sh3 && sh3.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === want && spotKids[si].style.display !== 'none') { spotCard = spotKids[si]; break; }
             }
           }
           if (spotCard) {
@@ -1090,6 +1201,7 @@
               spotCard.classList.add('vl-spot');
               setTimeout(function () { spotCard.classList.add('vl-out'); }, 2600);
               setTimeout(function () { spotCard.classList.remove('vl-spot', 'vl-out'); }, 3900);
+              spotCard.click();
             }, 120);
             /* Koreksi sekali bila foto yang telat dimuat menggeser kartu keluar layar */
             window.addEventListener('load', function () {
@@ -1375,19 +1487,32 @@
           body.append('entry.1700125115', svNama ? svNama.value : '');
           body.append('entry.1812389988', pesan);
           body.append('entry.380180240', String(svRating));
+          var svCtl = ('AbortController' in window) ? new AbortController() : null;
+          var svTimer = null;
+          if (svCtl) {
+            svTimer = setTimeout(function () { svCtl.abort(); }, 20000);
+          }
           fetch(SV_RESPONSE_URL, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: body.toString()
+            body: body.toString(),
+            signal: svCtl ? svCtl.signal : undefined
           }).then(function () {
-            svShowStatus('Terima kasih! Masukanmu sudah terkirim.', false);
+            if (svTimer) clearTimeout(svTimer);
+            svShowStatus('Terima kasih! Masukanmu terkirim tetapi belum terkonfirmasi — bila ragu, gunakan tautan formulir.', false);
+            if (svFallback) svFallback.hidden = false;
             svForm.reset();
             svRating = 0;
             svPaintStars();
             svDoneSending();
-          }).catch(function () {
-            svShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+          }).catch(function (err) {
+            if (svTimer) clearTimeout(svTimer);
+            if (err && err.name === 'AbortError') {
+              svShowStatus('Pengiriman melewati batas waktu (20 detik) — masukanmu mungkin belum terkirim. Coba lagi atau gunakan tautan formulir.', true);
+            } else {
+              svShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            }
             if (svFallback) svFallback.hidden = false;
             svDoneSending();
           });
@@ -1531,6 +1656,7 @@
           utSubmit.textContent = 'Mengirim\u2026';
           if (utStatus) utStatus.hidden = true;
           if (utFallback) utFallback.hidden = true;
+          var utTimer = null;
           var files = (utFoto && utFoto.files) ? Array.prototype.slice.call(utFoto.files) : [];
           Promise.all(files.map(utReadFoto)).then(function (foto) {
             var payload = {
@@ -1543,19 +1669,31 @@
               'kontak': utTrim(utKontak ? utKontak.value : ''),
               'photos': foto
             };
+            var utCtl = ('AbortController' in window) ? new AbortController() : null;
+            if (utCtl) {
+              utTimer = setTimeout(function () { utCtl.abort(); }, 20000);
+            }
             return fetch(UT_SCRIPT_URL, {
               method: 'POST',
               mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain' },
-              body: JSON.stringify(payload)
+              body: JSON.stringify(payload),
+              signal: utCtl ? utCtl.signal : undefined
             });
           }).then(function () {
-            utShowStatus('Terima kasih! Usulanmu sudah terkirim.', false);
+            if (utTimer) clearTimeout(utTimer);
+            utShowStatus('Terima kasih! Usulanmu terkirim tetapi belum terkonfirmasi — bila ragu, gunakan tautan formulir.', false);
+            if (utFallback) utFallback.hidden = false;
             utForm.reset();
             if (utFiles) utFiles.textContent = 'Belum ada foto dipilih';
             utDoneSending();
-          }).catch(function () {
-            utShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+          }).catch(function (err) {
+            if (utTimer) clearTimeout(utTimer);
+            if (err && err.name === 'AbortError') {
+              utShowStatus('Pengiriman melewati batas waktu (20 detik) — usulanmu mungkin belum terkirim. Coba lagi atau gunakan tautan formulir.', true);
+            } else {
+              utShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            }
             if (utFallback) utFallback.hidden = false;
             utDoneSending();
           });

@@ -39,6 +39,18 @@
       })();
     </script>
     <meta name="description" content="Persewaan motor dan peralatan pendakian di Kecamatan Lawang, Malang — tempat persewaan motor dan perlengkapan outdoor untuk wisatawan selama di Lawang." />
+    <link rel="canonical" href="https://visitlawang.my.id/assets/sewa.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Persewaan — Visit Lawang" />
+    <meta property="og:description" content="Persewaan motor dan peralatan pendakian di Kecamatan Lawang, Malang — tempat persewaan motor dan perlengkapan outdoor untuk wisatawan selama di Lawang." />
+    <meta property="og:url" content="https://visitlawang.my.id/assets/sewa.html" />
+    <meta property="og:image" content="https://visitlawang.my.id/assets/sewa.jpg" />
+    <meta property="og:site_name" content="Visit Lawang" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Persewaan — Visit Lawang" />
+    <meta name="twitter:description" content="Persewaan motor dan peralatan pendakian di Kecamatan Lawang, Malang — tempat persewaan motor dan perlengkapan outdoor untuk wisatawan selama di Lawang." />
+    <meta name="twitter:image" content="https://visitlawang.my.id/assets/sewa.jpg" />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="manifest" href="../manifest.json" />
     <meta name="theme-color" content="#1e4d3a" />
@@ -157,6 +169,10 @@
       .modal-close { margin-left:auto; flex:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-size:1.15rem; line-height:1; }
       .modal-loc { margin-top:6px; color:var(--clay); font-weight:600; font-size:.92rem; }
       .modal-desc { margin-top:16px; color:var(--ink-soft); }
+      .modal-gal { margin-top:18px; }
+      .modal-gal[hidden] { display:none; }
+      .modal-gal figure { margin:0; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:var(--bg-soft); }
+      .modal-gal figure img { width:100%; height:100%; object-fit:cover; display:block; }
       .modal-desc p { margin:0 0 10px; }
       .info-list { margin-top:18px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
       .info-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 16px; font-size:.93rem; }
@@ -164,6 +180,7 @@
       .info-row dt { font-weight:800; color:var(--ink); }
       .info-row dd { margin:0; color:var(--ink-soft); }
       @media (max-width:480px){ .info-row{ grid-template-columns:1fr; gap:2px; } }
+      button.maps-btn, button.mgal-more { border:0; cursor:pointer; font:inherit; }
       .maps-btn { margin-top:22px; display:inline-flex; align-items:center; gap:9px; background:var(--pine); color:#f4f8f1; text-decoration:none; font-weight:800; font-size:.95rem; padding:13px 22px; border-radius:11px; }
       @media (prefers-color-scheme: dark){ .maps-btn{ color:#0d1f16; } }
       .maps-btn:hover { filter:brightness(1.1); }
@@ -549,7 +566,7 @@
           </div>
                     <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="sewaGrid"></div>
-          <p class="tag-empty" id="tagEmpty" hidden>Tidak ada tempat persewaan yang cocok dengan pencarian atau filter tag ini — coba kata kunci lain atau hapus filter tag.</p>
+          <p class="tag-empty" id="emptyMsg" hidden></p>
         </div>
       </section>
     </main>
@@ -566,16 +583,19 @@
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
+        <div class="modal-gal" id="modalGal" hidden>
+          <figure><img decoding="async" id="modalGalMain" alt="" loading="lazy" /></figure>
+        </div>
         <div class="modal-desc" id="modalDesc"></div>
         <dl class="info-list" id="modalInfo"></dl>
         <div class="modal-rating" id="modalRating">
           <span class="rt"><span id="modalRatingNum"></span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count" id="modalRatingCount"></span></span>
         </div>
         <p class="modal-titik" id="modalTitik" hidden></p>
-        <a class="maps-btn" id="modalMaps" href="#" target="_blank" rel="noopener">
+        <button type="button" class="maps-btn" id="modalMaps">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Lihat di Google Maps
-        </a>
+        </button>
         <p class="modal-foot">Harga sewa dan jam buka dapat berubah — hubungi tempat sewanya untuk info terbaru sebelum berangkat.</p>
       </div>
     </div>
@@ -609,10 +629,10 @@
           <div class="foot-col">
             <h4>Destinasi Populer</h4>
             <ul>
-              <li><a href="destinasi.html">Kebun Teh Wonosari</a></li>
-              <li><a href="destinasi.html">Bukit Kuneer</a></li>
-              <li><a href="destinasi.html">Gunung Arjuno via Lawang</a></li>
-              <li><a href="destinasi.html">Sumber Krabyakan</a></li>
+              <li><a href="destinasi.html?q=Kebun%20Teh%20Wonosari&amp;t=Kebun%20Teh%20Wonosari">Kebun Teh Wonosari</a></li>
+              <li><a href="destinasi.html?q=Bukit%20Kuneer&amp;t=Bukit%20Kuneer">Bukit Kuneer</a></li>
+              <li><a href="destinasi.html?q=Gunung%20Arjuno&amp;t=Gunung%20Arjuno">Gunung Arjuno via Lawang</a></li>
+              <li><a href="destinasi.html?q=Sumber%20Krabyakan&amp;t=Sumber%20Krabyakan">Sumber Krabyakan</a></li>
             </ul>
           </div>
         </div>
@@ -654,6 +674,7 @@
             info:[['Alamat','Perum Lawang Indah Blok A No. 7, Krajan, Bedali, Lawang 65215'],['Telepon / WA','0822-3016-6429'],['Jam buka','06.00–23.00 setiap hari'],['Pemesanan','H-2 (2 hari sebelumnya)'],['Instagram','@loka.rimba_outdoor']],
             lat:'-7.8611965', lng:'112.6898541', mapsUrl:'https://www.google.com/maps/place/LokaRimba+Camp+And+Outdoor+Rent/data=!4m2!3m1!1s0x2dd62ba38f7f5ae1:0x8a7142df53f51532', reviewMapsUrl:'https://www.google.com/maps/place/LokaRimba+Camp+And+Outdoor+Rent/data=!4m2!3m1!1s0x2dd62ba38f7f5ae1:0x8a7142df53f51532', titik:'Lokasi rental' },
           { type:'Peralatan Gunung', ph:'tenda', icon:'tenda', name:'Pondok Petualang Arjuno', loc:'Jl. Hamid Rusdi No. 43, Ketindan, Lawang 65214',
+            img:'sewa-pondok-petualang-arjuno-maps-1.jpg', alt:'Papan nama \'PETUALANG\' berwarna merah di dinding toko Pondok Petualang Arjuno',
             fas:['Tenda', 'Kompor', 'Sleeping Bag', 'Jaket Gunung', 'Meja Lipat'],
             short:'Toko & sewa alat perkemahan — tenda, kompor, sleeping bag, jaket gunung.',
             desc:['Pondok Petualang Arjuno adalah toko alat-alat perkemahan di Jl. Hamid Rusdi No. 43, Ketindan, Lawang — buka 07.00–22.00 setiap hari.','Menyewakan perlengkapan pendakian/camping, antara lain tenda, kompor, sleeping bag, dan jaket gunung.'],
@@ -695,13 +716,17 @@
           'Toko Alat Kemah': P.tent
         };
         function svgIco(p) { return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>'; }
+        function esc(s) {
+          return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function escAttr(s) { return esc(s); }
         function tagIcon(t) { return svgIco(TAG_PATHS[t] || P.tag); }
         function typeIcon(t) { var p = P.mountain; if (/Motor/.test(t)) { p = P.motor; } else if (/Mobil/.test(t)) { p = P.car; } return svgIco(p); }
-        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
+        function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + escAttr(t) + '">' + tagIcon(t) + esc(t) + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
         function fasOf(d) { return d.fas || []; }
-        function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + tagIcon(f) + f + '</span>'; }).join(''); }
+        function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + tagIcon(f) + esc(f) + '</span>'; }).join(''); }
         function fasHtml(d) { var f = fasOf(d); return f.length ? '<span class="card-fas"><span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) + '</span>' : ''; }
         function fasModalHtml(d) { var f = fasOf(d); return f.length ? '<span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
@@ -714,21 +739,50 @@
           var pills = document.querySelectorAll('.tpill');
           for (var i = 0; i < pills.length; i++) { pills[i].classList.toggle('on', !!activeTag && pills[i].getAttribute('data-tag') === activeTag); }
         }
+        function syncFilterUrl() {
+          try {
+            var u = new URLSearchParams(window.location.search);
+            var catVal = (typeof activeFilter !== 'undefined') ? activeFilter : activeCat;
+            if (catVal !== 'semua') u.set('cat', catVal); else u.delete('cat');
+            if (activeTag) u.set('tag', activeTag); else u.delete('tag');
+            var qs = u.toString();
+            history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+          } catch (e) {}
+        }
         function setTagFilter(tag) {
           activeTag = (tag === activeTag) ? '' : tag;
+          if (activeTag) {
+            activeCat = 'semua';
+            Array.prototype.forEach.call(catChips, function (c) { c.classList.remove('active'); });
+            var semuaChip = document.querySelector('#sewaChips .chip[data-filter="semua"]');
+            if (semuaChip) semuaChip.classList.add('active');
+          }
           refreshTagUI();
+          syncFilterUrl();
           refilter();
           if (activeTag) { var bar = document.getElementById('tagBar'); if (bar) bar.scrollIntoView({ block: 'start' }); }
         }
 
         /* ---------- Pencarian teks: cocokkan nama, deskripsi, dan tag (pola yang sama seperti halaman Wisata) ---------- */
         var searchInput = document.getElementById('searchInput');
+        function searchTokens(q) {
+          return (q || '').trim().toLowerCase().split(/\s+/).filter(function (w) { return !!w; });
+        }
+        function haystackMatches(haystack, q) {
+          var tokens = searchTokens(q);
+          if (!tokens.length) return true;
+          var hay = (haystack || '').toLowerCase();
+          for (var i = 0; i < tokens.length; i++) {
+            if (hay.indexOf(tokens[i]) === -1) return false;
+          }
+          return true;
+        }
         function searchQuery() { return (searchInput.value || '').trim().toLowerCase(); }
         function searchMatch(card) {
           var q = searchQuery();
           if (!q) return true;
-          var haystack = ((card.getAttribute('data-tags') || '').split('|').join(' ') + ' ' + card.textContent).toLowerCase();
-          return haystack.indexOf(q) !== -1;
+          var haystack = (card.getAttribute('data-name') || '') + ' ' + (card.getAttribute('data-desc') || '') + ' ' + ((card.getAttribute('data-tags') || '').split('|').join(' '));
+          return haystackMatches(haystack, q);
         }
 
         /* ---------- Saran tag di bawah kolom pencarian (ringkas: maks. 5 tag paling relevan) ---------- */
@@ -759,7 +813,7 @@
           var top = scored.slice(0, 5);
           if (!top.length) { suggestBox.classList.remove('show'); suggestBox.innerHTML = ''; return; }
           suggestBox.innerHTML = '<span class="ts-label">Saran tag:</span>' + top.map(function (s) {
-            return '<button type="button" class="tpill' + (s.t === activeTag ? ' on' : '') + '" data-tag="' + s.t + '">' + tagIcon(s.t) + s.t + '</button>';
+            return '<button type="button" class="tpill' + (s.t === activeTag ? ' on' : '') + '" data-tag="' + escAttr(s.t) + '">' + tagIcon(s.t) + esc(s.t) + '</button>';
           }).join('');
           suggestBox.classList.add('show');
         }
@@ -783,17 +837,19 @@
           card.setAttribute('aria-haspopup', 'dialog');
           card.setAttribute('data-cat', d.type);
           card.setAttribute('data-tags', tagsOf(d).join('|'));
+          card.setAttribute('data-name', (d.name + ' ' + (d.loc || '') + ' ' + (d.short || '')).toLowerCase());
+          card.setAttribute('data-desc', ((d.desc || []).join(' ')).toLowerCase());
           var media = d.img
-            ? '<figure><img src="' + d.img + '" alt="' + (d.alt || '') + '" loading="lazy" /><span class="tag">' + typeIcon(d.type) + d.type + '</span></figure>'
-            : '<div class="ph ' + d.ph + '" aria-hidden="true"><span class="tag">' + typeIcon(d.type) + d.type + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + d.name + '</span></div>';
-          var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + d.loc + '</span></span>' : '';
-          var noteHtml = d.note ? '<span class="card-note">' + d.note + '</span>' : '';
-          var countHtml = d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)</span>' : '';
-          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + d.rating + '</span><span class="rt-star" aria-hidden="true">★</span>' + countHtml + '</span><a class="review-link" href="' + reviewUrl(d) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
+            ? '<figure><img decoding="async" src="' + escAttr(d.img) + '" alt="' + escAttr(d.alt || '') + '" loading="lazy" /><span class="tag">' + typeIcon(d.type) + esc(d.type) + '</span></figure>'
+            : '<div class="ph ' + escAttr(d.ph) + '" aria-hidden="true"><span class="tag">' + typeIcon(d.type) + esc(d.type) + '</span>' + ICONS[d.icon] + '<span class="ph-name">' + esc(d.name) + '</span></div>';
+          var locHtml = d.loc ? '<span class="card-loc">' + PIN + '<span>' + esc(d.loc) + '</span></span>' : '';
+          var noteHtml = d.note ? '<span class="card-note">' + esc(d.note) + '</span>' : '';
+          var countHtml = d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + esc(d.rcount) + ' ulasan Google)</span>' : '';
+          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + esc(d.rating) + '</span><span class="rt-star" aria-hidden="true">★</span>' + countHtml + '</span><a class="review-link" href="' + escAttr(reviewUrl(d)) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
           card.innerHTML = media +
             '<span class="card-body">' +
-              '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) + fasHtml(d) +
+              '<h3>' + esc(d.name) + '</h3>' + locHtml +
+              '<p>' + esc(d.short) + '</p>' + noteHtml + ratingHtml + tagsHtml(d) + fasHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -812,28 +868,41 @@
           document.getElementById('modalLoc').textContent = d.loc || '';
           document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
           document.getElementById('modalFas').innerHTML = fasModalHtml(d);
-          document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+          document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+          var galEl = document.getElementById('modalGal');
+          var galMainImg = document.getElementById('modalGalMain');
+          if (d.img) {
+            galEl.hidden = false;
+            galMainImg.classList.remove('img-gagal');
+            galMainImg.src = d.img;
+            galMainImg.alt = d.alt || '';
+          } else {
+            galEl.hidden = true;
+            galMainImg.removeAttribute('src');
+            galMainImg.alt = '';
+          }
           var ratingEl = document.getElementById('modalRating');
           if (d.rating) {
             ratingEl.style.display = 'flex';
             document.getElementById('modalRatingNum').textContent = d.rating;
             var countEl = document.getElementById('modalRatingCount');
-            if (d.rcount) { countEl.innerHTML = '(<svg class="ppl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + d.rcount + ' ulasan Google)'; countEl.style.display = ''; }
+            if (d.rcount) { countEl.innerHTML = '(<svg class="ppl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + esc(d.rcount) + ' ulasan Google)'; countEl.style.display = ''; }
             else { countEl.textContent = ''; countEl.style.display = 'none'; }
           } else { ratingEl.style.display = 'none'; }
           var infoEl = document.getElementById('modalInfo');
           infoEl.innerHTML = (d.info || []).map(function (row) {
-            return '<div class="info-row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
+            return '<div class="info-row"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
           }).join('');
           infoEl.style.display = (!d.info || !d.info.length) ? 'none' : '';
           var mapsBtn = document.getElementById('modalMaps');
           var titikEl = document.getElementById('modalTitik');
           if (d.mapsUrl) {
             mapsBtn.style.display = '';
-            mapsBtn.href = d.mapsUrl;
-            if (d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + d.titik; titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
+            mapsBtn.onclick = function () { window.open(d.mapsUrl, '_blank', 'noopener'); };
+            if (d.titik) { titikEl.innerHTML = '<b>Titik Maps:</b> ' + esc(d.titik); titikEl.hidden = false; } else { titikEl.hidden = true; titikEl.innerHTML = ''; }
           } else {
             mapsBtn.style.display = 'none';
+            mapsBtn.onclick = null;
             titikEl.hidden = true; titikEl.innerHTML = '';
           }
           overlay.hidden = false;
@@ -852,6 +921,18 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
 
         /* ---------- Ketuk pil tag untuk memfilter daftar (ala kategori Google Maps) ---------- */
+        function emptyText() {
+          var parts = [];
+          var activeChipEl = document.querySelector('.chip.active');
+          var catLabel = activeChipEl ? activeChipEl.textContent.replace(/\s+/g, ' ').trim() : '';
+          var catVal = (typeof activeFilter !== 'undefined') ? activeFilter : ((typeof curFilter !== 'undefined') ? curFilter : activeCat);
+          if (catVal !== 'semua' && catVal !== 'all' && catLabel) parts.push('kategori \u201c' + catLabel + '\u201d');
+          if (activeTag) parts.push('tag \u201c' + activeTag + '\u201d');
+          var q = (typeof searchQuery === 'function') ? searchQuery() : ((input.value || '').trim().toLowerCase());
+          if (q) parts.push('pencarian \u201c' + q + '\u201d');
+          if (!parts.length) return 'Tidak ada tempat yang cocok.';
+          return 'Tidak ada tempat yang cocok dengan ' + parts.join(', ') + '. Coba kata kunci lain, hapus filter tag, atau pilih kategori lain.';
+        }
         function refilter() {
           var cards = grid.querySelectorAll('.card');
           var visible = 0;
@@ -860,16 +941,18 @@
             cards[i].style.display = show ? '' : 'none';
             if (show) visible++;
           }
-          var te = document.getElementById('tagEmpty');
-          if (te) { te.hidden = visible > 0; }
+          var te = document.getElementById('emptyMsg');
+          if (te) { te.textContent = emptyText(); te.hidden = visible > 0; }
         }
         /* ---------- Ketuk chip kategori untuk menyaring daftar (bekerja bersama pencarian & filter tag) ---------- */
         var catChips = document.querySelectorAll('#sewaChips .chip');
         Array.prototype.forEach.call(catChips, function (chip) {
           chip.addEventListener('click', function () {
+            if (activeTag) setTagFilter(activeTag);
             Array.prototype.forEach.call(catChips, function (c) { c.classList.remove('active'); });
             chip.classList.add('active');
             activeCat = chip.getAttribute('data-filter');
+            syncFilterUrl();
             refilter();
           });
         });
@@ -895,23 +978,38 @@
         /* ---------- Kata kunci dari alamat (?q=), pola yang sama seperti halaman Wisata ---------- */
         var params = new URLSearchParams(window.location.search);
         var q0 = params.get('q');
-        if (q0) { searchInput.value = q0; refilter(); }
+        var cat0 = params.get('cat');
+        if (cat0) {
+          var catChip0 = document.querySelector('#sewaChips .chip[data-filter="' + cat0 + '"]');
+          if (catChip0) { Array.prototype.forEach.call(catChips, function (c) { c.classList.remove('active'); }); catChip0.classList.add('active'); activeCat = cat0; }
+        }
+        var tag0 = params.get('tag');
+        if (tag0) {
+          activeCat = 'semua';
+          Array.prototype.forEach.call(catChips, function (c) { c.classList.remove('active'); });
+          var semuaChip0 = document.querySelector('#sewaChips .chip[data-filter="semua"]');
+          if (semuaChip0) semuaChip0.classList.add('active');
+          activeTag = tag0; refreshTagUI();
+        }
+        if (q0) { searchInput.value = q0; }
+        refilter();
         updateTagSuggest();
 
         /* ---------- Kartu tujuan dari pencarian Beranda (penanda &t= di alamat) ----------
            Beranda mengirim nama tempat yang dipilih pengunjung; setelah daftar tersaring
-           oleh ?q= seperti biasa, gulir ke kartu itu (tengah layar) dan sorot sebentar.
+           oleh ?q= seperti biasa, gulir ke kartu itu (tengah layar), sorot sebentar, lalu
+           buka modal detailnya otomatis (seolah kartu diketuk pengunjung sendiri).
            Tanpa penanda / nama tidak ketemu / kartu ikut tersaring: tidak ada guliran paksa. */
         var t0 = params.get('t');
         if (t0) {
           var spotGrid = document.getElementById('sewaGrid');
           var spotCard = null;
           if (spotGrid) {
-            var want = t0.replace(/\s+/g, ' ').trim();
+            var want = t0.replace(/\s+/g, ' ').trim().toLowerCase();
             var spotKids = spotGrid.children;
             for (var si = 0; si < spotKids.length; si++) {
               var sh3 = spotKids[si].querySelector('h3');
-              if (sh3 && sh3.textContent.replace(/\s+/g, ' ').trim() === want && spotKids[si].style.display !== 'none') { spotCard = spotKids[si]; break; }
+              if (sh3 && sh3.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === want && spotKids[si].style.display !== 'none') { spotCard = spotKids[si]; break; }
             }
           }
           if (spotCard) {
@@ -921,6 +1019,7 @@
               spotCard.classList.add('vl-spot');
               setTimeout(function () { spotCard.classList.add('vl-out'); }, 2600);
               setTimeout(function () { spotCard.classList.remove('vl-spot', 'vl-out'); }, 3900);
+              spotCard.click();
             }, 120);
             /* Koreksi sekali bila foto yang telat dimuat menggeser kartu keluar layar */
             window.addEventListener('load', function () {
@@ -1206,19 +1305,32 @@
           body.append('entry.1700125115', svNama ? svNama.value : '');
           body.append('entry.1812389988', pesan);
           body.append('entry.380180240', String(svRating));
+          var svCtl = ('AbortController' in window) ? new AbortController() : null;
+          var svTimer = null;
+          if (svCtl) {
+            svTimer = setTimeout(function () { svCtl.abort(); }, 20000);
+          }
           fetch(SV_RESPONSE_URL, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: body.toString()
+            body: body.toString(),
+            signal: svCtl ? svCtl.signal : undefined
           }).then(function () {
-            svShowStatus('Terima kasih! Masukanmu sudah terkirim.', false);
+            if (svTimer) clearTimeout(svTimer);
+            svShowStatus('Terima kasih! Masukanmu terkirim tetapi belum terkonfirmasi — bila ragu, gunakan tautan formulir.', false);
+            if (svFallback) svFallback.hidden = false;
             svForm.reset();
             svRating = 0;
             svPaintStars();
             svDoneSending();
-          }).catch(function () {
-            svShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+          }).catch(function (err) {
+            if (svTimer) clearTimeout(svTimer);
+            if (err && err.name === 'AbortError') {
+              svShowStatus('Pengiriman melewati batas waktu (20 detik) — masukanmu mungkin belum terkirim. Coba lagi atau gunakan tautan formulir.', true);
+            } else {
+              svShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            }
             if (svFallback) svFallback.hidden = false;
             svDoneSending();
           });
@@ -1362,6 +1474,7 @@
           utSubmit.textContent = 'Mengirim\u2026';
           if (utStatus) utStatus.hidden = true;
           if (utFallback) utFallback.hidden = true;
+          var utTimer = null;
           var files = (utFoto && utFoto.files) ? Array.prototype.slice.call(utFoto.files) : [];
           Promise.all(files.map(utReadFoto)).then(function (foto) {
             var payload = {
@@ -1374,19 +1487,31 @@
               'kontak': utTrim(utKontak ? utKontak.value : ''),
               'photos': foto
             };
+            var utCtl = ('AbortController' in window) ? new AbortController() : null;
+            if (utCtl) {
+              utTimer = setTimeout(function () { utCtl.abort(); }, 20000);
+            }
             return fetch(UT_SCRIPT_URL, {
               method: 'POST',
               mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain' },
-              body: JSON.stringify(payload)
+              body: JSON.stringify(payload),
+              signal: utCtl ? utCtl.signal : undefined
             });
           }).then(function () {
-            utShowStatus('Terima kasih! Usulanmu sudah terkirim.', false);
+            if (utTimer) clearTimeout(utTimer);
+            utShowStatus('Terima kasih! Usulanmu terkirim tetapi belum terkonfirmasi — bila ragu, gunakan tautan formulir.', false);
+            if (utFallback) utFallback.hidden = false;
             utForm.reset();
             if (utFiles) utFiles.textContent = 'Belum ada foto dipilih';
             utDoneSending();
-          }).catch(function () {
-            utShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+          }).catch(function (err) {
+            if (utTimer) clearTimeout(utTimer);
+            if (err && err.name === 'AbortError') {
+              utShowStatus('Pengiriman melewati batas waktu (20 detik) — usulanmu mungkin belum terkirim. Coba lagi atau gunakan tautan formulir.', true);
+            } else {
+              utShowStatus('Gagal terkirim. Periksa koneksimu lalu coba lagi.', true);
+            }
             if (utFallback) utFallback.hidden = false;
             utDoneSending();
           });
