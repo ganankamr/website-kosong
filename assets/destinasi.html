@@ -1002,7 +1002,7 @@
           'kalibiru': ['Sumber Air'],
           'polaman': ['Sumber Air', 'Pemandian', 'Sejarah', 'Gratis'],
           'parebendo': ['Pemandian', 'Ramah Anak'],
-          'asril-park': [],
+          'asril-park': ['Kolam Renang'],
           'kalireco': ['Pemandian', 'Sejarah', 'Gratis'],
           'vnr': ['Pemandian', 'Spot Foto', 'Penginapan', 'Untuk Rombongan'],
           'srigading': ['Candi', 'Sejarah', 'Religi'],
@@ -1196,7 +1196,7 @@
             media = '<div class="ph ' + escAttr(d.cat) + '" aria-hidden="true"><span class="tag on-ph">' + catIcon(d.cat) + CAT_LABEL[d.cat] + '</span>' + ICONS[d.cat] + '<span class="ph-name">' + CAT_LABEL[d.cat] + '</span></div>';
           }
           var noteHtml = d.note ? '<span class="card-note">' + esc(d.note) + '</span>' : '';
-          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + esc(d.rating) + '</span><span class="rt-star" aria-hidden="true">★</span><span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + esc(d.rcount) + ' ulasan Google)</span></span><a class="review-link" href="' + escAttr(reviewUrl(d)) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
+          var ratingHtml = d.rating ? '<span class="card-rating"><span>' + esc(d.rating) + '</span><span class="rt-star" aria-hidden="true">★</span>' + (d.rcount ? '<span class="rt-count">(<svg class="ppl" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + esc(d.rcount) + ' ulasan Google)</span>' : '') + '<a class="review-link" href="' + escAttr(reviewUrl(d)) + '" target="_blank" rel="noopener">Lihat review di Google</a>' : '';
           if (d.pending) {
             card.innerHTML = media +
               '<span class="card-body">' +
