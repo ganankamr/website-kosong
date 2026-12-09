@@ -301,6 +301,11 @@
       .maps-btn { margin-top: 22px; display: inline-flex; align-items: center; gap: 9px; background: var(--pine); color: #f4f8f1; text-decoration: none; font-weight: 800; font-size: 0.95rem; padding: 13px 22px; border-radius: 11px; }
       @media (prefers-color-scheme: dark) { .maps-btn { color: #0d1f16; } }
       .maps-btn:hover { filter: brightness(1.1); }
+      .wa-btn { background: #25D366; color: #ffffff; margin-top: 10px; display: flex; width: fit-content; }
+      .wa-btn[hidden] { display: none; }
+      :root[data-theme="dark"] .maps-btn.wa-btn, :root[data-theme="light"] .maps-btn.wa-btn { color: #ffffff; }
+      @media (prefers-color-scheme: dark) { .maps-btn.wa-btn { color: #ffffff; } }
+      .modal-note { font-size: 0.88rem; font-style: italic; color: var(--ink-soft); }
       .modal-titik { margin: 20px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
       .modal-titik b { color: var(--ink); }
       /* ---------- Galeri foto di modal: foto utama + thumbnail klik + tautan menu lainnya ---------- */
@@ -728,6 +733,10 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Lihat di Google Maps
         </button>
+        <button type="button" class="maps-btn wa-btn" id="kulModalWa" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Hubungi WhatsApp
+        </button>
       </div>
     </div>
 
@@ -794,29 +803,35 @@
            dan info (array [label, isi]).
            ================================================================ */
         var KUL_CATS = [
-          { id: 'legend', label: 'Kuliner Legend' },
-          { id: 'kekinian', label: 'Kuliner Kekinian' },
-          { id: 'kafe', label: 'Kafe' },
-          { id: 'oleh-oleh', label: 'Oleh-Oleh' },
-          { id: 'pasar', label: 'Pasar' },
-          { id: 'kerajinan', label: 'Kerajinan' }
+          { id: 'khas', label: 'Makanan khas Lawang' },
+          { id: 'warung', label: 'Warung makan' },
+          { id: 'restoran', label: 'Rumah makan dan restoran' },
+          { id: 'bakso', label: 'Bakso dan kuliner kaki lima' },
+          { id: 'kafe', label: 'Kedai kopi' },
+          { id: 'jajanan', label: 'Jajanan tradisional' },
+          { id: 'oleh-oleh', label: 'Oleh-oleh khas Lawang' },
+          { id: 'umkm', label: 'Produk makanan UMKM' }
         ];
         var KUL_ICONS = {
-          legend: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
-          kekinian: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2"/><path d="M11 2v2"/></svg>',
+          khas: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c-1.38 0-2.5-1.12-2.5-2.5 0-1.5.55-2.5 1-3.5 1.45-3.05 1-6.5 1-6.5 3 2 6 5.5 6 9a7.5 7.5 0 1 1-15 0c0-2 1-4 2.5-5.5.5 1 1 2 2 3.5Z"/></svg>',
+          warung: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>',
+          restoran: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+          bakso: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.41 1.2-1 1.5-.58.3-.72.65-.75 1.14"/></svg>',
           kafe: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 9h1a3.5 3.5 0 1 1 0 7h-1"/><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M7 2v3"/><path d="M11 2v3"/><path d="M3 22h18"/></svg>',
+          jajanan: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M2 21h20"/><path d="M7 7v4"/><path d="M12 7v4"/><path d="M17 7v4"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>',
           'oleh-oleh': '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
-          pasar: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>',
-          kerajinan: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>'
+          umkm: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C6.6 3 3 5.7 3 9.4c0 1.9 1 3.5 2.7 4.5V19a2 2 0 0 0 2 2h8.6a2 2 0 0 0 2-2v-5.1c1.7-1 2.7-2.6 2.7-4.5C21 5.7 17.4 3 12 3Z"/><path d="m8.6 7.8-1.1 2.7"/><path d="m12.6 7.8-1.1 2.7"/><path d="m16.6 7.8-1.1 2.7"/></svg>'
         };
         var CHIP_ICONS = {
           semua: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>',
-          legend: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/></svg>',
-          kekinian: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"/><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"/><path d=\"M7 2v2\"/><path d=\"M11 2v2\"/></svg>',
+          khas: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c-1.38 0-2.5-1.12-2.5-2.5 0-1.5.55-2.5 1-3.5 1.45-3.05 1-6.5 1-6.5 3 2 6 5.5 6 9a7.5 7.5 0 1 1-15 0c0-2 1-4 2.5-5.5.5 1 1 2 2 3.5Z\"/></svg>',
+          warung: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable=\"false\"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>',
+          restoran: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/></svg>',
+          bakso: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z\"/><path d=\"M7 21h10\"/><path d=\"M19.5 12 22 6\"/><path d=\"M16.25 3c.27.1.8.53.75 1.36-.06.83-.41 1.2-1 1.5-.58.3-.72.65-.75 1.14\"/></svg>',
           kafe: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M17 9h1a3.5 3.5 0 1 1 0 7h-1\"/><path d=\"M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z\"/><path d=\"M7 2v3\"/><path d=\"M11 2v3\"/><path d=\"M3 22h18\"/></svg>',
+          jajanan: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\"/><path d=\"M2 21h20\"/><path d=\"M7 7v4\"/><path d=\"M12 7v4\"/><path d=\"M17 7v4\"/><path d=\"M7 4h.01\"/><path d=\"M12 4h.01\"/><path d=\"M17 4h.01\"/></svg>',
           'oleh-oleh': '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable=\"false\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg>',
-          pasar: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable=\"false\"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>',
-          kerajinan: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable=\"false\"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>'
+          umkm: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3C6.6 3 3 5.7 3 9.4c0 1.9 1 3.5 2.7 4.5V19a2 2 0 0 0 2 2h8.6a2 2 0 0 0 2-2v-5.1c1.7-1 2.7-2.6 2.7-4.5C21 5.7 17.4 3 12 3Z\"/><path d=\"m8.6 7.8-1.1 2.7\"/><path d=\"m12.6 7.8-1.1 2.7\"/><path d=\"m16.6 7.8-1.1 2.7\"/></svg>'
         };
         var KUL_ITEMS = [
           { cat: 'oleh-oleh', name: 'Onde2 HTS',
@@ -832,187 +847,187 @@
             desc: ['Roti Dewi Sri (Toko Roti Dewi Sri) adalah toko roti lawas yang berdiri sejak 1942, dengan papan nama “Toko Roti Legend”, dekat Pasar Lawang. Toko ini tercatat sebagai oleh-oleh khas Kecamatan Lawang.', 'Roti-roti jadul produksi home industry: roti tawar (bulus, kecil, potong, geret, spesial), roti keju, roti sobek, sus mini, bagelen, roti kering, roti bakar, dan soes kering. Oven vintage besar masih dipakai sampai sekarang; soes kering dan roti keju adalah yang paling disebut pengunjung.'],
             info: [['Alamat', 'Jl. Madukoro No. 1, Lawang'], ['Telepon', '+62 341 422522'], ['Jam buka', 'Senin–Sabtu 07.00–20.00 · Minggu 08.00–20.00'], ['Rating', 'Perlu verifikasi — belum ada rating Google terverifikasi di data situs'], ['Catatan', 'Rating Google: perlu verifikasi.']],
             lat: '-7.832514', lng: '112.697803', pid:'1997553414082831', mapsUrl:'https://www.google.com/maps/place/Toko+Roti+Dewi+Sri/data=!4m2!3m1!1s0x2dd7d556b0c7f143:0x9ca08a9ad99e20f7', reviewMapsUrl:'https://www.google.com/maps/place/Toko+Roti+Dewi+Sri/data=!4m2!3m1!1s0x2dd7d556b0c7f143:0x9ca08a9ad99e20f7', titik: 'Lokasi tempat' },
-          { cat: 'legend', name: 'Warung Ilham',
+          { cat: 'warung', name: 'Warung Ilham',
             short: 'Warung di Gg. Agung — diduga Rawon Pak Ilham, rawon legendaris di utara Pasar Lawang sejak medio 1970-an.',
             desc: ['Nama di Google Places hanya tertulis “Warung Ilham”.', 'Kesamaannya dengan “Rawon Pak Ilham” — warung rawon di utara Pasar Lawang yang berdiri sejak medio 1970-an — belum 100% terverifikasi, perlu konfirmasi lapangan.'],
             info: [['Alamat', 'Gg. Agung No. 10, Lawang 65211']],
             lat: '-7.829466', lng: '112.696933', pid:'801675477744868', mapsUrl:'https://www.google.com/maps/place/Warung+Ilham/data=!4m2!3m1!1s0x2dd7d5882b64a659:0xeeabe21fc71f8b9b', titik: 'Lokasi tempat' },
-          { cat: 'legend', name: 'Mungil',
+          { cat: 'warung', name: 'Mungil',
             img: 'kuliner-mungil-maps-1.jpg', alt: 'Fasad Warung Es dan Kue Mungil di Lawang — papan nama \"Warung Es dan Kue Mungil\" di atas bangunan dua lantai berwarna biru-kuning',
             short: 'Warung es & kue legendaris di Lawang — “Tempat Kecil Dengan Kenikmatan Yang Besar”.',
             desc: ['Mungil (Warung Es dan Kue Mungil) adalah warung es & kue legendaris di Lawang, dengan slogan “Tempat Kecil Dengan Kenikmatan Yang Besar”.', 'Menunya bukan cuma kue dan es: tersedia kue basah dan kue kering, es dan aneka minuman, plus makanan berat seperti nasi campur, rawon, dan soto. Cabang lama di depan Pasar Lawang (Jl. Thamrin) sudah tutup — entri ini adalah cabang Jl. Dr. Sutomo, di kawasan Ruko Istana Lawang.'],
             info: [['Alamat', 'Jl. Dr. Sutomo No. 16-17, Krajan, Turirejo, Lawang 65213'], ['Telepon', '+62 341 421247'], ['Jam buka', '07.00–22.00']],
             lat: '-7.828217', lng: '112.698136', pid:'4683445185091400', mapsUrl:'https://www.google.com/maps/place/Warung+Es+dan+Kue+Mungil+Lawang/data=!4m2!3m1!1s0x2dd7d4b126637aed:0x3adbb46db846b83d', reviewMapsUrl:'https://www.google.com/maps/place/Warung+Es+dan+Kue+Mungil+Lawang/data=!4m2!3m1!1s0x2dd7d4b126637aed:0x3adbb46db846b83d', titik: 'Lokasi tempat', rating: '4,1', rcount: '742' },
-          { cat: 'legend', name: 'Janur Kuning',
+          { cat: 'restoran', name: 'Janur Kuning',
             img: 'kuliner-janur-kuning.jpg', alt: 'Sepiring nasi dengan ayam balado, tahu, dan sayur dari Depot Janur Kuning Lawang',
             short: 'Rumah makan Jawa: aneka nasi, rawon, soto, bakso, dan es.',
             desc: ['Janur Kuning (Depot Janur Kuning) adalah rumah makan Jawa dengan menu aneka nasi: nasi campur Bali, nasi rawon, nasi soto ayam/daging, nasi ayam bumbu rujak, nasi ayam penyet, dan nasi kuning khusus hari Minggu.', 'Lauk dan menu lainnya: rawon, soto, kare ayam, empal, lodeh, plus bakso & soto, jus, dan es.'],
             info: [['Tahun berdiri', 'Belum terverifikasi'], ['Alamat', 'Jl. Raya Surabaya–Malang No. 16, Krajan, Turirejo, Lawang — perlu konfirmasi: info lebih baru (Nov 2026) menyebut lokasi di Ruko Istana Lawang No. E1, Jl. Dr. Soetomo, Lawang (kemungkinan pindah atau dua cabang)'], ['Telepon', '+62 341 421237'], ['Harga', 'Kisaran Rp3.750–47.500, ±Rp25.000/orang — berbasis GoFood, bisa berbeda dengan makan di tempat. Contoh: Nasi Campur Bali Daging Rp33.750, Nasi Rawon Rp40.000, Nasi Ayam Penyet Rp38.750'], ['Jam buka', 'Perlu konfirmasi — sumber berbeda: 07.00–21.00 dan 07.00–20.30']],
             lat: '-7.829264', lng: '112.697778', pid:'1070057170287575', mapsUrl:'https://www.google.com/maps/place/Depot+Janur+Kuning/data=!4m2!3m1!1s0x2dd7d5ad33f64ef7:0xd6b8fb4b3d30ff86', reviewMapsUrl:'https://www.google.com/maps/place/Depot+Janur+Kuning/data=!4m2!3m1!1s0x2dd7d5ad33f64ef7:0xd6b8fb4b3d30ff86', titik: 'Lokasi tempat', rating: '4,4', rcount: '433' },
-          { cat: 'legend', name: 'Depot Sari Rasa',
+          { cat: 'restoran', name: 'Depot Sari Rasa',
             img: 'kuliner-depot-sari-rasa.jpg', alt: 'Papan nama dan fasad Depot Sari Rasa di Lawang', gal: [['kuliner-depot-sari-rasa-2.jpg', 'Tahu petis jumbo Depot Sari Rasa'], ['kuliner-depot-sari-rasa-3.jpg', 'Aneka hidangan di meja Depot Sari Rasa — tahu petis, rawon, dan tahu tek']],
             short: 'Depot lama di jalur Surabaya–Malang — andalan tahu petis jumbo, rawon, tahu tek, gado-gado, lontong cap go meh, dan sop buntut.',
             desc: ['Depot Sari Rasa adalah depot lama di jalur Surabaya–Malang, Lawang.', 'Menu andalannya antara lain tahu petis jumbo, rawon, tahu tek, gado-gado, lontong cap go meh, dan sop buntut.'],
             info: [['Tahun berdiri', 'Belum terverifikasi'], ['Alamat', 'Jl. DR. Wahidin No. 61, Lawang 65216'], ['Jam buka', '07.30–16.20']],
             lat: '-7.844939', lng: '112.697713', pid:'849477122697291', mapsUrl:'https://www.google.com/maps/place/Depot+Sari+Rasa+Lawang/data=!4m2!3m1!1s0x2dd62b46d1a14e4b:0x4d14f89ae4330cd6', titik: 'Lokasi tempat' , rating: '4,4', rcount: '1.500' },
-          { cat: 'legend', name: 'Warung Asih',
+          { cat: 'warung', name: 'Warung Asih',
             img: 'kuliner-warung-asih.jpg', alt: 'Spanduk Warung Asih di kawasan pertokoan Jl. Thamrin, Lawang', gal: [['kuliner-warung-asih-2.jpg', 'Nasi rawon Warung Asih'], ['kuliner-warung-asih-3.jpg', 'Nasi goreng Warung Asih']],
             short: 'Warung Jawa legendaris — nasi campur, nasi rawon empal, soto ayam, dan perkedel renyah.',
             desc: ['Warung Asih adalah warung Jawa legendaris di kawasan pertokoan Jl. Thamrin, Lawang.', 'Menu andalannya nasi campur, nasi rawon empal, soto ayam, dan perkedel yang renyah. Harganya agak di atas warung biasa.'],
             info: [['Tahun berdiri', 'Belum terverifikasi'], ['Alamat', 'Jl. Thamrin Pertokoan, Lawang 65211']],
             lat: '-7.837209', lng: '112.697688', pid:'612279648048660', mapsUrl:'https://www.google.com/maps/place/Warung+Asih/data=!4m2!3m1!1s0x2dd62b4c9ebf0405:0xc69ba8a019ff7471', titik: 'Lokasi tempat' , rating: '4,5', rcount: '2.700' },
-          { cat: 'legend', name: 'Nasi Empok Mak Ten',
+          { cat: 'khas', name: 'Nasi Empok Mak Ten',
             img: 'kuliner-nasi-empok-mak-ten-maps-1.jpg', alt: 'Sepiring nasi empok — nasi jagung kuning dengan ikan goreng, lodeh nangka, dan sayur di atas piring bermotif buah',
             short: 'Nasi empok sore hari: nasi kuning dengan ikan goreng, lodeh nangka, sayur, dadar, dan sambal — antreannya panjang.',
             desc: ['Nasi Empok Mak Ten menjual nasi empok — nasi kuning dengan ikan goreng, lodeh nangka, sayur, telur dadar, dan sambal — seharga sekitar Rp10.000.', 'Warung ini buka sore pukul 16.30 sampai habis, dan antreannya dikenal panjang.'],
             info: [['Tahun berdiri', 'Belum terverifikasi'], ['Alamat', 'Jl. Anjasmoro 3B, Lawang 65213'], ['Harga', '±Rp10.000'], ['Jam buka', '16.30–23.00 (buka sore sampai habis)']],
             lat: '-7.826480', lng: '112.689614', pid:'597517826219304', mapsUrl:'https://www.google.com/maps/place/nasi+empok+emak+ten/data=!4m2!3m1!1s0x2dd7d5744263e00b:0x191692ee7efdb5fe', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Depot Banyuwangi',
+          { cat: 'restoran', name: 'Depot Banyuwangi',
             img: 'kuliner-depot-banyuwangi-1.jpg', alt: 'Koloke — ayam goreng tepung saus asam manis dengan nanas, menu favorit Depot Banyuwangi', gal: [['kuliner-depot-banyuwangi-2.jpg', 'Nasi goreng Depot Banyuwangi'], ['kuliner-depot-banyuwangi-3.jpg', 'Capjay kuah Depot Banyuwangi']],
             short: 'Nasi goreng, cwie mie, capjay, koloke, fuyung hai, dan soto kikil.',
             desc: ['Depot Banyuwangi adalah depot masakan Tionghoa-Indonesia di Jl. Thamrin, Lawang, dengan menu nasi goreng, cwie mie, capjay, koloke, fuyung hai, dan soto kikil.'],
             info: [['Alamat', 'Jl. Thamrin No. 12, Lawang 65211'], ['Jam buka', '06.00–21.00']],
             lat: '-7.833165', lng: '112.697369', pid:'454141634301959', mapsUrl:'https://www.google.com/maps/place/Depot+Banyuwangi/data=!4m2!3m1!1s0x2dd7d4b37e511129:0xa088ae37433aee56', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Depot Priangan Lawang',
+          { cat: 'restoran', name: 'Depot Priangan Lawang',
             short: 'Depot di Jl. Thamrin, Lawang — buka 07.00–17.00.',
             desc: ['Depot Priangan Lawang tercatat di Google Places sebagai depot di Jl. Thamrin, Lawang 65211, dengan jam buka 07.00–17.00 setiap hari.'],
             info: [['Alamat', 'Jl. Thamrin, Lawang 65211'], ['Jam buka', '07.00–17.00']],
             lat: '-7.829975', lng: '112.697717', pid:'556791360676387', mapsUrl:'https://www.google.com/maps/place/Depot+Priangan+Lawang/data=!4m2!3m1!1s0x2dd7d4b1518972f1:0x352ab05f20338d7d', titik: 'Lokasi tempat' , rating: '4,3' },
-          { cat: 'kekinian', name: 'Depot Sari Nikmat',
+          { cat: 'restoran', name: 'Depot Sari Nikmat',
             img: 'kuliner-depot-sari-nikmat-1.jpg', alt: 'Bakmi goreng mercon Depot Sari Nikmat', gal: [['kuliner-depot-sari-nikmat-2.jpg', 'Bakmi kuah Depot Sari Nikmat'], ['kuliner-depot-sari-nikmat-3.jpg', 'Salad buah Depot Sari Nikmat']],
             short: 'Bakmi goreng mercon, bakmi kuah, salad buah, dan jus stroberi — ada lunch box sekitar Rp15.000.',
             desc: ['Depot Sari Nikmat berada di Ruko Istana Lawang, Jl. Dr. Sutomo.', 'Menu yang disebut antara lain bakmi goreng mercon, bakmi kuah, salad buah, dan jus stroberi, dengan lunch box sekitar Rp15.000.'],
             info: [['Alamat', 'Ruko Istana Lawang D16-17, Jl. Dr. Sutomo, Lawang'], ['Harga', 'Lunch box ±Rp15.000']] },
-          { cat: 'kekinian', name: 'Depot Al Haq Lawang View',
+          { cat: 'restoran', name: 'Depot Al Haq Lawang View',
             short: 'Rumah makan Jawa di kawasan Perum Lawang View.',
             desc: ['Depot Al Haq Lawang View adalah rumah makan Jawa di Perum Lawang View, Lawang.'],
             info: [['Alamat', 'Perum Lawang View, Lawang 65211'], ['Jam buka', '07.00–17.00']],
             lat: '-7.838420', lng: '112.697070', pid:'575209435490682', mapsUrl:'https://www.google.com/maps/place/Depot+Al+Haq+Lawang+View/data=!4m2!3m1!1s0x2dd62b4b810d3c45:0xa4d9a7dfc0a8959d', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Rumah Makan Padang Minang Saiyo',
+          { cat: 'restoran', name: 'Rumah Makan Padang Minang Saiyo',
             img: 'kuliner-rumah-makan-padang-minang-saiyo.jpg', alt: 'Etalase lauk masakan Padang di Rumah Makan Padang Minang Saiyo', gal: [['kuliner-rumah-makan-padang-minang-saiyo-2.jpg', 'Etalase lauk Padang bertingkat di Rumah Makan Padang Minang Saiyo'], ['kuliner-rumah-makan-padang-minang-saiyo-3.jpg', 'Sepiring nasi Padang dengan ayam goreng di Minang Saiyo']],
             short: 'Rumah makan Padang di Jl. DR. Cipto No. 71, Lawang — buka 08.00–21.00.',
             desc: ['Minang Saiyo adalah rumah makan Padang di Jl. DR. Cipto No. 71, Lawang, dengan etalase lauk Padang dan menu nasi Padang.'],
             info: [['Alamat', 'Jl. DR. Cipto No. 71, Lawang 65215'], ['Jam buka', '08.00–21.00']],
             lat: '-7.857385', lng: '112.689884', pid:'5597168693660851', mapsUrl:'https://www.google.com/maps/place/Rumah+Makan+Padang+Minang+Saiyo/data=!4m2!3m1!1s0x2dd62b3ffec416d5:0x4b6117b3467aa9d', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Rumah Makan Citra Minang',
+          { cat: 'restoran', name: 'Rumah Makan Citra Minang',
             img: 'kuliner-rumah-makan-citra-minang-maps-1.jpg', alt: 'Fasad Rumah Makan Citra Minang — spanduk biru \"Citra Masakan Padang\" di depan rumah makan', gal: [['kuliner-rumah-makan-citra-minang-maps-2.jpg', 'Ruang makan dalam Rumah Makan Citra Minang']],
             short: 'Rumah makan Padang di Jl. Dr. Wahidin No. 2 (Bima Sakti), Lawang.',
             desc: ['Citra Minang adalah rumah makan Padang di Jl. Dr. Wahidin No. 2, kawasan Bima Sakti, Lawang.'],
             info: [['Alamat', 'Jl. Dr. Wahidin No. 2 (Bima Sakti), Lawang 65211']],
             lat: '-7.850503', lng: '112.695283', pid:'873971024007396', mapsUrl:'https://www.google.com/maps/place/Rumah+makan+citra+minang/data=!4m2!3m1!1s0x2dd7fb1c9ec3d413:0x9c5b815828e58990', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Rumah Makan Padang Takana Juo',
+          { cat: 'restoran', name: 'Rumah Makan Padang Takana Juo',
             img: 'kuliner-rumah-makan-padang-takana-juo.jpg', alt: 'Fasad Rumah Makan Padang Takana Juo — masakan Padang', gal: [['kuliner-rumah-makan-padang-takana-juo-2.jpg', 'Sepiring nasi Padang dengan rendang di Takana Juo'], ['kuliner-rumah-makan-padang-takana-juo-3.jpg', 'Sepiring nasi Padang dengan gulai ayam di Takana Juo']],
             short: 'Rumah makan Padang di Jl. Dr. Sutomo No. 62, Lawang — buka 08.00–21.00.',
             desc: ['Takana Juo adalah rumah makan Padang di Jl. Dr. Sutomo No. 62, Lawang; menunya antara lain nasi Padang dengan rendang dan gulai ayam.', 'Buka 08.00–21.00.'],
             info: [['Alamat', 'Jl. Dr. Sutomo No. 62, Lawang 65213'], ['Jam buka', '08.00–21.00']],
             lat: '-7.827474', lng: '112.699376', pid:'1127742195240185', mapsUrl:'https://www.google.com/maps/place/RUMAH+MAKAN+PADANG+TAKANA+JUO+LAWANG/data=!4m2!3m1!1s0x2dd7d5a0c8ffb9b7:0xef712c41344f6f16', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Masakan Padang MM Tawang Sari',
+          { cat: 'restoran', name: 'Masakan Padang MM Tawang Sari',
             img: 'kuliner-masakan-padang-mm-tawang-sari-maps-1.jpg', alt: 'Sepiring nasi Padang dengan rendang, sayur singkong, dan sambal di atas alas bertuliskan \"MM\"',
             short: 'Masakan Padang di Jl. Dr. Sutomo No. 62-B, Lawang — buka 09.00–21.00.',
             desc: ['MM Tawang Sari adalah rumah makan Padang di Jl. Dr. Sutomo No. 62-B, Lawang; buka 09.00–21.00.'],
             info: [['Alamat', 'Jl. Dr. Sutomo No. 62-B, Lawang 65211'], ['Jam buka', '09.00–21.00']],
             lat: '-7.828426', lng: '112.698823', pid:'1251154925943549', mapsUrl:'https://www.google.com/maps/place/Masakan+Padang+MM+Tawang+Sari/data=!4m2!3m1!1s0x2dd7d4b118eb28ad:0x925060a5c4c5dbb6', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Ampera Goyang Lidah',
+          { cat: 'restoran', name: 'Ampera Goyang Lidah',
             img: 'kuliner-ampera-goyang-lidah.jpg', alt: 'Fasad Ampera Goyang Lidah — masakan Padang', gal: [['kuliner-ampera-goyang-lidah-2.jpg', 'Etalase lauk Padang di Ampera Goyang Lidah'], ['kuliner-ampera-goyang-lidah-3.jpg', 'Sepiring nasi Padang di Ampera Goyang Lidah']],
             short: 'Rumah makan Padang di Jl. Thamrin No. 9, Lawang — buka 06.00–22.00.',
             desc: ['Ampera Goyang Lidah adalah rumah makan Padang di Jl. Thamrin No. 9, Lawang, dengan etalase lauk Padang dan menu nasi Padang.', 'Buka 06.00–22.00.'],
             info: [['Alamat', 'Jl. Thamrin No. 9, Lawang 65211'], ['Jam buka', '06.00–22.00']],
             lat: '-7.833092', lng: '112.697359', pid:'1338546713943462', mapsUrl:'https://www.google.com/maps/place/Ampera+Goyang+Lidah/data=!4m2!3m1!1s0x2dd7d4b37f864a77:0xd4eca4600ecb02b2', titik: 'Lokasi tempat' , rating: '4,1' },
-          { cat: 'kekinian', name: 'Ampera Rizqi Minang',
+          { cat: 'restoran', name: 'Ampera Rizqi Minang',
             short: 'Masakan Padang di Jl. DR. Wahidin No. 9, Lawang — buka 08.00–21.00.',
             desc: ['Ampera Rizqi Minang adalah rumah makan Padang di Jl. DR. Wahidin No. 9, Lawang; buka 08.00–21.00.'],
             info: [['Alamat', 'Jl. DR. Wahidin No. 9, Lawang 65215'], ['Jam buka', '08.00–21.00']],
             lat: '-7.852021', lng: '112.694210', pid:'606373889012320', mapsUrl:'https://www.google.com/maps/place/Ampera+Rizqi+Minang+Masakan+Padang/data=!4m2!3m1!1s0x2dd62b40d8d87d5f:0x5c342a1344fad152', titik: 'Lokasi tempat' , rating: '4,3' },
-          { cat: 'kekinian', name: 'R.M Masakan Padang Lawang',
+          { cat: 'restoran', name: 'R.M Masakan Padang Lawang',
             img: 'kuliner-r-m-masakan-padang-lawang.jpg', alt: 'Sepiring nasi Padang dari R.M Masakan Padang Lawang', gal: [['kuliner-r-m-masakan-padang-lawang-2.jpg', 'Sepiring nasi Padang dengan rendang dari R.M Masakan Padang Lawang'], ['kuliner-r-m-masakan-padang-lawang-3.jpg', 'Dua piring nasi Padang dari R.M Masakan Padang Lawang']],
             short: 'Rumah makan Padang di Jl. Thamrin No. 83, Lawang.',
             desc: ['R.M Masakan Padang Lawang adalah rumah makan Padang di Jl. Thamrin No. 83, Lawang; menunya antara lain nasi Padang dengan rendang.'],
             info: [['Alamat', 'Jl. Thamrin No. 83, Lawang 65211']],
             lat: '-7.830758', lng: '112.697487', pid:'623279413723743', mapsUrl:'https://www.google.com/maps/place/R.M+MASAKAN+PADANG+LAWANG/data=!4m2!3m1!1s0x2dd7d50065afae4d:0xbcd7afc2ebde0a73', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Warung Sate Gule Kambing Bu Tutik',
+          { cat: 'warung', name: 'Warung Sate Gule Kambing Bu Tutik',
             img: 'kuliner-warung-sate-gule-kambing-bu-tutik.jpg', alt: 'Sate kambing dan sepiring nasi gule di Warung Sate Gule Kambing Bu Tutik',
             short: 'Andalan gule kambing dan sate kambing campur berpotongan besar, plus nasi gule dan rawon.',
             desc: ['Warung Sate Gule Kambing Bu Tutik di Bedali, Lawang, dikenal dengan gule kambing dan sate kambing campur berpotongan besar.', 'Menu lainnya antara lain nasi gule dan rawon.'],
             info: [['Alamat', 'Jl. DR. Cipto No. 46, Bedali, Lawang 65215'], ['Jam buka', '07.30–17.00 menurut Places (sumber lain menyebut 09.00–20.00 — belum konsisten)']],
             lat: '-7.855757', lng: '112.691101', pid:'2167212110361612', mapsUrl:'https://www.google.com/maps/place/Warung+Sate+Kambing+Bu+Tutik/data=!4m2!3m1!1s0x2dd62b3ff75061c1:0xd2997595ba20588e', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Dapoer Nyai',
+          { cat: 'warung', name: 'Dapoer Nyai',
             short: 'Dapoer di Jl. Anjasmoro No. 1B/26, Lawang — buka 08.00–20.00.',
             desc: ['Dapoer Nyai tercatat di Google Places di Jl. Anjasmoro No. 1B/26, Lawang, dengan jam buka 08.00–20.00.'],
             info: [['Alamat', 'Jl. Anjasmoro No. 1B/26, Lawang 65213']],
             lat: '-7.826985', lng: '112.698227', pid:'994059245964239', mapsUrl:'https://www.google.com/maps/place/Dapoer+Nyai/data=!4m2!3m1!1s0x2dd7d5818c245d45:0x341874aa046e4051', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Warung Lawas Bu Koes (Lalapan)',
+          { cat: 'warung', name: 'Warung Lawas Bu Koes (Lalapan)',
             img: 'kuliner-warung-lawas-bu-koes.jpg', alt: 'Papan nama Warung Lawas Bu Koes di Jl. Thamrin, Lawang',
             short: 'Warung Jawa dan lalapan yang buka dari sore sampai dini hari.',
             desc: ['Warung Lawas Bu Koes adalah warung Jawa/lalapan di Jl. Thamrin, Lawang, yang jam bukanya sore sampai dini hari.'],
             info: [['Alamat', 'Jl. Thamrin No. 66, Lawang 65211'], ['Jam buka', '15.00–04.00']],
             lat: '-7.831240', lng: '112.697409', pid:'9059899557379152', mapsUrl:'https://www.google.com/maps/place/Warung+Lawas+Bu+Koes+(SOTO+%26+LALAPAN)/data=!4m2!3m1!1s0x2dd7d4b3f8435b71:0xca91cf6cf390d1ed', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Warung Mak Sut Lawang',
+          { cat: 'warung', name: 'Warung Mak Sut Lawang',
             short: 'Warung makan di Gg. Sbr Bibis No. 81, Lawang — buka 06.00–20.00.',
             desc: ['Warung Mak Sut Lawang adalah warung makan di Gg. Sbr Bibis No. 81, Lawang; buka 06.00–20.00.'],
             info: [['Alamat', 'Gg. Sbr Bibis No. 81, Lawang 65214'], ['Jam buka', '06.00–20.00']],
             lat: '-7.830422', lng: '112.686854', pid:'2037121883398171', mapsUrl:'https://www.google.com/maps/place/Warung+Mak+Sut+Lawang/data=!4m2!3m1!1s0x2dd7d5d00f001dc9:0x57814eb9a6b5b082', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Warung Mak Nur Pujasera Lawang',
+          { cat: 'warung', name: 'Warung Mak Nur Pujasera Lawang',
             short: 'Warung soto di kawasan pujasera Lawang.',
             desc: ['Warung Mak Nur adalah warung soto di kawasan Pujasera Lawang.'],
             info: [['Alamat', 'Pujasera, Lawang 65211'], ['Jam buka', '07.00–21.00']],
             lat: '-7.836490', lng: '112.694664', pid:'822415629119210', mapsUrl:'https://www.google.com/maps/place/Warung+Mak+Nur+Pujasera+Lawang/data=!4m2!3m1!1s0x2dd62b003ef09d75:0x766edfc71fcaff05', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Warung Lapangan (Lalapan & Bakso)',
+          { cat: 'warung', name: 'Warung Lapangan (Lalapan & Bakso)',
             short: 'Warung lalapan dan bakso di Jl. Sumber Waras, Lawang — buka 12.00–22.00.',
             desc: ['Warung Lapangan adalah warung lalapan dan bakso di Jl. Sumber Waras, Lawang; buka 12.00–22.00.'],
             info: [['Alamat', 'Jl. Sumber Waras, Lawang 65216'], ['Jam buka', '12.00–22.00']],
             lat: '-7.843625', lng: '112.699543', pid:'584446861029937', mapsUrl:'https://www.google.com/maps/place/Warung+Lapangan+(Lalapan+%26+Bakso)/data=!4m2!3m1!1s0x2dd62b005bb37a83:0x3e9a582d0ee20467', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Warung Hiroza Lawang',
+          { cat: 'warung', name: 'Warung Hiroza Lawang',
             short: 'Warung makan di Lawang.',
             desc: ['Warung Hiroza Lawang tercatat di Google Places di kawasan Lawang; alamat jalannya belum terverifikasi.'],
             info: [['Alamat', 'Alamat jalan belum terverifikasi']],
             lat: '-7.824665', lng: '112.692337', pid:'1230902768003078', mapsUrl:'https://www.google.com/maps/place/Warung+Hiroza+Lawang/data=!4m2!3m1!1s0x2dd7d5007ce14adb:0xb3e7bb45359573fe', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Rumah Bakso Malang',
+          { cat: 'bakso', name: 'Rumah Bakso Malang',
             img: 'kuliner-rumah-bakso-malang.jpg', alt: 'Bakso disajikan dari dandang di Rumah Bakso Malang, Lawang', gal: [['kuliner-rumah-bakso-malang-2.jpg', 'Dandang bakso dan etalase gorengan di Rumah Bakso Malang']],
             short: 'Rumah bakso di Green Paradise Regency, Jl. Anjasmoro No. 10, Lawang — buka 10.00–20.00.',
             desc: ['Rumah Bakso Malang adalah rumah bakso di Ruko B Green Paradise Regency, Jl. Anjasmoro No. 10, Lawang; menunya antara lain bakso tetelan, bakso iga, bakso keju, bakso urat, dan bakso mercon.', 'Buka 10.00–20.00.'],
             info: [['Alamat', 'Green Paradise Regency Ruko B, Jl. Anjasmoro No. 10, Lawang 65213'], ['Jam buka', '10.00–20.00']],
             lat: '-7.826286', lng: '112.695946', pid:'5404825262873529', mapsUrl:'https://www.google.com/maps/place/?q=place_id:ChIJ52dOZLfU1y0RRSOBujOmmRE', titik: 'Lokasi tempat' , rating: '4,6', rcount: '5.000' },
-          { cat: 'kekinian', name: 'Bakso Senggol Lawang',
+          { cat: 'bakso', name: 'Bakso Senggol Lawang',
             img: 'kuliner-bakso-senggol-lawang.jpg', alt: 'Semangkuk bakso dari Bakso Senggol Lawang', gal: [['kuliner-bakso-senggol-lawang-2.jpg', 'Semangkuk Bakso Senggol dengan bakso besar, tahu, dan pangsit']],
             short: 'Bakso di Jl. Untung Suropati No. 10, Lawang — buka 09.00–21.00.',
             desc: ['Bakso Senggol Lawang adalah warung bakso di Jl. Untung Suropati No. 10, Lawang; menunya antara lain bakso besar dengan tahu dan pangsit.', 'Buka 09.00–21.00.'],
             info: [['Alamat', 'Jl. Untung Suropati No. 10, Lawang 65211'], ['Jam buka', 'Sampai 21.00']],
             lat: '-7.830867', lng: '112.694892', pid:'532162669406262', mapsUrl:'https://www.google.com/maps/place/Bakso+Senggol+Lawang/data=!4m2!3m1!1s0x2dd7d4b4299fb6bb:0x5d8c9c421321a01a', titik: 'Lokasi tempat' , rating: '4,5' },
-          { cat: 'kekinian', name: 'Bakso Solo & Mie Ayam Lawang',
+          { cat: 'bakso', name: 'Bakso Solo & Mie Ayam Lawang',
             img: 'kuliner-bakso-solo-mie-ayam-lawang.jpg', alt: 'Semangkuk mie ayam dari Bakso Solo & Mie Ayam Lawang',
             short: 'Bakso Solo dan mie ayam di Jl. Thamrin, Lawang — buka 08.00–21.00.',
             desc: ['Bakso Solo & Mie Ayam Lawang adalah warung bakso Solo dan mie ayam di Jl. Thamrin, Lawang; buka 08.00–21.00.'],
             info: [['Alamat', 'Jl. Thamrin, Lawang 65211']],
             lat: '-7.835245', lng: '112.697474', pid:'922877606700715', mapsUrl:'https://www.google.com/maps/place/BAKSO+SOLO+%26+MIE+AYAM+LAWANG/data=!4m2!3m1!1s0x2dd7d5549409a667:0xb4e094f0069885f', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Cak Kribo Mie Ayam Bakso Solo',
+          { cat: 'bakso', name: 'Cak Kribo Mie Ayam Bakso Solo',
             short: 'Mie ayam dan bakso Solo di Jl. Panglima Sudirman No. 4, Lawang — buka 08.00–20.30.',
             desc: ['Cak Kribo adalah warung mie ayam dan bakso Solo di Jl. Panglima Sudirman No. 4, Lawang; buka 08.00–20.30.'],
             info: [['Alamat', 'Jl. Panglima Sudirman No. 4, Lawang 65211']],
             lat: '-7.829380', lng: '112.696561', pid:'820829676031751', mapsUrl:'https://www.google.com/maps/place/Mie+Ayam%26Bakso+Solo+Cak+Kribo/data=!4m2!3m1!1s0x2dd7d530d42206e3:0x1b9237ddb01d2632', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Ayam Geprek Bangsus',
+          { cat: 'warung', name: 'Ayam Geprek Bangsus',
             img: 'kuliner-ayam-geprek-bangsus-3.jpg', alt: 'Geprek keju — ayam geprek sambal bertabur keju dengan nasi, tahu, dan timun di Ayam Geprek Bangsus',
             short: 'Ayam geprek di Jl. Dr. Sutomo No. 58, Lawang.',
             desc: ['Ayam Geprek Bangsus adalah rumah makan ayam geprek di Jl. Dr. Sutomo No. 58, Lawang.'],
             info: [['Alamat', 'Jl. Dr. Sutomo No. 58, Lawang 65213']],
             lat: '-7.828632', lng: '112.698140', pid:'931104172472435', mapsUrl:'https://www.google.com/maps/place/Ayam+Geprek+Bangsus/data=!4m2!3m1!1s0x2dd7d545c6beccaf:0xce51513ae9c1ac', titik: 'Lokasi tempat' , rating: '4,1' },
-          { cat: 'kekinian', name: 'Kebab Razaak',
+          { cat: 'bakso', name: 'Kebab Razaak',
             img: 'kuliner-kebab-razaak-1.jpg', alt: 'Kebab reguler Kebab Razaak', gal: [['kuliner-kebab-razaak-2.jpg', 'Roti maryam coklat keju Kebab Razaak'], ['kuliner-kebab-razaak-3.jpg', 'Salad maryam daging Kebab Razaak']],
             short: 'Kedai kebab di Jl. Dr. Sutomo No. 30, Lawang — buka 16.00–22.00.',
             desc: ['Kebab Razaak berada di Jl. Dr. Sutomo, Lawang.', 'Ada listing kedua di Jl. Sumber Waras — diduga cabang atau titik berbeda; yang dipakai di sini adalah titik Jl. Dr. Sutomo.'],
             info: [['Alamat', 'Jl. Dr. Sutomo No. 30, Lawang 65213']],
             lat: '-7.827808', lng: '112.698892', pid:'1992469384571673', mapsUrl:'https://www.google.com/maps/place/Kebab+Razaak/data=!4m2!3m1!1s0x2dd7d5375c53b5f1:0xeba8949666419d2a', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Warung Bunda Nasi Goreng Jawa',
+          { cat: 'warung', name: 'Warung Bunda Nasi Goreng Jawa',
             img: 'kuliner-warung-bunda-nasi-goreng-jawa.jpg', alt: 'Spanduk Warung Bunda — nasi goreng Jawa, mie goreng Jawa, tahu lontong, dan soto',
             short: 'Nasi goreng Jawa di Pujasera Malang Anggun Sejahtera, Sumberporong.',
             desc: ['Warung Bunda Nasi Goreng Jawa berada di Pujasera Malang Anggun Sejahtera, Perum MAS, Sumberporong, Lawang.'],
             info: [['Alamat', 'Pujasera Malang Anggun Sejahtera, Perum MAS Kios F.4-5, Sumberporong, Lawang 65216']],
             lat: '-7.823749', lng: '112.724546', pid:'1039950384560149', mapsUrl:'https://www.google.com/maps/place/Warung+Bunda+Nasi+Goreng+Jawa/data=!4m2!3m1!1s0x2dd7d368394abe27:0x39471e5820c2b207', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Tahu Campur Cak Mbang',
+          { cat: 'bakso', name: 'Tahu Campur Cak Mbang',
             short: 'Tahu campur di Lawang — buka pagi hingga awal siang.',
             desc: ['Tahu Campur Cak Mbang tercatat di Google Places di kawasan Lawang; alamat jalannya belum terverifikasi.', 'Jangan samakan dengan “Tahu Campur Pak Mul” — namanya berbeda dan belum terbukti sama.'],
             info: [['Alamat', 'Alamat jalan belum terverifikasi']],
             lat: '-7.830192', lng: '112.693724', pid:'1933042027396312', mapsUrl:'https://www.google.com/maps/place/Tahu+Campur+Cak+Mbang/data=!4m2!3m1!1s0x2dd7d50031f5557f:0x8224d839ca00f0d4', titik: 'Lokasi tempat' },
-          { cat: 'kekinian', name: 'Sate Ayam Madura',
+          { cat: 'bakso', name: 'Sate Ayam Madura',
             short: 'Sate ayam Madura di Lawang — buka sore hingga malam (17.30–22.00).',
             desc: ['Tercatat di Google Places dengan nama generik “Sate Ayam Madura”; alamat jalannya belum terverifikasi.', 'Diduga terkait “Sate Ayam Madura Cak Man”, tapi hal itu belum terverifikasi.'],
             info: [['Alamat', 'Alamat jalan belum terverifikasi']],
@@ -1080,7 +1095,7 @@
             desc: ["Soft Ice Brother's adalah kafe/es krim di Jl. DR. Wahidin, Lawang."],
             info: [['Alamat', 'Jl. DR. Wahidin No. 15, Lawang 65216']],
             lat: '-7.843108', lng: '112.698100', pid:'590498537172454', mapsUrl:'https://www.google.com/maps/place/Soft+Ice+Brother%27s/data=!4m2!3m1!1s0x2dd62b6bfc303a3f:0x9d2d225f671f1329', titik: 'Lokasi tempat', rating: '4,6', rcount: '560' },
-          { cat: 'kekinian', name: 'Gudang Durian Es Teler Creamy Malang',
+          { cat: 'jajanan', name: 'Gudang Durian Es Teler Creamy Malang',
             img: 'kuliner-gudang-durian-es-teler-creamy-malang.jpg', alt: 'Segelas es teler durian dan alpukat dari Gudang Durian Es Teler Creamy Malang', gal: [['kuliner-gudang-durian-es-teler-creamy-malang-2.jpg', 'Es dawet durian dari Gudang Durian Es Teler Creamy']],
             short: 'Es teler durian yang buka sampai tengah malam.',
             desc: ['Gudang Durian Es Teler Creamy Malang menjual es teler durian di Jl. Dr. Sutomo, Lawang, dan buka sampai pukul 00.00.'],
@@ -1094,7 +1109,7 @@
             desc: ['Telo Ungu Ketindan adalah pabrik sekaligus toko oleh-oleh olahan ubi ungu di Ketindan, Lawang.', 'Produknya antara lain Bakpao Telo, Pia Telo, Nastelo, dan Pia Buah Spesial — diproduksi segar setiap hari dan bersertifikat Halal MUI. Di lokasinya juga ada kedai kopi.'],
             info: [['Alamat', 'Jl. Walisongo, Krajan, Ketindan, Lawang'], ['Jam buka', '08.00–17.00']],
             lat: '-7.835605', lng: '112.683271', pid:'1301132681129500', mapsUrl:'https://www.google.com/maps/place/Telo+Ungu+Ketindan+Lawang/data=!4m2!3m1!1s0x2dd7d5002bd3106f:0x5b95f655443ec05b', reviewMapsUrl:'https://www.google.com/maps/place/Telo+Ungu+Ketindan+Lawang/data=!4m2!3m1!1s0x2dd7d5002bd3106f:0x5b95f655443ec05b', titik: 'Lokasi tempat' },
-          { cat: 'oleh-oleh', name: 'Rizky Kue',
+          { cat: 'jajanan', name: 'Rizky Kue',
             loc: 'Jl. Sumber Wuni, Lawang',
             img: 'kuliner-rizky-kue-1.jpg', alt: 'Lemper Rizky Kue', gal: [['kuliner-rizky-kue-2.jpg', 'Onde-onde Rizky Kue'], ['kuliner-rizky-kue-3.jpg', 'Risoles Rizky Kue']],
             short: 'Kue tok dan aneka kue basah, sekitar Rp5.000.',
@@ -1120,7 +1135,7 @@
             desc: ['Agen Kue Kios Biru adalah toko kue/cupcake di Pasar Baru Lawang, Jl. Thamrin.'],
             info: [['Alamat', 'Pasar Baru Lawang, Jl. Thamrin, Lawang'], ['Jam buka', '06.00–13.00'], ['Rating', 'Perlu verifikasi — belum ada rating Google terverifikasi di data situs'], ['Catatan', 'Rating Google: perlu verifikasi.']],
             lat: '-7.829158', lng: '112.697206', pid:'1137092967951168', mapsUrl:'https://www.google.com/maps/place/Agen+Kue+%22Kios+Biru%22/data=!4m2!3m1!1s0x2dd7d4b6bab1c5ed:0xdd59fee0a5b7fa49', reviewMapsUrl:'https://www.google.com/maps/place/Agen+Kue+%22Kios+Biru%22/data=!4m2!3m1!1s0x2dd7d4b6bab1c5ed:0xdd59fee0a5b7fa49', titik: 'Lokasi tempat' },
-          { cat: 'oleh-oleh', name: 'Kue LopeSz dan Putu',
+          { cat: 'jajanan', name: 'Kue LopeSz dan Putu',
             loc: 'Gg. Agung, Lawang',
             img: 'kuliner-kue-lopesz-dan-putu.jpg', alt: 'Kue putu hijau dan putih dengan taburan kelapa parut',
             short: 'Kue putu dan lupis sore hari di Gg. Agung.',
@@ -1133,7 +1148,7 @@
             desc: ['Kue Wardhani adalah toko kue/cupcake di Jl. Sumber Sekar, Lawang, yang buka sejak pukul 04.30.'],
             info: [['Alamat', 'Jl. Sumber Sekar No. 176, Lawang'], ['Jam buka', '04.30–13.00'], ['Rating', 'Perlu verifikasi — belum ada rating Google terverifikasi di data situs'], ['Catatan', 'Rating Google: perlu verifikasi.']],
             lat: '-7.846497', lng: '112.700117', pid:'1986360168500192', mapsUrl:'https://www.google.com/maps/place/Kue+Wardhani/data=!4m2!3m1!1s0x2dd62b4f67511d99:0x990a4ae4b6bbfe35', reviewMapsUrl:'https://www.google.com/maps/place/Kue+Wardhani/data=!4m2!3m1!1s0x2dd62b4f67511d99:0x990a4ae4b6bbfe35', titik: 'Lokasi tempat' },
-          { cat: 'oleh-oleh', name: 'Kue Oleh-oleh Prola',
+          { cat: 'umkm', name: 'Kue Oleh-oleh Prola',
             loc: 'Jl. Hamid Rusdi Gg. Mawar No. 156, Lawang',
             img: 'kuliner-kue-oleh-oleh-prola.jpg', alt: 'Potongan prol tape dan kemasan Prola',
             short: 'Kue oleh-oleh made by order — pesan minimal H-1 (IG: prola_indonesia).',
@@ -1160,7 +1175,7 @@
             desc: ['Rindu Malang Kue & Oleh-oleh adalah toko roti (bakery) dan oleh-oleh di Jl. Thamrin No. 5, Lawang.'],
             info: [['Alamat', 'Jl. Thamrin No. 5, Lawang, Kec. Lawang, Kabupaten Malang, Jawa Timur 65211'], ['Telepon', '0822-4484-2003'], ['Jam buka', '10.00–21.00 setiap hari']],
             lat: '-7.8336377', lng: '112.6974119', mapsUrl:'https://www.google.com/maps/place/Rindu+Malang+Kue+%26+Oleh-oleh/@-7.8336377,112.6974119,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d57234b3fd77:0xc198aadcc78dd780!8m2!3d-7.8336377!4d112.6974119!16s%2Fg%2F11zzfyl21m?hl=id&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D', reviewMapsUrl:'https://www.google.com/maps/place/Rindu+Malang+Kue+%26+Oleh-oleh/@-7.8336377,112.6974119,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d57234b3fd77:0xc198aadcc78dd780!8m2!3d-7.8336377!4d112.6974119!16s%2Fg%2F11zzfyl21m?hl=id&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D', titik: 'Toko kue & oleh-oleh', rating: '5,0', rcount: '2' },
-          { cat: 'kekinian', name: 'Ketindan Trad',
+          { cat: 'restoran', name: 'Ketindan Trad',
             fas: ['Kolam Renang', 'Edukasi Kambing', 'Edukasi Alpukat', 'Jalur Offroad'],
             short: 'Rumah makan di Ketindan yang merangkap tempat wisata.',
             desc: ['Ketindan Trad adalah rumah makan di Krajan, Ketindan, Lawang — di Google Maps tercatat sebagai restoran.', 'Jam bukanya belum terverifikasi.'],
@@ -1288,11 +1303,11 @@
             desc: ['Cafe Lanfish adalah kafe di Jl. Argomoyo No. 16, Lawang, yang buka malam hari sampai tengah malam.', 'Selain kafe, tempat ini juga menjual ikan gabus — di Google Maps namanya tercatat “cafelanfish n AsianSnakehead”. Ulasannya di Google Maps masih sedikit (5 ulasan).'],
             info: [['Alamat', 'Jl. Argomoyo No. 16, Lawang, Kec. Lawang, Kabupaten Malang, Jawa Timur 65211'], ['Telepon', '0896-5478-0664'], ['Jam buka', '18.00–24.00 · Sabtu 09.30–24.00 · Rabu tutup']],
             lat: '-7.8358861', lng: '112.6907013', mapsUrl:'https://www.google.com/maps/place/cafelanfish+n+AsianSnakehead,+Jl.+Argomoyo+No.16,+Lawang,+Kec.+Lawang,+Kabupaten+Malang,+Jawa+Timur+65211/@-7.8358861,112.6907013,17z/data=!4m9!1m2!2m1!1sCafe+Lanfish+Lawang+Malang!3m5!1s0x2dd7d54bdf200227:0xb228b6be5d273c39!8m2!3d-7.8358861!4d112.6907013!16s%2Fg%2F11tfyrlyl2', reviewMapsUrl:'https://www.google.com/maps/place/cafelanfish+n+AsianSnakehead,+Jl.+Argomoyo+No.16,+Lawang,+Kec.+Lawang,+Kabupaten+Malang,+Jawa+Timur+65211/@-7.8358861,112.6907013,17z/data=!4m9!1m2!2m1!1sCafe+Lanfish+Lawang+Malang!3m5!1s0x2dd7d54bdf200227:0xb228b6be5d273c39!8m2!3d-7.8358861!4d112.6907013!16s%2Fg%2F11tfyrlyl2', titik: 'Lokasi tempat', rating: '5,0', rcount: '5' },
-          { cat: 'pasar', name: 'Pasar Lawang', loc: 'Lawang — alamat jalan persis perlu verifikasi',
+          { cat: 'jajanan', name: 'Pasar Lawang', loc: 'Lawang — alamat jalan persis perlu verifikasi',
             short: 'Pasar tradisional Lawang — titik acuan banyak tempat di situs ini: Roti Dewi Sri di dekatnya, Toko Kue Mubarokah di selatannya, Kalibiru ±50 m di belakangnya.',
             desc: ['Pasar Lawang adalah pasar tradisional di Kecamatan Lawang. Di data situs ini, pasar ini menjadi titik acuan sejumlah tempat: Toko Roti Dewi Sri berada di dekat Pasar Lawang, Toko Kue Mubarokah beralamat di Jl. Kauman Selatan Pasar Lawang, dan kolam Kalibiru berada ±50 meter di belakang Pasar Lawang, di sebelah Masjid Baiturrahman.', 'Alamat jalan persis, jam operasional, dan rating Google pasar ini belum ada di data situs Visit Lawang, jadi ketiganya ditandai perlu verifikasi.'],
             info: [['Alamat', 'Perlu verifikasi — belum ada alamat jalan terverifikasi di data situs'], ['Jam buka', 'Perlu verifikasi'], ['Rating', 'Perlu verifikasi — belum ada rating Google terverifikasi di data situs'], ['Catatan', 'Alamat, jam buka & rating: perlu verifikasi.']], rating: '4,4' },
-          { cat: 'pasar', name: 'Pasar Lawang Pagi (Sentra Jajan Pasar)', loc: 'Lawang — lokasi persis perlu verifikasi',
+          { cat: 'jajanan', name: 'Pasar Lawang Pagi (Sentra Jajan Pasar)', loc: 'Lawang — lokasi persis perlu verifikasi',
             short: 'Pasar pagi yang dikenal sebagai sentra jajan pasar di Lawang — tempat berburu kue dan jajanan tradisional pagi hari.',
             desc: ['Pasar Lawang Pagi dikenal sebagai sentra jajan pasar di Lawang — rujukan untuk kue basah dan jajanan tradisional di pagi hari.', 'Detail alamat, jam operasional, dan rating tempat ini belum ada di data situs Visit Lawang, jadi semuanya ditandai perlu verifikasi. Jajan pasar yang sudah terdata bisa dilihat juga di Agen Kue Kios Biru, Rizky Kue, dan Toko Kue Mubarokah di halaman ini.'],
             info: [['Alamat', 'Perlu verifikasi — belum ada alamat terverifikasi di data situs'], ['Jam buka', 'Perlu verifikasi (pasar pagi)'], ['Rating', 'Perlu verifikasi — belum ada rating Google terverifikasi di data situs'], ['Catatan', 'Semua detail tempat ini perlu verifikasi.']] }
@@ -1508,7 +1523,7 @@
         function searchMatch(card) {
           var q = searchQuery();
           if (!q) return true;
-          var haystack = (card.getAttribute('data-name') || '') + ' ' + (card.getAttribute('data-desc') || '') + ' ' + ((card.getAttribute('data-tags') || '').split('|').join(' '));
+          var haystack = (card.getAttribute('data-name') || '') + ' ' + (card.getAttribute('data-desc') || '') + ' ' + ((card.getAttribute('data-tags') || '').split('|').join(' ')) + ' ' + (card.getAttribute('data-loc') || '');
           return haystackMatches(haystack, q);
         }
 
@@ -1568,7 +1583,12 @@
           var activeChipEl = document.querySelector('.chip.active');
           var catLabel = activeChipEl ? activeChipEl.textContent.replace(/\s+/g, ' ').trim() : '';
           var catVal = (typeof activeFilter !== 'undefined') ? activeFilter : ((typeof curFilter !== 'undefined') ? curFilter : activeCat);
-          if (catVal === 'kerajinan') return 'Belum ada tempat kerajinan yang terdata di Lawang — kategori ini masih kosong dan akan diisi begitu ada tempat kerajinan yang terverifikasi.';
+          var qEarly = (typeof searchQuery === 'function') ? searchQuery() : '';
+          if (catVal !== 'semua' && catVal !== 'all' && !activeTag && !qEarly && catLabel) {
+            var anyInCat = false;
+            cardEls.forEach(function (c) { if (c.getAttribute('data-cat') === catVal) anyInCat = true; });
+            if (!anyInCat) return 'Belum ada tempat dalam kategori \u201c' + catLabel + '\u201d \u2014 kategori ini masih kosong.';
+          }
           if (catVal !== 'semua' && catVal !== 'all' && catLabel) parts.push('kategori \u201c' + catLabel + '\u201d');
           if (activeTag) parts.push('tag \u201c' + activeTag + '\u201d');
           var q = (typeof searchQuery === 'function') ? searchQuery() : ((input.value || '').trim().toLowerCase());
@@ -1608,6 +1628,30 @@
 
         /* ---------- Kartu kuliner ---------- */
         function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : ((d.lat && d.lng) ? 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lng : (d.gurl || '#')); }
+        /* Alamat lengkap dari baris info 'Alamat' — dipakai untuk pencarian wilayah;
+           alamat yang belum terverifikasi tidak ikut dicari. */
+        function addrOf(d) {
+          var rows = d.info || [];
+          for (var i = 0; i < rows.length; i++) {
+            if (rows[i][0] === 'Alamat') {
+              var v = rows[i][1] || '';
+              if (v.indexOf('Perlu verifikasi') !== -1 || v.indexOf('belum terverifikasi') !== -1) return '';
+              return v;
+            }
+          }
+          return '';
+        }
+        /* Nomor WhatsApp dari baris info 'Telepon': hanya nomor seluler Indonesia
+           (hasil normalisasi berawalan 62 dan digit berikutnya 8); telepon rumah/kantor ditolak. */
+        function waNumberOf(d) {
+          var raw = '';
+          (d.info || []).forEach(function (row) { if (row[0] === 'Telepon') raw = row[1] || ''; });
+          if (!raw) return '';
+          var digits = String(raw).replace(/\D/g, '');
+          if (digits.indexOf('08') === 0) digits = '62' + digits.slice(1);
+          if (digits.indexOf('62') === 0 && digits.charAt(2) === '8') return digits;
+          return '';
+        }
         /* Daftar foto satu entri: foto utama (img/alt) + foto tambahan (gal) */
         function photosOf(d) {
           var p = [];
@@ -1623,6 +1667,7 @@
           card.setAttribute('data-tags', tagsOf(d).join('|'));
           card.setAttribute('data-name', (d.name + ' ' + (d.loc || '') + ' ' + (d.short || '')).toLowerCase());
           card.setAttribute('data-desc', ((d.desc || []).join(' ')).toLowerCase());
+          card.setAttribute('data-loc', (addrOf(d) + ' ' + (d.loc || '')).toLowerCase());
           card.setAttribute('aria-haspopup', 'dialog');
           var media;
           if (d.img) {
@@ -1701,9 +1746,13 @@
           } else {
             galEl.hidden = true;
           }
-          document.getElementById('kulModalDesc').innerHTML = pending
+          var descEl = document.getElementById('kulModalDesc');
+          descEl.innerHTML = pending
             ? '<p>Info detail menyusul.</p>'
             : (d.desc || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+          if (!pending && (d.desc || []).length === 1 && (d.desc[0] || '').length < 150 && (d.info || []).length <= 1) {
+            descEl.innerHTML += '<p class="modal-note">Informasi tempat ini sedang dilengkapi.</p>';
+          }
           var infoEl = document.getElementById('kulModalInfo');
           infoEl.innerHTML = pending ? '' : (d.info || []).map(function (row) {
             return '<div class="info-row"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
@@ -1725,6 +1774,15 @@
             mapsBtn.style.display = 'none';
             mapsBtn.onclick = null;
             titikEl.hidden = true; titikEl.innerHTML = '';
+          }
+          var waBtn = document.getElementById('kulModalWa');
+          var waNum = pending ? '' : waNumberOf(d);
+          if (waNum) {
+            waBtn.hidden = false;
+            waBtn.onclick = function () { window.open('https://wa.me/' + waNum, '_blank', 'noopener'); };
+          } else {
+            waBtn.hidden = true;
+            waBtn.onclick = null;
           }
           overlay.hidden = false;
           overlay.classList.add('open');
