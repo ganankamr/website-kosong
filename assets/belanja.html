@@ -482,6 +482,13 @@
       :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
       .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
       .modal-tags:empty { display:none; }
+      /* ---------- Fasilitas: baris sendiri dengan chip outline netral + ikon kecil — sengaja beda dari pil tag mint, dan tidak bisa diklik untuk filter ---------- */
+      .card-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+      .fas-label { font-size:.8rem; font-weight:700; color:var(--ink); }
+      .fchip { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); font-size:.78rem; font-weight:600; line-height:1.35; padding:3px 9px; border-radius:8px; }
+      .fchip svg { flex:none; color:var(--pine); }
+      .modal-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; }
+      .modal-fas:empty { display:none; }
       .tagbar { display:none; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:24px; padding:11px 16px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); font-size:.92rem; color:var(--ink-soft); scroll-margin-top:96px; }
       .tagbar.show { display:flex; }
       .tagbar b { color:var(--ink); }
@@ -567,6 +574,7 @@
             <h2 id="modalTitle"></h2>
             <div class="modal-loc" id="modalLoc"></div>
             <div class="modal-tags" id="modalTags"></div>
+            <div class="modal-fas" id="modalFas"></div>
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
@@ -662,6 +670,7 @@
             info:[['Alamat','Perlu verifikasi — belum ada alamat terverifikasi di data situs'],['Jam buka','Perlu verifikasi (pasar pagi)'],['Rating','Perlu verifikasi — belum ada rating Google terverifikasi di data situs']],
             note:'Semua detail tempat ini perlu verifikasi.' },
           { type:'UMKM', ph:'toko', icon:'toko', name:'Telo Ungu Ketindan Lawang (Pusat Oleh-Oleh)',
+            fas:['Kedai Kopi'],
             img:'kuliner-telo-ungu-ketindan-lawang.jpg', alt:'Bakpao telo ungu dibelah dengan isi ubi ungu terlihat — produk andalan Telo Ungu Ketindan',
             loc:'Jl. Walisongo, Krajan, Ketindan, Lawang',
             short:'Pusat oleh-oleh ubi ungu: Bakpao Telo, Pia Telo, Nastelo, dan Pia Buah Spesial — produksi segar harian, bersertifikat Halal MUI.',
@@ -756,7 +765,7 @@
         var TAGS = {
           'Pasar Lawang': ['Pasar Tradisional'],
           'Pasar Lawang Pagi (Sentra Jajan Pasar)': ['Pasar Tradisional', 'Jajan Pasar'],
-          'Telo Ungu Ketindan Lawang (Pusat Oleh-Oleh)': ['Oleh-oleh', 'Kedai Kopi'],
+          'Telo Ungu Ketindan Lawang (Pusat Oleh-Oleh)': ['Oleh-oleh'],
           'Roti Dewi Sri': ['Toko Roti', 'Oleh-oleh'],
           'Onde2 HTS': ['Oleh-oleh'],
           'Rindu Malang Kue & Oleh-oleh': ['Toko Roti', 'Oleh-oleh'],
@@ -798,6 +807,11 @@
         function typeIcon(t) { return svgIco(CAT_PATHS[t] || P.tag); }
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
+        /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
+        function fasOf(d) { return d.fas || []; }
+        function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + tagIcon(f) + f + '</span>'; }).join(''); }
+        function fasHtml(d) { var f = fasOf(d); return f.length ? '<span class="card-fas"><span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) + '</span>' : ''; }
+        function fasModalHtml(d) { var f = fasOf(d); return f.length ? '<span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
         function refreshTagUI() {
           var bar = document.getElementById('tagBar');
@@ -885,7 +899,7 @@
           card.innerHTML = media +
             '<span class="card-body">' +
               '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) + fasHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -932,6 +946,7 @@
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
           document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
+          document.getElementById('modalFas').innerHTML = fasModalHtml(d);
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
           var ratingEl = document.getElementById('modalRating');
           if (d.rating) {

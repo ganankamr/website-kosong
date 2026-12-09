@@ -469,6 +469,13 @@
       :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
       .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
       .modal-tags:empty { display:none; }
+      /* ---------- Fasilitas: baris sendiri dengan chip outline netral + ikon kecil — sengaja beda dari pil tag mint, dan tidak bisa diklik untuk filter ---------- */
+      .card-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+      .fas-label { font-size:.8rem; font-weight:700; color:var(--ink); }
+      .fchip { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); font-size:.78rem; font-weight:600; line-height:1.35; padding:3px 9px; border-radius:8px; }
+      .fchip svg { flex:none; color:var(--pine); }
+      .modal-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; }
+      .modal-fas:empty { display:none; }
       .tagbar { display:none; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:24px; padding:11px 16px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); font-size:.92rem; color:var(--ink-soft); scroll-margin-top:96px; }
       .tagbar.show { display:flex; }
       .tagbar b { color:var(--ink); }
@@ -564,6 +571,7 @@
             <h2 id="modalTitle"></h2>
             <div class="modal-loc" id="modalLoc"></div>
             <div class="modal-tags" id="modalTags"></div>
+            <div class="modal-fas" id="modalFas"></div>
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
@@ -690,6 +698,7 @@
             info:[['Koleksi','Museum Nasional Jakarta (inv. D103)'],['Tarikh','851 Saka (3 September 929 M)'],['Asal','Desa Lowokjati, Kec. Lawang']],
             meta:'Prasasti batu · 929 M' },
           { id:'niagara', era:'Era Kolonial · ±1913–1914', name:'Hotel Niagara', loc:'Jl. Dr. Sutomo No. 63, Desa Turirejo, Lawang', img:'sejarah-hotel-niagara.jpg', alt:'Eksterior Hotel Niagara Lawang dari jalan — fasad atas berwarna pink khas dengan struktur putih di bawahnya',
+            fas:['Hotel'],
             short:'Awalnya vila keluarga pengusaha Tionghoa Liem Sian Joe rancangan arsitek Brasil Fritz Joseph Pinedo — dijuluki “Hooge Huis te Lawang”, resmi jadi hotel sejak 1964 dan masih beroperasi.',
             desc:['Hotel Niagara awalnya adalah vila keluarga pengusaha Tionghoa Liem Sian Joe, dirancang arsitek Brasil Fritz Joseph Pinedo. Bangunan ini dibangun sekitar 1913–1914 dan ditempati pada 1918, hingga dijuluki “Hooge Huis te Lawang” (rumah tinggi di Lawang).','Vila ini dijual pada 1960 dan resmi menjadi hotel pada 1964 — dan masih beroperasi sampai sekarang.'],
             info:[['Alamat','Jl. Dr. Sutomo No. 63, Desa Turirejo, Lawang'],['Dibangun','±1913–1914 (ditempati 1918)'],['Arsitek','Fritz Joseph Pinedo'],['Status','Masih beroperasi sebagai hotel (sejak 1964)']],
@@ -702,6 +711,7 @@
             arah:'Berada di Jl. Jend. A. Yani, Desa Sumberporong — gunakan tombol Google Maps untuk navigasi ke titiknya.',
             lat:'-7.824999', lng:'112.715703', pid:'9894717033900295', mapsUrl:'https://www.google.com/maps/place/Kemenkes+RS+Radjiman+Wediodiningrat/data=!4m2!3m1!1s0x2dd7d357f1cc5f01:0x1011d7ec7b8516b9', titik:'Lokasi bangunan', meta:'RS jiwa · sejak 1902' },
           { id:'griya-bina', era:'Era Kolonial · 1911', name:'Gedung Griya Bina (Gedung Bergzicht)', loc:'Jl. Diponegoro No. 399, Lawang', img:'sejarah-gedung-griya-bina.jpg', alt:'Gedung Griya Bina (Bergzicht) — vila kolonial beratap genteng merah di lapangan rumput dengan pohon pinus',
+            fas:['Aula Pertemuan (Resepsi Pernikahan)'],
             short:'Gedung kolonial 1911 bernama Bergzicht — dulu panti asuhan putri Protestan, kini gedung pertemuan dan resepsi pernikahan.',
             desc:['Gedung Griya Bina adalah gedung kolonial yang dibangun pada 1911. Pada masa Belanda gedung ini bernama Bergzicht dan berfungsi sebagai panti asuhan putri Protestan.','Kini gedung ini dipakai sebagai gedung pertemuan dan resepsi pernikahan, dan tercatat juga sebagai Griya Bina GPIB.'],
             info:[['Alamat','Jl. Diponegoro No. 399, Lawang'],['Dibangun','1911'],['Fungsi kini','Gedung pertemuan / resepsi pernikahan']],
@@ -770,9 +780,9 @@
           'polaman': ['Pemandian', 'Era Klasik', 'Religi'],
           'katiden': ['Prasasti', 'Era Klasik'],
           'linggasutan': ['Prasasti', 'Era Klasik'],
-          'niagara': ['Hotel', 'Era Kolonial'],
+          'niagara': ['Era Kolonial'],
           'rsj': ['Rumah Sakit', 'Era Kolonial'],
-          'griya-bina': ['Gedung Pertemuan', 'Era Kolonial'],
+          'griya-bina': ['Era Kolonial'],
           'gereja-jago': ['Gereja', 'Era Kolonial', 'Religi'],
           'denpom': ['Kompleks Militer', 'Era Kolonial'],
           'sdn-lawang-05': ['Sekolah', 'Era Kolonial'],
@@ -837,6 +847,11 @@
         function eraIcon(era) { var p = P.building; if (/Majapahit|Mataram|Sindok|Klasik/.test(era)) { p = P.candi; } else if (era === 'Makam') { p = P.makam; } else if (/Museum/.test(era)) { p = P.museum; } else if (era === 'Dulu & Kini') { p = P.clock; } return svgIco(p); }
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
+        /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
+        function fasOf(d) { return d.fas || []; }
+        function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + tagIcon(f) + f + '</span>'; }).join(''); }
+        function fasHtml(d) { var f = fasOf(d); return f.length ? '<span class="card-fas"><span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) + '</span>' : ''; }
+        function fasModalHtml(d) { var f = fasOf(d); return f.length ? '<span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
         /* ---------- Kategori chip (diturunkan dari era yang sudah tertulis di tiap entri, pengelompokan yang sama seperti eraIcon) ---------- */
         var activeCat = 'semua';
@@ -938,7 +953,7 @@
           card.innerHTML = media +
             '<span class="card-body">' +
               '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + metaHtml + ratingHtml + tagsHtml(d) +
+              '<p>' + d.short + '</p>' + noteHtml + metaHtml + ratingHtml + tagsHtml(d) + fasHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -956,6 +971,7 @@
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
           document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
+          document.getElementById('modalFas').innerHTML = fasModalHtml(d);
           var alertBox = document.getElementById('modalAlert');
           if (d.alert) { alertBox.textContent = d.alert; alertBox.hidden = false; } else { alertBox.hidden = true; alertBox.textContent = ''; }
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');

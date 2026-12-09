@@ -462,6 +462,13 @@
       :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
       .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
       .modal-tags:empty { display:none; }
+      /* ---------- Fasilitas: baris sendiri dengan chip outline netral + ikon kecil — sengaja beda dari pil tag mint, dan tidak bisa diklik untuk filter ---------- */
+      .card-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+      .fas-label { font-size:.8rem; font-weight:700; color:var(--ink); }
+      .fchip { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); font-size:.78rem; font-weight:600; line-height:1.35; padding:3px 9px; border-radius:8px; }
+      .fchip svg { flex:none; color:var(--pine); }
+      .modal-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; }
+      .modal-fas:empty { display:none; }
       .tagbar { display:none; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:24px; padding:11px 16px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); font-size:.92rem; color:var(--ink-soft); scroll-margin-top:96px; }
       .tagbar.show { display:flex; }
       .tagbar b { color:var(--ink); }
@@ -555,6 +562,7 @@
             <h2 id="modalTitle"></h2>
             <div class="modal-loc" id="modalLoc"></div>
             <div class="modal-tags" id="modalTags"></div>
+            <div class="modal-fas" id="modalFas"></div>
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
@@ -640,11 +648,13 @@
             info:[['Alamat','Jl. Anjasmoro GG 1a No. 05, Turi, Turirejo, Lawang 65213'],['Telepon','0812-1666-7509'],['Jam buka','Buka 24 jam']],
             lat:'-7.8260037', lng:'112.6991317', mapsUrl:'https://www.google.com/maps/place/sewa+motor+lawang+malang+murah+%7C+Arindama/data=!4m2!3m1!1s0x2dd7d52913b56e8d:0x9b727444d09acad9', reviewMapsUrl:'https://www.google.com/maps/place/sewa+motor+lawang+malang+murah+%7C+Arindama/data=!4m2!3m1!1s0x2dd7d52913b56e8d:0x9b727444d09acad9', titik:'Lokasi sewa motor', rating:'4,2', rcount:'9' },
           { type:'Peralatan Gunung', ph:'tenda', icon:'tenda', name:'LokaRimba Camp And Outdoor Rent', loc:'Perum Lawang Indah Blok A No. 7, Bedali, Lawang 65215',
+            fas:['Tenda', 'Peralatan Camping/Outdoor'],
             short:'Sewa tenda dan alat camping/outdoor — booking H-2, buka 06.00–23.00.',
             desc:['LokaRimba Camp And Outdoor Rent berada di Perum Lawang Indah Blok A No. 7, Bedali, Lawang.','Tempat ini menyebut dirinya "Camp & Outdoor Rent No.1 Malang Utara" — menyewakan tenda dan peralatan camping/outdoor, dengan pemesanan H-2 (2 hari sebelumnya).'],
             info:[['Alamat','Perum Lawang Indah Blok A No. 7, Krajan, Bedali, Lawang 65215'],['Telepon / WA','0822-3016-6429'],['Jam buka','06.00–23.00 setiap hari'],['Pemesanan','H-2 (2 hari sebelumnya)'],['Instagram','@loka.rimba_outdoor']],
             lat:'-7.8611965', lng:'112.6898541', mapsUrl:'https://www.google.com/maps/place/LokaRimba+Camp+And+Outdoor+Rent/data=!4m2!3m1!1s0x2dd62ba38f7f5ae1:0x8a7142df53f51532', reviewMapsUrl:'https://www.google.com/maps/place/LokaRimba+Camp+And+Outdoor+Rent/data=!4m2!3m1!1s0x2dd62ba38f7f5ae1:0x8a7142df53f51532', titik:'Lokasi rental' },
           { type:'Peralatan Gunung', ph:'tenda', icon:'tenda', name:'Pondok Petualang Arjuno', loc:'Jl. Hamid Rusdi No. 43, Ketindan, Lawang 65214',
+            fas:['Tenda', 'Kompor', 'Sleeping Bag', 'Jaket Gunung', 'Meja Lipat'],
             short:'Toko & sewa alat perkemahan — tenda, kompor, sleeping bag, jaket gunung.',
             desc:['Pondok Petualang Arjuno adalah toko alat-alat perkemahan di Jl. Hamid Rusdi No. 43, Ketindan, Lawang — buka 07.00–22.00 setiap hari.','Menyewakan perlengkapan pendakian/camping, antara lain tenda, kompor, sleeping bag, dan jaket gunung.'],
             info:[['Alamat','Jl. Hamid Rusdi No. 43, Krajan, Ketindan, Lawang 65214'],['Telepon','0856-0781-6559'],['Jam buka','07.00–22.00 setiap hari'],['Harga sewa (daftar harga Instagram, Jul 2025)','Tenda kap 4–5 Rp40.000 · kompor Rp10.000 · sleeping bag Rp10.000 · jaket gunung Rp20.000 · meja lipat Rp15.000 — harga dapat berubah, konfirmasi ke toko'],['Instagram','@pondokpetualangarjuno']],
@@ -660,8 +670,8 @@
            spesifik dan fitur yang hanya dipakai satu entri dihapus, tag sejenis digabung. */
         var TAGS = {
           'Arindama Sewa Motor': ['Sewa Motor', 'Buka 24 Jam'],
-          'LokaRimba Camp And Outdoor Rent': ['Peralatan Gunung', 'Sewa Tenda', 'Camping'],
-          'Pondok Petualang Arjuno': ['Peralatan Gunung', 'Sewa Tenda', 'Toko Alat Kemah']
+          'LokaRimba Camp And Outdoor Rent': ['Peralatan Gunung', 'Camping'],
+          'Pondok Petualang Arjuno': ['Peralatan Gunung', 'Toko Alat Kemah']
         };
         var activeTag = '';
         function tagsOf(d) { return TAGS[d.id || d.name] || []; }
@@ -689,6 +699,11 @@
         function typeIcon(t) { var p = P.mountain; if (/Motor/.test(t)) { p = P.motor; } else if (/Mobil/.test(t)) { p = P.car; } return svgIco(p); }
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
+        /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
+        function fasOf(d) { return d.fas || []; }
+        function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + tagIcon(f) + f + '</span>'; }).join(''); }
+        function fasHtml(d) { var f = fasOf(d); return f.length ? '<span class="card-fas"><span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) + '</span>' : ''; }
+        function fasModalHtml(d) { var f = fasOf(d); return f.length ? '<span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
         /* ---------- Kategori chip (dari type yang sudah tertulis di tiap entri) ---------- */
         var activeCat = 'semua';
@@ -778,7 +793,7 @@
           card.innerHTML = media +
             '<span class="card-body">' +
               '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) + fasHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -796,6 +811,7 @@
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
           document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
+          document.getElementById('modalFas').innerHTML = fasModalHtml(d);
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
           var ratingEl = document.getElementById('modalRating');
           if (d.rating) {

@@ -487,6 +487,13 @@
       :root[data-theme="light"] .tpill.on { color:#f4f8f1; }
       .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
       .modal-tags:empty { display:none; }
+      /* ---------- Fasilitas: baris sendiri dengan chip outline netral + ikon kecil — sengaja beda dari pil tag mint, dan tidak bisa diklik untuk filter ---------- */
+      .card-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+      .fas-label { font-size:.8rem; font-weight:700; color:var(--ink); }
+      .fchip { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); font-size:.78rem; font-weight:600; line-height:1.35; padding:3px 9px; border-radius:8px; }
+      .fchip svg { flex:none; color:var(--pine); }
+      .modal-fas { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; }
+      .modal-fas:empty { display:none; }
       .tagbar { display:none; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:24px; padding:11px 16px; border:1px dashed var(--line); border-radius:12px; background:var(--surface); font-size:.92rem; color:var(--ink-soft); scroll-margin-top:96px; }
       .tagbar.show { display:flex; }
       .tagbar b { color:var(--ink); }
@@ -576,6 +583,7 @@
             <h2 id="modalTitle"></h2>
             <div class="modal-loc" id="modalLoc"></div>
             <div class="modal-tags" id="modalTags"></div>
+            <div class="modal-fas" id="modalFas"></div>
           </div>
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
@@ -675,6 +683,7 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=WSN+Billiard+Lawang', titik:'Kompleks Pasar Lawang',
             note:'Rating Google: perlu verifikasi.' },
           { type:'Billiard', ph:'billiard', icon:'billiard', name:'Xplayers Billiard & Cafe',
+            fas:['Kafe'],
             loc:'Jl. DR. Wahidin No. 17, Lawang 65216',
             short:'Billiard merangkap kafe di Jl. DR. Wahidin — main billiard sambil ngopi, bersebelahan dengan Pop City.',
             desc:['Xplayers Billiard & Cafe adalah tempat billiard yang digabung dengan kafe di Jl. DR. Wahidin No. 17, Lawang — bersebelahan dengan Pop City Karaoke.','Jam buka dan rating Google tempat ini belum terdata di listing, jadi ditandai perlu verifikasi; hubungi nomor teleponnya untuk memastikan sebelum datang.'],
@@ -717,6 +726,7 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Lapangan+Turirejo+MP+Lawang', titik:'Lapangan',
             note:'Jam buka & rating: perlu verifikasi.' },
           { type:'Badminton', ph:'badminton', icon:'badminton', name:'GOR Pandowo Lawang',
+            fas:['Sewa Raket', 'Shuttlecock', 'Jasa Senar'],
             loc:'Jl. Pandowo No. 21, Pakutukan, Mulyoarjo, Lawang',
             short:'GOR badminton di Mulyoarjo yang berdiri sejak 2005 — sewa lapangan per jam, ada sewa raket dan jasa senar.',
             desc:['GOR Pandowo adalah gedung olahraga badminton di Jl. Pandowo No. 21, Mulyoarjo, Lawang, yang beroperasi sejak 2005.','Di sini lapangan bisa disewa per jam (info komunitas: sekitar Rp25.000/jam, dapat berubah), tersedia juga sewa raket, penjualan shuttlecock, dan jasa pasang senar raket. GOR ini rutin dipakai main bareng (mabar) komunitas, misalnya PVJ Badminton tiap Sabtu malam.'],
@@ -724,6 +734,7 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=GOR+Pandowo+Lawang', titik:'Gedung GOR',
             note:'Rating Google: perlu verifikasi.' },
           { type:'Badminton', ph:'badminton', icon:'badminton', name:'Badminton Corner Ghobed',
+            fas:['Kafe'],
             loc:'Kompleks Ghobed Cafe, Jl. A. Yani No.44, Sumberporong, Lawang',
             short:'Lapangan badminton di kompleks Ghobed Cafe — “badminton corner” indoor berlapangan biru plus lapangan tertutup di sebelah kafe.',
             desc:['Di kompleks Ghobed Cafe & Resto, Jl. A. Yani, Sumberporong, Lawang, ada fasilitas bulutangkis: lapangan indoor berlapangan biru yang disebut “badminton corner”, plus lapangan tertutup di sebelah kafe — keduanya terlihat di video resmi kafe dan vlog pengunjung tahun 2026.','Fasilitas bulutangkis ini tidak punya listing Google sendiri — rating 4,4 dari 422 ulasan yang tampil di sini adalah milik listing Ghobed Cafe. Nama resmi fasilitas ini, jam sewa, dan tarif sewanya belum terverifikasi — hubungi nomor telepon kafe untuk memastikan sebelum datang.'],
@@ -738,6 +749,7 @@
             mapsUrl:'https://www.google.com/maps/place/tennis+court+of+Wonosari+tea+plantation/@-7.8195721,112.6428716,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d540128b619b:0x6d573bf1a6dea1cb!8m2!3d-7.8195721!4d112.6428716!16s%2Fg%2F11f4kvwhxv', reviewMapsUrl:'https://www.google.com/maps/place/tennis+court+of+Wonosari+tea+plantation/@-7.8195721,112.6428716,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d540128b619b:0x6d573bf1a6dea1cb!8m2!3d-7.8195721!4d112.6428716!16s%2Fg%2F11f4kvwhxv', titik:'Lapangan tenis Wonosari', rating:'4,5', rcount:'2',
             note:'Lokasi di Kec. Singosari menurut Google Maps — kompleks di perbatasan Lawang–Singosari.' },
           { type:'Playground Anak', ph:'playground', icon:'playground', name:'Ghobed Playground',
+            fas:['Mandi Bola', 'Rainbow Slide', 'Trampolin', 'Climbing Wall', 'Area Pasir', 'Mobil-mobilan'],
             loc:'Jl. A. Yani No.44, Sumberporong, Lawang 65216',
             short:'Playground indoor di lantai 3 Ghobed Cafe & Resto — mandi bola, rainbow slide, trampolin, dan climbing wall untuk anak.',
             desc:['Ghobed Playground adalah playground indoor di lantai 3 Ghobed Cafe & Resto (dulu bernama Gobed Cafe), Jl. A. Yani, Sumberporong, Lawang. Di dalamnya ada mandi bola, rainbow slide, trampolin, climbing wall, area pasir, dan mobil-mobilan.','Jam buka kafe pukul 11.30–21.45 (Sabtu sampai 23.00); jam khusus playground belum terverifikasi. Playground ini tidak punya listing Google sendiri — rating 4,4 dari 422 ulasan yang tampil di sini adalah milik listing Ghobed Cafe. Catatan alamat: nomor No.44 diambil dari papan nama dan video tempat ini, sedangkan Google/Places mencatat No.1 — nomor pastinya perlu verifikasi di lapangan.'],
@@ -764,12 +776,14 @@
             info:[['Alamat','Ruko Istana Lawang Blok D, Jl. Dr. Soetomo 16-17 Lt.2, Lawang'],['Jam buka','Minggu 09.00–20.00; Sen/Sel/Kam/Jum 09.00–21.00; Rab/Sab 09.00–20.00']],
             mapsUrl:'https://www.google.com/maps/place/Power+Gym/@-7.8280923,112.6978724,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b12bdcda6f:0x66e0c263a7e4f10c!8m2!3d-7.8280923!4d112.6978724!16s%2Fg%2F11f_j38sp2', reviewMapsUrl:'https://www.google.com/maps/place/Power+Gym/@-7.8280923,112.6978724,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b12bdcda6f:0x66e0c263a7e4f10c!8m2!3d-7.8280923!4d112.6978724!16s%2Fg%2F11f_j38sp2', titik:'Power Gym', rating:'4,7', rcount:'13' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Spartan Training Camp and Gym',
+            fas:['Latihan Muay Thai'],
             loc:'Jl. Diponegoro, Ruko Diponegoro No.Kav. D, Lawang',
             short:'Gym plus latihan Muay Thai di Ruko Diponegoro — buka setiap hari sampai malam.',
             desc:['Spartan Training Camp and Gym adalah pusat kebugaran di Ruko Diponegoro, Jl. Diponegoro, Lawang, yang juga membuka latihan Muay Thai.','Buka setiap hari pukul 07.00–21.00; info kelas dan jadwalnya ada di Instagram @spartan.trainingcamp.'],
             info:[['Alamat','Jl. Diponegoro, Ruko Diponegoro No.Kav. D, Lawang'],['Jam buka','07.00–21.00 setiap hari'],['Telepon','+62 851-7323-7588'],['Instagram','@spartan.trainingcamp']],
             mapsUrl:'https://www.google.com/maps/place/SPARTAN+Training+Camp+%26+Gym/@-7.8329669,112.6965369,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d589cb92710d:0xd1f62d9b42da402d!8m2!3d-7.8329669!4d112.6965369!16s%2Fg%2F11g4jh556q', reviewMapsUrl:'https://www.google.com/maps/place/SPARTAN+Training+Camp+%26+Gym/@-7.8329669,112.6965369,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d589cb92710d:0xd1f62d9b42da402d!8m2!3d-7.8329669!4d112.6965369!16s%2Fg%2F11g4jh556q', titik:'Spartan Training Camp and Gym', rating:'4,8', rcount:'40' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Golden Fitness Lawang',
+            fas:['Kelas Zumba'],
             loc:'Jl. Thamrin No.5, Lawang',
             short:'Gym & aerobik di Jl. Thamrin — ada kelas Zumba Senin sampai Sabtu, tutup hari Minggu.',
             desc:['Golden Fitness Lawang (Golden Gym Aerobic and Fitness) adalah pusat kebugaran di Jl. Thamrin No.5, Lawang.','Selain peralatan fitness, ada kelas Zumba yang dijadwalkan Senin–Sabtu. Tempat ini tutup hari Minggu dan hari libur.'],
@@ -787,21 +801,21 @@
         var TAGS = {
           'Pop City Karaoke Keluarga': ['Karaoke Keluarga', 'Hiburan Malam'],
           'WSN Billiard': ['Billiard'],
-          'Xplayers Billiard & Cafe': ['Billiard', 'Kafe'],
+          'Xplayers Billiard & Cafe': ['Billiard'],
           'GAS Mini Soccer': ['Mini Soccer', 'Rumput Sintetis'],
           'Stadion Lawang': ['Stadion', 'Sepak Bola'],
           'Sumber Waras Soccer Field': ['Sepak Bola', 'Lapangan'],
           'Lapangan Bola Simping': ['Sepak Bola', 'Lapangan'],
           'Lapangan Turirejo MP': ['Sepak Bola', 'Lapangan'],
           'GOR Pandowo Lawang': ['Badminton', 'Sewa Lapangan'],
-          'Badminton Corner Ghobed': ['Badminton', 'Indoor', 'Kafe'],
+          'Badminton Corner Ghobed': ['Badminton', 'Indoor'],
           'Lapangan Tenis Wonosari': ['Tenis', 'Lapangan'],
           'Ghobed Playground': ['Playground Anak', 'Indoor'],
           'Ryan Playground': ['Playground Anak'],
           'Heroes Gym Lawang': ['Gym & Fitness'],
           'Power Gym': ['Gym & Fitness'],
-          'Spartan Training Camp and Gym': ['Gym & Fitness', 'Muay Thai'],
-          'Golden Fitness Lawang': ['Gym & Fitness', 'Zumba', 'Aerobik']
+          'Spartan Training Camp and Gym': ['Gym & Fitness'],
+          'Golden Fitness Lawang': ['Gym & Fitness', 'Aerobik']
         };
         var activeTag = '';
         function tagsOf(d) { return TAGS[d.id || d.name] || []; }
@@ -850,6 +864,11 @@
         function typeIcon(t) { return svgIco(CAT_PATHS[t] || P.tag); }
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + t + '">' + tagIcon(t) + t + '</span>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
+        /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
+        function fasOf(d) { return d.fas || []; }
+        function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + tagIcon(f) + f + '</span>'; }).join(''); }
+        function fasHtml(d) { var f = fasOf(d); return f.length ? '<span class="card-fas"><span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) + '</span>' : ''; }
+        function fasModalHtml(d) { var f = fasOf(d); return f.length ? '<span class="fas-label">Fasilitas:</span>' + fasChipsHtml(f) : ''; }
         function tagMatch(card) { if (!activeTag) return true; return ('|' + (card.getAttribute('data-tags') || '') + '|').indexOf('|' + activeTag + '|') !== -1; }
         function refreshTagUI() {
           var bar = document.getElementById('tagBar');
@@ -938,7 +957,7 @@
           card.innerHTML = media +
             '<span class="card-body">' +
               '<h3>' + d.name + '</h3>' + locHtml +
-              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) +
+              '<p>' + d.short + '</p>' + noteHtml + ratingHtml + tagsHtml(d) + fasHtml(d) +
               '<span class="card-open">Lihat detail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' +
             '</span>';
           card.addEventListener('click', function () { openModal(d); });
@@ -982,6 +1001,7 @@
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
           document.getElementById('modalTags').innerHTML = pillsHtml(tagsOf(d));
+          document.getElementById('modalFas').innerHTML = fasModalHtml(d);
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('');
           var ratingEl = document.getElementById('modalRating');
           if (d.rating) {
