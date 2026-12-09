@@ -13,7 +13,7 @@
      halaman yang sedang terbuka (clients.claim saat activate); tiap halaman juga memuat ulang
      dirinya sekali saat pengambilalihan itu terjadi (lihat skrip pendaftaran di halaman).
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v86';
+var CACHE_NAME = 'visit-lawang-v87';
 
 var PRECACHE_URLS = [
   './',
@@ -21,6 +21,7 @@ var PRECACHE_URLS = [
   'assets/lang.js',
   'assets/search-index.js',
   'manifest.json',
+  'favicon.ico',
   'assets/destinasi.html',
   'assets/kuliner.html',
   'assets/belanja.html',
@@ -46,8 +47,6 @@ var PRECACHE_URLS = [
   'assets/peta-statis.png',
   'assets/peta-resmi-lawang.jpg',
   'assets/peta-lama-lawang.jpg',
-  'assets/coban.jpg',
-  'assets/krabyakan.jpg',
   'assets/destinasi-lincing.jpg',
   'assets/destinasi-budug-asu.jpg',
   'assets/destinasi-gunung-medon.jpg',
@@ -64,7 +63,6 @@ var PRECACHE_URLS = [
   'assets/destinasi-latar-bale.jpg',
   'assets/destinasi-petik-madu-2.jpg',
   'assets/destinasi-tlogo-land.jpg',
-  'assets/kuliner.jpg',
   'assets/kuliner-onde2-hts.jpg',
   'assets/kuliner-janur-kuning.jpg',
   'assets/kuliner-depot-sari-rasa.jpg',
@@ -83,171 +81,41 @@ var PRECACHE_URLS = [
   'assets/kuliner-telo-ungu-ketindan-lawang.jpg',
   'assets/kuliner-kue-lopesz-dan-putu.jpg',
   'assets/kuliner-kue-oleh-oleh-prola.jpg',
-  'assets/kuliner-rindu-malang-kue-oleh-oleh.jpg',
   'assets/kuliner-pusat-oleh-oleh-mutiara-boga.jpg',
-  'assets/kuliner-hidangan-bakso-malang.jpg',
-  'assets/kuliner-hidangan-teh-wonosari.jpg',
-  'assets/kuliner-onde2-hts-2.jpg',
-  'assets/kuliner-depot-sari-rasa-2.jpg',
-  'assets/kuliner-depot-sari-rasa-3.jpg',
-  'assets/kuliner-warung-asih-2.jpg',
-  'assets/kuliner-warung-asih-3.jpg',
-  'assets/kuliner-rumah-makan-padang-minang-saiyo-2.jpg',
-  'assets/kuliner-rumah-makan-padang-minang-saiyo-3.jpg',
-  'assets/kuliner-rumah-makan-padang-takana-juo-2.jpg',
-  'assets/kuliner-rumah-makan-padang-takana-juo-3.jpg',
-  'assets/kuliner-ampera-goyang-lidah-2.jpg',
-  'assets/kuliner-ampera-goyang-lidah-3.jpg',
-  'assets/kuliner-r-m-masakan-padang-lawang-2.jpg',
-  'assets/kuliner-r-m-masakan-padang-lawang-3.jpg',
-  'assets/kuliner-rumah-bakso-malang-2.jpg',
-  'assets/kuliner-bakso-senggol-lawang-2.jpg',
-  'assets/kuliner-gudang-durian-es-teler-creamy-malang-2.jpg',
-  'assets/kuliner-pusat-oleh-oleh-mutiara-boga-2.jpg',
-  'assets/kuliner-hidangan-bakso-malang-2.jpg',
-  'assets/kuliner-hidangan-bakso-malang-3.jpg',
-  'assets/kuliner-hidangan-teh-wonosari-2.jpg',
-  'assets/kuliner-hidangan-teh-wonosari-3.jpg',
   'assets/kuliner-depot-banyuwangi-1.jpg',
-  'assets/kuliner-depot-banyuwangi-2.jpg',
-  'assets/kuliner-depot-banyuwangi-3.jpg',
   'assets/kuliner-depot-sari-nikmat-1.jpg',
-  'assets/kuliner-depot-sari-nikmat-2.jpg',
-  'assets/kuliner-depot-sari-nikmat-3.jpg',
   'assets/kuliner-kebab-razaak-1.jpg',
-  'assets/kuliner-kebab-razaak-2.jpg',
-  'assets/kuliner-kebab-razaak-3.jpg',
   'assets/kuliner-ayam-geprek-bangsus-3.jpg',
   'assets/kuliner-benefit-maps-1.jpg',
-  'assets/kuliner-benefit-maps-2.jpg',
-  'assets/kuliner-benefit-maps-3.jpg',
   'assets/kuliner-bg-maps-1.jpg',
-  'assets/kuliner-bg-maps-2.jpg',
-  'assets/kuliner-bg-maps-3.jpg',
-  'assets/kuliner-bg-maps-4.jpg',
-  'assets/kuliner-bg-maps-5.jpg',
   'assets/kuliner-bunayya-maps-1.jpg',
-  'assets/kuliner-bunayya-maps-2.jpg',
-  'assets/kuliner-bunayya-maps-3.jpg',
-  'assets/kuliner-bunayya-maps-4.jpg',
   'assets/kuliner-caramel-maps-1.jpg',
-  'assets/kuliner-caramel-maps-2.jpg',
-  'assets/kuliner-caramel-maps-3.jpg',
-  'assets/kuliner-caramel-maps-4.jpg',
-  'assets/kuliner-caramel-maps-5.jpg',
   'assets/kuliner-cerutu-cerita-maps-1.jpg',
-  'assets/kuliner-cerutu-cerita-maps-2.jpg',
-  'assets/kuliner-cerutu-cerita-maps-3.jpg',
-  'assets/kuliner-cerutu-cerita-maps-4.jpg',
-  'assets/kuliner-cerutu-cerita-maps-5.jpg',
   'assets/kuliner-de-mooie-maps-1.jpg',
-  'assets/kuliner-de-mooie-maps-2.jpg',
-  'assets/kuliner-de-mooie-maps-3.jpg',
-  'assets/kuliner-de-mooie-maps-4.jpg',
-  'assets/kuliner-de-mooie-maps-5.jpg',
   'assets/kuliner-dig-maps-1.jpg',
-  'assets/kuliner-dig-maps-2.jpg',
-  'assets/kuliner-dig-maps-3.jpg',
-  'assets/kuliner-dig-maps-4.jpg',
   'assets/kuliner-ghobed-maps-1.jpg',
-  'assets/kuliner-ghobed-maps-2.jpg',
-  'assets/kuliner-ghobed-maps-3.jpg',
-  'assets/kuliner-ghobed-maps-4.jpg',
   'assets/kuliner-koes-maps-1.jpg',
-  'assets/kuliner-koes-maps-2.jpg',
-  'assets/kuliner-koes-maps-3.jpg',
-  'assets/kuliner-koes-maps-4.jpg',
   'assets/kuliner-kogu-maps-1.jpg',
-  'assets/kuliner-kogu-maps-2.jpg',
-  'assets/kuliner-kogu-maps-3.jpg',
-  'assets/kuliner-kogu-maps-4.jpg',
-  'assets/kuliner-kogu-maps-5.jpg',
   'assets/kuliner-kopi-q-maps-1.jpg',
-  'assets/kuliner-kopi-q-maps-2.jpg',
-  'assets/kuliner-kopi-q-maps-3.jpg',
-  'assets/kuliner-kopi-q-maps-4.jpg',
   'assets/kuliner-koun-o-maps-1.jpg',
-  'assets/kuliner-koun-o-maps-2.jpg',
-  'assets/kuliner-koun-o-maps-3.jpg',
-  'assets/kuliner-cafe-lanfish-maps-1.jpg',
   'assets/kuliner-cafe-lanfish-maps-2.jpg',
-  'assets/kuliner-cafe-lanfish-maps-3.jpg',
-  'assets/kuliner-cafe-lanfish-maps-4.jpg',
-  'assets/kuliner-cafe-lanfish-maps-5.jpg',
   'assets/kuliner-lumia-maps-1.jpg',
-  'assets/kuliner-lumia-maps-2.jpg',
-  'assets/kuliner-lumia-maps-3.jpg',
-  'assets/kuliner-lumia-maps-4.jpg',
-  'assets/kuliner-lumia-maps-5.jpg',
   'assets/kuliner-marubozzu-maps-1.jpg',
-  'assets/kuliner-marubozzu-maps-2.jpg',
-  'assets/kuliner-marubozzu-maps-3.jpg',
-  'assets/kuliner-marubozzu-maps-4.jpg',
-  'assets/kuliner-marubozzu-maps-5.jpg',
   'assets/kuliner-neojava-maps-1.jpg',
-  'assets/kuliner-neojava-maps-2.jpg',
-  'assets/kuliner-neojava-maps-3.jpg',
   'assets/kuliner-partner-maps-1.jpg',
-  'assets/kuliner-partner-maps-2.jpg',
-  'assets/kuliner-partner-maps-3.jpg',
-  'assets/kuliner-partner-maps-4.jpg',
-  'assets/kuliner-pindan-cafe-maps-1.jpg',
   'assets/kuliner-pindan-cafe-maps-2.jpg',
-  'assets/kuliner-pindan-cafe-maps-3.jpg',
-  'assets/kuliner-pindan-cafe-maps-4.jpg',
-  'assets/kuliner-pindan-cafe-maps-6.jpg',
   'assets/kuliner-qohwa-loss-maps-1.jpg',
-  'assets/kuliner-qohwa-loss-maps-2.jpg',
-  'assets/kuliner-qohwa-loss-maps-3.jpg',
   'assets/kuliner-ras-maps-1.jpg',
-  'assets/kuliner-ras-maps-2.jpg',
-  'assets/kuliner-ras-maps-3.jpg',
-  'assets/kuliner-ras-maps-4.jpg',
-  'assets/kuliner-ras-maps-5.jpg',
   'assets/kuliner-ruang-rasa-maps-1.jpg',
-  'assets/kuliner-ruang-rasa-maps-2.jpg',
-  'assets/kuliner-ruang-rasa-maps-3.jpg',
-  'assets/kuliner-ruang-rasa-maps-4.jpg',
   'assets/kuliner-seicho-maps-1.jpg',
-  'assets/kuliner-seicho-maps-2.jpg',
-  'assets/kuliner-seicho-maps-3.jpg',
-  'assets/kuliner-seicho-maps-4.jpg',
-  'assets/kuliner-seicho-maps-5.jpg',
   'assets/kuliner-shankara-maps-1.jpg',
-  'assets/kuliner-shankara-maps-2.jpg',
-  'assets/kuliner-shankara-maps-3.jpg',
-  'assets/kuliner-shankara-maps-4.jpg',
-  'assets/kuliner-shankara-maps-5.jpg',
   'assets/kuliner-sinyo-maps-1.jpg',
-  'assets/kuliner-sinyo-maps-2.jpg',
-  'assets/kuliner-sinyo-maps-3.jpg',
-  'assets/kuliner-sinyo-maps-4.jpg',
   'assets/kuliner-soft-ice-maps-1.jpg',
-  'assets/kuliner-soft-ice-maps-2.jpg',
-  'assets/kuliner-soft-ice-maps-3.jpg',
-  'assets/kuliner-soft-ice-maps-4.jpg',
   'assets/kuliner-tedhan-maps-1.jpg',
-  'assets/kuliner-tedhan-maps-2.jpg',
-  'assets/kuliner-tedhan-maps-3.jpg',
-  'assets/kuliner-tedhan-maps-4.jpg',
-  'assets/kuliner-tedhan-maps-5.jpg',
   'assets/kuliner-teman-seduh-maps-1.jpg',
-  'assets/kuliner-teman-seduh-maps-2.jpg',
-  'assets/kuliner-teman-seduh-maps-3.jpg',
-  'assets/kuliner-teman-seduh-maps-4.jpg',
   'assets/kuliner-teraskopi-sari-maps-1.jpg',
-  'assets/kuliner-teraskopi-sari-maps-2.jpg',
-  'assets/kuliner-teraskopi-sari-maps-3.jpg',
-  'assets/kuliner-teraskopi-sari-maps-4.jpg',
-  'assets/kuliner-teraskopi-sari-maps-5.jpg',
   'assets/kuliner-xanax-maps-1.jpg',
-  'assets/kuliner-xanax-maps-2.jpg',
-  'assets/kuliner-xanax-maps-3.jpg',
-  'assets/kuliner-xanax-maps-4.jpg',
-  'assets/kuliner-xanax-maps-5.jpg',
   'assets/kuliner-rizky-kue-1.jpg',
-  'assets/kuliner-rizky-kue-2.jpg',
-  'assets/kuliner-rizky-kue-3.jpg',
   'assets/sejarah-stasiun-lawang.jpg',
   'assets/sejarah-kota-peristirahatan-di-kaki-arjuno.jpg',
   'assets/sejarah-pemandian-polaman.jpg',
@@ -256,12 +124,9 @@ var PRECACHE_URLS = [
   'assets/sejarah-gereja-santa-maria-tak-bernoda.jpg',
   'assets/sejarah-rsj-dr-radjiman-wediodiningrat.jpg',
   'assets/sejarah-gedung-griya-bina.jpg',
-  'assets/sejarah-gpib-jemaat-pelangi-kasih.jpg',
   'assets/sejarah-sdn-lawang-05.jpg',
   'assets/sejarah-sdk-st-fransiskus-lawang.jpg',
-  'assets/sejarah-gereja-jalan-suci-lawang.jpg',
   'assets/sejarah-museum-kesehatan-jiwa.jpg',
-  'assets/sejarah-taman-makam-asri-abadi.jpg',
   'assets/sejarah-taman-makam-pahlawan-lawang.jpg',
   'assets/hotel-hotel-niagara.jpg',
   'assets/hotel-bess-resort-and-waterpark-lawang.jpg',
@@ -271,10 +136,33 @@ var PRECACHE_URLS = [
   'assets/hotel-reddoorz-near-wisata-paribendo-lawang.jpg',
   'assets/hotel-hotel-sumber-waras-jaya-lawang.jpg',
   'assets/hotel-albirru-homestay-syariah.jpg',
-  'assets/purwodadi.jpg',
-  'assets/hatch-maps.css',
-  'assets/hatch-maps.js',
-  'assets/map_helpers.js'
+  'assets/acara-musim-pendakian-arjuno-via-lawang.jpg',
+  'assets/acara-tea-walk-tur-pabrik.jpg',
+  'assets/destinasi-arjuna-geopark-maps-1.jpg',
+  'assets/destinasi-goa-mlaten-maps-1.jpg',
+  'assets/destinasi-kalireco-maps-1.jpg',
+  'assets/destinasi-pari-bendo-camping-ground-maps-1.jpg',
+  'assets/destinasi-taman-segitiga-lawang-maps-1.jpg',
+  'assets/hiburan-gas-mini-soccer-maps-1.jpg',
+  'assets/hiburan-golden-fitness-lawang-maps-1.jpg',
+  'assets/hiburan-heroes-gym-lawang-maps-1.jpg',
+  'assets/hiburan-lapangan-bola-simping-maps-1.jpg',
+  'assets/hiburan-lapangan-turirejo-mp-maps-1.jpg',
+  'assets/hiburan-pop-city-karaoke-keluarga-maps-1.jpg',
+  'assets/hiburan-power-gym-maps-1.jpg',
+  'assets/hiburan-ryan-playground-maps-1.jpg',
+  'assets/hiburan-spartan-training-camp-gym-maps-1.jpg',
+  'assets/hiburan-stadion-lawang-maps-1.jpg',
+  'assets/hiburan-sumber-waras-soccer-field-maps-1.jpg',
+  'assets/hiburan-wsn-billiard-maps-1.jpg',
+  'assets/kuliner-agen-kue-kios-biru-maps-1.jpg',
+  'assets/kuliner-masakan-padang-mm-tawang-sari-maps-1.jpg',
+  'assets/kuliner-mungil-maps-1.jpg',
+  'assets/kuliner-nasi-empok-mak-ten-maps-1.jpg',
+  'assets/kuliner-rindu-malang-kue-oleh-oleh.jpg',
+  'assets/kuliner-rumah-makan-citra-minang-maps-1.jpg',
+  'assets/kuliner-sembarang-cafe-maps-1.jpg',
+  'assets/sewa-pondok-petualang-arjuno-maps-1.jpg'
 ];
 
 self.addEventListener('install', function (event) {
@@ -315,6 +203,36 @@ self.addEventListener('message', function (event) {
   }
 });
 
+/* Halaman offline: ditampilkan bila pengunjung membuka halaman yang belum
+   pernah tersimpan di cache saat tidak ada jaringan. Bilingual (ID + EN)
+   karena service worker tidak dapat membaca pilihan bahasa pengguna. */
+var OFFLINE_HTML = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8" />' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1" />' +
+  '<meta name="color-scheme" content="light dark" />' +
+  '<title>Offline — Visit Lawang</title>' +
+  '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;' +
+  'background:#f7f4ec;color:#22312a;display:flex;min-height:100vh;align-items:center;' +
+  'justify-content:center;padding:24px;box-sizing:border-box}' +
+  'main{max-width:520px;text-align:center;background:#fff;border:1px solid #e3ddd0;' +
+  'border-radius:16px;padding:32px 24px;box-shadow:0 8px 30px rgba(0,0,0,.08)}' +
+  'h1{font-size:1.4rem;margin:0 0 8px;color:#1e4d3a}' +
+  'p{margin:8px 0;line-height:1.6}' +
+  '.en{color:#5c6b62;font-size:.95rem}' +
+  'button{margin-top:16px;padding:12px 22px;font-size:1rem;font-weight:700;' +
+  'color:#fff;background:#1e4d3a;border:0;border-radius:999px;cursor:pointer}' +
+  'button.ghost{background:transparent;color:#1e4d3a;border:2px solid #1e4d3a;margin-left:8px}' +
+  '@media(prefers-color-scheme:dark){body{background:#14201a;color:#e8ece7}' +
+  'main{background:#1d2b23;border-color:#33473a}h1{color:#d9a441}' +
+  '.en{color:#a9b8ac}button{background:#d9a441;color:#14201a}' +
+  'button.ghost{background:transparent;color:#d9a441;border-color:#d9a441}}</style>' +
+  '</head><body><main>' +
+  '<h1>Kamu sedang offline</h1>' +
+  '<p>Halaman ini belum pernah kamu kunjungi saat online, jadi belum tersimpan di perangkatmu. Periksa koneksimu lalu coba lagi — atau kembali ke halaman yang sudah pernah dibuka.</p>' +
+  '<p class="en">You are offline. This page has never been visited while online, so it is not saved on your device yet. Check your connection and try again — or go back to a page you have opened before.</p>' +
+  '<button type="button" onclick="location.reload()">Coba lagi</button>' +
+  '<button type="button" class="ghost" onclick="history.back()">Kembali</button>' +
+  '</main></body></html>';
+
 self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
 
@@ -350,8 +268,16 @@ self.addEventListener('fetch', function (event) {
           if (cached) {
             return cached;
           }
-          // Offline & halaman ini belum pernah tersimpan: jatuhkan ke beranda.
-          return caches.match('index.html');
+          // Offline & halaman ini belum pernah tersimpan: sajikan pesan
+          // offline khusus (bukan Beranda diam-diam), supaya pengunjung
+          // tahu halaman itu belum pernah dikunjungi saat online.
+          return new Response(OFFLINE_HTML, {
+            status: 503,
+            headers: {
+              'Content-Type': 'text/html; charset=utf-8',
+              'Cache-Control': 'no-store'
+            }
+          });
         });
       })
     );
