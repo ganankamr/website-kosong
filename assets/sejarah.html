@@ -90,19 +90,24 @@
       .wrap { width:min(1180px,100% - 40px); margin-inline:auto; }
       header { position:sticky; top:0; z-index:50; background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .25s ease; }
       header.scrolled { border-bottom-color:var(--line); }
-      .nav { display:flex; align-items:center; gap:28px; padding-block:14px; }
+      .nav { display:flex; align-items:center; gap:20px; padding-block:14px; }
       .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
       .brand svg { flex:none; }
       .brand-name { display:inline-flex; align-items:baseline; gap:.12em; }
       .brand em { font-family:"Newsreader",Georgia,serif; font-weight:600; color:var(--clay); letter-spacing:0; }
-      .nav-links { display:flex; gap:26px; margin-left:auto; font-size:.95rem; font-weight:600; }
-      .nav-links a { text-decoration:none; color:var(--ink-soft); }
+      .nav-links { display:flex; gap:18px; margin-left:auto; font-size:.9rem; font-weight:600; }
+      .nav-links a { text-decoration:none; color:var(--ink-soft); white-space:nowrap; }
       .nav-links a:hover { color:var(--pine); }
       .nav-links a.active { color:var(--pine); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; }
       .nav-cta { margin-left:6px; padding:10px 18px; background:var(--pine); color:#f4f8f1; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; white-space:nowrap; }
       @media (prefers-color-scheme: dark){ .nav-cta{ color:#0d1f16; } }
       .nav-cta:hover { filter:brightness(1.1); }
       @media (max-width:760px){ .nav-links{display:none;} .nav-cta{margin-left:auto;} }
+      /* F.2 (Prompt 11): tautan nav tidak boleh membungkus di desktop lebar.
+         1081–1220px: jarak/font lebih rapat agar tetap muat; 761–1080px:
+         biarkan membungkus seperti semula supaya tidak timbul overflow horizontal. */
+      @media (max-width:1220px){ .nav{gap:16px;} .nav-links{gap:14px; font-size:.87rem;} }
+      @media (max-width:1080px){ .nav-links a{white-space:normal;} }
       .page-head { padding-block:56px 0; }
       .page-head .kicker { font-size:.82rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--clay); }
       .page-head h1 { margin:10px 0 0; font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.1; font-weight:800; letter-spacing:-.028em; max-width:20ch; text-wrap:balance; }
@@ -933,6 +938,11 @@
             var catVal = (typeof activeFilter !== 'undefined') ? activeFilter : activeCat;
             if (catVal !== 'semua') u.set('cat', catVal); else u.delete('cat');
             if (activeTag) u.set('tag', activeTag); else u.delete('tag');
+            /* F.9 (Prompt 11): URL ikut mencerminkan query pencarian saat ini —
+               kosong setelah klik chip, supaya refresh tidak menghidupkan lagi
+               query yang sudah dihapus. */
+            var qv = (typeof searchQuery === 'function') ? searchQuery() : '';
+            if (qv) u.set('q', qv); else u.delete('q');
             var qs = u.toString();
             history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
           } catch (e) {}
@@ -1171,6 +1181,8 @@
             Array.prototype.forEach.call(catChips, function (c) { c.classList.remove('active'); });
             chip.classList.add('active');
             activeCat = chip.getAttribute('data-filter');
+            /* F.9 (Prompt 11): klik chip menghapus query pencarian sebelumnya. */
+            if (searchInput) { searchInput.value = ''; updateTagSuggest(); }
             syncFilterUrl();
             refilter();
           });
