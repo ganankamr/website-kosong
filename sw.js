@@ -13,7 +13,7 @@
      halaman yang sedang terbuka (clients.claim saat activate); tiap halaman juga memuat ulang
      dirinya sekali saat pengambilalihan itu terjadi (lihat skrip pendaftaran di halaman).
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v85';
+var CACHE_NAME = 'visit-lawang-v86';
 
 var PRECACHE_URLS = [
   './',
@@ -83,6 +83,7 @@ var PRECACHE_URLS = [
   'assets/kuliner-telo-ungu-ketindan-lawang.jpg',
   'assets/kuliner-kue-lopesz-dan-putu.jpg',
   'assets/kuliner-kue-oleh-oleh-prola.jpg',
+  'assets/kuliner-rindu-malang-kue-oleh-oleh.jpg',
   'assets/kuliner-pusat-oleh-oleh-mutiara-boga.jpg',
   'assets/kuliner-hidangan-bakso-malang.jpg',
   'assets/kuliner-hidangan-teh-wonosari.jpg',
@@ -168,6 +169,11 @@ var PRECACHE_URLS = [
   'assets/kuliner-koun-o-maps-1.jpg',
   'assets/kuliner-koun-o-maps-2.jpg',
   'assets/kuliner-koun-o-maps-3.jpg',
+  'assets/kuliner-cafe-lanfish-maps-1.jpg',
+  'assets/kuliner-cafe-lanfish-maps-2.jpg',
+  'assets/kuliner-cafe-lanfish-maps-3.jpg',
+  'assets/kuliner-cafe-lanfish-maps-4.jpg',
+  'assets/kuliner-cafe-lanfish-maps-5.jpg',
   'assets/kuliner-lumia-maps-1.jpg',
   'assets/kuliner-lumia-maps-2.jpg',
   'assets/kuliner-lumia-maps-3.jpg',
@@ -185,6 +191,11 @@ var PRECACHE_URLS = [
   'assets/kuliner-partner-maps-2.jpg',
   'assets/kuliner-partner-maps-3.jpg',
   'assets/kuliner-partner-maps-4.jpg',
+  'assets/kuliner-pindan-cafe-maps-1.jpg',
+  'assets/kuliner-pindan-cafe-maps-2.jpg',
+  'assets/kuliner-pindan-cafe-maps-3.jpg',
+  'assets/kuliner-pindan-cafe-maps-4.jpg',
+  'assets/kuliner-pindan-cafe-maps-6.jpg',
   'assets/kuliner-qohwa-loss-maps-1.jpg',
   'assets/kuliner-qohwa-loss-maps-2.jpg',
   'assets/kuliner-qohwa-loss-maps-3.jpg',
