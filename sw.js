@@ -13,7 +13,7 @@
      halaman yang sedang terbuka (clients.claim saat activate); tiap halaman juga memuat ulang
      dirinya sekali saat pengambilalihan itu terjadi (lihat skrip pendaftaran di halaman).
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v98';
+var CACHE_NAME = 'visit-lawang-v99';
 
 var PRECACHE_URLS = [
   './',
@@ -63,7 +63,6 @@ var PRECACHE_URLS = [
   'assets/destinasi-latar-bale.jpg',
   'assets/destinasi-petik-madu-2.jpg',
   'assets/destinasi-tlogo-land.jpg',
-  'assets/kuliner-onde2-hts.jpg',
   'assets/kuliner-janur-kuning.jpg',
   'assets/kuliner-depot-sari-rasa.jpg',
   'assets/kuliner-warung-asih.jpg',
@@ -162,7 +161,32 @@ var PRECACHE_URLS = [
   'assets/kuliner-rindu-malang-kue-oleh-oleh.jpg',
   'assets/kuliner-rumah-makan-citra-minang-maps-1.jpg',
   'assets/kuliner-sembarang-cafe-maps-1.jpg',
-  'assets/sewa-pondok-petualang-arjuno-maps-1.jpg'
+  'assets/sewa-pondok-petualang-arjuno-maps-1.jpg',
+  'assets/kuliner-amarta-jaya-maps-1.jpg',
+  'assets/kuliner-baked-by-laa-maps-1.jpg',
+  'assets/kuliner-citra-kendedes-maps-1.jpg',
+  'assets/kuliner-d-donuts-maps-1.jpg',
+  'assets/kuliner-dapoer-ina-maps-1.jpg',
+  'assets/kuliner-dea-bakery-maps-1.jpg',
+  'assets/kuliner-dewi-sri-maps-1.jpg',
+  'assets/kuliner-fiyo-fiyo-maps-1.jpg',
+  'assets/kuliner-fresh-one-maps-1.jpg',
+  'assets/kuliner-griya-roti-novels-maps-1.jpg',
+  'assets/kuliner-holland-bakery-maps-1.jpg',
+  'assets/kuliner-lapis-tugu-maps-1.jpg',
+  'assets/kuliner-mbak-evi-maps-1.jpg',
+  'assets/kuliner-mubarokah-maps-1.jpg',
+  'assets/kuliner-nailah-bakery-maps-1.jpg',
+  'assets/kuliner-nawasena-maps-1.jpg',
+  'assets/kuliner-onde2-hts-baru.jpg',
+  'assets/kuliner-pak-jo-maps-1.jpg',
+  'assets/kuliner-riska-kue-maps-1.jpg',
+  'assets/kuliner-rizky-kue-maps-1.jpg',
+  'assets/kuliner-safira-maps-1.jpg',
+  'assets/kuliner-sbm-hidayah-maps-1.jpg',
+  'assets/kuliner-toko-berkah-maps-1.jpg',
+  'assets/kuliner-udin-bakery-maps-1.jpg',
+  'assets/kuliner-wardhani-maps-1.jpg'
 ];
 
 self.addEventListener('install', function (event) {
