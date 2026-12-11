@@ -13,7 +13,7 @@
      halaman yang sedang terbuka (clients.claim saat activate); tiap halaman juga memuat ulang
      dirinya sekali saat pengambilalihan itu terjadi (lihat skrip pendaftaran di halaman).
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v99';
+var CACHE_NAME = 'visit-lawang-v100';
 
 var PRECACHE_URLS = [
   './',
@@ -76,7 +76,6 @@ var PRECACHE_URLS = [
   'assets/kuliner-bakso-senggol-lawang.jpg',
   'assets/kuliner-bakso-solo-mie-ayam-lawang.jpg',
   'assets/kuliner-warung-bunda-nasi-goreng-jawa.jpg',
-  'assets/kuliner-gudang-durian-es-teler-creamy-malang.jpg',
   'assets/kuliner-telo-ungu-ketindan-lawang.jpg',
   'assets/kuliner-kue-lopesz-dan-putu.jpg',
   'assets/kuliner-kue-oleh-oleh-prola.jpg',
@@ -114,7 +113,6 @@ var PRECACHE_URLS = [
   'assets/kuliner-teman-seduh-maps-1.jpg',
   'assets/kuliner-teraskopi-sari-maps-1.jpg',
   'assets/kuliner-xanax-maps-1.jpg',
-  'assets/kuliner-rizky-kue-1.jpg',
   'assets/sejarah-stasiun-lawang.jpg',
   'assets/sejarah-kota-peristirahatan-di-kaki-arjuno.jpg',
   'assets/sejarah-pemandian-polaman.jpg',
@@ -186,7 +184,14 @@ var PRECACHE_URLS = [
   'assets/kuliner-sbm-hidayah-maps-1.jpg',
   'assets/kuliner-toko-berkah-maps-1.jpg',
   'assets/kuliner-udin-bakery-maps-1.jpg',
-  'assets/kuliner-wardhani-maps-1.jpg'
+  'assets/kuliner-wardhani-maps-1.jpg',
+  'assets/destinasi-alpukat-pameling.jpg',
+  'assets/destinasi-coban-supit-urang.jpg',
+  'assets/destinasi-polaman-camping.jpg',
+  'assets/destinasi-puspa-agraria.jpg',
+  'assets/destinasi-wekk.jpg',
+  'assets/kuliner-gudang-durian-es-teler-creamy-malang-baru.jpg',
+  'assets/kuliner-rizky-kue-baru.jpg'
 ];
 
 self.addEventListener('install', function (event) {
