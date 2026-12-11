@@ -237,8 +237,8 @@
         margin: 10px 0 0; font-size: clamp(1.7rem, 3.4vw, 2.4rem);
         line-height: 1.15; font-weight: 800; letter-spacing: -0.025em;
       }
-      .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-      .chip { border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink); font: inherit; font-size: 0.92rem; font-weight: 600; padding: 9px 18px; border-radius: 999px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip { border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink); font: inherit; font-size: 0.69rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
       .chip:hover { border-color: var(--moss); }
       .chip.active { background: var(--pine); border-color: var(--pine); color: #f4f8f1; }
       @media (prefers-color-scheme: dark) { .chip.active { color: #0d1f16; } }
@@ -247,7 +247,7 @@
       @media (prefers-color-scheme: dark) { :root { --chip-mint: #22402e; --chip-mint-hover: #2d523c; --chip-ink: #a9d8bb; } }
       :root[data-theme="dark"] { --chip-mint: #22402e; --chip-mint-hover: #2d523c; --chip-ink: #a9d8bb; }
       :root[data-theme="light"] { --chip-mint: #ddefe1; --chip-mint-hover: #c9e4cd; --chip-ink: #1e4d3a; }
-      .chip { display: inline-flex; align-items: center; gap: 8px; border-color: transparent; background: var(--chip-mint); color: var(--chip-ink); padding-left: 14px; }
+      .chip { display: inline-flex; align-items: center; gap: 6px; border-color: transparent; background: var(--chip-mint); color: var(--chip-ink); padding-left: 11px; }
       .chip svg { flex: none; }
       .chip:hover { border-color: transparent; background: var(--chip-mint-hover); color: var(--chip-ink); }
       .chip.active:hover { background: var(--pine); border-color: var(--pine); }
@@ -816,24 +816,21 @@
         var KUL_CATS = [
           { id: 'restoran', label: 'Rumah makan dan restoran' },
           { id: 'kafe', label: 'Kedai kopi' },
-          { id: 'jajanan', label: 'Jajanan tradisional' },
-          { id: 'oleh-oleh', label: 'Oleh-oleh khas Lawang' },
+          { id: 'oleh-oleh', label: 'Kue dan jajanan tradisional' },
           { id: 'pasar', label: 'Pasar' }
         ];
         var KUL_ICONS = {
           restoran: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
           kafe: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 9h1a3.5 3.5 0 1 1 0 7h-1"/><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M7 2v3"/><path d="M11 2v3"/><path d="M3 22h18"/></svg>',
-          jajanan: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M2 21h20"/><path d="M7 7v4"/><path d="M12 7v4"/><path d="M17 7v4"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>',
           'oleh-oleh': '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
           pasar: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>'
         };
         var CHIP_ICONS = {
-          semua: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>',
-          restoran: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/></svg>',
-          kafe: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M17 9h1a3.5 3.5 0 1 1 0 7h-1\"/><path d=\"M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z\"/><path d=\"M7 2v3\"/><path d=\"M11 2v3\"/><path d=\"M3 22h18\"/></svg>',
-          jajanan: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\"/><path d=\"M2 21h20\"/><path d=\"M7 7v4\"/><path d=\"M12 7v4\"/><path d=\"M17 7v4\"/><path d=\"M7 4h.01\"/><path d=\"M12 4h.01\"/><path d=\"M17 4h.01\"/></svg>',
-          'oleh-oleh': '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable=\"false\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg>',
-          pasar: '<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\"/><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/><path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\"/><path d=\"M2 7h20\"/><path d=\"M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\"/></svg>'
+          semua: '<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>',
+          restoran: '<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/></svg>',
+          kafe: '<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M17 9h1a3.5 3.5 0 1 1 0 7h-1\"/><path d=\"M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z\"/><path d=\"M7 2v3\"/><path d=\"M11 2v3\"/><path d=\"M3 22h18\"/></svg>',
+          'oleh-oleh': '<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable=\"false\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg>',
+          pasar: '<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\"/><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/><path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\"/><path d=\"M2 7h20\"/><path d=\"M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\"/></svg>'
         };
         var KUL_ITEMS = [
           { cat: 'oleh-oleh', name: 'Onde2 HTS',
@@ -1098,8 +1095,8 @@
             desc: ["Soft Ice Brother's adalah kafe/es krim di Jl. DR. Wahidin, Lawang."],
             info: [['Alamat', 'Jl. DR. Wahidin No. 15, Lawang 65216']],
             lat: '-7.843108', lng: '112.698100', pid:'590498537172454', mapsUrl:'https://www.google.com/maps/place/Soft+Ice+Brother%27s/data=!4m2!3m1!1s0x2dd62b6bfc303a3f:0x9d2d225f671f1329', titik: 'Lokasi tempat', rating: '4,6', rcount: '560' },
-          { cat: 'jajanan', name: 'Gudang Durian Es Teler Creamy Malang',
-            img: 'kuliner-gudang-durian-es-teler-creamy-malang.jpg', alt: 'Segelas es teler durian dan alpukat dari Gudang Durian Es Teler Creamy Malang', gal: [['kuliner-gudang-durian-es-teler-creamy-malang-2.jpg', 'Es dawet durian dari Gudang Durian Es Teler Creamy']],
+          { cat: 'oleh-oleh', name: 'Gudang Durian Es Teler Creamy Malang',
+            img: 'kuliner-gudang-durian-es-teler-creamy-malang-baru.jpg', alt: 'Es teler durian bertumpuk keju parut dengan sedotan hitam dari Gudang Durian Es Teler Creamy Malang', gal: [['kuliner-gudang-durian-es-teler-creamy-malang.jpg', 'Segelas es teler durian dan alpukat dari Gudang Durian Es Teler Creamy Malang'], ['kuliner-gudang-durian-es-teler-creamy-malang-2.jpg', 'Es dawet durian dari Gudang Durian Es Teler Creamy'], ['kuliner-gudang-durian-es-teler-creamy-malang-maps-3.jpg', 'Meja penuh menu Gudang Durian dari atas'], ['kuliner-gudang-durian-es-teler-creamy-malang-maps-4.jpg', 'Es teler dawet durian di gelas bertangkai dengan piring gorengan']],
             short: 'Es teler durian yang buka sampai tengah malam.',
             desc: ['Gudang Durian Es Teler Creamy Malang menjual es teler durian di Jl. Dr. Sutomo, Lawang, dan buka sampai pukul 00.00.'],
             info: [['Alamat', 'Jl. Dr. Sutomo No. 66, Lawang 65211'], ['Jam buka', 'Sampai 00.00']],
@@ -1113,9 +1110,9 @@
             desc: ['Telo Ungu Ketindan adalah pabrik sekaligus toko oleh-oleh olahan ubi ungu di Ketindan, Lawang.', 'Produknya antara lain Bakpao Telo, Pia Telo, Nastelo, dan Pia Buah Spesial — diproduksi segar setiap hari dan bersertifikat Halal MUI. Di lokasinya juga ada kedai kopi.'],
             info: [['Alamat', 'Jl. Walisongo, Krajan, Ketindan, Lawang'], ['Telepon', '0856-4808-3844'], ['Jam buka', '08.00–17.00']],
             lat: '-7.835605', lng: '112.683271', pid:'1301132681129500', mapsUrl:'https://www.google.com/maps/place/Telo+Ungu+Ketindan+Lawang/data=!4m2!3m1!1s0x2dd7d5002bd3106f:0x5b95f655443ec05b', reviewMapsUrl:'https://www.google.com/maps/place/Telo+Ungu+Ketindan+Lawang/data=!4m2!3m1!1s0x2dd7d5002bd3106f:0x5b95f655443ec05b', titik: 'Lokasi tempat' },
-          { cat: 'jajanan', name: 'Rizky Kue',
+          { cat: 'oleh-oleh', name: 'Rizky Kue',
             loc: 'Jl. Sumber Wuni, Lawang',
-            img: 'kuliner-rizky-kue-1.jpg', alt: 'Lemper Rizky Kue', gal: [['kuliner-rizky-kue-2.jpg', 'Onde-onde Rizky Kue'], ['kuliner-rizky-kue-3.jpg', 'Risoles Rizky Kue']],
+            img: 'kuliner-rizky-kue-baru.jpg', alt: 'Etalase kaca penuh kue Rizky Kue — onde-onde, lemper daun, risoles, pastel, dan lapis pelangi', gal: [['kuliner-rizky-kue-1.jpg', 'Lemper Rizky Kue'], ['kuliner-rizky-kue-2.jpg', 'Onde-onde Rizky Kue'], ['kuliner-rizky-kue-3.jpg', 'Risoles Rizky Kue'], ['kuliner-rizky-kue-maps-4.jpg', 'Kroket bertabur cabai hijau dan bolu cokelat keju parut Rizky Kue']],
             short: 'Kue tok dan aneka kue basah, sekitar Rp5.000.',
             desc: ['Rizky Kue menjual kue tok dan aneka kue basah dengan harga sekitar Rp5.000.', 'Catatan alamat: sumber lain (menukuliner) menulis Jl. Sumber Waras No. 81C — ada konflik alamat yang perlu dicek di lapangan; alamat yang ditampilkan di sini adalah alamat dari Google Places.'],
             info: [['Alamat', 'Jl. Sumber Wuni, Lawang'], ['Harga', '±Rp5.000'], ['Jam buka', 'Perlu verifikasi'], ['Rating', 'Perlu verifikasi — belum ada rating Google terverifikasi di data situs'], ['Catatan', 'Jam buka & rating: perlu verifikasi · alamat alternatif perlu dicek di lapangan.']],
@@ -1141,7 +1138,7 @@
             desc: ['Agen Kue Kios Biru adalah toko kue/cupcake di Pasar Baru Lawang, Jl. Thamrin.'],
             info: [['Alamat', 'Pasar Baru Lawang, Jl. Thamrin, Lawang'], ['Telepon', '0851-0128-5636'], ['Jam buka', '06.00–13.00'], ['Rating', 'Perlu verifikasi — belum ada rating Google terverifikasi di data situs'], ['Catatan', 'Rating Google: perlu verifikasi.']],
             lat: '-7.829158', lng: '112.697206', pid:'1137092967951168', mapsUrl:'https://www.google.com/maps/place/Agen+Kue+%22Kios+Biru%22/data=!4m2!3m1!1s0x2dd7d4b6bab1c5ed:0xdd59fee0a5b7fa49', reviewMapsUrl:'https://www.google.com/maps/place/Agen+Kue+%22Kios+Biru%22/data=!4m2!3m1!1s0x2dd7d4b6bab1c5ed:0xdd59fee0a5b7fa49', titik: 'Lokasi tempat' },
-          { cat: 'jajanan', name: 'Kue LopeSz dan Putu',
+          { cat: 'oleh-oleh', name: 'Kue LopeSz dan Putu',
             loc: 'Gg. Agung, Lawang',
             img: 'kuliner-kue-lopesz-dan-putu.jpg', alt: 'Kue putu hijau dan putih dengan taburan kelapa parut',
             short: 'Kue putu dan lupis sore hari di Gg. Agung.',

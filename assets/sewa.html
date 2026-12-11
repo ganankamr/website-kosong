@@ -511,8 +511,8 @@
       .tag, .ktag { display: inline-flex; align-items: center; gap: 5px; }
       .tag svg, .ktag svg { flex: none; }
       /* Chip filter kategori: sama seperti halaman Wisata — pil mint membulat dengan ikon garis, chip aktif hijau tua dengan teks krem */
-      .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
-      .chip { display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; background:var(--chip-mint); color:var(--chip-ink); font:inherit; font-size:.92rem; font-weight:600; padding:9px 18px 9px 14px; border-radius:999px; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease; }
+      .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+      .chip { display:inline-flex; align-items:center; gap:6px; border:1px solid transparent; background:var(--chip-mint); color:var(--chip-ink); font:inherit; font-size:.69rem; font-weight:600; padding:7px 14px 7px 11px; border-radius:999px; cursor:pointer; transition:background .15s ease,color .15s ease,border-color .15s ease; }
       .chip svg { flex:none; }
       .chip:hover { background:var(--chip-mint-hover); }
       .chip.active { background:var(--pine); border-color:var(--pine); color:#f4f8f1; }
@@ -560,9 +560,9 @@
       <section aria-label="Daftar tempat persewaan di Lawang">
         <div class="wrap">
           <div class="chips" id="sewaChips" role="group" aria-label="Filter kategori persewaan">
-            <button class="chip active" type="button" data-filter="semua"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Semua</button>
-            <button class="chip" type="button" data-filter="Sewa Motor"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 9.5 9h4l4.5 8.5"/><path d="M9.5 9 8 5.5H5.5"/><path d="M13.5 9 15 5.5h2.5"/><path d="M9.5 17.5h5"/></svg>Sewa Motor</button>
-            <button class="chip" type="button" data-filter="Peralatan Gunung"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Peralatan Gunung</button>
+            <button class="chip active" type="button" data-filter="semua"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Semua</button>
+            <button class="chip" type="button" data-filter="Sewa Motor"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 9.5 9h4l4.5 8.5"/><path d="M9.5 9 8 5.5H5.5"/><path d="M13.5 9 15 5.5h2.5"/><path d="M9.5 17.5h5"/></svg>Sewa Motor</button>
+            <button class="chip" type="button" data-filter="Peralatan Gunung"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Peralatan Gunung</button>
           </div>
                     <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="sewaGrid"></div>
