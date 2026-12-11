@@ -13,7 +13,7 @@
      halaman yang sedang terbuka (clients.claim saat activate); tiap halaman juga memuat ulang
      dirinya sekali saat pengambilalihan itu terjadi (lihat skrip pendaftaran di halaman).
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v101';
+var CACHE_NAME = 'visit-lawang-v102';
 
 var PRECACHE_URLS = [
   './',
@@ -26,6 +26,8 @@ var PRECACHE_URLS = [
   'assets/kuliner.html',
   'assets/belanja.html',
   'assets/hiburan.html',
+  'assets/hiburan-kolam-pancing-bahari.jpg',
+  'assets/hiburan-graha-wiyata-outbound.jpg',
   'assets/sejarah.html',
   'assets/acara.html',
   'assets/hotel.html',
@@ -140,18 +142,6 @@ var PRECACHE_URLS = [
   'assets/destinasi-kalireco-maps-1.jpg',
   'assets/destinasi-pari-bendo-camping-ground-maps-1.jpg',
   'assets/destinasi-taman-segitiga-lawang-maps-1.jpg',
-  'assets/hiburan-gas-mini-soccer-maps-1.jpg',
-  'assets/hiburan-golden-fitness-lawang-maps-1.jpg',
-  'assets/hiburan-heroes-gym-lawang-maps-1.jpg',
-  'assets/hiburan-lapangan-bola-simping-maps-1.jpg',
-  'assets/hiburan-lapangan-turirejo-mp-maps-1.jpg',
-  'assets/hiburan-pop-city-karaoke-keluarga-maps-1.jpg',
-  'assets/hiburan-power-gym-maps-1.jpg',
-  'assets/hiburan-ryan-playground-maps-1.jpg',
-  'assets/hiburan-spartan-training-camp-gym-maps-1.jpg',
-  'assets/hiburan-stadion-lawang-maps-1.jpg',
-  'assets/hiburan-sumber-waras-soccer-field-maps-1.jpg',
-  'assets/hiburan-wsn-billiard-maps-1.jpg',
   'assets/kuliner-agen-kue-kios-biru-maps-1.jpg',
   'assets/kuliner-masakan-padang-mm-tawang-sari-maps-1.jpg',
   'assets/kuliner-mungil-maps-1.jpg',
