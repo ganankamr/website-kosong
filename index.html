@@ -121,7 +121,7 @@
       }
       header.scrolled { border-bottom-color: var(--line); }
       .nav {
-        display: flex; align-items: center; gap: 28px;
+        display: flex; align-items: center; gap: 20px;
         padding-block: 14px;
       }
       .brand {
@@ -136,10 +136,10 @@
         color: var(--clay); letter-spacing: 0;
       }
       .nav-links {
-        display: flex; gap: 26px; margin-left: auto;
-        font-size: 0.95rem; font-weight: 600;
+        display: flex; gap: 18px; margin-left: auto;
+        font-size: 0.9rem; font-weight: 600;
       }
-      .nav-links a { text-decoration: none; color: var(--ink-soft); }
+      .nav-links a { text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
       .nav-links a:hover { color: var(--pine); }
       .nav-links a.active { color: var(--pine); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
       .nav-cta {
@@ -191,6 +191,11 @@
         .nav-links { display: none; }
         .nav-cta { margin-left: auto; }
       }
+      /* F.2 (Prompt 11): tautan nav tidak boleh membungkus di desktop lebar.
+         1081–1220px: jarak/font lebih rapat agar tetap muat; 761–1080px:
+         biarkan membungkus seperti semula supaya tidak timbul overflow horizontal. */
+      @media (max-width: 1220px) { .nav { gap: 16px; } .nav-links { gap: 14px; font-size: 0.87rem; } }
+      @media (max-width: 1080px) { .nav-links a { white-space: normal; } }
 
       /* ---------- Hero (layar pertama: tagline ringkas + pencarian + 5 kartu menu) ---------- */
       .hero {
