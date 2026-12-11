@@ -147,6 +147,15 @@
       .ph.tenis { background:linear-gradient(140deg,#3d5a1e,#8aa03c); color:#f4f8e4; }
       .ph.playground { background:linear-gradient(140deg,#8a5a1e,#d9a441); color:#fdf3dd; }
       .ph.gym { background:linear-gradient(140deg,#1c2a21,#4e5d4a); color:#eef5e6; }
+      .ph.voli { background:linear-gradient(140deg,#274b5c,#4e7d86); color:#e8f3f5; }
+      .ph.basket { background:linear-gradient(140deg,#7a3b12,#d97b36); color:#fdf0e2; }
+      .ph.senam { background:linear-gradient(140deg,#4a2a5c,#8a5aa0); color:#f3eaf8; }
+      .ph.bela { background:linear-gradient(140deg,#3d1e1e,#8a3b3b); color:#f8e9e9; }
+      .ph.tari { background:linear-gradient(140deg,#5c2a3d,#b0526b); color:#faecf0; }
+      .ph.renang { background:linear-gradient(140deg,#14425c,#2e7da6); color:#e6f3fa; }
+      .ph.rental { background:linear-gradient(140deg,#23234d,#4e4e8a); color:#ececf8; }
+      .ph.pancing { background:linear-gradient(140deg,#175263,#3f8a7d); color:#e6f5f1; }
+      .ph.outbound { background:linear-gradient(140deg,#2a4d2e,#6b8a3f); color:#eef6e4; }
       .empty-note { margin-top:34px; border:1.5px dashed var(--line); border-radius:14px; padding:26px 22px; text-align:center; color:var(--ink-soft); font-size:.95rem; background:var(--surface); }
       .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:5px; }
       .chip { border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:.66rem; font-weight:700; padding:6px 12px; border-radius:999px; cursor:pointer; }
@@ -162,6 +171,10 @@
       .chip svg { flex: none; }
       .chip:hover { border-color: transparent; background: var(--chip-mint-hover); color: var(--chip-ink); }
       .chip.active:hover { background: var(--pine); border-color: var(--pine); }
+      /* ---------- Dua bagian daftar: Olahraga lalu Hiburan ---------- */
+      .group-title { grid-column:1/-1; margin:14px 0 0; font-size:clamp(1.35rem,3vw,1.8rem); line-height:1.15; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+      .group-title::after { content:""; display:block; width:44px; height:4px; border-radius:2px; background:var(--clay); margin-top:8px; }
+      .chip-group-label { flex:1 0 100%; margin-top:10px; font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--clay); }
       .ph svg { opacity:.92; }
       .ph .ph-name { position:absolute; left:16px; right:16px; bottom:14px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
       .card figure { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; }
@@ -568,7 +581,7 @@
       <div class="wrap page-head">
         <span class="kicker">Hiburan &amp; Olahraga</span>
         <h1>Karaoke, billiard, futsal &amp; lapangan bola di <em>Lawang</em></h1>
-        <p>Tempat olahraga dan hiburan di Kecamatan Lawang terbagi dalam delapan kategori: <b>Karaoke Keluarga</b>, <b>Billiard</b>, <b>Futsal &amp; Mini Soccer</b>, <b>Sepak Bola</b>, <b>Badminton</b>, <b>Tenis</b>, <b>Playground Anak</b>, dan <b>Gym &amp; Fitness</b>. Sebagian tempat sudah dicek keberadaannya di Google Maps — nama, alamat, dan jam buka disalin dari data listing-nya. Rating dan tautan Google Maps untuk 8 tempat terbaru (tenis, playground anak, gym, dan badminton di Ghobed) sudah terverifikasi dari Google Maps live (4 Des ~23:20 WIB). Info lain yang belum terkonfirmasi (misalnya jam buka atau tarif yang belum tercantum) tetap diberi label <b>perlu verifikasi</b>. Klik kartu mana pun untuk detailnya.</p>
+        <p>Tempat olahraga dan hiburan di Kecamatan Lawang terbagi dalam dua bagian — Olahraga dan Hiburan — dengan tujuh belas kategori: <b>Sepak Bola</b>, <b>Futsal &amp; Mini Soccer</b>, <b>Badminton</b>, <b>Tenis</b>, <b>Voli</b>, <b>Basket</b>, <b>Gym &amp; Fitness</b>, <b>Senam &amp; Yoga</b>, <b>Bela Diri</b>, <b>Klub Renang</b>, <b>Karaoke Keluarga</b>, <b>Billiard</b>, <b>Playground Anak</b>, <b>Sanggar Tari</b>, <b>Rental PS &amp; Game</b>, <b>Pemancingan</b>, dan <b>Outbound &amp; Petualangan</b>. Nama, alamat, jam buka, dan rating disalin dari listing Google Maps masing-masing tempat (48 tempat terbaru dicek 11 Des 2026). Tempat tanpa rating Google tampil tanpa bintang, dan info yang belum terkonfirmasi — misalnya akses publik fasilitas sekolah atau kecamatan yang belum jelas — diberi catatan jujur di detailnya. Klik kartu mana pun untuk detailnya.</p>
         <form class="searchbar" id="searchForm" role="search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="searchInput" type="search" placeholder="Cari hiburan… misalnya “karaoke”" aria-label="Cari hiburan" />
@@ -581,14 +594,25 @@
         <div class="wrap">
           <div class="chips" id="hiburanChips" role="group" aria-label="Filter kategori hiburan">
             <button type="button" class="chip active" data-filter="all"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Semua</button>
-            <button type="button" class="chip" data-filter="Karaoke Keluarga"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Karaoke Keluarga</button>
-            <button type="button" class="chip" data-filter="Billiard"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5"/></svg>Billiard</button>
-            <button type="button" class="chip" data-filter="Futsal &amp; Mini Soccer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5"/><path d="M20 21V5"/><path d="M4 5h16"/><path d="M4 10h16"/><path d="M9.3 5v5"/><path d="M14.6 5v5"/></svg>Futsal &amp; Mini Soccer</button>
+            <span class="chip-group-label">Olahraga</span>
             <button type="button" class="chip" data-filter="Sepak Bola"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="12 8.2 15.1 10.5 13.9 14.1 10.1 14.1 8.9 10.5"/><path d="M12 2v6.2"/><path d="M21.4 8.6l-6.3 1.9"/><path d="M18.1 20.4l-4.2-6.3"/><path d="M5.9 20.4l4.2-6.3"/><path d="M2.6 8.6l6.3 1.9"/></svg>Sepak Bola</button>
+            <button type="button" class="chip" data-filter="Futsal &amp; Mini Soccer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5"/><path d="M20 21V5"/><path d="M4 5h16"/><path d="M4 10h16"/><path d="M9.3 5v5"/><path d="M14.6 5v5"/></svg>Futsal &amp; Mini Soccer</button>
             <button type="button" class="chip" data-filter="Badminton"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3l3.6 9.2h4.8L18 3"/><path d="M6 3h12"/><path d="M10.2 3l.9 9.2"/><path d="M13.8 3l-.9 9.2"/><path d="M9.6 12.2a2.9 2.9 0 0 0 4.8 0"/></svg>Badminton</button>
             <button type="button" class="chip" data-filter="Tenis"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M19.2 13.2a7.6 7.6 0 0 0-5.9-7.4"/><path d="M4.8 10.8a7.6 7.6 0 0 1 5.9 7.4"/></svg>Tenis</button>
-            <button type="button" class="chip" data-filter="Playground Anak"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Playground Anak</button>
+            <button type="button" class="chip" data-filter="Voli"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.5 15.5 0 0 1 0 20"/><path d="M2.6 8.5h18.8"/><path d="M4.2 16.8c4.8-2.2 11-2.2 15.6 0"/></svg>Voli</button>
+            <button type="button" class="chip" data-filter="Basket"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2v20"/><path d="M5.2 4.4a13.5 13.5 0 0 1 0 15.2"/><path d="M18.8 4.4a13.5 13.5 0 0 0 0 15.2"/></svg>Basket</button>
             <button type="button" class="chip" data-filter="Gym &amp; Fitness"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11"/><path d="M3.5 9v6"/><path d="M17.5 6.5v11"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/></svg>Gym &amp; Fitness</button>
+            <button type="button" class="chip" data-filter="Senam &amp; Yoga"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.8" r="2.2"/><path d="M12 8v5"/><path d="M4.5 5.5 12 9l7.5-3.5"/><path d="M12 13l-4.2 7.5"/><path d="M12 13l4.2 7.5"/></svg>Senam &amp; Yoga</button>
+            <button type="button" class="chip" data-filter="Bela Diri"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 2.8V12c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V5.8L12 3Z"/><path d="M9 11.8l2.1 2.1L15.4 9.6"/></svg>Bela Diri</button>
+            <button type="button" class="chip" data-filter="Klub Renang"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16.5" cy="5.5" r="2"/><path d="M3.5 13.5 9.5 9l4 3.2 6-2.2"/><path d="M2 17.5c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0"/><path d="M2 21c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0"/></svg>Klub Renang</button>
+            <span class="chip-group-label">Hiburan</span>
+            <button type="button" class="chip" data-filter="Karaoke Keluarga"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Karaoke Keluarga</button>
+            <button type="button" class="chip" data-filter="Billiard"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5"/></svg>Billiard</button>
+            <button type="button" class="chip" data-filter="Playground Anak"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Playground Anak</button>
+            <button type="button" class="chip" data-filter="Sanggar Tari"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Sanggar Tari</button>
+            <button type="button" class="chip" data-filter="Rental PS &amp; Game"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 8.5h11a4.5 4.5 0 0 1 4.4 5.4c-.3 1.9-2 3-3.8 2.4L15.5 15h-7l-2.6 1.3C4.1 16.9 2.4 15.8 2.1 13.9A4.5 4.5 0 0 1 6.5 8.5Z"/><path d="M7.5 11.5v3.4"/><path d="M5.8 13.2h3.4"/><circle cx="15.8" cy="12" r=".7" fill="currentColor"/><circle cx="18" cy="14" r=".7" fill="currentColor"/></svg>Rental PS &amp; Game</button>
+            <button type="button" class="chip" data-filter="Pemancingan"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="3.2" r="1.7"/><path d="M12 4.9V15a5 5 0 1 0 5-5"/><path d="M17 10l2.2-1.8"/><path d="M17 10l-.4 2.8"/></svg>Pemancingan</button>
+            <button type="button" class="chip" data-filter="Outbound &amp; Petualangan"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20 9.2 8.5l3.8 5.7 2.8-3.7L21 20H3Z"/><circle cx="17.2" cy="4.8" r="1.9"/></svg>Outbound &amp; Petualangan</button>
           </div>
                     <div class="tagbar" id="tagBar" role="status">Menampilkan tempat bertanda <b id="tagBarName"></b><button type="button" id="tagBarClear">Hapus filter tag</button></div>
           <div class="grid" id="hiburanGrid"></div>
@@ -681,7 +705,16 @@
           badminton: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 3.2 10.4 10M15.4 3.2 13.6 10M12 3v7M6.9 4.4 9.8 10.4M17.1 4.4l-2.9 6"/><path d="M8.2 10.4h7.6l-.8 3.4a3.4 3.4 0 0 1-6 0l-.8-3.4Z"/><path d="M9.8 17.6a3.4 3.4 0 0 0 4.4 0"/></svg>',
           tenis: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.2a11.5 11.5 0 0 1 0 13.6"/><path d="M18.4 5.2a11.5 11.5 0 0 0 0 13.6"/></svg>',
           playground: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M7 21V5"/><path d="M4.5 5h5"/><path d="M7 9h6"/><path d="M13 9c0 4.6 2.6 7.6 7.2 9.2"/><path d="M7 13h3.4"/><path d="M7 17h3.4"/></svg>',
-          gym: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11"/><path d="M3.5 9v6"/><path d="M17.5 6.5v11"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/></svg>'
+          gym: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11"/><path d="M3.5 9v6"/><path d="M17.5 6.5v11"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/></svg>',
+          voli: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.5 15.5 0 0 1 0 20"/><path d="M2.6 8.5h18.8"/><path d="M4.2 16.8c4.8-2.2 11-2.2 15.6 0"/></svg>',
+          basket: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2v20"/><path d="M5.2 4.4a13.5 13.5 0 0 1 0 15.2"/><path d="M18.8 4.4a13.5 13.5 0 0 0 0 15.2"/></svg>',
+          senam: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.8" r="2.2"/><path d="M12 8v5"/><path d="M4.5 5.5 12 9l7.5-3.5"/><path d="M12 13l-4.2 7.5"/><path d="M12 13l4.2 7.5"/></svg>',
+          bela: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8V12c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V5.8L12 3Z"/><path d="M9 11.8l2.1 2.1L15.4 9.6"/></svg>',
+          tari: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+          renang: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16.5" cy="5.5" r="2"/><path d="M3.5 13.5 9.5 9l4 3.2 6-2.2"/><path d="M2 17.5c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0"/><path d="M2 21c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0"/></svg>',
+          rental: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8.5h11a4.5 4.5 0 0 1 4.4 5.4c-.3 1.9-2 3-3.8 2.4L15.5 15h-7l-2.6 1.3C4.1 16.9 2.4 15.8 2.1 13.9A4.5 4.5 0 0 1 6.5 8.5Z"/><path d="M7.5 11.5v3.4"/><path d="M5.8 13.2h3.4"/><circle cx="15.8" cy="12" r=".7" fill="currentColor"/><circle cx="18" cy="14" r=".7" fill="currentColor"/></svg>',
+          pancing: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="3.2" r="1.7"/><path d="M12 4.9V15a5 5 0 1 0 5-5"/><path d="M17 10l2.2-1.8"/><path d="M17 10l-.4 2.8"/></svg>',
+          outbound: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 9.2 8.5l3.8 5.7 2.8-3.7L21 20H3Z"/><circle cx="17.2" cy="4.8" r="1.9"/></svg>'
         };
         var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
@@ -689,19 +722,16 @@
            yang keberadaannya terverifikasi lewat listing Google Maps (nama, alamat, jam
            buka, dan nomor telepon disalin dari data listing). Rating hanya ditampilkan
            bila terdata dari Google; info yang belum terkonfirmasi ditandai
-           "perlu verifikasi" dan tidak dikarang. Kolam renang TIDAK dimasukkan kecuali
-           berstandar lomba/kompetisi — belum ditemukan yang terverifikasi di Lawang,
-           jadi tidak ada entri kolam renang di halaman ini. */
+           "perlu verifikasi" dan tidak dikarang. Klub renang dimuat sebagai kategori tersendiri; kolam yang belum
+           terverifikasi berstandar lomba diberi catatan jujur (mis. JASALINDO SPORT). */
         var HIBURAN = [
           { type:'Karaoke Keluarga', ph:'karaoke', icon:'karaoke', name:'Pop City Karaoke Keluarga',
-            img:'hiburan-pop-city-karaoke-keluarga-maps-1.jpg', alt:'Tampak depan Pop City Karaoke Keluarga di malam hari, papan nama POP CITY menyala dan deretan motor terparkir di depan pintu masuk',
             loc:'Jl. DR. Wahidin No. 15, Lawang 65216',
             short:'Karaoke keluarga di pusat Lawang — tempat nyanyi bareng keluarga dan teman yang buka sampai dini hari.',
             desc:['Pop City adalah tempat karaoke keluarga di Jl. DR. Wahidin, Lawang, dengan pilihan room untuk rombongan kecil sampai besar.','Tempat ini aktif berpromosi di media sosial dan buka setiap hari dari siang sampai pukul 02.00 dini hari — cocok untuk hiburan malam keluarga maupun acara kumpul teman.'],
             info:[['Alamat','Jl. DR. Wahidin No. 15, Lawang 65216'],['Jam buka','11.00–02.00 setiap hari'],['Telepon','+62 823-3242-1389']],
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Pop+City+Karaoke+Keluarga+Lawang', titik:'Gedung karaoke', rating:'4,0', rcount:'224' , lat:'-7.843814', lng:'112.69796', reviewMapsUrl:'https://www.google.com/maps/search/?api=1&query=Pop+City+Karaoke+Keluarga+Lawang' },
           { type:'Billiard', ph:'billiard', icon:'billiard', name:'WSN Billiard',
-            img:'hiburan-wsn-billiard-maps-1.jpg', alt:'Meja billiard kosong dengan bola tersusun segitiga di ruang billiard',
             loc:'Pasar Lawang Blok A3 No. 3, Jl. Thamrin, Lawang',
             short:'Tempat billiard di kompleks Pasar Lawang, buka dari tengah hari sampai tengah malam setiap hari.',
             desc:['WSN Billiard adalah tempat bermain billiard di kompleks Pasar Lawang, Jl. Thamrin — lokasinya strategis di tengah kawasan pasar.','Buka setiap hari pukul 12.00–24.00. Rating Google tempat ini belum terdata, jadi ditandai perlu verifikasi.'],
@@ -717,7 +747,6 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Xplayers+Billiard+Cafe+Lawang', titik:'Ruko Jl. DR. Wahidin',
             note:'Jam buka & rating: perlu verifikasi.' },
           { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'GAS Mini Soccer',
-            img:'hiburan-gas-mini-soccer-maps-1.jpg', alt:'Lapangan mini soccer rumput sintetis GAS Mini Soccer di Sidodadi, Lawang, dilihat dari atas dengan pagar keliling',
             loc:'Jl. Pilang Raya, Krajan, Sidodadi, Lawang 65216',
             short:'Lapangan mini soccer rumput sintetis di Sidodadi — dipakai latihan Lawang Futsal School dan main bareng komunitas.',
             desc:['GAS Mini Soccer adalah lapangan mini soccer berumput sintetis di Jl. Pilang Raya, Sidodadi, Lawang.','Selain disewakan untuk main bareng, lapangan ini dipakai sebagai salah satu tempat latihan Lawang Futsal School. Jam buka resminya belum tercantum di listing — hubungi kontaknya untuk booking.'],
@@ -725,7 +754,6 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=GAS+Mini+Soccer+Lawang', titik:'Lapangan mini soccer', rating:'4,4', rcount:'79',
             note:'Jam buka: perlu verifikasi.' , lat:'-7.852488', lng:'112.713222', reviewMapsUrl:'https://www.google.com/maps/search/?api=1&query=GAS+Mini+Soccer+Lawang' },
           { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Stadion Lawang',
-            img:'hiburan-stadion-lawang-maps-1.jpg', alt:'Lapangan rumput Stadion Lawang dengan dua gawang dan pemain kecil di kejauhan',
             loc:'Jl. Thamrin, Lawang 65216',
             short:'Lapangan sepak bola utama Lawang di Jl. Thamrin — panggung pertandingan lokal dan tarkam, markas Arela.',
             desc:['Stadion Lawang adalah lapangan sepak bola utama Kecamatan Lawang di Jl. Thamrin, dengan lapangan rumput berpagar keliling.','Stadion ini rutin dipakai pertandingan persahabatan dan turnamen lokal — antara lain laga Arela, tim kebanggaan Lawang. Belum ada tribun permanen; penonton menonton dari tepi lapangan. Jam buka dan jadwal sewa resminya belum terdata.'],
@@ -733,7 +761,6 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Stadion+Lawang+Malang', titik:'Lapangan / gerbang stadion',
             note:'Jam buka & rating: perlu verifikasi.' , rating:'4,3' },
           { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Sumber Waras Soccer Field',
-            img:'hiburan-sumber-waras-soccer-field-maps-1.jpg', alt:'Lapangan rumput Sumber Waras Soccer Field yang kosong di siang hari dengan garis putih',
             loc:'Jl. Sumber Waras, Lawang 65216',
             short:'Lapangan sepak bola di kawasan Sumber Waras, Lawang — untuk main bareng dan latihan tim lokal.',
             desc:['Sumber Waras Soccer Field adalah lapangan sepak bola di Jl. Sumber Waras, Lawang.','Lapangan ini dipakai warga dan tim lokal untuk bermain dan berlatih. Jam buka, tarif sewa, dan rating Google-nya belum terdata di listing, jadi ditandai perlu verifikasi.'],
@@ -741,7 +768,6 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Sumber+Waras+Soccer+Field+Lawang', titik:'Lapangan',
             note:'Jam buka & rating: perlu verifikasi.' },
           { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Bola Simping',
-            img:'hiburan-lapangan-bola-simping-maps-1.jpg', alt:'Lapangan bola Simping yang bertanah dan berumput dengan pemain kecil di kejauhan',
             loc:'Simping, Lawang',
             short:'Lapangan sepak bola kampung di Simping, Lawang — tempat main bola warga dan tim desa.',
             desc:['Lapangan Bola Simping adalah lapangan sepak bola di kawasan Simping, Lawang, yang dipakai warga untuk bermain bola dan kegiatan olahraga desa.','Alamat jalan lengkap, jam buka, dan rating Google lapangan ini belum terdata di listing, jadi ditandai perlu verifikasi.'],
@@ -749,7 +775,6 @@
             mapsUrl:'https://www.google.com/maps/search/?api=1&query=Lapangan+Bola+Simping+Lawang', titik:'Lapangan',
             note:'Alamat lengkap, jam buka & rating: perlu verifikasi.' },
           { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Turirejo MP',
-            img:'hiburan-lapangan-turirejo-mp-maps-1.jpg', alt:'Lapangan rumput Turirejo MP dengan gunung di latar belakang dan gawang di sisi kiri',
             loc:'Jl. Veteran Dalam, Turirejo, Lawang 65213',
             short:'Lapangan sepak bola di Turirejo, Lawang — lapangan desa untuk pertandingan dan latihan tim lokal.',
             desc:['Lapangan Turirejo MP adalah lapangan sepak bola di Jl. Veteran Dalam, Desa Turirejo, Lawang.','Lapangan ini dipakai untuk pertandingan dan latihan tim-tim lokal Turirejo dan sekitarnya. Jam buka dan rating Google-nya belum terdata di listing.'],
@@ -788,7 +813,6 @@
             mapsUrl:'https://www.google.com/maps/place/Ghobed+Cafe/@-7.8237237,112.7101766,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5328a5af8b3:0x4a1ee049f0c6aebd!8m2!3d-7.8237237!4d112.7101766!16s%2Fg%2F11v5bmzy0q', reviewMapsUrl:'https://www.google.com/maps/place/Ghobed+Cafe/@-7.8237237,112.7101766,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5328a5af8b3:0x4a1ee049f0c6aebd!8m2!3d-7.8237237!4d112.7101766!16s%2Fg%2F11v5bmzy0q', titik:'Ghobed Cafe', rating:'4,4', rcount:'422',
             note:'Jam khusus playground: perlu verifikasi. Rating dari listing Ghobed Cafe.' },
           { type:'Playground Anak', ph:'playground', icon:'playground', name:'Ryan Playground',
-            img:'hiburan-ryan-playground-maps-1.jpg', alt:'Area playground anak Ryan Playground dengan rumput sintetis hijau, pohon sakura merah muda, dan wahana mobil-mobilan',
             loc:'Ruko Istana Lawang Blok D No.24, Jl. Dr. Soetomo, Lawang 65211',
             short:'Playground anak di Ruko Istana Lawang — buka dari pagi, khusus hari Minggu sampai malam.',
             desc:['Ryan Playground adalah tempat bermain anak di Ruko Istana Lawang Blok D No.24, Jl. Dr. Soetomo, Lawang.','Buka setiap hari dari pukul 07.00 — Senin–Sabtu sampai 20.00 dan Minggu sampai 22.00. Isi wahana di dalamnya belum terverifikasi.'],
@@ -796,21 +820,18 @@
             mapsUrl:'https://www.google.com/maps/place/Ryan+Playground/@-7.8270666,112.6990985,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b0ebe0571f:0x705528e7f373e09f!8m2!3d-7.8270666!4d112.6990985!16s%2Fg%2F11g01zx7vc', reviewMapsUrl:'https://www.google.com/maps/place/Ryan+Playground/@-7.8270666,112.6990985,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b0ebe0571f:0x705528e7f373e09f!8m2!3d-7.8270666!4d112.6990985!16s%2Fg%2F11g01zx7vc', titik:'Ryan Playground', rating:'5,0', rcount:'1',
             note:'Isi wahana: perlu verifikasi.' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Heroes Gym Lawang',
-            img:'hiburan-heroes-gym-lawang-maps-1.jpg', alt:'Deretan alat fitness di dalam Heroes Gym Lawang dengan langit-langit tinggi',
             loc:'Jl. Sumber Suko No.1, Lawang',
             short:'Gym & fitness di Jl. Sumber Suko — buka setiap hari dari pagi sampai malam.',
             desc:['Heroes Gym Lawang adalah pusat kebugaran di Jl. Sumber Suko No.1, Lawang, buka setiap hari pukul 06.00–22.00.','Kegiatan dan info terbarunya bisa diikuti lewat Instagram @heroesgymlawang.'],
             info:[['Alamat','Jl. Sumber Suko No.1, Lawang'],['Jam buka','06.00–22.00 setiap hari'],['Telepon','+62 823-3815-1910'],['Instagram','@heroesgymlawang']],
             mapsUrl:'https://www.google.com/maps/place/Heroes+Gym+Lawang/@-7.828593,112.6955768,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d52b2d231521:0x851306b0c70808a7!8m2!3d-7.828593!4d112.6955768!16s%2Fg%2F11spzq_3xh', reviewMapsUrl:'https://www.google.com/maps/place/Heroes+Gym+Lawang/@-7.828593,112.6955768,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d52b2d231521:0x851306b0c70808a7!8m2!3d-7.828593!4d112.6955768!16s%2Fg%2F11spzq_3xh', titik:'Heroes Gym Lawang', rating:'4,5', rcount:'21' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Power Gym',
-            img:'hiburan-power-gym-maps-1.jpg', alt:'Cermin besar dengan logo bulat merah \'POWER FITNESS GYM\' di dalam Power Gym',
             loc:'Ruko Istana Lawang Blok D, Jl. Dr. Soetomo 16-17 Lt.2, Lawang',
             short:'Gym di lantai 2 Ruko Istana Lawang, Jl. Dr. Soetomo — satu kompleks ruko dengan Ryan Playground.',
             desc:['Power Gym adalah pusat kebugaran di lantai 2 Ruko Istana Lawang Blok D, Jl. Dr. Soetomo — satu kompleks ruko dengan Ryan Playground.','Jam bukanya berbeda menurut hari: Minggu 09.00–20.00, Senin/Selasa/Kamis/Jumat 09.00–21.00, dan Rabu/Sabtu 09.00–20.00.'],
             info:[['Alamat','Ruko Istana Lawang Blok D, Jl. Dr. Soetomo 16-17 Lt.2, Lawang'],['Jam buka','Minggu 09.00–20.00; Sen/Sel/Kam/Jum 09.00–21.00; Rab/Sab 09.00–20.00']],
             mapsUrl:'https://www.google.com/maps/place/Power+Gym/@-7.8280923,112.6978724,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b12bdcda6f:0x66e0c263a7e4f10c!8m2!3d-7.8280923!4d112.6978724!16s%2Fg%2F11f_j38sp2', reviewMapsUrl:'https://www.google.com/maps/place/Power+Gym/@-7.8280923,112.6978724,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b12bdcda6f:0x66e0c263a7e4f10c!8m2!3d-7.8280923!4d112.6978724!16s%2Fg%2F11f_j38sp2', titik:'Power Gym', rating:'4,7', rcount:'13' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Spartan Training Camp and Gym',
-            img:'hiburan-spartan-training-camp-gym-maps-1.jpg', alt:'Sudut ruangan Spartan Training Camp and Gym dengan mural \'SPARTAN GYM\' di dinding dan bangku beban di depan',
             fas:['Latihan Muay Thai'],
             loc:'Jl. Diponegoro, Ruko Diponegoro No.Kav. D, Lawang',
             short:'Gym plus latihan Muay Thai di Ruko Diponegoro — buka setiap hari sampai malam.',
@@ -818,13 +839,302 @@
             info:[['Alamat','Jl. Diponegoro, Ruko Diponegoro No.Kav. D, Lawang'],['Jam buka','07.00–21.00 setiap hari'],['Telepon','+62 851-7323-7588'],['Instagram','@spartan.trainingcamp']],
             mapsUrl:'https://www.google.com/maps/place/SPARTAN+Training+Camp+%26+Gym/@-7.8329669,112.6965369,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d589cb92710d:0xd1f62d9b42da402d!8m2!3d-7.8329669!4d112.6965369!16s%2Fg%2F11g4jh556q', reviewMapsUrl:'https://www.google.com/maps/place/SPARTAN+Training+Camp+%26+Gym/@-7.8329669,112.6965369,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d589cb92710d:0xd1f62d9b42da402d!8m2!3d-7.8329669!4d112.6965369!16s%2Fg%2F11g4jh556q', titik:'Spartan Training Camp and Gym', rating:'4,8', rcount:'40' },
           { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'Golden Fitness Lawang',
-            img:'hiburan-golden-fitness-lawang-maps-1.jpg', alt:'Tampak depan Golden Gym Aerobic & Fitness dengan papan nama besar di atas pintu masuk dan motor terparkir di depan',
             fas:['Kelas Zumba'],
             loc:'Jl. Thamrin No.5, Lawang',
             short:'Gym & aerobik di Jl. Thamrin — tutup hari Minggu dan hari libur.',
             desc:['Golden Fitness Lawang (Golden Gym Aerobic and Fitness) adalah pusat kebugaran di Jl. Thamrin No.5, Lawang.','Tempat ini tutup hari Minggu dan hari libur.'],
             info:[['Alamat','Jl. Thamrin No.5, Lawang'],['Jam buka','08.00–21.30; tutup Minggu & hari libur'],['Telepon','+62 813-3311-1298']],
-            mapsUrl:'https://www.google.com/maps/place/Golden+Gym+Aerobic+%26+Fitness/@-7.8336151,112.6974381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b4827c9c89:0x5b011fc5716a87f8!8m2!3d-7.8336151!4d112.6974381!16s%2Fg%2F1hm3z1t1h', reviewMapsUrl:'https://www.google.com/maps/place/Golden+Gym+Aerobic+%26+Fitness/@-7.8336151,112.6974381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b4827c9c89:0x5b011fc5716a87f8!8m2!3d-7.8336151!4d112.6974381!16s%2Fg%2F1hm3z1t1h', titik:'Golden Gym Aerobic & Fitness', rating:'4,3', rcount:'60' }
+            mapsUrl:'https://www.google.com/maps/place/Golden+Gym+Aerobic+%26+Fitness/@-7.8336151,112.6974381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b4827c9c89:0x5b011fc5716a87f8!8m2!3d-7.8336151!4d112.6974381!16s%2Fg%2F1hm3z1t1h', reviewMapsUrl:'https://www.google.com/maps/place/Golden+Gym+Aerobic+%26+Fitness/@-7.8336151,112.6974381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b4827c9c89:0x5b011fc5716a87f8!8m2!3d-7.8336151!4d112.6974381!16s%2Fg%2F1hm3z1t1h', titik:'Golden Gym Aerobic & Fitness', rating:'4,3', rcount:'60' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'ARG Soccer Field',
+            loc:'Jl. DR. Cipto, Gondang, Bedali, Lawang',
+            short:'Lapangan sepak bola di Bedali — buka setiap hari pukul 07.00–22.00.',
+            desc:['ARG Soccer Field adalah lapangan sepak bola di Jl. DR. Cipto, Gondang, Bedali, Lawang.','Buka setiap hari pukul 07.00–22.00; hubungi nomor teleponnya untuk info jadwal dan sewa lapangan.'],
+            info:[['Alamat','Jl. DR. Cipto, Gondang, Bedali, Kec. Lawang 65215'],['Jam buka','07.00–22.00 tiap hari'],['Telepon','0821-3267-6177']],
+            mapsUrl:'https://www.google.com/maps/place/ARG+Soccer+Field/@-7.8546611,112.6783629,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bee848606ff:0xd27a30a733bab972!8m2!3d-7.8546611!4d112.6783629!16s%2Fg%2F11rk8x8w3b', reviewMapsUrl:'https://www.google.com/maps/place/ARG+Soccer+Field/@-7.8546611,112.6783629,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bee848606ff:0xd27a30a733bab972!8m2!3d-7.8546611!4d112.6783629!16s%2Fg%2F11rk8x8w3b', titik:'Lapangan sepak bola', rating:'4,7', rcount:'160', lat:'-7.8546611', lng:'112.6783629' },
+          { type:'Futsal & Mini Soccer', ph:'futsal', icon:'bola', name:'Arena bermain (Futsal & Badminton Malang Anggun Sejahtera)',
+            loc:'Perumahan Malang Anggun Sejahtera, Sumber Porong, Lawang',
+            short:'Arena futsal dan badminton di Perumahan Malang Anggun Sejahtera, Sumber Porong — buka setiap hari sampai pukul 23.00.',
+            desc:['Arena bermain ini adalah fasilitas olahraga di Perumahan Malang Anggun Sejahtera, Sumber Porong, Lawang, dengan lapangan futsal dan badminton.','Di Google Maps tempat ini punya dua listing untuk satu tempat yang sama: “Arena bermain” dan “Futsal Dan Badminton Malang Anggun Sejahtera”.'],
+            info:[['Alamat','Perumahan Malang Anggun Sejahtera, Sumber Porong, Kec. Lawang 65216'],['Jam buka','07.00–23.00 tiap hari'],['Catatan','Ada listing kedua “Futsal Dan Badminton Malang Anggun Sejahtera” (4,9 dari 7 ulasan) untuk tempat yang sama; fasilitasnya futsal dan badminton.']],
+            mapsUrl:'https://www.google.com/maps/place/Arena+bermain/@-7.8231875,112.7243125,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d3529f91d439:0x1d62e29e48563226!8m2!3d-7.8231875!4d112.7243125!16s%2Fg%2F11qn7wf5ph', reviewMapsUrl:'https://www.google.com/maps/place/Arena+bermain/@-7.8231875,112.7243125,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d3529f91d439:0x1d62e29e48563226!8m2!3d-7.8231875!4d112.7243125!16s%2Fg%2F11qn7wf5ph', titik:'Arena futsal & badminton', rating:'4,4', rcount:'14', lat:'-7.8231875', lng:'112.7243125' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Kali Surak',
+            loc:'Krajan, Kalirejo, Lawang',
+            short:'Lapangan sepak bola di Krajan, Kalirejo — tercantum buka 24 jam di Google Maps.',
+            desc:['Lapangan Kali Surak adalah lapangan sepak bola di Krajan, Kalirejo, Lawang.','Di listing Google Maps lapangan ini tercantum buka 24 jam.'],
+            info:[['Alamat','Krajan, Kalirejo, Kec. Lawang 65216'],['Jam buka','24 jam']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Kali+Surak/data=!4m7!3m6!1s0x2dd62bcc295e8271:0x94efb17361bafb9!8m2!3d-7.8426375!4d112.7000492!16s%2Fg%2F11f7ptzxts', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Kali+Surak/data=!4m7!3m6!1s0x2dd62bcc295e8271:0x94efb17361bafb9!8m2!3d-7.8426375!4d112.7000492!16s%2Fg%2F11f7ptzxts', titik:'Lapangan sepak bola', rating:'4,4', rcount:'43', lat:'-7.8426375', lng:'112.7000492' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Segitiga Lawang',
+            loc:'Jl. Slamet Riadi, Lawang',
+            short:'Lapangan sepak bola di Jl. Slamet Riadi, kawasan Segitiga Lawang.',
+            desc:['Lapangan Segitiga Lawang adalah lapangan sepak bola di Jl. Slamet Riadi, Lawang.','Di kawasan yang sama juga ada Lapangan Basket Segitiga. Jam buka resminya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Jl. Slamet Riadi No.28-46, Lawang, Kec. Lawang 65214']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Segitiga+Lawang/data=!4m7!3m6!1s0x2dd7d4b601e5a4f1:0x38eab67196bd716a!8m2!3d-7.8306793!4d112.6914152!16s%2Fg%2F11c2y8xfc2', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Segitiga+Lawang/data=!4m7!3m6!1s0x2dd7d4b601e5a4f1:0x38eab67196bd716a!8m2!3d-7.8306793!4d112.6914152!16s%2Fg%2F11c2y8xfc2', titik:'Lapangan sepak bola', rating:'4,2', rcount:'158', lat:'-7.8306793', lng:'112.6914152' },
+          { type:'Basket', ph:'basket', icon:'basket', name:'Lapangan Basket Segitiga',
+            loc:'Jl. Slamet Riadi, Lawang',
+            short:'Lapangan basket terbuka di kawasan Segitiga, Jl. Slamet Riadi — tercantum buka 24 jam.',
+            desc:['Lapangan Basket Segitiga adalah lapangan basket di Jl. Slamet Riadi, Lawang, satu kawasan dengan Lapangan Segitiga Lawang.','Di listing Google Maps lapangan ini tercantum buka 24 jam.'],
+            info:[['Alamat','Jl. Slamet Riadi, Lawang, Kec. Lawang 65214'],['Jam buka','24 jam']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Basket+Segitiga/data=!4m7!3m6!1s0x2dd7d4ca00696f9d:0x4febc33c9e327d6f!8m2!3d-7.8310536!4d112.6912985!16s%2Fg%2F11bzq2pvtv', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Basket+Segitiga/data=!4m7!3m6!1s0x2dd7d4ca00696f9d:0x4febc33c9e327d6f!8m2!3d-7.8310536!4d112.6912985!16s%2Fg%2F11bzq2pvtv', titik:'Lapangan basket', rating:'3,9', rcount:'14', lat:'-7.8310536', lng:'112.6912985' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Sepak Bola Dorowati',
+            loc:'Jl. Dorowati Utara, Mulyoarjo, Lawang',
+            short:'Lapangan sepak bola di Jl. Dorowati Utara, Mulyoarjo, Lawang.',
+            desc:['Lapangan Sepak Bola Dorowati adalah lapangan sepak bola di Jl. Dorowati Utara, Mulyoarjo, Lawang.','Jam buka resminya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Jl. Dorowati Utara, Mulyoarjo, Kec. Lawang']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Sepak+Bola/data=!4m7!3m6!1s0x2dd7d4a95b9e9fbf:0x7de6a11d83e3a850!8m2!3d-7.8304684!4d112.7098399!16s%2Fg%2F11c1qkkrqx', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Sepak+Bola/data=!4m7!3m6!1s0x2dd7d4a95b9e9fbf:0x7de6a11d83e3a850!8m2!3d-7.8304684!4d112.7098399!16s%2Fg%2F11c1qkkrqx', titik:'Lapangan sepak bola', rating:'4,0', rcount:'8', lat:'-7.8304684', lng:'112.7098399' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Stadion Wonorejo',
+            loc:'Wonorejo, Lawang',
+            short:'Lapangan sepak bola di Wonorejo, Lawang — tercantum buka 24 jam di Google Maps.',
+            desc:['Stadion Wonorejo adalah lapangan sepak bola di Wonorejo, Lawang.','Di listing Google Maps lapangan ini tercantum buka 24 jam.'],
+            info:[['Alamat','Wonorejo, Kec. Lawang'],['Jam buka','24 jam']],
+            mapsUrl:'https://www.google.com/maps/place/stadion+Wonorejo/data=!4m7!3m6!1s0x2dd7d4e0092ee3df:0x380cfd5136465024!8m2!3d-7.8167114!4d112.6685015!16s%2Fg%2F11c75_mw0j', reviewMapsUrl:'https://www.google.com/maps/place/stadion+Wonorejo/data=!4m7!3m6!1s0x2dd7d4e0092ee3df:0x380cfd5136465024!8m2!3d-7.8167114!4d112.6685015!16s%2Fg%2F11c75_mw0j', titik:'Lapangan sepak bola', rating:'4,3', rcount:'26', lat:'-7.8167114', lng:'112.6685015' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Sumberporong',
+            loc:'Sumber Porong, Lawang',
+            short:'Lapangan sepak bola di Sumber Porong — buka setiap hari pukul 07.00–20.00.',
+            desc:['Lapangan Sumberporong adalah lapangan sepak bola di Sumber Porong, Lawang.','Buka setiap hari pukul 07.00–20.00 menurut listing Google Maps.'],
+            info:[['Alamat','Sumber Porong, Kec. Lawang'],['Jam buka','07.00–20.00 tiap hari']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Sumberporong/@-7.823075,112.7200799,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d359ec994f15:0x4d51a16862ecb6f3!8m2!3d-7.823075!4d112.7200799!16s%2Fg%2F11c7ss9szv', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Sumberporong/@-7.823075,112.7200799,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d359ec994f15:0x4d51a16862ecb6f3!8m2!3d-7.823075!4d112.7200799!16s%2Fg%2F11c7ss9szv', titik:'Lapangan sepak bola', rating:'4,1', rcount:'9', lat:'-7.823075', lng:'112.7200799' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan RSJ Dr. Radjiman Wediodiningrat',
+            loc:'Sumber Porong, Lawang (kompleks RSJ)',
+            short:'Lapangan sepak bola di kompleks RSJ Dr. Radjiman Wediodiningrat, Sumber Porong.',
+            desc:['Lapangan RSJ Dr. Radjiman Wediodiningrat adalah lapangan sepak bola di kompleks RSJ, Sumber Porong, Lawang.','Di listing Google Maps lapangan ini tercantum buka 24 jam, tetapi apakah bisa disewa publik belum terkonfirmasi.'],
+            info:[['Alamat','Sumber Porong, Kec. Lawang (kompleks RSJ)'],['Jam buka','24 jam'],['Catatan','Berada di kompleks RSJ Dr. Radjiman Wediodiningrat; sewa untuk publik belum terkonfirmasi.']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+RSJ+Dr.+Radjiman+Wediodiningrat/data=!4m7!3m6!1s0x2dd7d359933ad1a3:0xa922e4cf0f63972e!8m2!3d-7.8229252!4d112.7201919!16s%2Fg%2F11f1vm3qf6', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+RSJ+Dr.+Radjiman+Wediodiningrat/data=!4m7!3m6!1s0x2dd7d359933ad1a3:0xa922e4cf0f63972e!8m2!3d-7.8229252!4d112.7201919!16s%2Fg%2F11f1vm3qf6', titik:'Lapangan sepak bola', rating:'4,5', rcount:'99', lat:'-7.8229252', lng:'112.7201919' },
+          { type:'Sepak Bola', ph:'bola', icon:'bola', name:'Lapangan Desa Turirejo',
+            loc:'Jl. Pahlawan Utara, Turirejo, Lawang',
+            short:'Lapangan sepak bola desa di Jl. Pahlawan Utara, Turirejo, Lawang.',
+            desc:['Lapangan Desa Turirejo adalah lapangan sepak bola di Jl. Pahlawan Utara, Turirejo, Lawang.','Ratingnya di Google Maps berasal dari 1 ulasan saja, jadi buktinya masih tipis; jam buka resminya juga belum tercantum di listing.'],
+            info:[['Alamat','Jl. Pahlawan Utara, Turirejo, Kec. Lawang'],['Catatan','Rating berasal dari 1 ulasan saja di Google Maps — bukti masih tipis.']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Desa+Turirejo/data=!4m7!3m6!1s0x2dd7d5b52ec711af:0xfe881cd4b5868a77!8m2!3d-7.8250805!4d112.6942835!16s%2Fg%2F11k5pgt0dr', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Desa+Turirejo/data=!4m7!3m6!1s0x2dd7d5b52ec711af:0xfe881cd4b5868a77!8m2!3d-7.8250805!4d112.6942835!16s%2Fg%2F11k5pgt0dr', titik:'Lapangan sepak bola', rating:'5,0', rcount:'1', lat:'-7.8250805', lng:'112.6942835' },
+          { type:'Badminton', ph:'badminton', icon:'badminton', name:'GOR Badminton BIRGADE',
+            loc:'Sumber Porong, Lawang',
+            short:'GOR badminton di Sumber Porong yang tercantum buka 24 jam — menurut ulasan hanya ada 1 lapangan.',
+            desc:['GOR Badminton BIRGADE adalah gedung olahraga badminton di Sumber Porong, Lawang, yang tercantum buka 24 jam.','Menurut ulasan pengunjung di Google Maps, GOR ini hanya memiliki 1 lapangan.'],
+            info:[['Alamat','Sumber Porong, Kec. Lawang'],['Jam buka','24 jam'],['Telepon','0815-5966-1500'],['Catatan','Menurut ulasan pengunjung, GOR ini hanya memiliki 1 lapangan.']],
+            mapsUrl:'https://www.google.com/maps/place/GOR+Badminton+%22BIRGADE%22/data=!4m7!3m6!1s0x2dd62cab3eed47b9:0xda80442ad8f0ef35!8m2!3d-7.8355094!4d112.7194057!16s%2Fg%2F11hctjqn1b', reviewMapsUrl:'https://www.google.com/maps/place/GOR+Badminton+%22BIRGADE%22/data=!4m7!3m6!1s0x2dd62cab3eed47b9:0xda80442ad8f0ef35!8m2!3d-7.8355094!4d112.7194057!16s%2Fg%2F11hctjqn1b', titik:'Gedung GOR badminton', rating:'4,6', rcount:'11', lat:'-7.8355094', lng:'112.7194057' },
+          { type:'Tenis', ph:'tenis', icon:'tenis', name:'Lapangan Tenis RSJ Dr. Radjiman Wediodiningrat',
+            loc:'Sumber Porong, Lawang (kompleks RSJ)',
+            short:'Lapangan tenis di kompleks RSJ Dr. Radjiman Wediodiningrat, Sumber Porong.',
+            desc:['Lapangan Tenis RSJ Dr. Radjiman Wediodiningrat adalah lapangan tenis di kompleks RSJ, Sumber Porong, Lawang.','Di listing Google Maps lapangan ini tercantum buka 24 jam, tetapi apakah bisa disewa publik belum terkonfirmasi.'],
+            info:[['Alamat','Sumber Porong, Kec. Lawang (kompleks RSJ)'],['Jam buka','24 jam'],['Catatan','Berada di kompleks RSJ Dr. Radjiman Wediodiningrat; sewa untuk publik belum terkonfirmasi.']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Tennis+RSJ+Dr.+Radjiman+Wediodiningrat/data=!4m7!3m6!1s0x2dd7d3dba1f9227d:0x1ea650696faa4412!8m2!3d-7.8223901!4d112.7170474!16s%2Fg%2F11vbtttl96', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Tennis+RSJ+Dr.+Radjiman+Wediodiningrat/data=!4m7!3m6!1s0x2dd7d3dba1f9227d:0x1ea650696faa4412!8m2!3d-7.8223901!4d112.7170474!16s%2Fg%2F11vbtttl96', titik:'Lapangan tenis', rating:'5,0', rcount:'5', lat:'-7.8223901', lng:'112.7170474' },
+          { type:'Tenis', ph:'tenis', icon:'tenis', name:'Lapangan Tenis Bedali Agung',
+            loc:'Bedali, Lawang',
+            short:'Lapangan tenis di Bedali, Lawang.',
+            desc:['Lapangan Tenis Bedali Agung adalah lapangan tenis di Bedali, Lawang.','Jam buka resminya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Bedali, Kec. Lawang']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Tenis+Bedali+Agung/data=!4m7!3m6!1s0x2dd62bca7a8ae713:0x64ef99d8eb21236c!8m2!3d-7.8667837!4d112.6964818!16s%2Fg%2F11hjbnhxgs', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Tenis+Bedali+Agung/data=!4m7!3m6!1s0x2dd62bca7a8ae713:0x64ef99d8eb21236c!8m2!3d-7.8667837!4d112.6964818!16s%2Fg%2F11hjbnhxgs', titik:'Lapangan tenis', rating:'4,8', rcount:'6', lat:'-7.8667837', lng:'112.6964818' },
+          { type:'Voli', ph:'voli', icon:'voli', name:'Lapangan Voli AVC',
+            loc:'Mulyoarjo, Lawang',
+            short:'Lapangan voli di Mulyoarjo, Lawang.',
+            desc:['Lapangan Voli AVC adalah lapangan voli di Mulyoarjo, Lawang.','Jam buka resminya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Mulyoarjo, Kec. Lawang']],
+            mapsUrl:'https://www.google.com/maps/place/LAPANGAN+VOLLY+AVC/data=!4m7!3m6!1s0x2dd7d544a13b788f:0xf1f8603f49bd5a2!8m2!3d-7.8298805!4d112.7100286!16s%2Fg%2F11rqzdfhcg', reviewMapsUrl:'https://www.google.com/maps/place/LAPANGAN+VOLLY+AVC/data=!4m7!3m6!1s0x2dd7d544a13b788f:0xf1f8603f49bd5a2!8m2!3d-7.8298805!4d112.7100286!16s%2Fg%2F11rqzdfhcg', titik:'Lapangan voli', rating:'5,0', rcount:'1', lat:'-7.8298805', lng:'112.7100286' },
+          { type:'Voli', ph:'voli', icon:'voli', name:'Lapangan Voli Yayan',
+            loc:'Bedali, Lawang',
+            short:'Lapangan voli di Bedali, Lawang.',
+            desc:['Lapangan Voli Yayan adalah lapangan voli di Bedali, Lawang.','Jam buka resminya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Bedali, Kec. Lawang']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Voli+Yayan/data=!4m7!3m6!1s0x2dd62b0008c7b0a3:0x9e7508d6336f142a!8m2!3d-7.8476885!4d112.6871849!16s%2Fg%2F11ygyfh_yy', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Voli+Yayan/data=!4m7!3m6!1s0x2dd62b0008c7b0a3:0x9e7508d6336f142a!8m2!3d-7.8476885!4d112.6871849!16s%2Fg%2F11ygyfh_yy', titik:'Lapangan voli', rating:'5,0', rcount:'4', lat:'-7.8476885', lng:'112.6871849' },
+          { type:'Voli', ph:'voli', icon:'voli', name:'VOLIMANIA',
+            loc:'Kalirejo, Lawang',
+            short:'Lapangan voli di Kalirejo — buka setiap hari pukul 15.00–21.00.',
+            desc:['VOLIMANIA adalah lapangan voli di Kalirejo, Lawang, yang buka setiap hari pukul 15.00–21.00.','Ulasannya di Google Maps masih sedikit dan berasal dari 5–6 tahun lalu, jadi info terbarunya perlu dicek langsung.'],
+            info:[['Alamat','Kalirejo, Kec. Lawang'],['Jam buka','15.00–21.00 tiap hari'],['Catatan','Ulasan di Google Maps masih sedikit dan berasal dari 5–6 tahun lalu.']],
+            mapsUrl:'https://www.google.com/maps/place/VOLIMANIA/@-7.8506523,112.706021,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b56653df8cb:0x73610918b5c42ef5!8m2!3d-7.8506523!4d112.706021!16s%2Fg%2F11jp633fbt', reviewMapsUrl:'https://www.google.com/maps/place/VOLIMANIA/@-7.8506523,112.706021,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b56653df8cb:0x73610918b5c42ef5!8m2!3d-7.8506523!4d112.706021!16s%2Fg%2F11jp633fbt', titik:'Lapangan voli', rating:'5,0', rcount:'3', lat:'-7.8506523', lng:'112.706021' },
+          { type:'Basket', ph:'basket', icon:'basket', name:'Lapangan Basket SMAN 1 Lawang',
+            loc:'Kalirejo, Lawang',
+            short:'Lapangan basket SMAN 1 Lawang di Kalirejo — fasilitas sekolah, akses publik belum jelas.',
+            desc:['Lapangan Basket SMAN 1 Lawang adalah lapangan basket di lingkungan SMAN 1 Lawang, Kalirejo.','Ini fasilitas sekolah; apakah bisa dipakai publik belum jelas, jadi jangan datang tanpa izin pihak sekolah.'],
+            info:[['Alamat','Kalirejo, Kec. Lawang'],['Jam buka','07.00–19.00 tiap hari'],['Catatan','Fasilitas sekolah SMAN 1 Lawang; akses untuk publik belum jelas.']],
+            mapsUrl:'https://www.google.com/maps/place/Lapangan+Basket+SMAN+1+LAWANG/@-7.8413687,112.7004784,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b4e62feb2e3:0xcae0911987183c7b!8m2!3d-7.8413687!4d112.7004784!16s%2Fg%2F11fxvf72q2', reviewMapsUrl:'https://www.google.com/maps/place/Lapangan+Basket+SMAN+1+LAWANG/@-7.8413687,112.7004784,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b4e62feb2e3:0xcae0911987183c7b!8m2!3d-7.8413687!4d112.7004784!16s%2Fg%2F11fxvf72q2', titik:'Lapangan basket sekolah', rating:'4,3', rcount:'4', lat:'-7.8413687', lng:'112.7004784' },
+          { type:'Outbound & Petualangan', ph:'outbound', icon:'outbound', name:'UMBARAN BIKE PARK',
+            loc:'Sidoluhur, Lawang',
+            short:'Trek downhill MTB/BMX di Sidoluhur, Lawang.',
+            desc:['UMBARAN BIKE PARK adalah trek downhill MTB/BMX di Sidoluhur, Lawang.','Jam buka resminya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Sidoluhur, Kec. Lawang']],
+            mapsUrl:'https://www.google.com/maps/place/UMBARAN+BIKE+PARK/data=!4m7!3m6!1s0x2dd62d9c5646f619:0x7de3811ae7d781b8!8m2!3d-7.8815701!4d112.7302078!16s%2Fg%2F11td0xg8rw', reviewMapsUrl:'https://www.google.com/maps/place/UMBARAN+BIKE+PARK/data=!4m7!3m6!1s0x2dd62d9c5646f619:0x7de3811ae7d781b8!8m2!3d-7.8815701!4d112.7302078!16s%2Fg%2F11td0xg8rw', titik:'Trek downhill', rating:'4,3', rcount:'15', lat:'-7.8815701', lng:'112.7302078' },
+          { type:'Klub Renang', ph:'renang', icon:'renang', name:'JASALINDO SPORT',
+            loc:'Krajan, Ketindan, Lawang',
+            short:'Klub renang dan kolam latihan atlet di Ketindan — belum terverifikasi berstandar lomba.',
+            desc:['JASALINDO SPORT adalah klub renang dengan kolam latihan atlet di Krajan, Ketindan, Lawang.','Kolam ini belum terverifikasi berstandar lomba/kompetisi. Jam buka dan nomor teleponnya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Krajan, Ketindan, Kec. Lawang'],['Catatan','Kolam latihan atlet; belum terverifikasi berstandar lomba.']],
+            mapsUrl:'https://www.google.com/maps/place/JASALINDO+SPORT/data=!4m7!3m6!1s0x2dd62b34e113f2cf:0x2ebc71b85135e469!8m2!3d-7.8375872!4d112.688616!16s%2Fg%2F11fyxc19z6', reviewMapsUrl:'https://www.google.com/maps/place/JASALINDO+SPORT/data=!4m7!3m6!1s0x2dd62b34e113f2cf:0x2ebc71b85135e469!8m2!3d-7.8375872!4d112.688616!16s%2Fg%2F11fyxc19z6', titik:'Kolam latihan atlet', rating:'4,7', rcount:'59', lat:'-7.8375872', lng:'112.688616' },
+          { type:'Gym & Fitness', ph:'gym', icon:'gym', name:'GYM PABSI',
+            loc:'Jl. Pramuka No.35, Kalirejo, Lawang',
+            short:'Gym di Jl. Pramuka, Kalirejo, Lawang.',
+            desc:['GYM PABSI adalah tempat gym di Jl. Pramuka No.35, Krajan, Kalirejo, Lawang.','Jam buka dan nomor teleponnya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Jl. Pramuka No.35, Krajan, Kalirejo, Kec. Lawang 65216']],
+            mapsUrl:'https://www.google.com/maps/place/GYM+PABSI/@-7.8406859,112.6997672,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b69a56706eb:0xdd64ce3e7317629b!8m2!3d-7.8406859!4d112.6997672!16s%2Fg%2F11pcwpl0mg', reviewMapsUrl:'https://www.google.com/maps/place/GYM+PABSI/@-7.8406859,112.6997672,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b69a56706eb:0xdd64ce3e7317629b!8m2!3d-7.8406859!4d112.6997672!16s%2Fg%2F11pcwpl0mg', titik:'Gym', rating:'5,0', rcount:'1', lat:'-7.8406859', lng:'112.6997672' },
+          { type:'Bela Diri', ph:'bela', icon:'bela', name:'An-Nahl Sport',
+            loc:'Krajan, Kalirejo, Lawang',
+            short:'Klub olahraga bela diri di Kalirejo — karate, judo, jujitsu, angkat besi, dan billiard; tercantum buka 24 jam.',
+            desc:['An-Nahl Sport adalah klub olahraga di Gg. Musholla, Krajan, Kalirejo, Lawang, dengan latihan karate, judo, jujitsu, angkat besi, dan billiard.','Harga latihannya menurut info flyer/web: pemula Rp100.000/bulan dan prestasi Rp150.000/bulan — angka ini bukan dari listing Google Maps dan dapat berubah.'],
+            info:[['Alamat','Gg. Musholla RT.05/RW.09, Krajan, Kalirejo, Kec. Lawang 65216'],['Jam buka','Buka 24 jam'],['Telepon','0812-3231-8785'],['Harga','Pemula Rp100.000/bln, prestasi Rp150.000/bln (info dari flyer/web, bukan listing Google Maps)']],
+            mapsUrl:'https://www.google.com/maps/place/An~Nahl+sport/@-7.8400877,112.6997381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bec9acd84af:0x3588052b2f8f3638!8m2!3d-7.8400877!4d112.6997381!16s%2Fg%2F11trg4yfdq', reviewMapsUrl:'https://www.google.com/maps/place/An~Nahl+sport/@-7.8400877,112.6997381,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bec9acd84af:0x3588052b2f8f3638!8m2!3d-7.8400877!4d112.6997381!16s%2Fg%2F11trg4yfdq', titik:'Klub olahraga', rating:'5,0', rcount:'16', lat:'-7.8400877', lng:'112.6997381' },
+          { type:'Senam & Yoga', ph:'senam', icon:'senam', name:'NWM Studio',
+            loc:'Krajan, Sidodadi, Lawang',
+            short:'Studio senam di Sidodadi — zumba, aerobik, poundfit, dan yoga.',
+            desc:['NWM Studio adalah studio senam di Sidomukti, Krajan, Sidodadi, Lawang, dengan kelas zumba, aerobik, poundfit, dan yoga.','Harga kelasnya menurut info web sekitar Rp10.000–25.000 per sesi — angka ini bukan dari listing Google Maps dan dapat berubah.'],
+            info:[['Alamat','Sidomukti RT.05/RW.01, Krajan, Sidodadi, Kec. Lawang 65216'],['Jam buka','Sab–Sel, Kam, Jum 08.00–17.00; Rab 08.00–10.00'],['Telepon','0821-4365-8536'],['Harga','Rp10.000–25.000/sesi (info dari web, bukan listing Google Maps)']],
+            mapsUrl:'https://www.google.com/maps/place/NWM+Studio/@-7.8594926,112.7134607,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bcba875ac15:0xdcbe857549391b19!8m2!3d-7.8594926!4d112.7134607!16s%2Fg%2F11w_f7yrk3', reviewMapsUrl:'https://www.google.com/maps/place/NWM+Studio/@-7.8594926,112.7134607,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bcba875ac15:0xdcbe857549391b19!8m2!3d-7.8594926!4d112.7134607!16s%2Fg%2F11w_f7yrk3', titik:'Studio senam', rating:'5,0', rcount:'14', lat:'-7.8594926', lng:'112.7134607' },
+          { type:'Senam & Yoga', ph:'senam', icon:'senam', name:'One Studio Lawang',
+            loc:'Perum Griya Husada, Sumber Porong, Lawang',
+            short:'Studio yoga di Perum Griya Husada, Sumber Porong — buka mulai pukul 06.00.',
+            desc:['One Studio Lawang adalah studio yoga di Perum Griya Husada blok E/15, Sumber Porong, Lawang.','Listingnya di Google Maps belum punya rating dan nomor telepon belum tercantum.'],
+            info:[['Alamat','Perum Griya Husada blok E/15, Krajan Timur, Sumber Porong, Kec. Lawang 65216'],['Jam buka','Buka 06.00']],
+            mapsUrl:'https://www.google.com/maps/place/One+Studio+Lawang/@-7.823461,112.7217432,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d3d3c53a5153:0x223886635f1935ce!8m2!3d-7.823461!4d112.7217432!16s%2Fg%2F11njx7gdn9', reviewMapsUrl:'https://www.google.com/maps/place/One+Studio+Lawang/@-7.823461,112.7217432,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d3d3c53a5153:0x223886635f1935ce!8m2!3d-7.823461!4d112.7217432!16s%2Fg%2F11njx7gdn9', titik:'Studio yoga', lat:'-7.823461', lng:'112.7217432' },
+          { type:'Senam & Yoga', ph:'senam', icon:'senam', name:'Sanggar Senam Devina',
+            loc:'Jl. Sumber Suko No.157, Lawang',
+            short:'Sanggar senam aerobik dan zumba di Jl. Sumber Suko, Lawang — buka mulai pukul 08.00.',
+            desc:['Sanggar Senam Devina adalah sanggar senam aerobik dan zumba di Jl. Sumber Suko No.157, Lawang.','Buka mulai pukul 08.00 menurut listing Google Maps.'],
+            info:[['Alamat','Jl. Sumber Suko No.157, Lawang, Kec. Lawang 65211'],['Jam buka','Buka 08.00'],['Telepon','0858-5482-8774']],
+            mapsUrl:'https://www.google.com/maps/place/Sanggar+senam+devina/@-7.8291941,112.6926457,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5e6e65b421f:0x2ef984cbbdac4c38!8m2!3d-7.8291941!4d112.6926457!16s%2Fg%2F11fkljsd9_', reviewMapsUrl:'https://www.google.com/maps/place/Sanggar+senam+devina/@-7.8291941,112.6926457,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5e6e65b421f:0x2ef984cbbdac4c38!8m2!3d-7.8291941!4d112.6926457!16s%2Fg%2F11fkljsd9_', titik:'Sanggar senam', rating:'4,7', rcount:'21', lat:'-7.8291941', lng:'112.6926457' },
+          { type:'Senam & Yoga', ph:'senam', icon:'senam', name:'Sanggar Senam Ayu',
+            loc:'Jl. Thamrin No.3, Lawang',
+            short:'Sanggar senam di Jl. Thamrin, Lawang — buka mulai pukul 08.00.',
+            desc:['Sanggar Senam Ayu adalah sanggar senam di Jl. Thamrin No.3, Krajan, Lawang.','Buka mulai pukul 08.00 menurut listing Google Maps.'],
+            info:[['Alamat','Jl. Thamrin No.3, Krajan, Lawang, Kec. Lawang 65216'],['Jam buka','Buka 08.00'],['Telepon','0812-3223-0572']],
+            mapsUrl:'https://www.google.com/maps/place/Sanggar+Senam+Ayu/@-7.8323995,112.7005974,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5bea0a9f393:0xf474278d6dd57b8a!8m2!3d-7.8323995!4d112.7005974!16s%2Fg%2F11hdpb8g84', reviewMapsUrl:'https://www.google.com/maps/place/Sanggar+Senam+Ayu/@-7.8323995,112.7005974,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5bea0a9f393:0xf474278d6dd57b8a!8m2!3d-7.8323995!4d112.7005974!16s%2Fg%2F11hdpb8g84', titik:'Sanggar senam', rating:'5,0', rcount:'3', lat:'-7.8323995', lng:'112.7005974' },
+          { type:'Senam & Yoga', ph:'senam', icon:'senam', name:'Zumba Bee',
+            loc:'Jl. Sumber Wuni, Kalirejo, Lawang',
+            short:'Studio zumba di Jl. Sumber Wuni, Kalirejo — buka mulai pukul 07.00.',
+            desc:['Zumba Bee adalah tempat senam zumba di Jl. Sumber Wuni, Karang Sono, Kalirejo, Lawang.','Buka mulai pukul 07.00 menurut listing Google Maps.'],
+            info:[['Alamat','Jl. Sumber Wuni, Karang Sono, Kalirejo, Kec. Lawang 65218'],['Jam buka','Buka 07.00'],['Telepon','0821-1248-0285']],
+            mapsUrl:'https://www.google.com/maps/place/Zumba+bee/@-7.8484229,112.6999781,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bcc1ba6b3e1:0xef0b7b72c6c77e6!8m2!3d-7.8484229!4d112.6999781!16s%2Fg%2F11h5w8cpff', reviewMapsUrl:'https://www.google.com/maps/place/Zumba+bee/@-7.8484229,112.6999781,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bcc1ba6b3e1:0xef0b7b72c6c77e6!8m2!3d-7.8484229!4d112.6999781!16s%2Fg%2F11h5w8cpff', titik:'Studio zumba', rating:'5,0', rcount:'1', lat:'-7.8484229', lng:'112.6999781' },
+          { type:'Senam & Yoga', ph:'senam', icon:'senam', name:'Senam Tera Indonesia Sasana LVRI',
+            loc:'Jl. Anjasmoro, Bedali, Lawang',
+            short:'Senam Tera Indonesia Sasana LVRI di Bedali, Lawang.',
+            desc:['Senam Tera Indonesia Sasana LVRI adalah kelompok senam tera di Jl. Anjasmoro, Krajan, Bedali, Lawang.','Pin lokasinya sama dengan Sanggar Seni Denendar. Jam kegiatan, nomor telepon, dan ratingnya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Jl. Anjasmoro, Krajan, Bedali, Kec. Lawang 65215 (pin sama dengan Sanggar Seni Denendar)'],['Catatan','Pin lokasinya sama dengan Sanggar Seni Denendar.']],
+            mapsUrl:'https://www.google.com/maps/place/Senam+Tera+Indonesia+Sasana+LVRI/@-7.843228,112.699318,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b4f1d8e6393:0x478483448e72d162!8m2!3d-7.843228!4d112.699318!16s%2Fg%2F11b75mhh13', reviewMapsUrl:'https://www.google.com/maps/place/Senam+Tera+Indonesia+Sasana+LVRI/@-7.843228,112.699318,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b4f1d8e6393:0x478483448e72d162!8m2!3d-7.843228!4d112.699318!16s%2Fg%2F11b75mhh13', titik:'Sasana senam', lat:'-7.843228', lng:'112.699318' },
+          { type:'Sanggar Tari', ph:'tari', icon:'tari', name:'Sanggar Seni Denendar',
+            loc:'Krajan, Kalirejo, Lawang (Gedung LVRI)',
+            short:'Sanggar tari tradisional di Gedung LVRI, Kalirejo — buka Minggu mulai pukul 07.00.',
+            desc:['Sanggar Seni Denendar adalah sanggar tari tradisional di Jl. Sumber Waras No.5B, Krajan, Kalirejo, Lawang (Gedung LVRI).','Menurut listing Google Maps, sanggar ini buka hari Minggu mulai pukul 07.00.'],
+            info:[['Alamat','Jl. Sumber Waras No.5B, Krajan, Kalirejo, Kec. Lawang 65216 (Gedung LVRI)'],['Jam buka','Buka 07.00 Minggu'],['Telepon','0813-3339-2027']],
+            mapsUrl:'https://www.google.com/maps/place/Sanggar+Seni+Denendar/@-7.843228,112.699318,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62ba99199a99d:0x841ec8122933c912!8m2!3d-7.843228!4d112.699318!16s%2Fg%2F11qbd0ytxl', reviewMapsUrl:'https://www.google.com/maps/place/Sanggar+Seni+Denendar/@-7.843228,112.699318,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62ba99199a99d:0x841ec8122933c912!8m2!3d-7.843228!4d112.699318!16s%2Fg%2F11qbd0ytxl', titik:'Sanggar tari', rating:'5,0', rcount:'4', lat:'-7.843228', lng:'112.699318' },
+          { type:'Sanggar Tari', ph:'tari', icon:'tari', name:'Sanggar Turonggo Lestari Mudho',
+            loc:'Krajan, Kalirejo, Lawang',
+            short:'Pusat kesenian jaranan di Kalirejo, Lawang.',
+            desc:['Sanggar Turonggo Lestari Mudho adalah pusat kesenian/jaranan di Gg. Durian No.73, Krajan, Kalirejo, Lawang.','Jam kegiatan dan nomor teleponnya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Gg. Durian No.73, Krajan, Kalirejo, Kec. Lawang 65216']],
+            mapsUrl:'https://www.google.com/maps/place/Sanggar+Turonggo+Lestari+Mudho/@-7.8485429,112.6981308,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b0004c6e4a1:0x5d8d24b8005bcea7!8m2!3d-7.8485429!4d112.6981308!16s%2Fg%2F11njcmpwbj', reviewMapsUrl:'https://www.google.com/maps/place/Sanggar+Turonggo+Lestari+Mudho/@-7.8485429,112.6981308,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b0004c6e4a1:0x5d8d24b8005bcea7!8m2!3d-7.8485429!4d112.6981308!16s%2Fg%2F11njcmpwbj', titik:'Sanggar kesenian', rating:'5,0', rcount:'1', lat:'-7.8485429', lng:'112.6981308' },
+          { type:'Klub Renang', ph:'renang', icon:'renang', name:'Beluga Swimming Beginner Lesson',
+            loc:'Jl. Sumber Waras No.97, Kalirejo, Lawang',
+            short:'Les renang pemula di Jl. Sumber Waras, Kalirejo — satu kolam dengan Ombak Kecil Swim Lawang.',
+            desc:['Beluga Swimming Beginner Lesson adalah les renang untuk pemula di Jl. Sumber Waras No.97, Karang Sono, Kalirejo, Lawang.','Tempat ini satu kolam dan satu alamat yang sama dengan Ombak Kecil Swim Lawang. Buka mulai pukul 14.00 menurut listing Google Maps.'],
+            info:[['Alamat','Jl. Sumber Waras No.97, Karang Sono, Kalirejo, Kec. Lawang 65216'],['Jam buka','Buka 14.00'],['Telepon','0896-9967-0948'],['Catatan','Satu kolam dan alamat yang sama dengan Ombak Kecil Swim Lawang.']],
+            mapsUrl:'https://www.google.com/maps/place/Beluga+Swimming+Beginner+Lession/@-7.8425226,112.7008864,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b002ff3eb8f:0xb32dd328de9e500f!8m2!3d-7.8425226!4d112.7008864!16s%2Fg%2F11ytw1772g', reviewMapsUrl:'https://www.google.com/maps/place/Beluga+Swimming+Beginner+Lession/@-7.8425226,112.7008864,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b002ff3eb8f:0xb32dd328de9e500f!8m2!3d-7.8425226!4d112.7008864!16s%2Fg%2F11ytw1772g', titik:'Kolam les renang', rating:'5,0', rcount:'5', lat:'-7.8425226', lng:'112.7008864' },
+          { type:'Klub Renang', ph:'renang', icon:'renang', name:'Ombak Kecil Swim Lawang',
+            loc:'Jl. Sumber Waras No.97, Kalirejo, Lawang',
+            short:'Klub/les renang di Jl. Sumber Waras, Kalirejo — satu kolam dengan Beluga Swimming.',
+            desc:['Ombak Kecil Swim Lawang adalah klub/les renang di Jl. Sumber Waras No.97, Karang Sono, Kalirejo, Lawang.','Tempat ini satu kolam dan satu alamat yang sama dengan Beluga Swimming Beginner Lesson. Listingnya belum punya rating Google; buka mulai pukul 14.00.'],
+            info:[['Alamat','Jl. Sumber Waras No.97, Karang Sono, Kalirejo, Kec. Lawang 65216'],['Jam buka','Buka 14.00'],['Telepon','0877-5991-7948'],['Catatan','Satu kolam dan alamat yang sama dengan Beluga Swimming Beginner Lesson.']],
+            mapsUrl:'https://www.google.com/maps/place/Ombak+Kecil+Swim+Lawang/@-7.8426757,112.7010175,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b0054f27429:0x450d688832297ec6!8m2!3d-7.8426757!4d112.7010175!16s%2Fg%2F11p1jw46r0', reviewMapsUrl:'https://www.google.com/maps/place/Ombak+Kecil+Swim+Lawang/@-7.8426757,112.7010175,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b0054f27429:0x450d688832297ec6!8m2!3d-7.8426757!4d112.7010175!16s%2Fg%2F11p1jw46r0', titik:'Kolam les renang', lat:'-7.8426757', lng:'112.7010175' },
+          { type:'Klub Renang', ph:'renang', icon:'renang', name:'Komunitas Renang AQSWIM Cabang Lawang',
+            loc:'Jl. Argotirto No.24, Ketindan, Lawang',
+            short:'Komunitas/les renang cabang Lawang di Ketindan (kawasan Pari Bendo) — Minggu pukul 07.30–09.30.',
+            desc:['Komunitas Renang AQSWIM Cabang Lawang adalah komunitas/les renang di Jl. Argotirto No.24, Ketindan, Lawang (kawasan Pari Bendo).','Menurut listing Google Maps kegiatannya hari Minggu pukul 07.30–09.30.'],
+            info:[['Alamat','Jl. Argotirto No.24, Ketindan, Kec. Lawang 65216 (Pari Bendo)'],['Jam buka','Minggu 07.30–09.30'],['Telepon','0882-3125-0225']],
+            mapsUrl:'https://www.google.com/maps/place/KOMUNITAS+RENANG+AQSWIM+(CABANG+LAWANG)/@-7.834953,112.6836086,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d57e85ce1443:0xf3ea30a3665ddcd7!8m2!3d-7.834953!4d112.6836086!16s%2Fg%2F11mvmxfqq7', reviewMapsUrl:'https://www.google.com/maps/place/KOMUNITAS+RENANG+AQSWIM+(CABANG+LAWANG)/@-7.834953,112.6836086,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d57e85ce1443:0xf3ea30a3665ddcd7!8m2!3d-7.834953!4d112.6836086!16s%2Fg%2F11mvmxfqq7', titik:'Kolam les renang', rating:'5,0', rcount:'1', lat:'-7.834953', lng:'112.6836086' },
+          { type:'Billiard', ph:'billiard', icon:'billiard', name:'Warkop/Billiard/Konter',
+            loc:'Perum Malang Anggun Sejahtera, Sumber Porong, Lawang',
+            short:'Warkop merangkap billiard dan konter di Perum Malang Anggun Sejahtera, Sumber Porong.',
+            desc:['Warkop/Billiard/Konter adalah warung kopi yang juga menyediakan billiard dan konter di Perum Malang Anggun Sejahtera Blok A9 No.7, Sumber Porong, Lawang.','Jam buka dan nomor teleponnya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Perum Malang Anggun Sejahtera Blok A9 No.7, Krajan Timur, Sumber Porong, Kec. Lawang 65216']],
+            mapsUrl:'https://www.google.com/maps/place/Warkop%2FBilliard%2FKonter/@-7.8233725,112.7245864,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d38b01275b0d:0x3ae27d4b05dd9e1b!8m2!3d-7.8233725!4d112.7245864!16s%2Fg%2F11y49t3tyc', reviewMapsUrl:'https://www.google.com/maps/place/Warkop%2FBilliard%2FKonter/@-7.8233725,112.7245864,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d38b01275b0d:0x3ae27d4b05dd9e1b!8m2!3d-7.8233725!4d112.7245864!16s%2Fg%2F11y49t3tyc', titik:'Warkop & billiard', rating:'4,5', rcount:'2', lat:'-7.8233725', lng:'112.7245864' },
+          { type:'Playground Anak', ph:'playground', icon:'playground', name:'Kencrotown Water War',
+            loc:'Wonosari, Lawang',
+            short:'Arena water war untuk anak di Wonosari — buka Selasa–Minggu, Senin tutup.',
+            desc:['Kencrotown Water War adalah arena permainan water war di Wonosari, Lawang, yang buka Selasa–Minggu pukul 09.00–18.00 dan tutup hari Senin.','Perlu dicatat: alamat listingnya tampil Wonosari, Kec. Lawang, tetapi plus code-nya “5JJW+HJ Toyomarto” (Singosari) — kecamatannya belum terkonfirmasi.'],
+            info:[['Alamat','Wonosari, Kec. Lawang 65211'],['Jam buka','Sel–Min 09.00–18.00, Senin tutup'],['Telepon','0815-5314-1488'],['Catatan','Alamat listing tampil Wonosari, Kec. Lawang, tetapi plus code-nya “5JJW+HJ Toyomarto” (Singosari) — kecamatan belum terkonfirmasi.']],
+            mapsUrl:'https://www.google.com/maps/place/Kencrotown+water+war/@-7.8185113,112.6465623,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d56b3157b9b3:0x2277af9d915e82dc!8m2!3d-7.8185113!4d112.6465623!16s%2Fg%2F11vdkfqy97', reviewMapsUrl:'https://www.google.com/maps/place/Kencrotown+water+war/@-7.8185113,112.6465623,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d56b3157b9b3:0x2277af9d915e82dc!8m2!3d-7.8185113!4d112.6465623!16s%2Fg%2F11vdkfqy97', titik:'Arena water war', rating:'5,0', rcount:'71', lat:'-7.8185113', lng:'112.6465623' },
+          { type:'Outbound & Petualangan', ph:'outbound', icon:'outbound', name:'Graha Wiyata Outbound & Aneka Edukasi',
+            img:'hiburan-graha-wiyata-outbound.jpg', alt:'Foto Graha Wiyata Outbound & Aneka Edukasi',
+            loc:'Polaman, Bedali, Lawang',
+            short:'Tempat outbound dan aneka edukasi di Polaman, Bedali — buka setiap hari pukul 08.00–16.00.',
+            desc:['Graha Wiyata Outbound & Aneka Edukasi adalah tempat outbound dan edukasi di Jl. Indrokilo Selatan No.13, Polaman, Bedali, Lawang.','Buka setiap hari pukul 08.00–16.00 menurut listing Google Maps.'],
+            info:[['Alamat','Jl. Indrokilo Selatan No.13, Polaman, Bedali, Kec. Lawang 65215'],['Jam buka','08.00–16.00 tiap hari']],
+            mapsUrl:'https://www.google.com/maps/place/Graha+Wiyata+Outbound+%26+Aneka+Edukasi/@-7.852215,112.6932042,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b40d4faa44b:0xaab22f1fc2657bdc!8m2!3d-7.852215!4d112.6932042!16s%2Fg%2F11bc7mlg0s', reviewMapsUrl:'https://www.google.com/maps/place/Graha+Wiyata+Outbound+%26+Aneka+Edukasi/@-7.852215,112.6932042,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b40d4faa44b:0xaab22f1fc2657bdc!8m2!3d-7.852215!4d112.6932042!16s%2Fg%2F11bc7mlg0s', titik:'Area outbound', rating:'4,4', rcount:'69', lat:'-7.852215', lng:'112.6932042' },
+          { type:'Playground Anak', ph:'playground', icon:'playground', name:'JRJA Toysland Playground',
+            loc:'Karang Sono, Kalirejo, Lawang',
+            short:'Playground anak di Gedung MANCA, Kalirejo — buka setiap hari sampai pukul 21.00.',
+            desc:['JRJA Toysland Playground adalah playground anak di Gedung MANCA, Gg. Manggar No.1, Karang Sono, Kalirejo, Lawang.','Buka setiap hari pukul 08.00–21.00 menurut listing Google Maps.'],
+            info:[['Alamat','Gedung MANCA, Gg. Manggar No.1, Karang Sono, Kalirejo, Kec. Lawang 65216'],['Jam buka','08.00–21.00 tiap hari'],['Telepon','0813-3398-8921']],
+            mapsUrl:'https://www.google.com/maps/place/JRJA+Toysland+Playground/@-7.8466112,112.7022819,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d535c1945be3:0x12347d2088dbf360!8m2!3d-7.8466112!4d112.7022819!16s%2Fg%2F11k3rl5n9h', reviewMapsUrl:'https://www.google.com/maps/place/JRJA+Toysland+Playground/@-7.8466112,112.7022819,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d535c1945be3:0x12347d2088dbf360!8m2!3d-7.8466112!4d112.7022819!16s%2Fg%2F11k3rl5n9h', titik:'Playground anak', rating:'4,9', rcount:'30', lat:'-7.8466112', lng:'112.7022819' },
+          { type:'Playground Anak', ph:'playground', icon:'playground', name:'Aimine Playspace',
+            loc:'Wonorejo, Lawang',
+            short:'Mini playground merangkap preschool Montessori dan calistung di Wonorejo — buka Senin–Jumat, akhir pekan tutup.',
+            desc:['Aimine Playspace adalah mini playground yang juga preschool Montessori dan calistung di Perum Griya Permata Alam, Tlogorejo, Wonorejo, Lawang.','Buka Senin–Jumat mulai pukul 08.30 dan tutup Sabtu–Minggu menurut listing Google Maps.'],
+            info:[['Alamat','Perum Griya Permata Alam, Tlogorejo, Wonorejo, Kec. Lawang 65216'],['Jam buka','Sen–Jum buka 08.30, Sab–Min tutup'],['Telepon','0856-5597-8943']],
+            mapsUrl:'https://www.google.com/maps/place/Aimine+Playspace+(Mini+Playground,+Preschool+Lawang,+Montessori,+Calistung)/@-7.8269494,112.6782302,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5b63ec5e681:0xc63fde5523c11e81!8m2!3d-7.8269494!4d112.6782302!16s%2Fg%2F11zb56tgyz', reviewMapsUrl:'https://www.google.com/maps/place/Aimine+Playspace+(Mini+Playground,+Preschool+Lawang,+Montessori,+Calistung)/@-7.8269494,112.6782302,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d5b63ec5e681:0xc63fde5523c11e81!8m2!3d-7.8269494!4d112.6782302!16s%2Fg%2F11zb56tgyz', titik:'Playground & preschool', rating:'4,9', rcount:'11', lat:'-7.8269494', lng:'112.6782302' },
+          { type:'Playground Anak', ph:'playground', icon:'playground', name:'Arpo Playland',
+            loc:'Jl. Sumber Wuni No.53, Kalirejo, Lawang',
+            short:'Playground anak di Jl. Sumber Wuni, Kalirejo — buka lebih pagi di akhir pekan.',
+            desc:['Arpo Playland adalah playground anak di Jl. Sumber Wuni No.53, Karang Sono, Kalirejo, Lawang.','Jam bukanya Senin–Jumat pukul 13.00–20.00 dan Sabtu–Minggu pukul 08.00–20.00.'],
+            info:[['Alamat','Jl. Sumber Wuni No.53, Karang Sono, Kalirejo, Kec. Lawang 65216'],['Jam buka','Sen–Jum 13.00–20.00, Sab–Min 08.00–20.00'],['Telepon','0813-3049-5973']],
+            mapsUrl:'https://www.google.com/maps/place/Arpo+playland/@-7.8485509,112.7005675,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bdeb7d0c2c1:0x1f32f75a5d62d555!8m2!3d-7.8485509!4d112.7005675!16s%2Fg%2F11l5h6k52r', reviewMapsUrl:'https://www.google.com/maps/place/Arpo+playland/@-7.8485509,112.7005675,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bdeb7d0c2c1:0x1f32f75a5d62d555!8m2!3d-7.8485509!4d112.7005675!16s%2Fg%2F11l5h6k52r', titik:'Playground anak', rating:'4,6', rcount:'40', lat:'-7.8485509', lng:'112.7005675' },
+          { type:'Rental PS & Game', ph:'rental', icon:'rental', name:'Melaju Playhub Rental PlayStation',
+            loc:'Jl. Sumber Waras II, Kalirejo, Lawang',
+            short:'Rental PlayStation harian di Jl. Sumber Waras II, Kalirejo — tercantum buka 24 jam.',
+            desc:['Melaju Playhub adalah rental PlayStation harian di Jl. Sumber Waras II No.156A, Karang Sono, Kalirejo, Lawang.','Di listing Google Maps tempat ini tercantum buka 24 jam.'],
+            info:[['Alamat','Jl. Sumber Waras II No.156A, Karang Sono, Kalirejo, Kec. Lawang 65216'],['Jam buka','24 jam'],['Telepon','0821-3990-5123']],
+            mapsUrl:'https://www.google.com/maps/place/Melaju+Playhub+%7C+Rental+PlayStation+(HARIAN)+Lawang+Malang/@-7.8431181,112.702109,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bc5d2e80137:0x26ccb28561ec880a!8m2!3d-7.8431181!4d112.702109!16s%2Fg%2F11mm6f61s0', reviewMapsUrl:'https://www.google.com/maps/place/Melaju+Playhub+%7C+Rental+PlayStation+(HARIAN)+Lawang+Malang/@-7.8431181,112.702109,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62bc5d2e80137:0x26ccb28561ec880a!8m2!3d-7.8431181!4d112.702109!16s%2Fg%2F11mm6f61s0', titik:'Rental PlayStation', rating:'4,8', rcount:'8', lat:'-7.8431181', lng:'112.702109' },
+          { type:'Rental PS & Game', ph:'rental', icon:'rental', name:'Happy Game Playstation',
+            loc:'Perum Malang Anggun Sejahtera, Sumber Porong, Lawang',
+            short:'Toko dan rental PS3/PS4 di Perum Malang Anggun Sejahtera — Minggu tutup.',
+            desc:['Happy Game Playstation adalah toko dan rental PS3/PS4 di Perum Malang Anggun Sejahtera blok D6 No.1, Sumber Porong, Lawang.','Buka Senin–Sabtu pukul 08.00–21.00 dan tutup hari Minggu.'],
+            info:[['Alamat','Perum Malang Anggun Sejahtera blok D6 No.1, Sumber Porong, Kec. Lawang 65211'],['Jam buka','Sen–Sab 08.00–21.00, Minggu tutup'],['Telepon','0812-1612-5029']],
+            mapsUrl:'https://www.google.com/maps/place/Happy+Game+Playstation+(Toko,%26+Rental+PS3%2FPS4)/@-7.8233426,112.7254963,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b6af1abe43:0xf3995f4fdb8a545f!8m2!3d-7.8233426!4d112.7254963!16s%2Fg%2F11b70cgc3w', reviewMapsUrl:'https://www.google.com/maps/place/Happy+Game+Playstation+(Toko,%26+Rental+PS3%2FPS4)/@-7.8233426,112.7254963,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b6af1abe43:0xf3995f4fdb8a545f!8m2!3d-7.8233426!4d112.7254963!16s%2Fg%2F11b70cgc3w', titik:'Toko & rental PS', rating:'4,6', rcount:'168', lat:'-7.8233426', lng:'112.7254963' },
+          { type:'Rental PS & Game', ph:'rental', icon:'rental', name:'KOKO Playstation',
+            loc:'Jl. Diponegoro, Lawang',
+            short:'Rental PlayStation di Ruko Diponegoro, Jl. Diponegoro, Lawang — buka mulai pukul 08.00.',
+            desc:['KOKO Playstation adalah rental PlayStation di Jl. Diponegoro No.Kav 06A, Ruko Diponegoro, Lawang.','Buka mulai pukul 08.00 menurut listing Google Maps.'],
+            info:[['Alamat','Jl. Diponegoro No.Kav 06A Ruko Diponegoro, Lawang, Kec. Lawang'],['Jam buka','Buka 08.00'],['Telepon','0851-5718-9966']],
+            mapsUrl:'https://www.google.com/maps/place/KOKO+PLAYSTATION/@-7.8328654,112.6950764,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d52b173deff3:0x97ae10cefc33c71d!8m2!3d-7.8328654!4d112.6950764!16s%2Fg%2F11l35x487g', reviewMapsUrl:'https://www.google.com/maps/place/KOKO+PLAYSTATION/@-7.8328654,112.6950764,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d52b173deff3:0x97ae10cefc33c71d!8m2!3d-7.8328654!4d112.6950764!16s%2Fg%2F11l35x487g', titik:'Rental PlayStation', rating:'4,6', rcount:'30', lat:'-7.8328654', lng:'112.6950764' },
+          { type:'Rental PS & Game', ph:'rental', icon:'rental', name:'Bepongenet & Cafe',
+            loc:'Krajan, Bedali, Lawang',
+            short:'Warnet dan kafe di Bedali, Lawang.',
+            desc:['Bepongenet & Cafe adalah warnet merangkap kafe di Gg. Buntu No.4, Krajan, Bedali, Lawang.','Jam buka dan nomor teleponnya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Gg. Buntu No.4, Krajan, Bedali, Kec. Lawang 65215']],
+            mapsUrl:'https://www.google.com/maps/place/Bepongenet+%26+cafe/@-7.8601027,112.6890116,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b64b76cccef:0x22f508d8c8e3604d!8m2!3d-7.8601027!4d112.6890116!16s%2Fg%2F11hzpn364r', reviewMapsUrl:'https://www.google.com/maps/place/Bepongenet+%26+cafe/@-7.8601027,112.6890116,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b64b76cccef:0x22f508d8c8e3604d!8m2!3d-7.8601027!4d112.6890116!16s%2Fg%2F11hzpn364r', titik:'Warnet & kafe', rating:'4,9', rcount:'10', lat:'-7.8601027', lng:'112.6890116' },
+          { type:'Rental PS & Game', ph:'rental', icon:'rental', name:'Rental PS Nankatsu Game 6 Bedali',
+            loc:'Krajan, Bedali, Lawang',
+            short:'Rental PS3 dan PS4 di Bedali — tercantum buka 24 jam.',
+            desc:['Rental PS Nankatsu Game 6 Bedali adalah rental PS3 dan PS4 di Gg. II No.10, Krajan, Bedali, Lawang.','Di listing Google Maps tempat ini tercantum buka 24 jam.'],
+            info:[['Alamat','Gg. II No.10, Krajan, Bedali, Kec. Lawang 65215'],['Jam buka','24 jam'],['Telepon','0813-3331-5233']],
+            mapsUrl:'https://www.google.com/maps/place/Rental+PS3+%26PS4+Nankatsu+game+6+Bedali/@-7.8563221,112.690579,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b0067fe32cb:0x5c6bd5ec04f9887e!8m2!3d-7.8563221!4d112.690579!16s%2Fg%2F11z0y_t28q', reviewMapsUrl:'https://www.google.com/maps/place/Rental+PS3+%26PS4+Nankatsu+game+6+Bedali/@-7.8563221,112.690579,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b0067fe32cb:0x5c6bd5ec04f9887e!8m2!3d-7.8563221!4d112.690579!16s%2Fg%2F11z0y_t28q', titik:'Rental PlayStation', rating:'5,0', rcount:'5', lat:'-7.8563221', lng:'112.690579' },
+          { type:'Rental PS & Game', ph:'rental', icon:'rental', name:'MABES Playstation',
+            loc:'Jl. Sidomulyo No.10, Bedali, Lawang',
+            short:'Rental PlayStation di Jl. Sidomulyo, Bedali, Lawang.',
+            desc:['MABES Playstation adalah rental PlayStation di Jl. Sidomulyo No.10, Krajan, Bedali, Lawang.','Jam buka resminya belum tercantum di listing Google Maps.'],
+            info:[['Alamat','Jl. Sidomulyo No.10, Krajan, Bedali, Kec. Lawang 65215'],['Telepon','0813-5958-1069']],
+            mapsUrl:'https://www.google.com/maps/place/MABES+PLAYSTATION/@-7.8592668,112.7012881,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b004164e96b:0x9e0e9a7ff1fce5da!8m2!3d-7.8592668!4d112.7012881!16s%2Fg%2F11xzwkn3sv', reviewMapsUrl:'https://www.google.com/maps/place/MABES+PLAYSTATION/@-7.8592668,112.7012881,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b004164e96b:0x9e0e9a7ff1fce5da!8m2!3d-7.8592668!4d112.7012881!16s%2Fg%2F11xzwkn3sv', titik:'Rental PlayStation', rating:'5,0', rcount:'11', lat:'-7.8592668', lng:'112.7012881' },
+          { type:'Pemancingan', ph:'pancing', icon:'pancing', name:'Edi Fishing',
+            loc:'Krajan, Sumber Ngepoh, Lawang',
+            short:'Kolam pemancingan di Sumber Ngepoh — tercantum buka 24 jam.',
+            desc:['Edi Fishing adalah kolam pemancingan di Krajan, Sumber Ngepoh, Lawang.','Di listing Google Maps tempat ini tercantum buka 24 jam.'],
+            info:[['Alamat','Krajan, Sumber Ngepoh, Kec. Lawang 65216'],['Jam buka','24 jam'],['Telepon','0896-8240-3055']],
+            mapsUrl:'https://www.google.com/maps/place/Edi+Fishing/@-7.8355526,112.7243312,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62d075ae526b5:0xf7a79784bda70b14!8m2!3d-7.8355526!4d112.7243312!16s%2Fg%2F11lgmmv38y', reviewMapsUrl:'https://www.google.com/maps/place/Edi+Fishing/@-7.8355526,112.7243312,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62d075ae526b5:0xf7a79784bda70b14!8m2!3d-7.8355526!4d112.7243312!16s%2Fg%2F11lgmmv38y', titik:'Kolam pemancingan', rating:'4,5', rcount:'44', lat:'-7.8355526', lng:'112.7243312' },
+          { type:'Pemancingan', ph:'pancing', icon:'pancing', name:'Kolam Pancing Pinggir Kali',
+            loc:'Jl. Dorowati, Lawang',
+            short:'Kolam pancing di Jl. Dorowati, Lawang — tercantum buka 24 jam.',
+            desc:['Kolam Pancing Pinggir Kali adalah kolam pemancingan di Jl. Dorowati, Krajan, Lawang.','Di listing Google Maps tempat ini tercantum buka 24 jam.'],
+            info:[['Alamat','Jl. Dorowati, Krajan, Lawang, Kec. Lawang 65216'],['Jam buka','24 jam'],['Telepon','0853-3523-2341']],
+            mapsUrl:'https://www.google.com/maps/place/Kolam+Pancing+Pinggir+Kali/@-7.8284682,112.7021537,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b1c6382403:0x7b02018e41bb6bd4!8m2!3d-7.8284682!4d112.7021537!16s%2Fg%2F11c1wwvrl4', reviewMapsUrl:'https://www.google.com/maps/place/Kolam+Pancing+Pinggir+Kali/@-7.8284682,112.7021537,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7d4b1c6382403:0x7b02018e41bb6bd4!8m2!3d-7.8284682!4d112.7021537!16s%2Fg%2F11c1wwvrl4', titik:'Kolam pemancingan', rating:'4,4', rcount:'22', lat:'-7.8284682', lng:'112.7021537' },
+          { type:'Pemancingan', ph:'pancing', icon:'pancing', name:'Kolam Pemancingan Milly Rejeki',
+            loc:'Krajan, Sidodadi, Lawang',
+            short:'Kolam pemancingan di Krajan, Sidodadi — tercantum buka 24 jam.',
+            desc:['Kolam Pemancingan Milly Rejeki adalah kolam pemancingan di Krajan, Sidodadi, Lawang.','Di listing Google Maps tempat ini tercantum buka 24 jam; nomor teleponnya belum tercantum.'],
+            info:[['Alamat','Krajan, Sidodadi, Kec. Lawang 65216'],['Jam buka','24 jam']],
+            mapsUrl:'https://www.google.com/maps/place/kolam+pemancingan+milly+rejeki/@-7.8481998,112.7090279,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b9d6293c357:0xbcb13b494b1dae4b!8m2!3d-7.8481998!4d112.7090279!16s%2Fg%2F11gsmjmdzs', reviewMapsUrl:'https://www.google.com/maps/place/kolam+pemancingan+milly+rejeki/@-7.8481998,112.7090279,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b9d6293c357:0xbcb13b494b1dae4b!8m2!3d-7.8481998!4d112.7090279!16s%2Fg%2F11gsmjmdzs', titik:'Kolam pemancingan', rating:'4,3', rcount:'18', lat:'-7.8481998', lng:'112.7090279' },
+          { type:'Pemancingan', ph:'pancing', icon:'pancing', name:'Kolam Pancing Bahari',
+            img:'hiburan-kolam-pancing-bahari.jpg', alt:'Foto Kolam Pancing Bahari',
+            loc:'Jl. Anjasmoro No.37, Bedali, Lawang',
+            short:'Kolam pancing di Jl. Anjasmoro, Bedali — buka setiap hari pukul 07.00–17.00.',
+            desc:['Kolam Pancing Bahari adalah kolam pemancingan di Jl. Anjasmoro No.37, Krajan, Bedali, Lawang.','Buka setiap hari pukul 07.00–17.00 menurut listing Google Maps.'],
+            info:[['Alamat','Jl. Anjasmoro No.37, Krajan, Bedali, Kec. Lawang 65215'],['Jam buka','07.00–17.00 tiap hari'],['Telepon','0858-1544-9155']],
+            mapsUrl:'https://www.google.com/maps/place/Kolam+pancing+bahari/@-7.8474661,112.6888061,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b86ecfd895d:0x235d005f209b0c65!8m2!3d-7.8474661!4d112.6888061!16s%2Fg%2F11rb0knnd3', reviewMapsUrl:'https://www.google.com/maps/place/Kolam+pancing+bahari/@-7.8474661,112.6888061,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd62b86ecfd895d:0x235d005f209b0c65!8m2!3d-7.8474661!4d112.6888061!16s%2Fg%2F11rb0knnd3', titik:'Kolam pemancingan', rating:'4,3', rcount:'20', lat:'-7.8474661', lng:'112.6888061' }
         ];
 
         /* ---------- Tag kategori & fitur per tempat ----------
@@ -851,7 +1161,55 @@
           'Heroes Gym Lawang': ['Gym & Fitness'],
           'Power Gym': ['Gym & Fitness'],
           'Spartan Training Camp and Gym': ['Gym & Fitness'],
-          'Golden Fitness Lawang': ['Gym & Fitness', 'Aerobik']
+          'Golden Fitness Lawang': ['Gym & Fitness', 'Aerobik'],
+          'ARG Soccer Field': ['Sepak Bola', 'Lapangan'],
+          'Arena bermain (Futsal & Badminton Malang Anggun Sejahtera)': ['Futsal', 'Badminton'],
+          'Lapangan Kali Surak': ['Sepak Bola', 'Lapangan'],
+          'Lapangan Segitiga Lawang': ['Sepak Bola', 'Lapangan'],
+          'Lapangan Basket Segitiga': ['Basket', 'Lapangan'],
+          'Lapangan Sepak Bola Dorowati': ['Sepak Bola', 'Lapangan'],
+          'Stadion Wonorejo': ['Sepak Bola', 'Lapangan'],
+          'Lapangan Sumberporong': ['Sepak Bola', 'Lapangan'],
+          'Lapangan RSJ Dr. Radjiman Wediodiningrat': ['Sepak Bola', 'Lapangan'],
+          'Lapangan Desa Turirejo': ['Sepak Bola', 'Lapangan'],
+          'GOR Badminton BIRGADE': ['Badminton'],
+          'Lapangan Tenis RSJ Dr. Radjiman Wediodiningrat': ['Tenis', 'Lapangan'],
+          'Lapangan Tenis Bedali Agung': ['Tenis', 'Lapangan'],
+          'Lapangan Voli AVC': ['Voli', 'Lapangan'],
+          'Lapangan Voli Yayan': ['Voli', 'Lapangan'],
+          'VOLIMANIA': ['Voli', 'Lapangan'],
+          'Lapangan Basket SMAN 1 Lawang': ['Basket', 'Lapangan'],
+          'UMBARAN BIKE PARK': ['Outbound & Petualangan', 'Downhill MTB'],
+          'JASALINDO SPORT': ['Klub Renang', 'Kolam Renang'],
+          'GYM PABSI': ['Gym & Fitness'],
+          'An-Nahl Sport': ['Bela Diri', 'Karate', 'Billiard'],
+          'NWM Studio': ['Senam & Yoga', 'Zumba', 'Aerobik', 'Yoga'],
+          'One Studio Lawang': ['Senam & Yoga', 'Yoga'],
+          'Sanggar Senam Devina': ['Senam & Yoga', 'Aerobik', 'Zumba'],
+          'Sanggar Senam Ayu': ['Senam & Yoga'],
+          'Zumba Bee': ['Senam & Yoga', 'Zumba'],
+          'Senam Tera Indonesia Sasana LVRI': ['Senam & Yoga'],
+          'Sanggar Seni Denendar': ['Sanggar Tari', 'Tari Tradisional'],
+          'Sanggar Turonggo Lestari Mudho': ['Sanggar Tari', 'Jaranan'],
+          'Beluga Swimming Beginner Lesson': ['Klub Renang', 'Les Renang'],
+          'Ombak Kecil Swim Lawang': ['Klub Renang', 'Les Renang'],
+          'Komunitas Renang AQSWIM Cabang Lawang': ['Klub Renang', 'Les Renang'],
+          'Warkop/Billiard/Konter': ['Billiard'],
+          'Kencrotown Water War': ['Playground Anak', 'Water War'],
+          'Graha Wiyata Outbound & Aneka Edukasi': ['Outbound & Petualangan', 'Edukasi'],
+          'JRJA Toysland Playground': ['Playground Anak'],
+          'Aimine Playspace': ['Playground Anak', 'Preschool'],
+          'Arpo Playland': ['Playground Anak'],
+          'Melaju Playhub Rental PlayStation': ['Rental PS & Game'],
+          'Happy Game Playstation': ['Rental PS & Game', 'PS3 & PS4'],
+          'KOKO Playstation': ['Rental PS & Game'],
+          'Bepongenet & Cafe': ['Warnet', 'Kafe'],
+          'Rental PS Nankatsu Game 6 Bedali': ['Rental PS & Game', 'PS3 & PS4'],
+          'MABES Playstation': ['Rental PS & Game'],
+          'Edi Fishing': ['Pemancingan'],
+          'Kolam Pancing Pinggir Kali': ['Pemancingan'],
+          'Kolam Pemancingan Milly Rejeki': ['Pemancingan'],
+          'Kolam Pancing Bahari': ['Pemancingan']
         };
         var activeTag = '';
         function tagsOf(d) { return TAGS[d.id || d.name] || []; }
@@ -872,7 +1230,16 @@
           'music': '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
           'shuttle': '<path d="M6 3l3.6 9.2h4.8L18 3"/><path d="M6 3h12"/><path d="M10.2 3l.9 9.2"/><path d="M13.8 3l-.9 9.2"/><path d="M9.6 12.2a2.9 2.9 0 0 0 4.8 0"/>',
           'smile': '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
-          'tennis': '<circle cx="12" cy="12" r="10"/><path d="M19.2 13.2a7.6 7.6 0 0 0-5.9-7.4"/><path d="M4.8 10.8a7.6 7.6 0 0 1 5.9 7.4"/>'
+          'tennis': '<circle cx="12" cy="12" r="10"/><path d="M19.2 13.2a7.6 7.6 0 0 0-5.9-7.4"/><path d="M4.8 10.8a7.6 7.6 0 0 1 5.9 7.4"/>',
+          'voli': '<circle cx="12" cy="12" r="10"/><path d="M12 2a15.5 15.5 0 0 1 0 20"/><path d="M2.6 8.5h18.8"/><path d="M4.2 16.8c4.8-2.2 11-2.2 15.6 0"/>',
+          'basket': '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2v20"/><path d="M5.2 4.4a13.5 13.5 0 0 1 0 15.2"/><path d="M18.8 4.4a13.5 13.5 0 0 0 0 15.2"/>',
+          'senam': '<circle cx="12" cy="4.8" r="2.2"/><path d="M12 8v5"/><path d="M4.5 5.5 12 9l7.5-3.5"/><path d="M12 13l-4.2 7.5"/><path d="M12 13l4.2 7.5"/>',
+          'bela': '<path d="M12 3l7 2.8V12c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V5.8L12 3Z"/><path d="M9 11.8l2.1 2.1L15.4 9.6"/>',
+          'tari': '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+          'renang': '<circle cx="16.5" cy="5.5" r="2"/><path d="M3.5 13.5 9.5 9l4 3.2 6-2.2"/><path d="M2 17.5c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0"/><path d="M2 21c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0"/>',
+          'rental': '<path d="M6.5 8.5h11a4.5 4.5 0 0 1 4.4 5.4c-.3 1.9-2 3-3.8 2.4L15.5 15h-7l-2.6 1.3C4.1 16.9 2.4 15.8 2.1 13.9A4.5 4.5 0 0 1 6.5 8.5Z"/><path d="M7.5 11.5v3.4"/><path d="M5.8 13.2h3.4"/><circle cx="15.8" cy="12" r=".7" fill="currentColor"/><circle cx="18" cy="14" r=".7" fill="currentColor"/>',
+          'pancing': '<circle cx="12" cy="3.2" r="1.7"/><path d="M12 4.9V15a5 5 0 1 0 5-5"/><path d="M17 10l2.2-1.8"/><path d="M17 10l-.4 2.8"/>',
+          'outbound': '<path d="M3 20 9.2 8.5l3.8 5.7 2.8-3.7L21 20H3Z"/><circle cx="17.2" cy="4.8" r="1.9"/>'
         };
         var TAG_PATHS = {
           'Aerobik': P.music,
@@ -892,7 +1259,29 @@
           'Sewa Lapangan': P.goal,
           'Stadion': P.goal,
           'Tenis': P.tennis,
-          'Zumba': P.music
+          'Zumba': P.music,
+          'Basket': P.basket,
+          'Bela Diri': P.bela,
+          'Downhill MTB': P.outbound,
+          'Edukasi': P.leaf,
+          'Futsal': P.goal,
+          'Jaranan': P.tari,
+          'Karate': P.bela,
+          'Klub Renang': P.renang,
+          'Kolam Renang': P.renang,
+          'Les Renang': P.renang,
+          'Outbound & Petualangan': P.outbound,
+          'PS3 & PS4': P.rental,
+          'Pemancingan': P.pancing,
+          'Preschool': P.smile,
+          'Rental PS & Game': P.rental,
+          'Sanggar Tari': P.tari,
+          'Senam & Yoga': P.senam,
+          'Tari Tradisional': P.tari,
+          'Voli': P.voli,
+          'Warnet': P.rental,
+          'Water War': P.smile,
+          'Yoga': P.senam
         };
         function svgIco(p) { return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>'; }
         function esc(s) {
@@ -900,7 +1289,7 @@
         }
         function escAttr(s) { return esc(s); }
         function tagIcon(t) { return svgIco(TAG_PATHS[t] || P.tag); }
-        var CAT_PATHS = { 'Karaoke Keluarga': P.mic, 'Billiard': P.billiard, 'Futsal & Mini Soccer': P.goal, 'Sepak Bola': P.ball, 'Badminton': P.shuttle, 'Tenis': P.tennis, 'Playground Anak': P.smile, 'Gym & Fitness': P.dumbbell };
+        var CAT_PATHS = { 'Karaoke Keluarga': P.mic, 'Billiard': P.billiard, 'Futsal & Mini Soccer': P.goal, 'Sepak Bola': P.ball, 'Badminton': P.shuttle, 'Tenis': P.tennis, 'Voli': P.voli, 'Basket': P.basket, 'Playground Anak': P.smile, 'Gym & Fitness': P.dumbbell, 'Senam & Yoga': P.senam, 'Bela Diri': P.bela, 'Sanggar Tari': P.tari, 'Klub Renang': P.renang, 'Rental PS & Game': P.rental, 'Pemancingan': P.pancing, 'Outbound & Petualangan': P.outbound };
         function typeIcon(t) { return svgIco(CAT_PATHS[t] || P.tag); }
         function pillsHtml(list) { return list.map(function (t) { return '<span class="tpill" data-tag="' + escAttr(t) + '">' + tagIcon(t) + esc(t) + '</span>'; }).join(''); }
         function modalPillsHtml(list) { return list.map(function (t) { return '<a class="tpill" data-tag="' + escAttr(t) + '" href="?tag=' + encodeURIComponent(t) + '">' + tagIcon(t) + esc(t) + '</a>'; }).join(''); }
@@ -1011,12 +1400,45 @@
 
         var cardEls = [];
         function reviewUrl(d){ return d.reviewMapsUrl ? d.reviewMapsUrl : d.mapsUrl; }
-        HIBURAN.forEach(function (d) {
+        /* ---------- Dua bagian: Olahraga lalu Hiburan ----------
+           Data HIBURAN tidak diubah; kartu hanya dirender mengikuti urutan
+           kategori per bagian (urutan dalam kategori sama seperti data). */
+        var GROUP_CATS = [
+          { key: 'olahraga', label: 'Olahraga', cats: ['Sepak Bola', 'Futsal & Mini Soccer', 'Badminton', 'Tenis', 'Voli', 'Basket', 'Gym & Fitness', 'Senam & Yoga', 'Bela Diri', 'Klub Renang'] },
+          { key: 'hiburan', label: 'Hiburan', cats: ['Karaoke Keluarga', 'Billiard', 'Playground Anak', 'Sanggar Tari', 'Rental PS & Game', 'Pemancingan', 'Outbound & Petualangan'] }
+        ];
+        var CAT_GROUP = {};
+        var CAT_ORDER = {};
+        GROUP_CATS.forEach(function (g, gi) {
+          g.cats.forEach(function (c, ci) { CAT_GROUP[c] = g.key; CAT_ORDER[c] = gi * 100 + ci; });
+        });
+        function groupOf(d) { return CAT_GROUP[d.type] || 'hiburan'; }
+        var orderedHiburan = HIBURAN.map(function (d, i) { return { d: d, i: i }; })
+          .sort(function (a, b) {
+            var oa = (CAT_ORDER[a.d.type] == null) ? 999 : CAT_ORDER[a.d.type];
+            var ob = (CAT_ORDER[b.d.type] == null) ? 999 : CAT_ORDER[b.d.type];
+            return (oa !== ob) ? (oa - ob) : (a.i - b.i);
+          })
+          .map(function (x) { return x.d; });
+        var groupHeadEls = {};
+        var lastGroup = null;
+        orderedHiburan.forEach(function (d) {
+          var grp = groupOf(d);
+          if (grp !== lastGroup) {
+            lastGroup = grp;
+            var head = document.createElement('h2');
+            head.className = 'group-title';
+            head.setAttribute('data-group', grp);
+            head.textContent = (grp === 'olahraga') ? 'Olahraga' : 'Hiburan';
+            grid.appendChild(head);
+            groupHeadEls[grp] = head;
+          }
           var card = document.createElement('button');
           card.type = 'button';
           card.className = 'card';
           card.setAttribute('aria-haspopup', 'dialog');
           card.setAttribute('data-cat', d.type);
+          card.setAttribute('data-group', grp);
           card.setAttribute('data-tags', tagsOf(d).join('|'));
           card.setAttribute('data-name', (d.name + ' ' + (d.loc || '') + ' ' + (d.short || '')).toLowerCase());
           card.setAttribute('data-desc', ((d.desc || []).join(' ')).toLowerCase());
@@ -1056,10 +1478,22 @@
         }
         function refilter() {
           var visible = 0;
+          var visibleByGroup = { olahraga: 0, hiburan: 0 };
           cardEls.forEach(function (c) {
             var show = (activeCat === 'all' || c.getAttribute('data-cat') === activeCat) && tagMatch(c) && searchMatch(c);
             c.style.display = show ? '' : 'none';
-            if (show) visible++;
+            if (show) { visible++; visibleByGroup[c.getAttribute('data-group')]++; }
+          });
+          /* Judul bagian hanya tampil bila bagiannya masih punya kartu terlihat;
+             judul terlihat pertama tidak memakai margin atas tambahan. */
+          var firstHeadShown = false;
+          GROUP_CATS.forEach(function (g) {
+            var head = groupHeadEls[g.key];
+            if (!head) return;
+            var showHead = visibleByGroup[g.key] > 0;
+            head.style.display = showHead ? '' : 'none';
+            head.style.marginTop = (showHead && !firstHeadShown) ? '0' : '';
+            if (showHead) firstHeadShown = true;
           });
           var emptyEl = document.getElementById('emptyMsg');
           if (emptyEl) { emptyEl.textContent = emptyText(); emptyEl.hidden = visible > 0; }
