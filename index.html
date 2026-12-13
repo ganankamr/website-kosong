@@ -211,7 +211,7 @@
       }
       .hero::after {
         content: ""; position: absolute; inset: 0; z-index: -1;
-        background: linear-gradient(180deg, rgba(10, 24, 16, 0.42) 0%, rgba(10, 24, 16, 0.18) 45%, rgba(10, 24, 16, 0.55) 100%);
+        background: linear-gradient(180deg, rgba(10, 24, 16, 0.52) 0%, rgba(10, 24, 16, 0.3) 45%, rgba(10, 24, 16, 0.55) 100%);
       }
       .hero-inner {
         padding-block: 64px 24px; width: 100%;
@@ -869,7 +869,10 @@
     <main id="atas">
       <!-- LAYAR PERTAMA: tagline ringkas + pencarian + 9 kartu menu -->
       <div class="hero">
-        <img decoding="async" class="bg" src="assets/img-c311e088432a.jpg" alt="Jembatan kayu melintasi hamparan kebun teh hijau di Bukit Kuneer, kawasan Kebun Teh Wonosari, Lawang" fetchpriority="high" />
+        <picture>
+          <source media="(max-width: 820px)" srcset="assets/background-utama-mobile-v285.jpg" />
+          <img decoding="async" class="bg" src="assets/background-utama-v285.jpg" alt="Foto udara Lawang dari atas: jalan raya melengkung melintasi permukiman warga, rel kereta, dan perbukitan hijau di kejauhan" fetchpriority="high" />
+        </picture>
         <div class="wrap hero-inner">
           <div class="hero-top">
             <div class="hero-txt">
