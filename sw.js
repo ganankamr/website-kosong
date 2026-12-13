@@ -13,7 +13,7 @@
      halaman yang sedang terbuka (clients.claim saat activate); tiap halaman juga memuat ulang
      dirinya sekali saat pengambilalihan itu terjadi (lihat skrip pendaftaran di halaman).
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v109';
+var CACHE_NAME = 'visit-lawang-v110';
 
 var PRECACHE_URLS = [
   './',
@@ -43,8 +43,8 @@ var PRECACHE_URLS = [
   'assets/nasi-empok.jpg',
   'assets/arjuno.jpg',
   'assets/wonosari.jpg',
-  'assets/penginapan-kartu-utama.jpg',
-  'assets/hiburan-kartu-utama-v11.jpg',
+  'assets/penginapan-kartu-utama-v4.jpg',
+  'assets/hiburan-kartu-utama-v12.jpg',
   'assets/hiburan-kartu-utama-mobile-v11.jpg',
   'assets/sewa.jpg',
   'assets/peta-statis.png',
