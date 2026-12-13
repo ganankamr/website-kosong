@@ -343,6 +343,9 @@
         transition: transform 0.45s ease;
       }
       .menu-card:hover img.ph { transform: scale(1.05); }
+      /* Foto kartu Penginapan persegi, gedung tinggi di tengah: geser titik potong
+         ke atas supaya bagian atas gedung tidak terpotong buruk di kartu lebar. */
+      .mc-hotel img.ph { object-position: center 32%; }
       .menu-card .cap {
         position: absolute; left: 0; right: 0; bottom: 0;
         padding: 40px 16px 14px;
@@ -365,6 +368,17 @@
          (gradasi khusus yang lebih pekat pernah dicoba dan membuat fotonya terlihat gelap). */
       .mc-hiburan .cap-title { line-height: 1.18; }
       .mc-hiburan .cap-title-txt { display: block; text-wrap: balance; }
+      /* Foto kartu Hiburan & Olahraga adalah kolase 8 panel komik (kolam renang,
+         rental PS, billiard, playground, futsal, badminton, pemancingan, gym)
+         yang dibuat mengikuti rasio kartu persis: versi lebar (rasio ±1,74)
+         untuk desktop/tablet dan versi nyaris persegi (rasio ±1,07) untuk HP
+         sempit lewat <picture>. Keduanya full-bleed sampai tepi kolase, jadi
+         cover memenuhi kartu penuh tanpa bingkai krem/putih atas-bawah maupun
+         kiri-kanan, dan kedelapan panel tetap terbaca. Tanpa zoom hover yang
+         akan memotong tepi panel. Ukuran/layout kartu tidak berubah. */
+      .mc-hiburan { background: #143527; }
+      .mc-hiburan img.ph { object-fit: cover; }
+      .mc-hiburan:hover img.ph { transform: none; }
       /* Kartu utama (Acara): lebih lebar, judul & teks lebih besar, ada penanda */
       .menu-card.featured {
         box-shadow: 0 0 0 2px #ffd98f, 0 22px 44px -16px rgba(0, 0, 0, 0.6);
@@ -926,7 +940,7 @@
               </span>
             </a>
             <a class="menu-card mc-hotel" href="assets/hotel.html">
-              <img decoding="async" class="ph" src="assets/hotel.jpg" alt="Ilustrasi hotel kolonial bertingkat dengan taman di kaki gunung, Lawang" loading="lazy" />
+              <img decoding="async" class="ph" src="assets/penginapan-kartu-utama.jpg" alt="Gedung hotel kolonial pink bertingkat di Lawang" loading="lazy" />
               <span class="cap">
                 <span class="cap-title">Penginapan
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -935,7 +949,10 @@
               </span>
             </a>
             <a class="menu-card mc-hiburan" href="assets/hiburan.html">
-              <img decoding="async" class="ph" src="assets/olahraga.jpg" alt="Ilustrasi tempat olahraga dan hiburan di Lawang: lapangan futsal, badminton, meja billiard, dan karaoke keluarga berlatar Gunung Arjuno" loading="lazy" />
+              <picture>
+                <source media="(max-width: 560px)" srcset="assets/hiburan-kartu-utama-mobile.jpg" />
+                <img decoding="async" class="ph" src="assets/hiburan-kartu-utama.jpg" alt="Kolase panel komik kolam renang, rental PS, billiard, playground, futsal, badminton, pemancingan, dan gym di Lawang" loading="lazy" />
+              </picture>
               <span class="cap">
                 <span class="cap-title"><span class="cap-title-txt">Hiburan &amp; Olahraga</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
