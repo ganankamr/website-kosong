@@ -1125,8 +1125,15 @@
           window.location.reload();
         });
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('../sw.js').then(function (reg) {
+          navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).then(function (reg) {
             if (reg && reg.update) { reg.update().catch(function () {}); }
+            /* Tab yang lama terbuka/ditinggalkan: cek update lagi setiap kali
+               tab kembali terlihat, jadi versi baru tampil otomatis. */
+            document.addEventListener('visibilitychange', function () {
+              if (document.visibilityState === 'visible' && reg && reg.update) {
+                reg.update().catch(function () {});
+              }
+            });
           }).catch(function () {});
         });
       }
