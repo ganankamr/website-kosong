@@ -9,11 +9,16 @@
    - Aset same-origin lain (foto, CSS, JS): cache-first sambil diperbarui di latar belakang
      (stale-while-revalidate) — tetap cepat dan bisa offline, dan ikut segar pada muatan berikutnya.
    - Cross-origin (Google Maps embed, badge visitorbadge.io, font Google): network-only, tidak di-cache.
-   - Service worker baru langsung aktif (skipWaiting saat install) dan langsung mengambil alih
-     halaman yang sedang terbuka (clients.claim saat activate); tiap halaman juga memuat ulang
-     dirinya sekali saat pengambilalihan itu terjadi (lihat skrip pendaftaran di halaman).
+   - Service worker baru langsung aktif: skipWaiting dipanggil SEGERA di awal install (tidak
+     menunggu precache selesai) dan clients.claim saat activate langsung mengambil alih halaman
+     yang sedang terbuka; tiap halaman juga memuat ulang dirinya sekali saat pengambilalihan itu
+     terjadi (lihat skrip pendaftaran di halaman). Pendaftaran memakai updateViaCache: 'none'
+     supaya sw.js selalu diambil segar dari jaringan (bukan cache HTTP), dan halaman mengecek
+     update lagi setiap tab kembali terlihat — jadi perubahan tampil otomatis tanpa hapus cache.
+   - Navigasi memakai navigation preload bila tersedia; JS/CSS diperbarui di latar belakang
+     dengan revalidasi (cache: 'no-cache'), gambar fetch biasa.
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v113';
+var CACHE_NAME = 'visit-lawang-v114';
 
 var PRECACHE_URLS = [
   './',
@@ -188,6 +193,9 @@ var PRECACHE_URLS = [
 ];
 
 self.addEventListener('install', function (event) {
+  // Aktifkan segera: jangan menunggu precache selesai, supaya pengunjung di
+  // koneksi lambat yang menutup halaman cepat tetap mendapat versi baru.
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
       // Tambahkan satu per satu: satu aset gagal tidak menggagalkan precache lainnya.
@@ -196,8 +204,6 @@ self.addEventListener('install', function (event) {
           return cache.add(url).catch(function () { /* abaikan aset yang gagal */ });
         })
       );
-    }).then(function () {
-      return self.skipWaiting();
     })
   );
 });
@@ -213,7 +219,13 @@ self.addEventListener('activate', function (event) {
         })
       );
     }).then(function () {
-      return self.clients.claim();
+      var tasks = [self.clients.claim()];
+      // Navigation preload: browser mulai mengambil halaman selagi service
+      // worker bangun, jadi network-first tetap cepat.
+      if (self.registration.navigationPreload) {
+        tasks.push(self.registration.navigationPreload.enable().catch(function () {}));
+      }
+      return Promise.all(tasks);
     })
   );
 });
@@ -277,7 +289,13 @@ self.addEventListener('fetch', function (event) {
        (cache: 'no-cache' memaksa revalidasi ke server, bukan salinan basi cache HTTP).
        Cache hanya dipakai bila jaringan gagal (offline). */
     event.respondWith(
-      fetch(event.request, { cache: 'no-cache' }).then(function (response) {
+      // Pakai hasil navigation preload bila ada; bila tidak, fetch network-first biasa.
+      Promise.resolve(event.preloadResponse).catch(function () { return null; }).then(function (preloaded) {
+        if (preloaded) {
+          return preloaded;
+        }
+        return fetch(event.request, { cache: 'no-cache' });
+      }).then(function (response) {
         if (response && response.status === 200) {
           var copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
@@ -308,9 +326,15 @@ self.addEventListener('fetch', function (event) {
 
   /* Aset lain (foto, CSS, JS): cache-first + perbarui di latar belakang,
      supaya tetap cepat/offline tapi ikut segar pada muatan berikutnya. */
+  // JS/CSS: fetch latar direvalidasi (no-cache) supaya kode baru cepat segar;
+  // gambar tetap fetch biasa.
+  var isCode = event.request.destination === 'script' ||
+    event.request.destination === 'style' ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css');
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
-      var network = fetch(event.request).then(function (response) {
+      var network = fetch(event.request, isCode ? { cache: 'no-cache' } : undefined).then(function (response) {
         if (response && response.status === 200) {
           var copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
