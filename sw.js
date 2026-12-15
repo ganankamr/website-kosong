@@ -18,7 +18,7 @@
    - Navigasi memakai navigation preload bila tersedia; JS/CSS diperbarui di latar belakang
      dengan revalidasi (cache: 'no-cache'), gambar fetch biasa.
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v114';
+var CACHE_NAME = 'visit-lawang-v115';
 
 var PRECACHE_URLS = [
   './',
@@ -27,6 +27,12 @@ var PRECACHE_URLS = [
   'assets/background-utama-mobile-v285.jpg',
   'assets/lang.js',
   'assets/search-index.js',
+  'assets/data-destinasi.js',
+  'assets/data-hiburan.js',
+  'assets/data-hotel.js',
+  'assets/data-kuliner.js',
+  'assets/data-sejarah.js',
+  'assets/data-sewa.js',
   'manifest.json',
   'favicon.ico',
   'assets/destinasi.html',
@@ -45,7 +51,6 @@ var PRECACHE_URLS = [
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
   'assets/icons/icon-maskable-512.png',
-  'assets/hero.jpg',
   'assets/kuneer.jpg',
   'assets/nasi-empok.jpg',
   'assets/arjuno.jpg',
@@ -53,8 +58,6 @@ var PRECACHE_URLS = [
   'assets/penginapan-kartu-utama-v4.jpg',
   'assets/hiburan-kartu-utama-v13.jpg',
   'assets/hiburan-kartu-utama-mobile-v13.jpg',
-  'assets/sewa.jpg',
-  'assets/peta-statis.png',
   'assets/peta-resmi-lawang.jpg',
   'assets/peta-lama-lawang.jpg',
   'assets/destinasi-lincing.jpg',
