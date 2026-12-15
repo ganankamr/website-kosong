@@ -150,13 +150,13 @@
       }
       @media (prefers-color-scheme: dark) { .nav-cta { color: #0d1f16; } }
       .nav-cta:hover { filter: brightness(1.1); }
-      @media (max-width: 760px) {
+      @media (max-width: 1100px) {
         .nav-links { display: none; }
         .nav-cta { margin-left: auto; }
       }
       /* F.2 (Prompt 11): tautan nav tidak boleh membungkus di desktop lebar.
-         1081–1220px: jarak/font lebih rapat agar tetap muat; 761–1080px:
-         biarkan membungkus seperti semula supaya tidak timbul overflow horizontal. */
+         1101–1220px: jarak/font lebih rapat agar tetap muat; ≤1100px tautan
+         nav disembunyikan (layout mobile), jadi tidak ada overflow horizontal. */
       @media (max-width: 1220px) { .nav { gap: 16px; } .nav-links { gap: 14px; font-size: 0.87rem; } }
       @media (max-width: 1080px) { .nav-links a { white-space: normal; } }
 
@@ -183,7 +183,7 @@
         display: grid; gap: 22px;
         grid-template-columns: repeat(3, 1fr);
       }
-      @media (max-width: 820px) { .acara-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 1100px) { .acara-grid { grid-template-columns: 1fr; } }
       .acara-item { border-top: 3px solid var(--moss); padding-top: 18px; }
       .acara-item:nth-child(2) { border-top-color: var(--clay); }
       .acara-item:nth-child(3) { border-top-color: var(--gold); }
