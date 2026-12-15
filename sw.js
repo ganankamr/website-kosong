@@ -18,7 +18,7 @@
    - Navigasi memakai navigation preload bila tersedia; JS/CSS diperbarui di latar belakang
      dengan revalidasi (cache: 'no-cache'), gambar fetch biasa.
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v115';
+var CACHE_NAME = 'visit-lawang-v116';
 
 var PRECACHE_URLS = [
   './',
@@ -56,7 +56,7 @@ var PRECACHE_URLS = [
   'assets/arjuno.jpg',
   'assets/wonosari.jpg',
   'assets/penginapan-kartu-utama-v4.jpg',
-  'assets/hiburan-kartu-utama-v13.jpg',
+  'assets/hiburan-kartu-utama-v14.jpg',
   'assets/hiburan-kartu-utama-mobile-v13.jpg',
   'assets/peta-resmi-lawang.jpg',
   'assets/peta-lama-lawang.jpg',
