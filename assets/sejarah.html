@@ -196,6 +196,13 @@
       .maps-btn { margin-top:22px; display:inline-flex; align-items:center; gap:9px; background:var(--pine); color:#f4f8f1; text-decoration:none; font-weight:800; font-size:.95rem; padding:13px 22px; border-radius:11px; }
       @media (prefers-color-scheme: dark){ .maps-btn{ color:#0d1f16; } }
       .maps-btn:hover { filter:brightness(1.1); }
+      button.maps-btn.share-btn { background:transparent; color:var(--pine); border:1.5px solid var(--pine); margin-left:10px; }
+      button.maps-btn.share-btn:hover { background:var(--pine); color:#f4f8f1; filter:none; }
+      @media (prefers-color-scheme: dark){ button.maps-btn.share-btn:hover{ color:#0d1f16; } }
+      :root[data-theme="dark"] button.maps-btn.share-btn:hover{ color:#0d1f16; }
+      :root[data-theme="light"] button.maps-btn.share-btn:hover{ color:#f4f8f1; }
+      :root[data-theme="dark"] button.maps-btn.share-btn{ color:var(--pine); }
+      :root[data-theme="light"] button.maps-btn.share-btn{ color:var(--pine); }
       .modal-titik { margin:20px 0 0; font-size:.9rem; color:var(--ink-soft); }
       .modal-titik b { color:var(--ink); }
       .modal-foot { margin-top:16px; font-size:.82rem; color:var(--ink-soft); }
@@ -533,6 +540,7 @@
       :root[data-theme="dark"] .chip.active { color:#0d1f16; }
       :root[data-theme="light"] .chip.active { color:#f4f8f1; }
     </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Sejarah Lawang","url":"https://visitlawang.my.id/assets/sejarah.html","numberOfItems":19,"itemListElement":[{"@type":"ListItem","position":1,"name":"Kebun Teh Wonosari","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=kebun-teh-wonosari"},{"@type":"ListItem","position":2,"name":"Stasiun Lawang","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=stasiun-lawang"},{"@type":"ListItem","position":3,"name":"Kota peristirahatan di kaki Arjuno","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=kota-peristirahatan-di-kaki-arjuno"},{"@type":"ListItem","position":4,"name":"Candi Srigading","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=candi-srigading"},{"@type":"ListItem","position":5,"name":"Bangunan Kolonial","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=bangunan-kolonial"},{"@type":"ListItem","position":6,"name":"Pemandian Polaman","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=pemandian-polaman"},{"@type":"ListItem","position":7,"name":"Prasasti Katiden I & II","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=prasasti-katiden-i-ii"},{"@type":"ListItem","position":8,"name":"Prasasti Linggasutan (Prasasti Lawajati)","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=prasasti-linggasutan-prasasti-lawajati"},{"@type":"ListItem","position":9,"name":"Hotel Niagara","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=hotel-niagara"},{"@type":"ListItem","position":10,"name":"RSJ Dr. Radjiman Wediodiningrat","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=rsj-dr-radjiman-wediodiningrat"},{"@type":"ListItem","position":11,"name":"Gedung Griya Bina (Gedung Bergzicht)","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=gedung-griya-bina-gedung-bergzicht"},{"@type":"ListItem","position":12,"name":"Gereja Jago (Gereja Santa Maria Tak Bernoda)","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=gereja-jago-gereja-santa-maria-tak-bernoda"},{"@type":"ListItem","position":13,"name":"Kompleks Denpom Divif 2 Kostrad (Wilhelminapark)","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=kompleks-denpom-divif-2-kostrad-wilhelminapark"},{"@type":"ListItem","position":14,"name":"SDN Lawang 05","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=sdn-lawang-05"},{"@type":"ListItem","position":15,"name":"Kantor Pos Lawang","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=kantor-pos-lawang"},{"@type":"ListItem","position":16,"name":"SDK St. Fransiskus Lawang","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=sdk-st-fransiskus-lawang"},{"@type":"ListItem","position":17,"name":"Bekas Hotel Weimar (kini Polsek Lawang)","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=bekas-hotel-weimar-kini-polsek-lawang"},{"@type":"ListItem","position":18,"name":"Museum Kesehatan Jiwa","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=museum-kesehatan-jiwa"},{"@type":"ListItem","position":19,"name":"Taman Makam Pahlawan Lawang","url":"https://visitlawang.my.id/assets/sejarah.html?tempat=taman-makam-pahlawan-lawang"}]}</script>
   </head>
   <body>
     <header id="siteHeader">
@@ -617,6 +625,10 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Lihat di Google Maps
         </button>
+        <button type="button" class="maps-btn share-btn" id="modalShare">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
+          Bagikan
+        </button>
         <p class="modal-foot" id="modalFoot">Harga tiket dan jam buka dapat berubah — periksa informasi terbaru di lokasi sebelum berangkat.</p>
       </div>
     </div>
@@ -662,6 +674,7 @@
       </div>
     </footer>
 
+    <script src="data-sejarah.js"></script>
     <script>
       (function () {
         var header = document.getElementById('siteHeader');
@@ -669,166 +682,6 @@
           header.classList.toggle('scrolled', window.scrollY > 8);
         }, { passive: true });
 
-        var ICONS = {
-          kereta: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg>',
-          gunung: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
-          candi: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3l9-5z"/></svg>',
-          bangunan: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4"/><path d="M8 7h2"/><path d="M8 11h2"/><path d="M14 7h2"/><path d="M14 11h2"/></svg>',
-          prasasti: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4.5"/></svg>',
-          gereja: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M10 4h4"/><path d="M4 21v-8l8-5 8 5v8"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/><path d="M2 21h20"/></svg>',
-          masjid: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 1 6 6c0 1.5-1 2.5-2 3H8c-1-.5-2-1.5-2-3a6 6 0 0 1 6-6Z"/><path d="M12 3V1.5"/><path d="M4 21v-9h16v9"/><path d="M2 21h20"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/></svg>',
-          museum: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5H3l9-5z"/><path d="M5 10v8"/><path d="M9.7 10v8"/><path d="M14.3 10v8"/><path d="M19 10v8"/><path d="M3 21h18"/><path d="M3 18h18"/></svg>',
-          makam: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21v-8a6 6 0 0 1 12 0v8"/><path d="M2 21h20"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg>'
-        };
-        var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
-
-        /* ---------- Data entri sejarah ----------
-           Skema entri: id, era (lencana periode di kartu), name, loc, img/icon, alt, short,
-           desc, info, arah, lat/lng, mapsUrl, titik, meta, note, alert, fas, wisata,
-           rating, rcount.
-           Field OPSIONAL "sumber" dan "penulis": diisi HANYA bila datanya sudah
-           terverifikasi — jangan mengarang sumber referensi atau nama penulis.
-           Bila field itu kosong/tidak ada, baris "Sumber"/"Penulis" tidak ditampilkan
-           di modal. Ke-19 entri saat ini belum punya sumber/penulis, jadi field ini
-           sengaja dibiarkan kosong (struktur siap diisi, tanpa perubahan tampilan). */
-        var SEJ = [
-          { id:'wonosari', era:'Era Kolonial', name:'Kebun Teh Wonosari', loc:'Wonosari, Lawang', img:'wonosari.jpg', alt:'Hamparan kebun teh Wonosari yang berundak hijau di Lawang',
-            short:'Perkebunan teh di lereng Arjuno yang dibuka pada masa kolonial Belanda dan terus berproduksi hingga sekarang di bawah pengelolaan PTPN.',
-            desc:['Perkebunan teh di lereng Arjuno ini dibuka pada masa kolonial Belanda dan terus berproduksi hingga sekarang di bawah pengelolaan PTPN. Pabrik pengolahan teh dan hamparan petak tehnya yang berundak adalah peninggalan hidup dari masa itu — kamu bisa menyusurinya lewat tea walk.'],
-            wisata:true , rating:'4,6', rcount:'572', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Keboen+Teh+Lawang', reviewMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Keboen+Teh+Lawang' },
-          { id:'stasiun', era:'Era Kolonial', name:'Stasiun Lawang', loc:'Di lintas Malang–Surabaya', img:'sejarah-stasiun-lawang.jpg', alt:'Fasad depan Stasiun Lawang dengan papan nama KAI LAWANG',
-            short:'Stasiun kereta api di lintas Malang–Surabaya yang sudah melayani penumpang sejak zaman perkeretaapian Hindia Belanda.',
-            desc:['Stasiun kereta api di lintas Malang–Surabaya ini sudah melayani penumpang sejak zaman perkeretaapian Hindia Belanda. Sampai sekarang stasiun ini tetap menjadi pintu masuk Lawang bagi penumpang kereta dari arah Malang maupun Surabaya.'],
-            arah:'Berada di Jl. Thamrin (Jl. Raya Malang–Surabaya), Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.83677694', lng:'112.69777694', mapsUrl:'https://www.google.com/maps/place/Stasiun+Lawang/data=!4m2!3m1!1s0x2dd62b4ca16c8339:0xcdc71876f2de1520', titik:'Lokasi bangunan', rating: '4,4', rcount: '587', reviewMapsUrl: 'https://www.google.com/maps/place/Stasiun+Lawang/data=!4m2!3m1!1s0x2dd62b4ca16c8339:0xcdc71876f2de1520' },
-          { id:'peristirahatan', era:'Dulu & Kini', name:'Kota peristirahatan di kaki Arjuno', img:'sejarah-kota-peristirahatan-di-kaki-arjuno.jpg', alt:'Pemandangan massif Gunung Arjuno dari kejauhan dengan permukiman Lawang di kakinya',
-            short:'Di ketinggian sekitar 700 mdpl, udara Lawang yang sejuk membuatnya dikenal sebagai tempat peristirahatan sejak masa kolonial.',
-            desc:['Di ketinggian sekitar 700 mdpl, udara Lawang yang sejuk membuatnya dikenal sebagai tempat peristirahatan sejak masa kolonial. Jejak masa itu masih terasa pada bangunan-bangunan tua di sepanjang jalan poros kota — sisanya, suasana tenang khas kota kecil pegunungan yang tidak banyak berubah.'] },
-          { id:'srigading', era:'Abad ke-10 M · Mataram Kuno', name:'Candi Srigading', loc:'Dusun Manggis, Desa Srigading, Lawang', img:'destinasi-candi-srigading.jpg', alt:'Situs ekskavasi fondasi bata merah Candi Srigading di bawah langit biru',
-            short:'Candi bata merah abad ke-10 M era Mataram Kuno (Mpu Sindok), bercorak Hindu Siwaistis.',
-            alert:'Situs sejarah dalam pengembangan (masih ekskavasi/cagar budaya), bukan wisata yang sudah beroperasi penuh.',
-            note:'Situs dalam pengembangan (ekskavasi/cagar budaya) — bukan wisata yang beroperasi penuh.',
-            desc:['Candi Srigading adalah candi bata merah dari abad ke-10 Masehi, era Mataram Kuno (Mpu Sindok), dengan corak Hindu Siwaistis.','Statusnya saat ini adalah situs sejarah dalam pengembangan — masih dalam tahap ekskavasi dan berstatus cagar budaya, jadi jangan membayangkannya sebagai objek wisata yang sudah beroperasi penuh.'],
-            info:[['Lokasi','Dusun Manggis, Desa Srigading, Lawang'],['Era','Abad ke-10 M · Mataram Kuno (Mpu Sindok)'],['Tiket & jam','Belum terverifikasi']],
-            arah:'Berada di Dusun Manggis, Desa Srigading, sisi selatan Lawang. Karena statusnya situs cagar budaya dalam pengembangan, hormati batas area ekskavasi dan petunjuk di lokasi.',
-            lat:'-7.875460', lng:'112.720559', pid:'605832752037659', mapsUrl:'https://www.google.com/maps/place/Candi+Srigading+-+Situs+Gumuk/data=!4m2!3m1!1s0x2dd62d86b3813359:0x7f9918c09128ff89', titik:'Lokasi situs', meta:'Abad ke-10 M · Cagar budaya', wisata:true, rating: '4,6', rcount: '52', reviewMapsUrl: 'https://www.google.com/maps/place/Candi+Srigading+-+Situs+Gumuk/data=!4m2!3m1!1s0x2dd62d86b3813359:0x7f9918c09128ff89' },
-          { id:'kolonial', era:'Era Kolonial', name:'Bangunan Kolonial', loc:'Kawasan pusat Lawang (pin: Hotel Niagara, Jl. Dr. Sutomo No. 63)', img:'destinasi-bangunan-kolonial.jpg', alt:'Rumah kolonial satu lantai di Jl. Ngamarto, Lawang, mewakili kawasan bangunan kolonial Lawang',
-            short:'Bukan satu bangunan, melainkan kawasan ±300 bangunan era Belanda: Hotel Niagara, Stasiun Lawang, Griya Bina, dan RSJ Dr. Radjiman.',
-            desc:['“Bangunan Kolonial” di Lawang bukanlah satu bangunan, melainkan sebuah kawasan berisi ±300 bangunan era Belanda yang tersebar di pusat kota.','Bangunan-bangunan kuncinya antara lain: Hotel Niagara (1914–1918), Stasiun Lawang (1887), Griya Bina (1911), dan RSJ Dr. Radjiman Wediodiningrat (1902). Semua bangunan ini masih berfungsi — sebagai hotel, stasiun, dan rumah sakit — sehingga tidak ada tiket wisata umum; cara menikmatinya adalah berjalan menyusuri kawasan pusat Lawang.'],
-            info:[['Cakupan','Kawasan ±300 bangunan era Belanda'],['Bangunan kunci','Hotel Niagara (1914–1918) · Stasiun Lawang (1887) · Griya Bina (1911) · RSJ Dr. Radjiman Wediodiningrat (1902)'],['Tiket','Tidak ada tiket wisata umum (bangunan masih berfungsi)']],
-            arah:'Titik awal termudah adalah Hotel Niagara di Jl. Dr. Sutomo No. 63 — pin peta pada detail ini menunjuk ke sana. Dari titik itu, Stasiun Lawang dan bangunan kolonial lain di pusat Lawang bisa dijelajahi dengan berjalan kaki.',
-            lat:'-7.828042', lng:'112.698637', titik:'Titik awal kawasan (Hotel Niagara)', meta:'±300 bangunan · Pusat Lawang', wisata:true, mapsUrl: 'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e', reviewMapsUrl: 'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e' },
-          { id:'polaman', era:'1359 M · Era Majapahit', name:'Pemandian Polaman', loc:'Jl. Indrokilo, Dusun Polaman, Desa Kalirejo, Lawang', img:'sejarah-pemandian-polaman.jpg', alt:'Dua patung naga batu mengapit altar di situs keramat Pemandian Polaman di tengah hutan',
-            short:'Petirtaan peninggalan Kediri, Singasari, dan Majapahit — menurut Wikipedia dibangun 1359 M sebagai tempat singgah dan ibadah Raja Hayam Wuruk.',
-            desc:['Pemandian Polaman adalah petirtaan (pemandian suci) peninggalan masa Kediri, Singasari, dan Majapahit. Menurut Wikipedia, pemandian ini dibangun pada 1359 M sebagai tempat singgah dan ibadah Raja Hayam Wuruk.','Tempat ini juga dikaitkan dengan legenda pengasingan Raja Jayakatwang. Di kompleksnya ada tandon air peninggalan Belanda (±1900) dan gua meditasi yang berada beberapa ratus meter dari sumber.'],
-            info:[['Alamat','Jl. Indrokilo, Dusun Polaman, Desa Kalirejo, Lawang'],['Era','Kediri · Singasari · Majapahit (1359 M)'],['Di kompleks','Tandon air peninggalan Belanda (±1900) dan gua meditasi']],
-            arah:'Berada di Jl. Indrokilo, Dusun Polaman, Desa Kalirejo — gunakan tombol Google Maps untuk navigasi ke titiknya. Pemandian ini juga tampil sebagai destinasi di halaman Wisata.',
-            lat:'-7.844802', lng:'112.688879', pid:'1556951892357960', mapsUrl:'https://www.google.com/maps/place/Pemandian+Polaman/data=!4m2!3m1!1s0x2dd62b204cbb97d7:0x92fa087123b50fd7', titik:'Lokasi situs', meta:'Petirtaan kuno · 1359 M', wisata:true , rating:'4,4', rcount:'110', reviewMapsUrl: 'https://www.google.com/maps/place/Pemandian+Polaman/data=!4m2!3m1!1s0x2dd62b204cbb97d7:0x92fa087123b50fd7' },
-          { id:'katiden', era:'1392 & 1395 M · Era Majapahit', name:'Prasasti Katiden I & II', loc:'Ditemukan di Desa Ketindan, Lawang — kini koleksi Museum Nasional Jakarta', img:'sejarah-prasasti-katiden.jpg', alt:'Lempeng tembaga Prasasti Katiden beraksara Jawa Kuno dalam kotak akrilik display museum',
-            short:'Dua lempeng tembaga beraksara Jawa Kuno masa Raja Wikramawardhana — isinya pembebasan pajak bagi warga Katiden yang menjaga hutan dan hewan di Gunung Lejar.',
-            desc:['Prasasti Katiden I dan II adalah dua lempeng tembaga beraksara Jawa Kuno dari masa Raja Wikramawardhana (1389–1429 M): Katiden I bertarikh 1314 Saka/1392 M dan Katiden II 1317 Saka/1395 M.','Isinya adalah pembebasan pajak bagi warga Katiden, dengan kewajiban menjaga hutan dan hewan di Gunung Lejar (anak Gunung Arjuno). Prasasti ini ditemukan di Desa Ketindan (dulu Katiden), Kecamatan Lawang — lokasi penemuan persisnya belum terverifikasi — dan bendanya kini menjadi koleksi Museum Nasional Jakarta (inv. E 65), jadi bukan tempat kunjungan.'],
-            info:[['Koleksi','Museum Nasional Jakarta (inv. E 65)'],['Tarikh','Katiden I: 1314 Saka/1392 M · Katiden II: 1317 Saka/1395 M'],['Asal','Desa Ketindan (Katiden), Kec. Lawang']],
-            meta:'Lempeng tembaga · Museum Nasional' },
-          { id:'linggasutan', era:'929 M · Era Mpu Sindok', name:'Prasasti Linggasutan (Prasasti Lawajati)', loc:'Ditemukan di Desa Lowokjati, Lawang — kini di Museum Nasional Jakarta', icon:'prasasti',
-            short:'Prasasti batu beraksara Kawi dari 851 Saka (929 M) masa Mpu Sindok — menetapkan sima untuk bangunan suci Batara i Walandid, diduga terkait Candi Srigading.',
-            desc:['Prasasti Linggasutan, juga dikenal sebagai Prasasti Lawajati, adalah prasasti batu beraksara Kawi/Jawa Kuno bertarikh 851 Saka (3 September 929 M) dari masa Mpu Sindok.','Prasasti ini menetapkan sima (pembebasan pajak) untuk bangunan suci Batara i Walandid, dan diduga terkait dengan Candi Srigading. Ditemukan di Desa Lowokjati, Kecamatan Lawang; bendanya kini berada di Museum Nasional Jakarta (inv. D103), jadi bukan tempat kunjungan.'],
-            info:[['Koleksi','Museum Nasional Jakarta (inv. D103)'],['Tarikh','851 Saka (3 September 929 M)'],['Asal','Desa Lowokjati, Kec. Lawang']],
-            meta:'Prasasti batu · 929 M' },
-          { id:'niagara', era:'Era Kolonial · ±1913–1914', name:'Hotel Niagara', loc:'Jl. Dr. Sutomo No. 63, Desa Turirejo, Lawang', img:'sejarah-hotel-niagara.jpg', alt:'Eksterior Hotel Niagara Lawang dari jalan — fasad atas berwarna pink khas dengan struktur putih di bawahnya',
-            fas:['Hotel'],
-            short:'Awalnya vila keluarga pengusaha Tionghoa Liem Sian Joe rancangan arsitek Brasil Fritz Joseph Pinedo — dijuluki “Hooge Huis te Lawang”, resmi jadi hotel sejak 1964 dan masih beroperasi.',
-            desc:['Hotel Niagara awalnya adalah vila keluarga pengusaha Tionghoa Liem Sian Joe, dirancang arsitek Brasil Fritz Joseph Pinedo. Bangunan ini dibangun sekitar 1913–1914 dan ditempati pada 1918, hingga dijuluki “Hooge Huis te Lawang” (rumah tinggi di Lawang).','Vila ini dijual pada 1960 dan resmi menjadi hotel pada 1964 — dan masih beroperasi sampai sekarang.'],
-            info:[['Alamat','Jl. Dr. Sutomo No. 63, Desa Turirejo, Lawang'],['Dibangun','±1913–1914 (ditempati 1918)'],['Arsitek','Fritz Joseph Pinedo'],['Status','Masih beroperasi sebagai hotel (sejak 1964)']],
-            arah:'Berada di Jl. Dr. Sutomo No. 63, pusat Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.828042', lng:'112.698637', pid:'5096361930473155', mapsUrl:'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e', titik:'Lokasi bangunan', meta:'Vila 1918 · Hotel sejak 1964' , rating:'4,4', rcount:'1.029', reviewMapsUrl: 'https://www.google.com/maps/place/Hotel+Niagara/data=!4m2!3m1!1s0x2dd7d4b0e855cb47:0xda2c5777147a9f9e' },
-          { id:'rsj', era:'Era Kolonial · 1902', name:'RSJ Dr. Radjiman Wediodiningrat', loc:'Jl. Jend. A. Yani No. 15, Desa Sumberporong, Lawang', img:'sejarah-rsj-dr-radjiman-wediodiningrat.jpg', alt:'Pintu masuk RSJ Dr. Radjiman Wediodiningrat Lawang dengan papan nama rumah sakit',
-            short:'Dibuka 23 Juni 1902 sebagai Krankzinnigengesticht te Lawang — rumah sakit jiwa tertua kedua di Indonesia, dan masih beroperasi sebagai RSJ tipe A.',
-            desc:['RSJ Dr. Radjiman Wediodiningrat dibuka pada 23 Juni 1902 sebagai Krankzinnigengesticht te Lawang; pembangunannya dimulai sejak 1884. Rumah sakit ini adalah rumah sakit jiwa tertua kedua di Indonesia.','dr. Radjiman Wediodiningrat sendiri pernah bertugas di sini sekitar 1905–1906. Rumah sakit ini masih beroperasi sebagai RSJ tipe A.'],
-            info:[['Alamat','Jl. Jend. A. Yani No. 15, Desa Sumberporong, Lawang'],['Dibuka','23 Juni 1902 (pembangunan sejak 1884)'],['Status','Masih beroperasi · RSJ tipe A']],
-            arah:'Berada di Jl. Jend. A. Yani, Desa Sumberporong — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.824999', lng:'112.715703', pid:'9894717033900295', mapsUrl:'https://www.google.com/maps/place/Kemenkes+RS+Radjiman+Wediodiningrat/data=!4m2!3m1!1s0x2dd7d357f1cc5f01:0x1011d7ec7b8516b9', titik:'Lokasi bangunan', meta:'RS jiwa · sejak 1902' , rating:'4,5', rcount: '916', reviewMapsUrl: 'https://www.google.com/maps/place/Kemenkes+RS+Radjiman+Wediodiningrat/data=!4m2!3m1!1s0x2dd7d357f1cc5f01:0x1011d7ec7b8516b9' },
-          { id:'griya-bina', era:'Era Kolonial · 1911', name:'Gedung Griya Bina (Gedung Bergzicht)', loc:'Jl. Wolter Monginsidi No. 1, Lawang', img:'sejarah-gedung-griya-bina.jpg', alt:'Gedung Griya Bina (Bergzicht) — vila kolonial beratap genteng merah di lapangan rumput dengan pohon pinus',
-            fas:['Aula Pertemuan (Resepsi Pernikahan)'],
-            short:'Gedung kolonial 1911 bernama Bergzicht — dulu panti asuhan putri Protestan, kini gedung pertemuan dan resepsi pernikahan.',
-            desc:['Gedung Griya Bina adalah gedung kolonial yang dibangun pada 1911. Pada masa Belanda gedung ini bernama Bergzicht dan berfungsi sebagai panti asuhan putri Protestan.','Kini gedung ini dipakai sebagai gedung pertemuan dan resepsi pernikahan, dan tercatat juga sebagai Griya Bina GPIB.'],
-            info:[['Alamat','Jl. Wolter Monginsidi No. 1, Lawang'],['Dibangun','1911'],['Fungsi kini','Gedung pertemuan / resepsi pernikahan']],
-            arah:'Berada di Jl. Wolter Monginsidi No. 1, Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.833209', lng:'112.693535', pid:'1994786534421740', mapsUrl:'https://www.google.com/maps/place/Gedung+Griya+Bina/data=!4m2!3m1!1s0x2dd7d4b5a14de823:0x9bd063e44def4204', titik:'Lokasi bangunan', meta:'Gedung kolonial · 1911' , rating:'4,1', rcount:'233', reviewMapsUrl: 'https://www.google.com/maps/place/Gedung+Griya+Bina/data=!4m2!3m1!1s0x2dd7d4b5a14de823:0x9bd063e44def4204' },
-          { id:'gereja-jago', era:'Era Kolonial · 1918', name:'Gereja Jago (Gereja Santa Maria Tak Bernoda)', loc:'Jl. Argopuro No. 24–26, Lawang', img:'sejarah-gereja-santa-maria-tak-bernoda.jpg', alt:'Gereja Katolik Santa Maria Tak Bernoda (Gereja Jago) di Lawang — bangunan putih beratap merah dengan menara kecil dan lukisan Bunda Maria di fasad',
-            short:'Gereja Katolik tertua di Kabupaten Malang, dibangun 1918 untuk peribadatan orang Belanda — dikenal warga sebagai Gereja Jago dan masih aktif sebagai gereja paroki.',
-            desc:['Gereja Santa Maria Tak Bernoda, yang dikenal warga Lawang sebagai Gereja Jago, adalah gereja paroki Katolik yang dibangun pada 1918 rancangan arsitek C. Smits. Awalnya gereja bergaya Gothic ini dibangun untuk memfasilitasi peribadatan orang Belanda yang tinggal di sekitar Kebun Teh Wonosari, sebelum jemaatnya meluas ke warga pribumi.','Gereja ini mengalami pemugaran pada 1973 dan 1993 — pada pemugaran kedua, gaya arsitekturnya berubah dari Gothic menjadi joglo rancangan Bruder Andreas. Gereja Jago disebut sebagai gereja Katolik tertua di Kabupaten Malang dan sampai sekarang masih aktif dipakai beribadah.'],
-            info:[['Alamat','Jl. Argopuro No. 24–26, Lawang'],['Dibangun','1918 (arsitek C. Smits)'],['Pemugaran','1973 dan 1993 (gaya berubah Gothic → joglo)'],['Status','Masih aktif · Gereja Paroki Santa Maria Tak Bernoda']],
-            arah:'Berada di Jl. Argopuro, kawasan Jago, pusat Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.837310', lng:'112.695070', titik:'Lokasi bangunan', meta:'Gereja Katolik tertua · 1918', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gereja+Katolik+Jago+Lawang', rating: '4,8', rcount: '38', reviewMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gereja+Katolik+Jago+Lawang' },
-          { id:'denpom', era:'Era Kolonial · 1900-an', name:'Kompleks Denpom Divif 2 Kostrad (Wilhelminapark)', loc:'Tawangsari, Lawang (jalan poros Surabaya–Malang)', icon:'bangunan',
-            short:'Dua gedung kembar di tanah 9.847 m² yang dibangun sebagai Wilhelminapark — tempat peristirahatan 18 rumah Eropa; kini Markas Denpom Divif 2 Kostrad.',
-            desc:['Kompleks ini terdiri dari dua gedung kembar — Gedung Wira Bumi dan Wira Dharma — di atas tanah seluas 9.847 m². Kompleks ini dibangun pada 1900-an sebagai Wilhelminapark, tempat peristirahatan berisi 18 rumah Eropa.','Riwayatnya panjang: pada 1919–1942 sempat menjadi pabrik es, pada 1942–1945 menjadi tempat tawanan Belanda, dan pada 1945–1946 menjadi markas TRI. Kini kompleks ini adalah Markas Denpom Divif 2 Kostrad; warga sipil boleh berkunjung dengan izin. Nomor jalannya belum terverifikasi.'],
-            info:[['Lokasi','Tawangsari, Lawang — sisi kiri jalan poros Surabaya–Malang setelah fly over (nomor jalan belum terverifikasi)'],['Dibangun','1900-an sebagai Wilhelminapark'],['Fungsi kini','Markas Denpom Divif 2 Kostrad (kunjungan sipil dengan izin)']],
-            arah:'Berada di Tawangsari, di sisi kiri jalan poros Surabaya–Malang setelah fly over Lawang. Gunakan titik koordinat di bawah sebagai patokan; kunjungan warga sipil memerlukan izin.',
-            lat:'-7.827163', lng:'112.699719', pid:'5357768977676366', mapsUrl:'https://www.google.com/maps/place/Denpom+Divif+2+Kostrad/data=!4m2!3m1!1s0x2dd7d4b05e0f334b:0x2e7092f00fd82e18', titik:'Lokasi bangunan', meta:'Wilhelminapark · 1900-an', rating: '5,0', rcount: '14', reviewMapsUrl: 'https://www.google.com/maps/place/Denpom+Divif+2+Kostrad/data=!4m2!3m1!1s0x2dd7d4b05e0f334b:0x2e7092f00fd82e18' },
-          { id:'sdn-lawang-05', era:'Era Kolonial', name:'SDN Lawang 05', img:'sejarah-sdn-lawang-05.jpg', alt:'Tampak depan SDN Lawang 05 — gedung sekolah berdinding kuning pucat beratap genteng',
-            short:'Sekolah era kolonial (abad ke-19/awal 1900-an) yang masuk daftar 10 bangunan bersejarah Lawang.',
-            note:'Detail tahun berdiri & alamat persis sekolah ini masih kami lengkapi.',
-            desc:['SDN Lawang 05 adalah sekolah era kolonial (abad ke-19/awal 1900-an) yang masuk dalam daftar 10 bangunan bersejarah Lawang menurut skripsi ITN.','Tahun berdiri dan alamat persisnya masih kami lengkapi — sekolah ini tetap kami tampilkan sebagai bagian dari daftar bangunan bersejarah Lawang.'],
-            meta:'Sekolah era kolonial', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=SDN+Lawang+05' },
-          { id:'kantor-pos', era:'Era Kolonial', name:'Kantor Pos Lawang', icon:'bangunan',
-            short:'Kantor pos era kolonial yang masuk daftar 10 bangunan bersejarah Lawang (klaster abad ke-19).',
-            note:'Alamat & tahun berdiri kantor pos ini masih kami lengkapi.',
-            desc:['Kantor Pos Lawang adalah kantor pos era kolonial yang masuk dalam daftar 10 bangunan bersejarah Lawang menurut skripsi ITN (klaster abad ke-19).','Alamat persis dan tahun berdirinya masih kami lengkapi. Perlu dibedakan dari Kantor Pos Ketindan di Jl. Ketindan No. 266 — itu cabang yang berbeda, bukan kantor pos bersejarah ini.'],
-            meta:'Kantor pos era kolonial', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kantor+Pos+Lawang', rating: '4,3', rcount: '94', reviewMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kantor+Pos+Lawang' },
-          { id:'sdk-fransiskus', era:'Era Kolonial', name:'SDK St. Fransiskus Lawang', img:'sejarah-sdk-st-fransiskus-lawang.jpg', alt:'Upacara di halaman SDK St. Fransiskus Lawang — murid berseragam merah-putih dengan gedung sekolah di belakang',
-            short:'Sekolah Dasar Katolik era kolonial yang masuk daftar 10 bangunan bersejarah Lawang.',
-            note:'Tahun berdiri & alamat persis sekolah ini masih kami lengkapi.',
-            desc:['SDK St. Fransiskus Lawang adalah Sekolah Dasar Katolik era kolonial yang masuk dalam daftar 10 bangunan bersejarah Lawang menurut skripsi ITN.','Tahun berdiri dan alamat persisnya masih kami lengkapi. Perlu dibedakan dari TKK Santo Fransiskus Asisi di Jl. Tawang Argo No. 07 — lembaga yang terkait, tetapi bukan SDK ini.'],
-            meta:'Sekolah Katolik era kolonial', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=SDK+St.+Fransiskus+Lawang' },
-          { id:'weimar', era:'Era Kolonial', name:'Bekas Hotel Weimar (kini Polsek Lawang)', loc:'Jl. Thamrin No. 11, Lawang', icon:'bangunan',
-            short:'Bangunan yang dulu adalah Hotel Weimar era Belanda — kini menjadi Kepolisian Sektor (Polsek) Lawang.',
-            desc:['Bangunan di Jl. Thamrin No. 11 ini dulunya adalah Hotel Weimar pada era Belanda.','Kini bangunan tersebut dipakai sebagai Kepolisian Sektor (Polsek) Lawang. Tahun pembangunannya belum terverifikasi.'],
-            info:[['Alamat','Jl. Thamrin No. 11, Lawang'],['Fungsi kini','Polsek Lawang']],
-            arah:'Berada di Jl. Thamrin No. 11, pusat Lawang — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.834521', lng:'112.697003', pid:'5581536321903250', mapsUrl:'https://www.google.com/maps/place/Polsek+Lawang/data=!4m2!3m1!1s0x2dd7d4b4813f2055:0x774ce459e2b6fe67', titik:'Lokasi bangunan', meta:'Eks Hotel Weimar', reviewMapsUrl: 'https://www.google.com/maps/place/Polsek+Lawang/data=!4m2!3m1!1s0x2dd7d4b4813f2055:0x774ce459e2b6fe67' },
-          { id:'museum-rsj', era:'Museum · 2009', name:'Museum Kesehatan Jiwa', loc:'Jl. Ahmad Yani, Desa Sumberporong, Lawang (di kompleks RSJ)', img:'sejarah-museum-kesehatan-jiwa.jpg', alt:'Pintu masuk Museum Kesehatan Jiwa Lawang beratap genteng gaya Jawa',
-            short:'Museum kesehatan jiwa pertama dan satu-satunya di Indonesia — 700+ koleksi dari masa Belanda hingga modern, gratis, di kompleks RSJ Dr. Radjiman.',
-            desc:['Museum Kesehatan Jiwa (Museum RSJ Lawang Dr. Radjiman Wediodiningrat) adalah museum kesehatan jiwa pertama dan satu-satunya di Indonesia (NPNM 35.07.K.01.0053), diresmikan pada 23 Juni 2009.','Koleksinya berjumlah 700+ item — alat terapi dan pasung, foto, dokumen, hingga alat musik — dari masa Belanda sampai modern. Museum ini berada di dalam kompleks RSJ Dr. Radjiman Wediodiningrat, Sumberporong.'],
-            info:[['Alamat','Jl. Ahmad Yani, Desa Sumberporong, Lawang (di kompleks RSJ)'],['Tiket','Gratis'],['Jam buka','Senin–Jumat 08.00–15.00'],['Koleksi','700+ item (alat terapi/pasung, foto, dokumen, alat musik)']],
-            arah:'Berada di dalam kompleks RSJ Dr. Radjiman Wediodiningrat, Jl. Ahmad Yani, Sumberporong — gunakan tombol Google Maps untuk navigasi ke titiknya.',
-            lat:'-7.825150', lng:'112.714379', pid:'619918552887784', mapsUrl:'https://www.google.com/maps/place/Museum+Kesehatan+Jiwa/data=!4m2!3m1!1s0x2dd7d357efc74f87:0x3a89a67255f05cd7', titik:'Lokasi bangunan', meta:'Museum · Gratis' , rating:'4,4', rcount: '173', reviewMapsUrl: 'https://www.google.com/maps/place/Museum+Kesehatan+Jiwa/data=!4m2!3m1!1s0x2dd7d357efc74f87:0x3a89a67255f05cd7' },
-          { id:'tmp-lawang', era:'Makam', name:'Taman Makam Pahlawan Lawang', loc:'Kec. Lawang (jalan persis belum terverifikasi)', img:'sejarah-taman-makam-pahlawan-lawang.jpg', alt:'Deretan makam putih dan monumen hijau besar di Taman Makam Pahlawan Lawang',
-            short:'Taman makam pahlawan di Kecamatan Lawang.',
-            note:'Tahun pendirian & riwayat makam ini masih kami lengkapi.',
-            desc:['Taman Makam Pahlawan Lawang adalah taman makam pahlawan di Kecamatan Lawang; nama jalan persisnya masih kami lengkapi.','Tahun pendirian dan siapa saja yang dimakamkan di sini masih kami lengkapi.'],
-            arah:'Gunakan titik koordinat di bawah sebagai patokan menuju kawasan Taman Makam Pahlawan Lawang.',
-            lat:'-7.832857', lng:'112.692758', pid:'575772400870323', mapsUrl:'https://www.google.com/maps/place/Taman+Makam+Pahlawan+Lawang/data=!4m2!3m1!1s0x2dd7d4b5993ba307:0x8e6f86df9afd1f49', titik:'Lokasi situs', meta:'Taman makam pahlawan', rating: '5,0', rcount: '2', reviewMapsUrl: 'https://www.google.com/maps/place/Taman+Makam+Pahlawan+Lawang/data=!4m2!3m1!1s0x2dd7d4b5993ba307:0x8e6f86df9afd1f49' }
-        ];
-
-        /* ---------- Tag kategori & fitur per tempat ----------
-           Dua lapis: JENIS tempat (Kafe, Air Terjun, Toko Kue, Gunung, ...) dan FITUR/fasilitas
-           (Spot Foto, Camping, Wi-Fi, Ramah Anak, ...). Isinya hanya dari data yang sudah tertulis
-           di entri masing-masing (kategori, deskripsi, info fasilitas) - tidak ditambah dari luar
-           data situs. Ketuk pil tag pada kartu atau modal untuk memfilter daftar seperti di Google Maps.
-           Kamus tag diringkas (efisiensi): satu kosakata bersama antar halaman, tag hidangan
-           spesifik dan fitur yang hanya dipakai satu entri dihapus, tag sejenis digabung. */
-        var TAGS = {
-          'wonosari': ['Kebun Teh', 'Era Kolonial', 'Tea Walk'],
-          'stasiun': ['Stasiun', 'Era Kolonial'],
-          'peristirahatan': ['Era Kolonial'],
-          'srigading': ['Candi', 'Era Klasik', 'Religi'],
-          'kolonial': ['Kawasan Bersejarah', 'Era Kolonial'],
-          'polaman': ['Pemandian', 'Era Klasik', 'Religi'],
-          'katiden': ['Prasasti', 'Era Klasik'],
-          'linggasutan': ['Prasasti', 'Era Klasik'],
-          'niagara': ['Era Kolonial'],
-          'rsj': ['Rumah Sakit', 'Era Kolonial'],
-          'griya-bina': ['Era Kolonial'],
-          'gereja-jago': ['Gereja', 'Era Kolonial', 'Religi'],
-          'denpom': ['Kompleks Militer', 'Era Kolonial'],
-          'sdn-lawang-05': ['Sekolah', 'Era Kolonial'],
-          'kantor-pos': ['Kantor Pos', 'Era Kolonial'],
-          'sdk-fransiskus': ['Sekolah', 'Era Kolonial', 'Religi'],
-          'weimar': ['Kantor Polisi', 'Era Kolonial'],
-          'museum-rsj': ['Museum', 'Gratis', 'Edukasi'],
-          'tmp-lawang': ['Taman Makam', 'Ziarah']
-        };
         var activeTag = '';
         function tagsOf(d) { return TAGS[d.id || d.name] || []; }
         /* ---------- Ikon kecil pil tag & lencana kategori ----------
@@ -1070,8 +923,59 @@
         /* ---------- Modal ---------- */
         var overlay = document.getElementById('modalOverlay');
         var lastFocus = null;
+        /* ---------- Deep-link tempat (?tempat=<slug>) + tombol Bagikan ----------
+           Slug stabil dari nama tempat: huruf kecil, non-alfanumerik menjadi '-'.
+           Membuka modal menulis slug ke URL (history.replaceState) supaya tautannya
+           bisa disalin/dibagikan; menutup modal menghapus parameter tempat.
+           Tautan yang dibagikan memakai alamat kanonis visitlawang.my.id. */
+        function vlSlug(name) { return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+        var vlCurrent = null;
+        function vlSyncTempatUrl(slug) {
+          try {
+            var u = new URLSearchParams(window.location.search);
+            if (slug) u.set('tempat', slug); else u.delete('tempat');
+            var qs = u.toString();
+            history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+          } catch (e) {}
+        }
+        function vlCopyLink(url, btn) {
+          function done() {
+            if (!btn) return;
+            var old = btn.innerHTML;
+            btn.textContent = 'Tautan tersalin \u2713';
+            setTimeout(function () { btn.innerHTML = old; }, 2200);
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = url;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, fallback);
+          } else { fallback(); }
+        }
+        var vlShareBtn = document.getElementById('modalShare');
+        if (vlShareBtn) {
+          vlShareBtn.addEventListener('click', function () {
+            if (!vlCurrent) return;
+            var url = 'https://visitlawang.my.id/assets/sejarah.html?tempat=' + vlCurrent.slug;
+            if (navigator.share) {
+              navigator.share({ title: vlCurrent.name + ' \u2014 Visit Lawang', text: vlCurrent.name + ' di Lawang, Malang \u2014 lihat detailnya di Visit Lawang:', url: url }).catch(function (err) {
+                if (!err || err.name !== 'AbortError') vlCopyLink(url, vlShareBtn);
+              });
+            } else { vlCopyLink(url, vlShareBtn); }
+          });
+        }
         function openModal(d) {
           lastFocus = document.activeElement;
+          vlCurrent = { name: d.name, slug: vlSlug(d.name) };
+          vlSyncTempatUrl(vlCurrent.slug);
           document.getElementById('modalCat').textContent = d.era;
           document.getElementById('modalTitle').textContent = d.name;
           document.getElementById('modalLoc').textContent = d.loc || '';
@@ -1133,6 +1037,8 @@
           document.getElementById('modalClose').focus();
         }
         function closeModal() {
+          vlCurrent = null;
+          vlSyncTempatUrl('');
           overlay.classList.remove('open');
           overlay.hidden = true;
           document.body.style.overflow = '';
@@ -1233,7 +1139,7 @@
            buka modal detailnya otomatis (seolah kartu diketuk pengunjung sendiri).
            Tanpa penanda / nama tidak ketemu / kartu ikut tersaring: tidak ada guliran paksa. */
         var t0 = params.get('t');
-        if (t0) {
+        if (t0 && !params.get('tempat')) {
           var spotGrid = document.getElementById('sejGrid');
           var spotCard = null;
           if (spotGrid) {
@@ -1258,6 +1164,15 @@
               var r = spotCard.getBoundingClientRect();
               if (r.bottom < 0 || r.top > window.innerHeight) spotCard.scrollIntoView({ block: 'center' });
             });
+          }
+        }
+        /* Deep-link ?tempat=<slug>: buka modal tempat itu saat halaman dimuat
+           (slug dari nama, atau id tempat bila cocok). */
+        var tempat0 = params.get('tempat');
+        if (tempat0) {
+          var vlWant = tempat0.toLowerCase();
+          for (var vi = 0; vi < SEJ.length; vi++) {
+            if (vlSlug(SEJ[vi].name) === vlWant || (SEJ[vi].id && String(SEJ[vi].id).toLowerCase() === vlWant)) { openModal(SEJ[vi]); break; }
           }
         }
       })();
