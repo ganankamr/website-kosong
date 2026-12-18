@@ -243,6 +243,11 @@
       .modal-close { margin-left:auto; flex:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-size:1.15rem; line-height:1; }
       .modal-loc { margin-top:6px; color:var(--clay); font-weight:600; font-size:.92rem; }
       .modal-alert { margin-top:16px; background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink); border-radius:12px; padding:12px 14px; font-size:.92rem; font-weight:600; }
+      .modal-gal figcaption{font-size:.82rem;color:var(--ink-soft);margin-top:6px}
+      .gal-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+      .gal-thumbs button{flex:none;width:76px;height:54px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--bg-soft)}
+      .gal-thumbs button.on{border-color:var(--clay)}
+      .gal-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
       .modal-desc { margin-top:16px; color:var(--ink-soft); }
       .modal-gal { margin-top:18px; }
       .modal-gal[hidden] { display:none; }
@@ -678,7 +683,7 @@
           <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button>
         </div>
         <div class="modal-gal" id="modalGal" hidden>
-          <figure><img decoding="async" id="modalGalMain" alt="" loading="lazy" /></figure>
+          <figure><img decoding="async" id="modalGalMain" alt="" loading="lazy" /><figcaption id="modalGalCap"></figcaption></figure><div class="gal-thumbs" id="modalGalThumbs" hidden></div>
         </div>
         <div class="modal-alert" id="modalAlert" hidden></div>
         <div class="modal-desc" id="modalDesc"></div>
@@ -1055,15 +1060,35 @@
           document.getElementById('modalDesc').innerHTML = d.desc.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
           var galEl = document.getElementById('modalGal');
           var galMainImg = document.getElementById('modalGalMain');
-          if (d.img) {
+          var galCap = document.getElementById('modalGalCap');
+          var galThumbs = document.getElementById('modalGalThumbs');
+          var galItems = [];
+          if (d.img) galItems.push({ img: d.img, cap: d.alt || '' });
+          (d.galeri || []).forEach(function (g) { galItems.push(g); });
+          if (galItems.length) {
             galEl.hidden = false;
-            galMainImg.classList.remove('img-gagal');
-            galMainImg.src = d.img;
-            galMainImg.alt = d.alt || '';
+            var showGal = function (idx) {
+              galMainImg.classList.remove('img-gagal');
+              galMainImg.src = galItems[idx].img;
+              galMainImg.alt = galItems[idx].cap || '';
+              galCap.textContent = galItems[idx].cap || '';
+              Array.prototype.forEach.call(galThumbs.children, function (b, i) { b.classList.toggle('on', i === idx); });
+            };
+            galThumbs.innerHTML = '';
+            galItems.forEach(function (g, idx) {
+              var b = document.createElement('button');
+              b.type = 'button'; b.setAttribute('aria-label', g.cap || ('Foto ' + (idx + 1)));
+              var t = document.createElement('img'); t.loading = 'lazy'; t.decoding = 'async'; t.src = g.img; t.alt = '';
+              b.appendChild(t);
+              b.addEventListener('click', function () { showGal(idx); });
+              galThumbs.appendChild(b);
+            });
+            galThumbs.hidden = galItems.length < 2;
+            showGal(0);
           } else {
             galEl.hidden = true;
             galMainImg.removeAttribute('src');
-            galMainImg.alt = '';
+            galMainImg.alt = ''; galCap.textContent = ''; galThumbs.innerHTML = ''; galThumbs.hidden = true;
           }
           document.getElementById('modalWisata').hidden = !d.wisata;
           var ratingEl = document.getElementById('modalRating');
