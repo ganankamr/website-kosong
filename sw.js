@@ -18,7 +18,7 @@
    - Navigasi memakai navigation preload bila tersedia; JS/CSS diperbarui di latar belakang
      dengan revalidasi (cache: 'no-cache'), gambar fetch biasa.
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v120';
+var CACHE_NAME = 'visit-lawang-v121';
 
 var PRECACHE_URLS = [
   './',
@@ -245,7 +245,8 @@ var PRECACHE_URLS = [
   'assets/wisata-kartu-slide-bess-waterpark-v297.jpg',
   'assets/wisata-kartu-slide-kebun-teh-wonosari-v297.jpg',
   'assets/wisata-kartu-slide-pemandian-polaman-v297.jpg',
-  'assets/wisata-kartu-slide-sumber-krabyakan-v298.jpg'
+  'assets/wisata-kartu-slide-sumber-krabyakan-v298.jpg',
+  'assets/pencarian-pintar.js'
 ];
 
 self.addEventListener('install', function (event) {
