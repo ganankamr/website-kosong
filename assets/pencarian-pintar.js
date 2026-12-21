@@ -55,9 +55,19 @@
    batas bawah bisa lauk tambahan/minuman/aksesori; kisaran tanpa harga
    per orang diurutkan dari nilai tengahnya, lihat hargaUrut di bawah),
    "rating tertinggi/terbaik" dari rating Google tertinggi,
-   "paling ramai/hits" dari jumlah ulasan terbanyak, saringan fasilitas/
-   view/buka malam mendahulukan yang terdata memilikinya. Entri tanpa data
-   itu ditaruh di bawah dengan catatan jujur — tidak ada harga, rating,
+   "paling ramai/hits" dari jumlah ulasan terbanyak. Saringan syarat/
+   fasilitas (kolam renang, wifi, parkir, musholla, ramah anak, syariah,
+   AC, sarapan, view, gratis, buka malam/24 jam/sekarang, live music,
+   rombongan, dll) adalah SARINGAN KERAS: hanya tempat yang datanya
+   tercatat memenuhi syarat itu yang ditampilkan — yang belum tercatat
+   tidak ikut muncul di bawah (belum tercatat bukan berarti pasti tidak
+   ada, dan catatan jujurnya mengatakan itu). Gabungan syarat harus
+   terpenuhi semuanya. Bila tidak ada yang tercatat cocok, hasilnya
+   kosong dengan pesan jujur, bukan diisi tempat lain. Satu-satunya
+   pengecualian: tempat yang namanya disebut sendiri oleh pengunjung
+   tetap tampil dengan catatan bahwa syaratnya belum tercatat. Maksud
+   urutan (termurah/rating/ramai) tetap urutan: yang belum berdata
+   ditaruh di bawah dengan catatan jujur — tidak ada harga, rating,
    jam, atau fasilitas yang dikarang. Hasil yang menampilkan label harga
    membawa disclaimerHarga: harga dari menu/info yang ditampilkan tempat
    itu di Google/sumber publik saat data dicatat, dan beberapa resto tidak
@@ -74,7 +84,7 @@
   var CONTOH = [
     'makanan termurah',
     'penginapan termurah',
-    'kafe view bagus',
+    'wisata view bagus',
     'kuliner rating tertinggi',
     'penginapan ada kolam renang',
     'kuliner buka malam',
@@ -89,7 +99,8 @@
   ('yang di ke dari untuk buat ada cari carikan tolong dong ya kak min bang mbak ' +
    'tempat lokasi daerah sekitarnya saran info tentang dengan dan atau ini itu masuk ' +
    'apa mana saja juga bisa mau ingin pengen hendak lagi kalau kalo saat ketika pas saya sini aku ' +
-   'lawang malang jawa timur kabupaten kecamatan berapa sekarang khas the a an in at on of for to with from ' +
+   'lawang malang jawa timur kabupaten kecamatan berapa sekarang khas fasilitas punya memiliki terdapat dilengkapi menyediakan ' +
+   'the a an in at on of for to with from and or but also plus facilities facility included including available please find show looking want need there any has have that ' +
    'place places thing things around friendly me').split(' ').forEach(function (w) { BUANG[w] = 1; });
 
   /* Maksud kategori + sinonim (termasuk padanan KBBI/bahasa sehari-hari:
@@ -196,49 +207,50 @@
       istilah: ['pemandangan', 'panorama', 'view'], istilahBobot: 0.6,
       menu: { 'Wisata': 20, 'Kuliner & Oleh²': 8, 'Penginapan': 8 }, saringan: 'view',
       tag: ['Pemandangan', 'Spot Foto'],
-      paham: ['“view” → yang terdata punya pemandangan/spot foto didahulukan', 'view → places recorded with a view/photo spot first'] },
+      paham: ['“view” → hanya yang terdata punya pemandangan/spot foto yang ditampilkan', 'view → only places recorded with a view/photo spot are shown'] },
     { kata: ['sawah'],
       istilah: ['sawah'], istilahBobot: 0.7, saringan: 'view', viewKata: 'sawah',
       menu: { 'Wisata': 6 }, tag: ['Pemandangan'],
-      paham: ['“view sawah” → yang menyebut sawah/pemandangan didahulukan', 'rice-field view → places mentioning sawah/views first'] },
+      paham: ['“view sawah” → hanya yang menyebut sawah/pemandangan yang ditampilkan', 'rice-field view → only places mentioning sawah/views are shown'] },
     { kata: ['parkir', 'parking', 'parkiran'],
       istilah: ['parkir'], istilahBobot: 0.6, saringan: 'parkir',
-      paham: ['“parkir” → yang fasilitas parkirnya terdata didahulukan', 'parking → places with recorded parking first'] },
+      paham: ['“parkir” → hanya yang fasilitas parkirnya terdata yang ditampilkan', 'parking → only places with recorded parking are shown'] },
     { kata: ['musholla', 'mushola', 'musala', 'mushalla', 'langgar', 'surau'],
       istilah: ['mushola'], istilahBobot: 0.6, saringan: 'musholla',
-      paham: ['“musholla” → yang fasilitas mushollanya terdata didahulukan', 'musholla → places with a recorded prayer room first'] },
+      paham: ['“musholla” → hanya yang fasilitas mushollanya terdata yang ditampilkan', 'musholla → only places with a recorded prayer room are shown'] },
     { kata: ['ac'],
       istilah: [], saringan: 'ac',
-      paham: ['“AC” → yang fasilitas AC-nya terdata didahulukan', 'AC → places with recorded air conditioning first'] },
+      paham: ['“AC” → hanya yang fasilitas AC-nya terdata yang ditampilkan', 'AC → only places with recorded air conditioning are shown'] },
     { kata: ['sarapan', 'breakfast'],
       istilah: ['sarapan'], istilahBobot: 0.6, saringan: 'sarapan', menu: { 'Penginapan': 8, 'Kuliner & Oleh²': 8 }, kelompok: 'lengkap',
-      paham: ['“sarapan” → yang terdata menyediakan sarapan didahulukan', 'breakfast → places recorded as serving breakfast first'] },
+      paham: ['“sarapan” → hanya yang terdata menyediakan sarapan yang ditampilkan', 'breakfast → only places recorded as serving breakfast are shown'] },
     { kata: ['keluarga', 'anak', 'bocah', 'balita', 'kecil', 'toddler', 'family', 'kids', 'kid', 'children', 'child'],
       istilah: ['keluarga', 'anak'], keluarga: true, saringan: 'ramahAnak',
       menu: { 'Wisata': 12, 'Hiburan': 12, 'Penginapan': 12 },
       tag: ['Ramah Anak', 'Ramah anak', 'Playground Anak', 'Area Bermain Anak', 'Kolam Anak', 'Karaoke Keluarga'],
-      paham: ['“keluarga/anak” → yang ramah anak terdata didahulukan', 'family/kids → recorded child-friendly places first'] },
+      paham: ['“keluarga/anak” → hanya yang ramah anak terdata yang ditampilkan', 'family/kids → only recorded child-friendly places are shown'] },
     { kata: ['rombongan', 'grup', 'group', 'komunitas', 'berkelompok'],
-      istilah: ['rombongan'], tag: ['Untuk Rombongan'],
-      paham: ['“rombongan” → yang menerima rombongan didahulukan', 'groups → group-friendly places first'] },
+      istilah: ['rombongan'], tag: ['Untuk Rombongan'], saringan: 'rombongan',
+      paham: ['“rombongan” → hanya yang terdata menerima rombongan yang ditampilkan', 'groups → only places recorded as accepting groups are shown'] },
     { kata: ['wifi', 'internet'],
       istilah: ['wi-fi'], istilahBobot: 0.6, tag: ['Wi-Fi'], saringan: 'wifi',
-      paham: ['“wifi” → yang fasilitas Wi-Fi-nya terdata didahulukan', 'wifi → places with recorded Wi-Fi first'] },
+      paham: ['“wifi” → hanya yang fasilitas Wi-Fi-nya terdata yang ditampilkan', 'wifi → only places with recorded Wi-Fi are shown'] },
     { kata: ['nugas', 'wfc', 'laptop', 'kerja', 'bekerja', 'work', 'working'],
       istilah: ['wi-fi', 'kafe', 'kopi'], istilahBobot: 0.6, menu: { 'Kuliner & Oleh²': 26 },
       tag: ['Wi-Fi', 'Kafe'], kelompok: 'minuman', saringan: 'wifi',
-      paham: ['“nugas/kerja/WFC” → kafe yang Wi-Fi-nya terdata didahulukan', 'working/WFC → cafés with recorded Wi-Fi first'] },
+      paham: ['“nugas/kerja/WFC” → hanya kafe yang Wi-Fi-nya terdata yang ditampilkan', 'working/WFC → only cafés with recorded Wi-Fi are shown'] },
     { kata: ['gratis', 'free', 'cumacuma'],
       istilah: ['gratis'], tag: ['Gratis'], saringan: 'gratis',
       menu: { 'Wisata': 16, 'Sejarah': 16 },
-      paham: ['“gratis” → yang bertanda Gratis / masuk gratis terdata didahulukan (parkir/Wi-Fi gratis tidak dihitung)', 'free → places recorded as free entry first (free parking/Wi-Fi does not count)'] },
+      paham: ['“gratis” → hanya yang bertanda Gratis / masuk gratis terdata yang ditampilkan (parkir/Wi-Fi gratis tidak dihitung)', 'free → only places recorded as free entry are shown (free parking/Wi-Fi does not count)'] },
     { kata: ['syariah', 'sharia', 'islami'],
       istilah: ['syariah'], menu: { 'Penginapan': 12 }, saringan: 'syariah',
-      paham: ['“syariah” → penginapan syariah yang terdata didahulukan', 'sharia → recorded sharia stays first'] },
-    { kata: ['renang', 'berenang', 'kolam', 'swim', 'swimming', 'pool'],
-      istilah: ['kolam renang', 'pemandian'], menu: { 'Wisata': 20, 'Hiburan': 20 }, kolam: true,
+      paham: ['“syariah” → hanya penginapan syariah yang terdata yang ditampilkan', 'sharia → only recorded sharia stays are shown'] },
+    { kata: ['renang', 'berenang', 'kolam', 'pemandian', 'swim', 'swimming', 'pool'],
+      istilah: ['kolam renang', 'pemandian'], menu: { 'Wisata': 8, 'Hiburan': 8 }, kolam: true,
+      saringan: 'kolam',
       tag: ['Kolam Renang', 'Pemandian', 'Waterpark', 'Klub Renang'],
-      paham: ['“renang” → kolam renang & pemandian', 'swimming → pools & spring baths'] },
+      paham: ['“kolam renang” → hanya yang terdata punya kolam renang/pemandian yang ditampilkan', 'swimming pool → only places recorded with a pool/spring bath are shown'] },
     { kata: ['camping', 'kemah', 'berkemah', 'camp', 'glamping'],
       istilah: ['camping', 'kemah'], menu: { 'Wisata': 12, 'Persewaan': 8 },
       tag: ['Camping', 'Camping Ground', 'Sewa Tenda', 'Alat Camping & Pendakian'],
@@ -250,21 +262,21 @@
     { kata: ['sunrise', 'terbit', 'fajar'],
       istilah: ['sunrise', 'matahari terbit'], istilahBobot: 3, menu: { 'Wisata': 20, 'Kuliner & Oleh²': 8 }, saringan: 'view',
       tag: ['Pemandangan', 'Spot Foto'],
-      paham: ['“sunrise” → spot pandang pagi hari; yang menyebut sunrise di deskripsinya paling atas', 'sunrise → morning viewpoints; places mentioning sunrise in their description first'] },
+      paham: ['“sunrise” → hanya spot pandang pagi hari terdata yang ditampilkan; yang menyebut sunrise di deskripsinya paling atas', 'sunrise → only recorded morning viewpoints are shown; places mentioning sunrise in their description first'] },
     { kata: ['senja', 'sunset', 'sore', 'petang', 'tenggelam'],
       istilah: ['senja', 'sunset'], istilahBobot: 2, menu: { 'Wisata': 20, 'Kuliner & Oleh²': 8 }, saringan: 'view',
       tag: ['Pemandangan', 'Spot Foto'],
-      paham: ['“senja/sunset” → yang terdata punya pemandangan/spot foto didahulukan', 'sunset → places recorded with a view/photo spot first'] },
+      paham: ['“senja/sunset” → hanya yang terdata punya pemandangan/spot foto yang ditampilkan', 'sunset → only places recorded with a view/photo spot are shown'] },
     { kata: ['malam', 'larut', 'begadang', 'night', 'late', 'latenight', 'midnight', 'nightlife'],
       istilah: ['malam', '24 jam'], tag: ['Buka 24 Jam', 'Hiburan Malam'], saringan: 'bukaMalam',
-      paham: ['“buka malam” → yang jam buka terdatanya sampai malam / 24 jam didahulukan', 'open at night → places whose recorded hours run late / 24 hours first'] },
+      paham: ['“buka malam” → hanya yang jam buka terdatanya sampai malam / 24 jam yang ditampilkan', 'open at night → only places whose recorded hours run late / 24 hours are shown'] },
     { kata: ['buka', 'jam', 'jambuka', 'operasional', 'open', 'opening', 'hours'],
       istilah: [], saringan: 'jamBuka',
-      paham: ['“jam buka” → yang jam bukanya terdata didahulukan dan ditampilkan', 'opening hours → places with recorded hours first, hours shown'] },
+      paham: ['“jam buka” → hanya yang jam bukanya terdata yang ditampilkan, beserta jamnya', 'opening hours → only places with recorded hours are shown, with their hours'] },
     { kata: ['foto', 'berfoto', 'spotfoto', 'instagram', 'selfie', 'photo', 'photogenic', 'fotogenik'],
       istilah: ['spot foto', 'foto'], menu: { 'Wisata': 20, 'Kuliner & Oleh²': 8 }, saringan: 'view',
       tag: ['Spot Foto', 'Pemandangan'],
-      paham: ['“foto” → spot foto & pemandangan', 'photo → photo spots & views'] },
+      paham: ['“foto” → hanya spot foto & pemandangan terdata yang ditampilkan', 'photo → only recorded photo spots & views are shown'] },
     { kata: ['sejuk', 'adem', 'dingin', 'segar', 'asri', 'rindang', 'cool', 'fresh'],
       istilah: ['sejuk', 'adem', 'segar', 'rindang', 'asri'], menu: { 'Wisata': 8 },
       tag: ['Kebun Teh', 'Sumber Air', 'Pemandian'],
@@ -343,7 +355,7 @@
       paham: ['tempat religi & ziarah didahulukan', 'religious & pilgrimage places first'] },
     { kata: ['24jam'],
       istilah: ['24 jam'], tag: ['Buka 24 Jam'], saringan: 'buka24',
-      paham: ['“24 jam” → yang terdata buka 24 jam didahulukan', '“24 jam” → recorded open 24 hours first'] },
+      paham: ['“24 jam” → hanya yang terdata buka 24 jam yang ditampilkan', '“24 jam” → only places recorded as open 24 hours are shown'] },
     { kata: ['belanja', 'berbelanja', 'shopping', 'toko', 'shop', 'shops', 'store', 'swalayan'],
       istilah: ['toko'], menu: { 'Kuliner & Oleh²': 10 },
       paham: ['toko & oleh-oleh didahulukan', 'shops & souvenirs first'] },
@@ -352,7 +364,7 @@
       istilah: ['sejuk', 'adem', 'rindang', 'asri', 'kebun teh', 'sumber air', 'air terjun'], istilahBobot: 0.6,
       menu: { 'Wisata': 16, 'Kuliner & Oleh²': 6 }, saringan: 'healing',
       tag: ['Kebun Teh', 'Sumber Air', 'Pemandian', 'Taman', 'Pemandangan', 'Air Terjun', 'Gazebo'],
-      paham: ['“healing/santai” → wisata alam sejuk (kebun teh, sumber air, taman, pemandangan) didahulukan', 'healing/relaxing → cool nature spots (tea gardens, springs, parks, viewpoints) first'] },
+      paham: ['“healing/santai” → hanya wisata alam sejuk terdata (kebun teh, sumber air, taman, pemandangan) yang ditampilkan', 'healing/relaxing → only recorded cool nature spots (tea gardens, springs, parks, viewpoints) are shown'] },
     { kata: ['hiddengem', 'hidden', 'nyempil', 'tersembunyi'],
       istilah: [], urut: 'tersembunyi', urutKuat: 35,
       menu: { 'Wisata': 20, 'Kuliner & Oleh²': 20 },
@@ -360,14 +372,14 @@
     { kata: ['aesthetic', 'estetik', 'aestetik', 'instagramable', 'instagrammable', 'instagenic'],
       istilah: ['spot foto', 'foto'], menu: { 'Wisata': 20, 'Kuliner & Oleh²': 8 }, saringan: 'view',
       tag: ['Spot Foto', 'Pemandangan'],
-      catatan: ['Belum ada label aesthetic/instagramable di data; yang didahulukan spot foto & pemandangan yang terdata.',
-                'No aesthetic/instagrammable label in the data yet; recorded photo spots & views come first.'],
+      catatan: ['Belum ada label aesthetic/instagramable di data; yang ditampilkan hanya spot foto & pemandangan yang terdata.',
+                'No aesthetic/instagrammable label in the data yet; only recorded photo spots & views are shown.'],
       paham: ['“aesthetic/instagramable” → spot foto & pemandangan terdata', 'aesthetic/instagrammable → recorded photo spots & views'] },
     { kata: ['piknik', 'picnic'],
       istilah: ['taman', 'gazebo', 'kebun teh', 'halaman rumput', 'pemandian'], istilahBobot: 0.6,
       menu: { 'Wisata': 24 }, saringan: 'piknik',
       tag: ['Taman', 'Gazebo', 'Kebun Teh', 'Pemandian', 'Camping Ground'],
-      paham: ['“piknik” → taman, gazebo, kebun teh & pemandian yang terdata didahulukan', 'picnic → recorded parks, gazebos, tea gardens & spring baths first'] },
+      paham: ['“piknik” → hanya taman, gazebo, kebun teh & pemandian yang terdata yang ditampilkan', 'picnic → only recorded parks, gazebos, tea gardens & spring baths are shown'] },
     { kata: ['nongkrong', 'nongki', 'tongkrongan', 'hangout', 'hangouts'],
       istilah: ['nongkrong', 'kafe', 'kopi'], menu: { 'Kuliner & Oleh²': 18 },
       tag: ['Kafe', 'Kopi', 'Kedai Kopi'], kelompok: 'minuman',
@@ -389,10 +401,10 @@
       paham: ['“baru buka/terbaru” → tanggal buka belum terdata', 'newly opened → opening dates not recorded yet'] },
     { kata: ['bukasekarang'],
       istilah: [], saringan: 'bukaSekarang',
-      paham: ['“buka sekarang” → yang menurut jam buka terdatanya sedang buka (waktu Asia/Jakarta) didahulukan', 'open now → places open according to their recorded hours (Asia/Jakarta time) first'] },
+      paham: ['“buka sekarang” → hanya yang menurut jam buka terdatanya sedang buka (waktu Asia/Jakarta) yang ditampilkan', 'open now → only places open according to their recorded hours (Asia/Jakarta time) are shown'] },
     { kata: ['bukahariini', 'today'],
       istilah: [], saringan: 'bukaHariIni',
-      paham: ['“buka hari ini” → yang jam terdatanya mencakup hari ini didahulukan', 'open today → places whose recorded hours cover today first'] },
+      paham: ['“buka hari ini” → hanya yang jam terdatanya mencakup hari ini yang ditampilkan', 'open today → only places whose recorded hours cover today are shown'] },
     { kata: ['mingguini'],
       istilah: [],
       catatan: ['Jadwal bertanggal minggu ini belum terdata di situs; yang tampil kegiatan rutin/musiman yang terdata.',
@@ -430,16 +442,16 @@
       paham: ['“difabel/aksesibel” → akses difabel belum terdata', 'accessible → disability access not recorded yet'] },
     { kata: ['parkirluas'],
       istilah: ['parkir luas'], istilahBobot: 1, saringan: 'parkirLuas',
-      paham: ['“parkir luas” → yang parkir luasnya terdata didahulukan', 'spacious parking → places with recorded spacious parking first'] },
+      paham: ['“parkir luas” → hanya yang parkir luasnya terdata yang ditampilkan', 'spacious parking → only places with recorded spacious parking are shown'] },
     { kata: ['wifikencang'],
       istilah: ['wi-fi'], tag: ['Wi-Fi'], saringan: 'wifi',
-      catatan: ['Kecepatan Wi-Fi belum terdata; yang didahulukan yang fasilitas Wi-Fi-nya terdata.',
-                'Wi-Fi speed is not recorded; places with recorded Wi-Fi come first.'],
-      paham: ['“wifi kencang” → Wi-Fi terdata didahulukan, kecepatannya belum terdata', 'fast wifi → recorded Wi-Fi first, speed not recorded'] },
+      catatan: ['Kecepatan Wi-Fi belum terdata; yang ditampilkan hanya yang fasilitas Wi-Fi-nya terdata.',
+                'Wi-Fi speed is not recorded; only places with recorded Wi-Fi are shown.'],
+      paham: ['“wifi kencang” → hanya Wi-Fi terdata yang ditampilkan, kecepatannya belum terdata', 'fast wifi → only recorded Wi-Fi is shown, speed not recorded'] },
     { kata: ['livemusic', 'akustik', 'acoustic', 'musik', 'music'],
-      istilah: ['musik live'], menu: { 'Kuliner & Oleh²': 20, 'Hiburan': 12 },
+      istilah: ['musik live'], saringan: 'liveMusic',
       tag: ['Musik Live'],
-      paham: ['“live music” → yang fasilitas musik live-nya terdata didahulukan', 'live music → places with recorded live music first'] },
+      paham: ['“live music” → hanya yang fasilitas musik live-nya terdata yang ditampilkan', 'live music → only places with recorded live music are shown'] },
     { kata: ['bangunantua'],
       istilah: ['kolonial', 'bangunan kolonial'], menu: { 'Sejarah': 30, 'Wisata': 10 },
       tag: ['Era Kolonial', 'Kawasan Bersejarah'],
@@ -621,6 +633,13 @@
                  .replace(/\bkantong pelajar\b/g, 'murah')
                  .replace(/\bmatahari terbit\b/g, 'sunrise')
                  .replace(/\bmatahari tenggelam\b/g, 'senja')
+                 .replace(/\bkolam (pancing|pemancingan)\b/g, 'pemancingan')
+                 .replace(/\bprayer room\b/g, 'musholla')
+                 .replace(/\bair (conditioning|conditioner)\b/g, 'ac')
+                 .replace(/\baircon\b/g, 'ac')
+                 .replace(/\b(wifi gratis|gratis wifi|free wifi)\b/g, 'wifi')
+                 .replace(/\b(parkir gratis|gratis parkir|free parking)\b/g, 'parkir')
+                 .replace(/\bswimming pool\b/g, 'kolam renang')
                  .replace(/\bguest house\b/g, 'guesthouse')
                  .replace(/\brumah makan\b/g, 'rumahmakan')
                  .replace(/\b24 jam\b/g, '24jam');
@@ -656,8 +675,17 @@
 
     for (var i = 0; i < mentah.length; i++) {
       var w = mentah[i];
-      if (w === 'tanpa' || w === 'bukan' || w === 'jangan') {
-        if (mentah[i + 1]) { kecuali.push(mentah[i + 1]); i++; }
+      if (w === 'tanpa' || w === 'bukan' || w === 'jangan' || w === 'without' || w === 'no') {
+        /* Kata yang dikecualikan dinormalkan ke istilah data situs, supaya
+           "without pool" sama artinya dengan "tanpa kolam renang". */
+        var petaKecuali = { pool: 'kolam renang', swimming: 'kolam renang', parking: 'parkir',
+          breakfast: 'sarapan', prayer: 'mushol', livemusic: 'musik live', music: 'musik live' };
+        if ((mentah[i + 1] === 'kolam' && mentah[i + 2] === 'renang') ||
+            (mentah[i + 1] === 'swimming' && mentah[i + 2] === 'pool')) {
+          kecuali.push('kolam renang'); i += 2;
+        } else if (mentah[i + 1]) {
+          kecuali.push(petaKecuali[mentah[i + 1]] || mentah[i + 1]); i++;
+        }
         continue;
       }
       if (w === 'dekat' || w === 'deket' || w === 'dekatnya' || w === 'sekitar' || w === 'sekitaran' || w === 'terdekat' || w === 'sebelah' || w === 'samping' || w === 'berdekatan' || w === 'near' || w === 'nearby' || w === 'close') { patokanBerikut = true; continue; }
@@ -717,13 +745,9 @@
       if (urut === 'rating' && urutKuat <= 15) { urut = null; urutKuat = -1; }
       paham = paham.filter(function (t) { return !/bagus\/enak|good\/tasty/i.test(t); });
     }
-    /* "penginapan ada kolam renang": kolam jadi saringan fasilitas penginapan;
-       tanpa konteks penginapan, "renang" tetap maksud wisata/hiburan seperti dulu. */
-    if (adaKolam && (menuPoin['Penginapan'] || 0) >= 12 && saringan.indexOf('kolam') === -1) {
-      saringan.push('kolam');
-      tambahPaham(['“kolam renang” → penginapan yang fasilitas kolamnya terdata didahulukan',
-                   'pool → stays with a recorded pool first']);
-    }
+    /* "kolam renang" adalah saringan keras di semua kategori (penginapan,
+       wisata, hiburan, kafe, ...): hanya yang terdata punya kolam yang
+       tampil. Lihat aturan renang di ATURAN. */
     /* "buka malam"/"24 jam": catatan jam-buka umum tidak perlu dobel. */
     if (saringan.indexOf('bukaMalam') !== -1 || saringan.indexOf('buka24') !== -1) {
       saringan = saringan.filter(function (s) { return s !== 'jamBuka'; });
@@ -772,6 +796,11 @@
     var i;
     for (i = 0; i < p.kecuali.length; i++) {
       if (nama.indexOf(p.kecuali[i]) !== -1 || tagTeks.indexOf(p.kecuali[i]) !== -1) return null;
+      /* "tanpa kolam renang": fasilitas kolam apa pun (Kolam, Kolam outdoor,
+         Waterpark, ...) ikut dikecualikan, bukan hanya yang bertuliskan
+         persis "kolam renang". */
+      if (p.kecuali[i] === 'kolam renang' &&
+          /kolam renang|kolam outdoor|kolam anak|waterpark|beach pool|pemandian|(^| )kolam( |$)/.test(tagTeks)) return null;
     }
     var skorIstilah = 0;
     for (var t in p.istilah) {
@@ -1212,11 +1241,13 @@
         if (!bukti.length && /view|pemandangan|panorama|sawah|sunset|senja|rooftop/.test(namaDesc)) bukti = ['pemandangan disebut di deskripsinya'];
         if (p.viewKata && namaDesc.indexOf(p.viewKata) === -1 && !cariDi(tag, /pemandangan/i).length) bukti = [];
       } else if (s === 'wifi') bukti = cariDi(fas.concat(tag), /wi-?fi/i);
-      else if (s === 'parkir') bukti = cariDi(fas, /parkir/i);
-      else if (s === 'musholla') bukti = cariDi(fas, /mushol/i);
-      else if (s === 'ac') bukti = cariDi(fas, /^ac$/i);
-      else if (s === 'sarapan') bukti = cariDi(fas, /sarapan/i);
-      else if (s === 'kolam') bukti = cariDi(fas.concat(tag), /kolam renang|kolam outdoor|kolam anak|waterpark|beach pool|^kolam$/i);
+      else if (s === 'parkir') bukti = cariDi(fas.concat(tag), /parkir/i);
+      else if (s === 'musholla') bukti = cariDi(fas.concat(tag), /mushol/i);
+      else if (s === 'ac') bukti = cariDi(fas.concat(tag), /^ac$/i);
+      else if (s === 'sarapan') bukti = cariDi(fas.concat(tag), /sarapan/i);
+      else if (s === 'kolam') bukti = cariDi(fas.concat(tag), /kolam renang|kolam outdoor|kolam anak|waterpark|beach pool|^kolam$|pemandian|kolam mandi|mini waterboom|klub renang|les renang/i);
+      else if (s === 'liveMusic') bukti = cariDi(fas.concat(tag), /musik live/i);
+      else if (s === 'rombongan') bukti = cariDi(tag.concat(fas), /untuk rombongan/i);
       else if (s === 'ramahAnak') {
         bukti = cariDi(fas.concat(tag), /ramah anak|playground|area bermain anak|kolam anak|karaoke keluarga|taman bermain/i);
         if (!bukti.length && /ramah anak|untuk keluarga|anak-anak|bermain anak|area bermain/.test(namaDesc)) bukti = ['ramah anak disebut di deskripsinya'];
@@ -1332,6 +1363,17 @@
       var unik = sar.label.filter(function (t, i) { return sar.label.indexOf(t) === i; });
       ket.push((en ? 'Recorded: ' : 'Terdata: ') + unik.join(' · '));
     }
+    /* Tempat yang namanya disebut pengunjung tetap tampil walau syaratnya
+       belum tercatat (saringan keras mengecualikan yang lain); katakan
+       apa adanya di hasilnya. Syarat jam sudah dijelaskan keterangan jam
+       di atas, jadi tidak diulang. */
+    if (sar && p.saringan.length && !sar.cocok &&
+        p.saringan.some(function (x) {
+          return ['bukaSekarang', 'bukaHariIni', 'bukaMalam', 'buka24', 'jamBuka'].indexOf(x) === -1;
+        })) {
+      ket.push(en ? 'The requested facility is not recorded for this place in the site data yet'
+                  : 'Fasilitas yang diminta belum tercatat di data situs untuk tempat ini');
+    }
     return ket;
   }
   /* Pembanding maksud urutan: yang berdata dulu (harga per orang/menu
@@ -1423,8 +1465,8 @@
     if (p.saringan.length) {
       var nSar = hitung(function (h) { return h.sarCocok; });
       catatan.push(en
-        ? nSar + ' of ' + hits.length + ' results are recorded as matching; the rest are listed below (not recorded ≠ not available)'
-        : nSar + ' dari ' + hits.length + ' hasil terdata cocok; sisanya di bawah (belum terdata bukan berarti tidak ada)');
+        ? 'only the ' + nSar + ' results recorded as matching are shown; places not recorded as matching are not listed (not recorded ≠ not available)'
+        : 'hanya ' + nSar + ' hasil yang terdata cocok yang ditampilkan; yang belum tercatat cocok tidak ikut muncul (belum terdata bukan berarti tidak ada)');
     }
     return catatan;
   }
@@ -1729,13 +1771,42 @@
         'Belum ada entri yang menyebut “pecel” di data; coba “makanan” untuk seporsi lengkap yang terdata.',
         'No entry mentioning “pecel” is recorded yet; try “food” for recorded full meals.');
     }
-    if (p.saringan.indexOf('gratis') !== -1 && groups.length) {
-      var adaGratis = groups.some(function (g) {
-        return g.hits.some(function (h) { return h.sarCocok; });
+    if (p.saringan.length) {
+      /* Syarat/fasilitas adalah saringan keras: jelaskan kenapa daftarnya
+         pendek/kosong, supaya tidak dikira tempat lain ikut disembunyikan
+         tanpa alasan. */
+      var labelSaringan = {
+        kolam: ['kolam renang', 'a swimming pool'], wifi: ['Wi-Fi', 'Wi-Fi'],
+        parkir: ['parkir', 'parking'], parkirLuas: ['parkir luas', 'spacious parking'],
+        musholla: ['musholla', 'a prayer room (musholla)'], ac: ['AC', 'air conditioning (AC)'],
+        sarapan: ['sarapan', 'breakfast'], ramahAnak: ['ramah anak', 'child-friendly facilities'],
+        syariah: ['syariah', 'sharia compliance'], view: ['pemandangan/view', 'a view'],
+        gratis: ['gratis masuk', 'free entry'], bukaMalam: ['buka sampai malam', 'late-night opening hours'],
+        buka24: ['buka 24 jam', '24-hour opening'],
+        bukaSekarang: ['sedang buka sekarang menurut jam terdata', 'being open now according to recorded hours'],
+        bukaHariIni: ['buka hari ini menurut jam terdata', 'being open today according to recorded hours'],
+        jamBuka: ['jam buka terdata', 'recorded opening hours'],
+        healing: ['suasana sejuk/santai yang terdata', 'a recorded cool/relaxing setting'],
+        piknik: ['tempat piknik yang terdata', 'a recorded picnic spot'],
+        liveMusic: ['live music', 'live music'], rombongan: ['menerima rombongan', 'group visits']
+      };
+      var syarat = p.saringan.map(function (x) {
+        return (labelSaringan[x] || [x, x])[en ? 1 : 0];
+      }).join(en ? ' + ' : ' + ');
+      var adaTakCocok = groups.some(function (g) {
+        return g.hits.some(function (h) { return !h.sarCocok; });
       });
-      if (!adaGratis) tambah(
-        'Belum ada yang terdata gratis untuk pencarian ini; parkir/Wi-Fi gratis tidak dihitung gratis masuk.',
-        'Nothing recorded as free for this search yet; free parking/Wi-Fi does not count as free entry.');
+      if (!groups.length) {
+        tambah(
+          'Tidak ada tempat yang tercatat punya ' + syarat + ' di data situs untuk pencarian ini, jadi tidak ada hasil yang ditampilkan. Tempat yang fasilitasnya belum tercatat tidak ikut muncul — belum tercatat bukan berarti pasti tidak ada. Coba longgarkan syaratnya, misalnya cari kategorinya saja.',
+          'No place is recorded as having ' + syarat + ' in the site data for this search, so no results are shown. Places whose facilities are not recorded yet are not listed — not recorded does not necessarily mean unavailable. Try loosening the requirement, e.g. search the category alone.');
+      } else {
+        tambah(
+          'Hanya tempat yang tercatat punya ' + syarat + ' di data situs yang ditampilkan; yang belum tercatat tidak ikut muncul (belum tercatat bukan berarti pasti tidak ada).' +
+            (adaTakCocok ? ' Tempat yang namanya kamu sebut tetap ditampilkan dengan catatan.' : ''),
+          'Only places recorded as having ' + syarat + ' in the site data are shown; places not recorded yet are not listed (not recorded does not necessarily mean unavailable).' +
+            (adaTakCocok ? ' A place you named is still shown, with a note.' : ''));
+      }
     }
     var kataAcara = ['acara', 'event', 'events', 'festival', 'agenda', 'kegiatan']
       .some(function (w) { return p.kataIsi.indexOf(w) !== -1; });
@@ -1839,9 +1910,10 @@
       }
       var campuran = !menuTarget.length;
       function urutJarak(a, b) {
-        /* Saringan ("view bagus dekat stasiun") didahulukan, di dalamnya
-           tetap urut jarak; maksud urutan harga/rating tidak mengalahkan
-           jarak — datanya ditampilkan di tiap hasil. */
+        /* Saringan keras sudah membuang yang tidak tercatat cocok; sisa
+           pengecualian tempat bernama ditaruh sesudah yang cocok, di
+           dalamnya tetap urut jarak. Maksud urutan harga/rating tidak
+           mengalahkan jarak — datanya ditampilkan di tiap hasil. */
         if (p.saringan.length && a.sarCocok !== b.sarCocok) return a.sarCocok ? -1 : 1;
         if (a.jarak === null && b.jarak === null) return b.skor - a.skor || a.urut - b.urut;
         if (a.jarak === null) return 1;  /* tanpa titik pin: paling bawah */
@@ -1850,6 +1922,9 @@
       }
       var namaAcuanNorm = norm(acuan.nama);
       var titikAcuan = [acuan.lat, acuan.lng];
+      var kataNamaJarak = p.kataIsi.filter(function (w) {
+        return !aturanUntuk(w) && !aturanUntuk(batang(w));
+      });
       var groupsJarak = [], totalJarak = 0, adaTanpaPin = false, terbuangJarak = 0;
       var hitsCampuran = [];
       IDX.forEach(function (g, gi) {
@@ -1876,10 +1951,17 @@
             emberJ = emberKelompok(kelInfoJ.kel, p, false);
             if (!emberJ) { terbuangJarak++; return; }
           }
+          var sar = saringanCocok(it, p);
+          /* Saringan keras juga di mode jarak: "penginapan kolam renang
+             dekat stasiun" hanya penginapan berkolam terdata, diurutkan
+             jarak. Tempat yang namanya disebut sendiri tetap tampil. */
+          var namaKuatJarak = kataNamaJarak.length > 0 && kataNamaJarak.every(function (w) {
+            return norm(it[0]).indexOf(w) !== -1;
+          });
+          if (p.saringan.length && !sar.cocok && !namaKuatJarak) return;
           var pin = titikPin(it);
           var jarak = pin ? jarakMeter(titikAcuan, pin) : null;
           if (jarak === null) adaTanpaPin = true;
-          var sar = saringanCocok(it, p);
           hits.push({
             item: it, menu: g.menu, page: g.page, skor: s.skor, urut: ii, qParam: it[0], jarak: jarak,
             sarCocok: sar.cocok, keterangan: keteranganHit(it, p, en, sar, kelInfoJ),
@@ -1975,6 +2057,15 @@
         var namaKuat = kataNama.length > 0 && kataNama.every(function (w) {
           return norm(it[0]).indexOf(w) !== -1;
         });
+        /* SARINGAN KERAS syarat/fasilitas: bila pertanyaan menyebut syarat
+           tertentu (kolam renang, wifi, parkir, musholla, ramah anak,
+           syariah, AC, sarapan, view, buka malam, dll — ID maupun EN),
+           hanya tempat yang datanya tercatat memenuhi SEMUA syarat itu
+           yang ditampilkan. Yang tanpa fasilitas itu tidak ikut muncul
+           di bawah. Pengecualian hanya tempat yang namanya disebut
+           sendiri oleh pengunjung (persis/namaKuat): tetap tampil dengan
+           catatan jujur di keterangannya. */
+        if (p.saringan.length && !sar.cocok && !persis && !namaKuat) return;
         /* Pemisahan kelompok kuliner: "makanan termurah" hanya seporsi
            lengkap yang diurutkan, camilan/kerupuk/topping/minuman/bahan
            tidak ikut; bahan mentah & yang belum jelas tampil terpisah
@@ -1997,7 +2088,7 @@
         hits.sort(function (a, b) {
           if (a.persis !== b.persis) return a.persis ? -1 : 1; /* nama persis selalu atas */
           if (a.namaKuat !== b.namaKuat) return a.namaKuat ? -1 : 1; /* nama yang disebut pengunjung sesudahnya */
-          if (p.saringan.length && a.sarCocok !== b.sarCocok) return a.sarCocok ? -1 : 1;
+          if (p.saringan.length && a.sarCocok !== b.sarCocok) return a.sarCocok ? -1 : 1; /* pengecualian bernama sesudah yang cocok */
           if (banding) return banding(a, b);
           return b.skor - a.skor || a.urut - b.urut;
         });

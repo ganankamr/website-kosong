@@ -718,6 +718,9 @@
       @media (max-width: 480px) {
         .wx { top: 114px; right: 12px; }
         .wx-btn { font-size: 0.68rem; padding: 4px 9px 4px 7px; }
+        /* Counter + bar cuaca melayang di kanan atas: beri ruang di atas
+           teks hero HP supaya keduanya tidak menimpa baris lokasi hero. */
+        .hero-inner { padding-top: 96px; }
       }
       @media (max-width: 380px) {
         .wx-cond { display: none; }
@@ -1284,7 +1287,7 @@
       <a href="https://visitorbadge.io/status?path=https://visitlawang.my.id" target="_blank" rel="noopener">Lihat statistik</a>
     </div>
 
-    <!-- Bar cuaca Lawang melayang: tepat di bawah counter pengunjung; ringkas hari ini, klik membuka rincian 7 hari. Tersembunyi sampai data ada (cache terakhir atau Open-Meteo), jadi gagal/offline tanpa cache tidak merusak halaman. -->
+    <!-- Bar cuaca Lawang melayang: tepat di bawah counter pengunjung; ringkas hari ini, klik membuka rincian 7 hari. Placeholder "Cuaca Lawang…" langsung tampil selagi data dimuat (skrip di bawah), jadi bar tidak hilang diam-diam bila jaringan HP lambat; gagal/offline tanpa cache menampilkan keadaan coba-lagi yang bisa diketuk, cache terakhir tetap tampil apa adanya. -->
     <div class="wx" id="wxBox" hidden>
       <button class="wx-btn" id="wxBtn" type="button" aria-expanded="false" aria-controls="wxPanel" aria-label="Cuaca Lawang hari ini — klik untuk rincian 7 hari">
         <span class="wx-ic" id="wxIcon" aria-hidden="true"></span>
@@ -1304,20 +1307,32 @@
     </div>
     <script>
       /* Cuaca Lawang 7 hari dari Open-Meteo (gratis, tanpa API key; koordinat
-         pusat Lawang -7,834 / 112,699, zona Asia/Jakarta). Dimuat malas setelah
-         halaman selesai (idle), hasil di-cache 3 jam di localStorage supaya
-         tidak memanggil tiap kunjungan. Cache lama langsung ditampilkan lalu
-         diperbarui di belakang; offline/gagal -> cache terakhir tetap tampil
-         dengan catatan jujur, tanpa cache bar tetap tersembunyi. */
+         pusat Lawang -7,834 / 112,699, zona Asia/Jakarta). Placeholder
+         "Cuaca Lawang…" / "Lawang weather…" langsung ditampilkan dan data
+         diambil seketika (tidak ditunda idle — penundaan + bar tersembunyi
+         membuat bar seolah tidak ada di HP yang jaringannya lambat).
+         Hasil di-cache 3 jam di localStorage supaya tidak memanggil tiap
+         kunjungan. Cache lama langsung ditampilkan lalu diperbarui di
+         belakang; offline/gagal -> cache terakhir tetap tampil dengan
+         catatan jujur, tanpa cache bar menampilkan "coba lagi" yang bisa
+         diketuk untuk mengambil ulang (juga otomatis dicoba lagi sekali,
+         dan saat koneksi/tab kembali aktif). */
       (function () {
         var box = document.getElementById('wxBox');
         var btn = document.getElementById('wxBtn');
         var panel = document.getElementById('wxPanel');
         if (!box || !btn || !panel) return;
         var EN = document.documentElement.getAttribute('data-lang') === 'en';
-        var T = EN
-          ? { title: 'Lawang weather · 7 days', today: 'Today', rain: 'rain', updated: 'Updated', stale: 'last saved data', source: 'Source', aria: 'Lawang weather today — tap for the 7-day forecast', locale: 'en-GB' }
-          : { title: 'Cuaca Lawang · 7 hari', today: 'Hari ini', rain: 'hujan', updated: 'Diperbarui', stale: 'data tersimpan terakhir', source: 'Sumber', aria: 'Cuaca Lawang hari ini — klik untuk rincian 7 hari', locale: 'id-ID' };
+        function teksCuaca() { return EN
+          ? { title: 'Lawang weather · 7 days', today: 'Today', rain: 'rain', updated: 'Updated', stale: 'last saved data', source: 'Source', aria: 'Lawang weather today — tap for the 7-day forecast', locale: 'en-GB',
+              loading: 'Lawang weather…', failed: 'Lawang weather · retry',
+              ariaLoading: 'Loading Lawang weather', ariaFailed: 'Lawang weather could not be loaded — tap to retry',
+              failedNote: 'Weather data could not be loaded yet. Check your connection, then tap the weather bar to try again.' }
+          : { title: 'Cuaca Lawang · 7 hari', today: 'Hari ini', rain: 'hujan', updated: 'Diperbarui', stale: 'data tersimpan terakhir', source: 'Sumber', aria: 'Cuaca Lawang hari ini — klik untuk rincian 7 hari', locale: 'id-ID',
+              loading: 'Cuaca Lawang…', failed: 'Cuaca Lawang · coba lagi',
+              ariaLoading: 'Memuat cuaca Lawang', ariaFailed: 'Cuaca Lawang belum termuat — ketuk untuk coba lagi',
+              failedNote: 'Data cuaca belum berhasil dimuat. Periksa koneksimu, lalu ketuk bar cuaca untuk mencoba lagi.' }; }
+        var T = teksCuaca();
         btn.setAttribute('aria-label', T.aria);
         panel.setAttribute('aria-label', T.title);
         document.getElementById('wxTitle').textContent = T.title;
@@ -1353,7 +1368,7 @@
         var DROP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Z"/></svg>';
         function num(v) { return (v === null || v === undefined || isNaN(v)) ? null : Math.round(v); }
 
-        var shownAt = 0, shownStale = false;
+        var shownAt = 0, shownStale = false, lastData = null, placeholderGagal = false;
         function render(data, fetchedAt, stale) {
           if (!data || !data.daily || !data.daily.time || !data.daily.time.length) return false;
           var d = data.daily, cur = data.current || {};
@@ -1388,11 +1403,30 @@
             T.source + ': <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · '
             + T.updated + ' ' + when + ' WIB' + (stale ? ' · ' + T.stale : '');
           shownAt = fetchedAt; shownStale = stale;
+          lastData = { data: data, fetchedAt: fetchedAt, stale: stale };
+          btn.setAttribute('aria-label', T.aria);
+          btn.setAttribute('aria-busy', 'false');
           box.hidden = false;
           return true;
         }
 
+        /* Placeholder yang selalu terlihat selagi belum ada data: bar tidak
+           pernah hilang diam-diam menunggu jaringan. */
+        function placeholder(gagal) {
+          placeholderGagal = !!gagal;
+          document.getElementById('wxIcon').innerHTML = icon('cloud');
+          document.getElementById('wxSummary').textContent = gagal ? T.failed : T.loading;
+          document.getElementById('wxCond').textContent = '';
+          document.getElementById('wxRain').innerHTML = '';
+          document.getElementById('wxNow').textContent = '';
+          document.getElementById('wxRows').innerHTML = '';
+          document.getElementById('wxNote').textContent = gagal ? T.failedNote : '';
+          btn.setAttribute('aria-label', gagal ? T.ariaFailed : T.ariaLoading);
+          btn.setAttribute('aria-busy', gagal ? 'false' : 'true');
+          box.hidden = false;
+        }
         btn.addEventListener('click', function () {
+          if (!shownAt) { fetchWeather(); return; } /* belum ada data: ketuk = coba lagi */
           var open = panel.hidden;
           panel.hidden = !open;
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1404,33 +1438,72 @@
           if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
         });
 
+        /* Ganti bahasa tanpa muat ulang: bar + panel ikut berganti bahasa
+           seketika (data terakhir digambar ulang, atau placeholder-nya). */
+        if ('MutationObserver' in window) {
+          new MutationObserver(function () {
+            var enBaru = document.documentElement.getAttribute('data-lang') === 'en';
+            if (enBaru === EN) return;
+            EN = enBaru; T = teksCuaca();
+            document.getElementById('wxTitle').textContent = T.title;
+            if (lastData) render(lastData.data, lastData.fetchedAt, lastData.stale);
+            else placeholder(placeholderGagal);
+          }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+        }
+
         var KEY = 'visit-lawang-cuaca', MAX_AGE = 3 * 60 * 60 * 1000, cache = null;
         try { cache = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { cache = null; }
         var fresh = cache && cache.t && (Date.now() - cache.t < MAX_AGE);
         if (cache && cache.data) render(cache.data, cache.t, !fresh);
-        if (fresh) return;
+        if (!shownAt) placeholder(false);
 
+        var fetching = false, sudahCobaLagi = false;
         function fetchWeather() {
+          if (fetching) return;
+          fetching = true;
+          if (!shownAt) placeholder(false);
           var url = 'https://api.open-meteo.com/v1/forecast?latitude=-7.834&longitude=112.699'
             + '&current=temperature_2m,weather_code'
             + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
             + '&timezone=Asia%2FJakarta&forecast_days=7';
-          fetch(url).then(function (r) {
+          var ctrl = ('AbortController' in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+          fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
             if (!r.ok) throw new Error(r.status);
             return r.json();
           }).then(function (data) {
+            fetching = false;
+            if (timer) clearTimeout(timer);
             var now = Date.now();
             if (render(data, now, false)) {
               try { localStorage.setItem(KEY, JSON.stringify({ t: now, data: data })); } catch (e) { /* abaikan */ }
+            } else if (!shownAt) {
+              placeholder(true);
             }
           }).catch(function () {
-            /* Gagal/offline: cache terakhir (bila ada) sudah tampil dengan
-               catatan jujur; tanpa cache bar tetap tersembunyi. */
-            if (shownAt && !shownStale) { /* data segar sudah tampil, biarkan */ }
+            fetching = false;
+            if (timer) clearTimeout(timer);
+            /* Gagal/offline: cache terakhir (bila ada) tetap tampil dengan
+               catatan jujur; tanpa cache bar menampilkan "coba lagi".
+               Satu kali coba otomatis setelah 4 detik untuk gangguan
+               jaringan sesaat; sesudah itu ketukan pengunjung / koneksi
+               kembali yang memicu pengambilan ulang. */
+            if (!shownAt) {
+              placeholder(true);
+              if (!sudahCobaLagi) {
+                sudahCobaLagi = true;
+                setTimeout(fetchWeather, 4000);
+              }
+            }
           });
         }
-        if ('requestIdleCallback' in window) requestIdleCallback(fetchWeather, { timeout: 3000 });
-        else setTimeout(fetchWeather, 1200);
+        window.addEventListener('online', function () {
+          if (!shownAt || shownStale) fetchWeather();
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden && (!shownAt || shownStale)) fetchWeather();
+        });
+        if (!fresh) fetchWeather();
       })();
     </script>
 
@@ -1568,7 +1641,7 @@
         /* ---------- Contoh pertanyaan saat kotak kosong ---------- */
         function showContoh() {
           var contoh = (window.VL_PENCARIAN_PINTAR && window.VL_PENCARIAN_PINTAR.contoh) ||
-            ['makanan termurah', 'penginapan termurah', 'kafe view bagus',
+            ['makanan termurah', 'penginapan termurah', 'wisata view bagus',
              'kuliner rating tertinggi', 'penginapan ada kolam renang', 'kuliner buka malam',
              'makanan dekat dengan wisata VNR', 'sewa motor 24 jam'];
           var html = '<div class="ss-contoh-head">Coba tanya:</div><div class="ss-chips">';
