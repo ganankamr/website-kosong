@@ -359,7 +359,7 @@
       }
       .sv-btn svg { flex: none; }
       .sv-btn:hover { filter: brightness(1.12); }
-      /* Label "Suara Pengunjung": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .sv-intro dilepas skrip) */
+      /* Label "Suara Pengunjung": tampil saat halaman dibuka, hilang perlahan setelah 3 detik (kelas .sv-intro dilepas skrip) */
       .sv-btn.sv-intro { width: 153px; border-radius: 999px; }
       .sv-label {
         max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
@@ -446,7 +446,7 @@
       }
       .ut-btn svg { flex: none; }
       .ut-btn:hover { filter: brightness(1.12); }
-      /* Label "Usulkan Tempat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .ut-intro dilepas skrip) */
+      /* Label "Usulkan Tempat": tampil saat halaman dibuka, hilang perlahan setelah 3 detik (kelas .ut-intro dilepas skrip) */
       .ut-btn.ut-intro { width: 146px; border-radius: 999px; }
       .ut-label {
         max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
@@ -554,23 +554,44 @@
       .sr-group:first-child { margin-top: 0; }
       .sr-group h3 { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px; font-size: 1.05rem; color: var(--pine); }
       .sr-group .sr-count { font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; }
-      .sr-list { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px; }
-      .sr-item { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 10px; text-decoration: none; color: inherit; }
-      .sr-item:hover, .sr-item:focus-visible { background: var(--bg-soft); }
-      .sr-list .sr-item + .sr-item { border-top: 1px solid var(--line); }
+      /* Tiap hasil satu tempat: kartu terpisah berjarak + latar bergantian
+         supaya batas antar tempat langsung terlihat, juga di HP. */
+      .sr-list { display: grid; gap: 8px; }
+      .sr-item { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
+      .sr-list .sr-item:nth-child(even) { background: var(--bg-soft); }
+      .sr-item:hover, .sr-item:focus-visible { border-color: var(--clay); }
       .sr-thumb { flex: none; width: 84px; height: 64px; border-radius: 9px; overflow: hidden; background: var(--bg-soft); }
       .sr-thumb img { width: 100%; height: 100%; object-fit: cover; }
       .sr-thumb-empty { display: grid; place-items: center; color: var(--ink-soft); opacity: 0.75; }
       .sr-txt { min-width: 0; }
       .sr-name { display: block; font-weight: 700; font-size: 0.98rem; line-height: 1.35; }
       .sr-desc { display: block; margin-top: 2px; font-size: 0.86rem; line-height: 1.5; color: var(--ink-soft); }
+      /* Label jarak pencarian "dekat <tempat>": perkiraan jarak lurus dari
+         titik pin tempat acuan; entri tanpa titik pin tampil jujur tanpa angka */
+      .sr-jarak { display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px; background: var(--clay-soft); color: var(--clay); font-size: 0.78rem; font-weight: 800; line-height: 1.45; }
+      .sr-jarak.tanpa-pin { background: var(--bg-soft); color: var(--ink-soft); font-weight: 600; }
+      .sr-ket { display: block; margin-top: 3px; font-size: 0.82rem; line-height: 1.5; font-weight: 700; color: var(--pine); }
       .sr-empty { padding: 26px 22px; background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; text-align: center; }
       .sr-empty h3 { margin: 0 0 6px; font-size: 1.08rem; }
       .sr-empty p { margin: 0 auto; color: var(--ink-soft); font-size: 0.93rem; max-width: 52ch; }
       @media (max-width: 560px) {
         .sr-thumb { width: 72px; height: 56px; }
-        .sr-item { gap: 11px; padding: 9px; }
+        .sr-item { gap: 11px; padding: 11px; }
       }
+      /* Pencarian pintar: contoh pertanyaan, jumlah hasil, tombol tampilkan semua */
+      .cari-contoh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+      .cari-contoh .cc-head { font-size: 0.88rem; font-weight: 700; color: var(--pine); margin-right: 2px; }
+      .cari-contoh a { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; text-decoration: none; }
+      .cari-contoh a:hover, .cari-contoh a:focus-visible { border-color: var(--clay); color: var(--clay); }
+      .cari-paham { margin: 0 0 6px; font-size: 0.92rem; line-height: 1.6; color: var(--ink-soft); }
+      .cari-paham b { color: var(--pine); }
+      /* Disclaimer harga: hanya tampil saat hasil menampilkan label harga
+         (beberapa resto tidak menampilkan semua menu + harga di Google) */
+      .cari-disclaimer { margin: 0 0 12px; font-size: 0.85rem; line-height: 1.55; color: var(--ink-soft); }
+      .sr-item.sr-lebih { display: none; }
+      .sr-more { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--clay); font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+      .sr-more:hover, .sr-more:focus-visible { border-color: var(--clay); }
+      .sr-empty .cari-contoh { justify-content: center; margin-top: 14px; }
     </style>
     <style>.img-gagal{display:none!important}</style>
     <script>
@@ -610,9 +631,20 @@
         <h1>Hasil pencarian <span class="hr-q" id="cariQuery"></span></h1>
         <form class="searchbar" id="cariForm" action="cari.html" method="get" role="search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="cariInput" name="q" type="search" placeholder="Cari di semua menu… misalnya “bakso”" aria-label="Cari di semua menu" autocomplete="off" />
+          <input id="cariInput" name="q" type="search" placeholder="Cari atau tanya… mis. “ngopi hujan”" aria-label="Cari atau tanya tempat di Lawang" autocomplete="off" />
           <button type="submit">Cari</button>
         </form>
+        <div class="cari-contoh">
+          <span class="cc-head">Coba tanya:</span>
+          <a href="cari.html?q=makanan%20termurah">makanan termurah</a>
+          <a href="cari.html?q=penginapan%20termurah">penginapan termurah</a>
+          <a href="cari.html?q=kafe%20view%20bagus">kafe view bagus</a>
+          <a href="cari.html?q=kuliner%20rating%20tertinggi">kuliner rating tertinggi</a>
+          <a href="cari.html?q=penginapan%20ada%20kolam%20renang">penginapan ada kolam renang</a>
+          <a href="cari.html?q=kuliner%20buka%20malam">kuliner buka malam</a>
+          <a href="cari.html?q=makanan%20dekat%20dengan%20wisata%20VNR">makanan dekat dengan wisata VNR</a>
+          <a href="cari.html?q=sewa%20motor%2024%20jam">sewa motor 24 jam</a>
+        </div>
       </div>
 
       <section class="cari-body" aria-label="Hasil pencarian">
@@ -874,7 +906,7 @@
         }
         if (svBtn.classList.contains('sv-intro')) {
           var svReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          setTimeout(function () { svBtn.classList.remove('sv-intro'); }, svReduce ? 0 : 5000);
+          setTimeout(function () { svBtn.classList.remove('sv-intro'); }, svReduce ? 0 : 3000);
         }
         svBtn.addEventListener('click', function (e) {
           e.stopPropagation();
@@ -990,7 +1022,7 @@
         }
         if (utBtn.classList.contains('ut-intro')) {
           var utReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          setTimeout(function () { utBtn.classList.remove('ut-intro'); }, utReduce ? 0 : 5000);
+          setTimeout(function () { utBtn.classList.remove('ut-intro'); }, utReduce ? 0 : 3000);
         }
         utBtn.addEventListener('click', function (e) {
           e.stopPropagation();
@@ -1188,14 +1220,30 @@
       }
     </script>
     <script src="search-index.js"></script>
+    <script src="pencarian-pintar.js"></script>
     <script>
-      /* Halaman hasil pencarian lintas menu: query datang dari ?q= di alamat
-         (dari kotak pencarian Beranda atau kotak pencarian di halaman ini).
-         Hasil dikelompokkan per menu — sama seperti pencarian Beranda — tetapi
-         tiap hasil kini menampilkan FOTO tempat itu sendiri (field ke-5 indeks;
-         tempat tanpa foto tampil dengan kotak netral, tidak pernah foto tempat
-         lain). Mengetuk hasil membuka halaman menunya dengan ?q= + penanda &t=
-         nama tempat, jadi halaman tujuan langsung menggulir ke kartunya. */
+      /* Halaman hasil pencarian lintas menu (pencarian pintar tingkat 1):
+         query datang dari ?q= di alamat (dari kotak pencarian Beranda atau
+         kotak pencarian di halaman ini) dan boleh berupa bahasa sehari-hari —
+         mesinnya di pencarian-pintar.js memahami sinonim + maksud kategori,
+         lalu mengurutkan 330 entri yang sudah ada menurut relevansi (nama
+         tempat persis tetap paling atas; tidak ada data/fakta baru).
+         Hasil dikelompokkan per menu (kuliner dipecah lagi per kelompoknya:
+         makanan lengkap, camilan & oleh-oleh, minuman jadi, pasar, bahan
+         mentah, belum jelas — tiap hasil berlabel kelompoknya) dengan FOTO
+         tiap tempat itu sendiri
+         (field ke-5 indeks; tempat tanpa foto tampil dengan kotak netral,
+         tidak pernah foto tempat lain), 15 teratas per menu dulu + tombol
+         "Tampilkan semua" bila sisanya banyak. Pertanyaan "dekat <tempat>"
+         (mis. "makanan dekat dengan wisata VNR") diurutkan menurut jarak
+         lurus dari titik pin tempat acuan: 10 terdekat dulu, tiap hasil
+         berlabel perkiraan jaraknya ("±170 m dari VnR"), sisanya di balik
+         tombol "Tampilkan semua"; entri tanpa titik pin paling bawah
+         dengan catatan jujur, tanpa jarak karangan. Mengetuk hasil membuka
+         halaman menunya dengan ?q= yang aman untuk kartu itu (pertanyaan
+         asli bila bisa disaring di sana, kalau tidak nama tempatnya) plus
+         penanda &t= nama tempat, jadi halaman tujuan langsung menggulir ke
+         kartunya. */
       (function () {
         var box = document.getElementById('cariResults');
         var qEl = document.getElementById('cariQuery');
@@ -1210,67 +1258,112 @@
         function esc(s) {
           return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
-        function searchTokens(q) {
-          return (q || '').trim().toLowerCase().split(/\s+/).filter(function (w) { return !!w; });
+        function bahasaInggris() {
+          try { return localStorage.getItem('visit-lawang-lang') === 'en'; } catch (e) { return false; }
         }
-        function haystackMatches(haystack, q) {
-          var tokens = searchTokens(q);
-          if (!tokens.length) return true;
-          var hay = (haystack || '').toLowerCase();
-          for (var i = 0; i < tokens.length; i++) {
-            if (hay.indexOf(tokens[i]) === -1) return false;
+        var en = bahasaInggris();
+        function contohHtml() {
+          var contoh = (window.VL_PENCARIAN_PINTAR && window.VL_PENCARIAN_PINTAR.contoh) || [];
+          var html = '<div class="cari-contoh"><span class="cc-head">Coba tanya:</span>';
+          for (var i = 0; i < contoh.length; i++) {
+            html += '<a href="cari.html?q=' + encodeURIComponent(contoh[i]) + '">' + esc(contoh[i]) + '</a>';
           }
-          return true;
-        }
-        function hay(it) {
-          return (it[0] + ' ' + it[1] + ' ' + it[2] + ' ' + it[3].split('|').join(' ')).toLowerCase();
+          return html + '</div>';
         }
         var PIN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
-        function itemHtml(page, it) {
+        function itemHtml(page, hit, lebih, hasil) {
+          var it = hit.item;
           /* page di indeks berbentuk "assets/kuliner.html" (relatif ke Beranda);
-             halaman ini berada di folder yang sama, jadi awalan itu dibuang. */
-          var href = String(page).replace(/^assets\//, '') + '?q=' + encodeURIComponent(q) + '&t=' + encodeURIComponent(it[0]);
+             halaman ini berada di folder yang sama, jadi awalan itu dibuang.
+             Daftar campuran "terdekat dari <acuan>": tiap hasil membawa
+             halaman menunya sendiri. */
+          var href = String(hit.page || page).replace(/^assets\//, '') + '?q=' + encodeURIComponent(hit.qParam) + '&t=' + encodeURIComponent(it[0]);
           var thumb = it[4]
             ? '<span class="sr-thumb"><img decoding="async" src="' + esc(it[4]) + '" alt="" loading="lazy" /></span>'
             : '<span class="sr-thumb sr-thumb-empty">' + PIN + '</span>';
-          return '<a class="sr-item" href="' + esc(href) + '">' + thumb +
-            '<span class="sr-txt"><span class="sr-name">' + esc(it[0]) + '</span>' +
-            (it[2] ? '<span class="sr-desc">' + esc(it[2]) + '</span>' : '') + '</span></a>';
+          var jarakHtml = '';
+          if (hasil && hasil.modeJarak && hit.jarak !== undefined) {
+            var formatJarak = window.VL_PENCARIAN_PINTAR.formatJarak;
+            jarakHtml = hit.jarak === null
+              ? '<span class="sr-jarak tanpa-pin">' + esc(formatJarak(null, en)) + '</span>'
+              : '<span class="sr-jarak">' + esc(formatJarak(hit.jarak, en) + (en ? ' from ' : ' dari ') + hasil.acuan.nama) + '</span>';
+          }
+          var menuHtml = (hasil && hasil.modeJarak && hit.menu && hasil.groups[0] && hasil.groups[0].campuran)
+            ? ' <span class="sr-count">· ' + esc(hit.menu) + '</span>' : '';
+          var ketHtml = (hit.keterangan || []).map(function (k) {
+            return '<span class="sr-ket">' + esc(k) + '</span>';
+          }).join('');
+          return '<a class="sr-item' + (lebih ? ' sr-lebih' : '') + '" href="' + esc(href) + '">' + thumb +
+            '<span class="sr-txt"><span class="sr-name">' + esc(it[0]) + menuHtml + '</span>' +
+            (it[2] ? '<span class="sr-desc">' + esc(it[2]) + '</span>' : '') + jarakHtml + ketHtml + '</span></a>';
         }
 
         var IDX = window.VL_SEARCH_INDEX || null;
         if (!q) {
           box.innerHTML = '<div class="sr-empty"><h3>Mau cari apa?</h3>' +
-            '<p>Ketik nama tempat, jenis makanan, atau aktivitas di kotak pencarian di atas, lalu tekan Cari.</p></div>';
+            '<p>Ketik nama tempat, atau tanya dengan bahasa sehari-hari di kotak pencarian di atas, lalu tekan Cari.</p>' +
+            contohHtml() + '</div>';
           return;
         }
-        if (!IDX) {
+        if (!IDX || !window.VL_PENCARIAN_PINTAR) {
           box.innerHTML = '<div class="sr-empty"><h3>Indeks pencarian gagal dimuat</h3>' +
             '<p>Data pencarian tidak dapat dimuat — periksa koneksimu lalu muat ulang halaman ini. Ini bukan berarti tidak ada tempat yang cocok.</p></div>';
           return;
         }
-        var needle = q.toLowerCase();
-        var groups = [];
-        for (var i = 0; i < IDX.length; i++) {
-          var g = IDX[i], hits = [];
-          for (var j = 0; j < g.items.length; j++) {
-            if (haystackMatches(hay(g.items[j]), needle)) hits.push(g.items[j]);
-          }
-          if (hits.length) groups.push({ menu: g.menu, page: g.page, hits: hits });
-        }
-        if (!groups.length) {
+        var hasil = window.VL_PENCARIAN_PINTAR.cari(IDX, q);
+        if (!hasil.groups.length) {
           box.innerHTML = '<div class="sr-empty"><h3>Tidak ada hasil</h3>' +
-            '<p>Tidak ditemukan tempat yang cocok di semua menu. Coba kata kunci lain — misalnya nama tempat, jenis makanan, atau aktivitas.</p></div>';
+            (hasil.catatanJujur ? '<p class="cari-disclaimer">' + esc(hasil.catatanJujur) + '</p>' : '') +
+            '<p>Tidak ditemukan tempat yang cocok di semua menu. Coba nama tempat, jenis makanan, aktivitas, atau salah satu contoh ini:</p>' +
+            contohHtml() + '</div>';
           return;
         }
-        var html = '';
-        for (var a = 0; a < groups.length; a++) {
-          var gr = groups[a];
-          html += '<div class="sr-group"><h3><span>' + esc(gr.menu) + '</span> <span class="sr-count">(' + gr.hits.length + ')</span></h3><div class="sr-list">';
-          for (var b = 0; b < gr.hits.length; b++) html += itemHtml(gr.page, gr.hits[b]);
-          html += '</div></div>';
+        var html = '<p class="cari-paham"><b>' + hasil.total + (en ? ' places found' : ' tempat ditemukan') + '.</b>';
+        if (hasil.kataGagal && hasil.kataGagal.length) {
+          html += ' ' + (en
+            ? 'The word “' + esc(hasil.kataGagal.join('”, “')) + '” was not found; results below come from your other words.'
+            : 'Kata “' + esc(hasil.kataGagal.join('”, “')) + '” tidak ditemukan; hasil di bawah dari kata lainnya.');
+        }
+        html += '</p>';
+        if (hasil.catatanJujur) {
+          html += '<p class="cari-disclaimer">' + esc(hasil.catatanJujur) + '</p>';
+        }
+        if (hasil.disclaimerHarga) {
+          html += '<p class="cari-disclaimer">' + esc(hasil.disclaimerHarga) + '</p>';
+        }
+        /* Mode jarak: tampilkan 10 terdekat dulu, sisanya di balik tombol —
+           jangan tampilkan semua kategori sekaligus. Mode biasa: 15 teratas. */
+        var batasAwal = hasil.modeJarak ? (hasil.batasAwal || 10) : 15;
+        for (var a = 0; a < hasil.groups.length; a++) {
+          var gr = hasil.groups[a];
+          var judulGrup = esc(gr.menu);
+          if (hasil.modeJarak && !gr.campuran) {
+            judulGrup += ' <span class="sr-count">' +
+              esc(en ? '— nearest to ' + hasil.acuan.nama + ' first' : '— terdekat dari ' + hasil.acuan.nama + ' dulu') + '</span>';
+          }
+          html += '<div class="sr-group"><h3><span>' + judulGrup + '</span> <span class="sr-count">(' + gr.hits.length + ')</span></h3><div class="sr-list">';
+          for (var b = 0; b < gr.hits.length; b++) html += itemHtml(gr.page, gr.hits[b], b >= batasAwal, hasil);
+          html += '</div>';
+          if (gr.hits.length > batasAwal) {
+            html += '<button type="button" class="sr-more">' +
+              (hasil.modeJarak
+                ? (en ? 'Show all ' + gr.hits.length + ' in ' + esc(gr.menu) + ' (sorted by distance from ' + esc(hasil.acuan.nama) + ')'
+                      : 'Tampilkan semua ' + gr.hits.length + ' di ' + esc(gr.menu) + ' (urut jarak dari ' + esc(hasil.acuan.nama) + ')')
+                : (en ? 'Show all ' + gr.hits.length + ' in ' + esc(gr.menu) : 'Tampilkan semua ' + gr.hits.length + ' di ' + esc(gr.menu))) +
+              '</button>';
+          }
+          html += '</div>';
         }
         box.innerHTML = html;
+        var tombol = box.querySelectorAll('.sr-more');
+        for (var t = 0; t < tombol.length; t++) {
+          tombol[t].addEventListener('click', function () {
+            var grup = this.parentNode;
+            var tersembunyi = grup.querySelectorAll('.sr-item.sr-lebih');
+            for (var k = 0; k < tersembunyi.length; k++) tersembunyi[k].classList.remove('sr-lebih');
+            this.parentNode.removeChild(this);
+          });
+        }
       })();
     </script>
       <script src="lang.js"></script>

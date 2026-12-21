@@ -354,11 +354,28 @@
         color: var(--pine);
       }
       .ss-count { color: var(--ink-soft); font-weight: 600; letter-spacing: 0; }
-      .sr-item { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: inherit; }
-      .sr-item:hover, .sr-item:focus-visible { background: var(--bg-soft); }
+      /* Tiap hasil satu tempat: garis pembatas + latar bergantian supaya
+         batas antar tempat langsung terlihat, juga di HP. */
+      .sr-item { display: block; padding: 10px; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+      .ss-group .sr-item:nth-of-type(even) { background: var(--bg-soft); }
+      .ss-group + .ss-group { margin-top: 6px; border-top: 2px solid var(--line); }
+      .sr-item:hover, .sr-item:focus-visible { background: var(--bg-soft); outline: 1px solid var(--clay); outline-offset: -1px; }
       .sr-name { display: block; font-weight: 700; font-size: 0.92rem; line-height: 1.35; }
       .sr-desc { display: block; margin-top: 1px; font-size: 0.82rem; line-height: 1.45; color: var(--ink-soft); }
+      /* Label jarak pencarian "dekat <tempat>" di saran Beranda */
+      .sr-jarak { display: block; margin-top: 1px; font-size: 0.8rem; font-weight: 800; line-height: 1.4; color: var(--clay); }
+      .sr-jarak.tanpa-pin { color: var(--ink-soft); font-weight: 600; }
+      .sr-ket { display: block; margin-top: 1px; font-size: 0.8rem; font-weight: 700; line-height: 1.4; color: var(--pine); }
       .search-suggest .sr-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      /* Pencarian pintar: contoh pertanyaan, tautan semua hasil.
+         Disclaimer harga di saran pencarian: hanya saat label harga tampil */
+      .ss-disclaimer { padding: 8px 10px 6px; font-size: 0.78rem; line-height: 1.5; color: var(--ink-soft); }
+      .ss-contoh-head { padding: 8px 10px 6px; font-size: 0.85rem; font-weight: 700; color: var(--pine); }
+      .ss-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px 10px; }
+      .search-suggest .ss-chip { border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink); font: inherit; font-size: 0.8rem; line-height: 1.35; text-align: left; padding: 6px 10px; border-radius: 10px; cursor: pointer; }
+      .search-suggest .ss-chip:hover, .search-suggest .ss-chip:focus-visible { border-color: var(--clay); color: var(--clay); background: var(--bg-soft); }
+      .ss-all { display: block; margin-top: 4px; padding: 10px; border-top: 1px solid var(--line); font-weight: 700; font-size: 0.88rem; color: var(--clay); text-decoration: none; border-radius: 0 0 8px 8px; }
+      .ss-all:hover, .ss-all:focus-visible { background: var(--bg-soft); }
 
       /* ---------- 8 kartu menu berfoto (desktop: Acara = kartu lebar di baris atas, 4 kartu sama besar di baris kedua, 2 kartu sama besar di baris ketiga, Peta lebar penuh terakhir; HP: Peta terakhir lebar penuh) ---------- */
       .menu-cards {
@@ -647,6 +664,65 @@
         .visitor-float img { height: 20px; max-width: 38vw; }
         .visitor-float a { font-size: 0.64rem; }
       }
+      /* ---------- Bar cuaca Lawang melayang (fixed, kanan atas tepat di bawah counter pengunjung; klik membuka rincian 7 hari; data Open-Meteo dimuat malas + cache 3 jam oleh skrip di bawah counter) ---------- */
+      .wx { position: fixed; z-index: 60; top: 126px; right: 14px; }
+      .wx[hidden] { display: none; }
+      .wx-btn {
+        display: flex; align-items: center; gap: 6px;
+        max-width: calc(100vw - 24px);
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 5px 10px 5px 8px; cursor: pointer;
+        font-family: inherit; font-size: 0.72rem; font-weight: 700; line-height: 1.3;
+        box-shadow: var(--shadow); white-space: nowrap;
+      }
+      .wx-btn:hover { border-color: var(--gold); }
+      .wx-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .wx-ic { flex: none; display: grid; place-items: center; color: var(--clay); }
+      .wx-ic svg { width: 17px; height: 17px; }
+      .wx-cond { color: var(--ink-soft); font-weight: 600; }
+      .wx-rain { display: inline-flex; align-items: center; gap: 2px; color: var(--pine); }
+      .wx-rain svg { width: 11px; height: 11px; flex: none; }
+      .wx-chev { flex: none; display: grid; place-items: center; color: var(--ink-soft); transition: transform 0.25s ease; }
+      .wx-chev svg { width: 13px; height: 13px; }
+      .wx-btn[aria-expanded="true"] .wx-chev { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { .wx-chev { transition: none; } }
+      .wx-panel {
+        position: absolute; right: 0; top: calc(100% + 8px);
+        width: min(308px, calc(100vw - 24px));
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 10px 12px 8px;
+      }
+      .wx-panel[hidden] { display: none; }
+      .wx-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+      .wx-head h3 { margin: 0; font-size: 0.8rem; font-weight: 800; letter-spacing: -0.01em; color: var(--pine); }
+      .wx-now { font-size: 0.68rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+      .wx-row {
+        display: grid; grid-template-columns: 74px 1fr auto 52px;
+        align-items: center; gap: 8px;
+        padding: 6px 0; border-top: 1px solid var(--line);
+        font-size: 0.72rem; line-height: 1.35;
+      }
+      .wx-row.today { font-weight: 800; }
+      .wx-day { font-weight: 700; }
+      .wx-day small { display: block; font-size: 0.62rem; font-weight: 600; color: var(--ink-soft); }
+      .wx-what { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--ink-soft); font-weight: 600; }
+      .wx-what .wx-ic svg { width: 16px; height: 16px; }
+      .wx-temp { font-weight: 700; white-space: nowrap; }
+      .wx-temp .lo { color: var(--ink-soft); font-weight: 600; }
+      .wx-row .wx-rain { justify-content: flex-end; font-weight: 700; }
+      .wx-note { margin: 7px 0 2px; font-size: 0.62rem; color: var(--ink-soft); text-align: center; }
+      .wx-note a { color: var(--pine); font-weight: 600; text-decoration: none; }
+      .wx-note a:hover { text-decoration: underline; }
+      @media (max-width: 480px) {
+        .wx { top: 114px; right: 12px; }
+        .wx-btn { font-size: 0.68rem; padding: 4px 9px 4px 7px; }
+      }
+      @media (max-width: 380px) {
+        .wx-cond { display: none; }
+        .wx-row { grid-template-columns: 66px 1fr auto 48px; gap: 6px; }
+      }
       /* ---------- Layanan darurat melayang (tombol kecil kiri bawah + menu popup) ---------- */
       .emg { position: fixed; left: 16px; bottom: 16px; z-index: 70; }
       .emg-btn {
@@ -729,7 +805,7 @@
       }
       .sv-btn svg { flex: none; }
       .sv-btn:hover { filter: brightness(1.12); }
-      /* Label "Suara Pengunjung": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .sv-intro dilepas skrip) */
+      /* Label "Suara Pengunjung": tampil saat halaman dibuka, hilang perlahan setelah 3 detik (kelas .sv-intro dilepas skrip) */
       .sv-btn.sv-intro { width: 153px; border-radius: 999px; }
       .sv-label {
         max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
@@ -816,7 +892,7 @@
       }
       .ut-btn svg { flex: none; }
       .ut-btn:hover { filter: brightness(1.12); }
-      /* Label "Usulkan Tempat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .ut-intro dilepas skrip) */
+      /* Label "Usulkan Tempat": tampil saat halaman dibuka, hilang perlahan setelah 3 detik (kelas .ut-intro dilepas skrip) */
       .ut-btn.ut-intro { width: 146px; border-radius: 999px; }
       .ut-label {
         max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
@@ -967,7 +1043,7 @@
             </div>
             <form class="searchbar" id="homeSearchForm" action="assets/destinasi.html" method="get" role="search">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="homeSearchInput" name="q" type="search" placeholder="Cari di semua menu… misalnya “bakso”" aria-label="Cari di semua menu" autocomplete="off" />
+              <input id="homeSearchInput" name="q" type="search" placeholder="Cari atau tanya… mis. “ngopi hujan”" aria-label="Cari atau tanya tempat di Lawang" autocomplete="off" />
               <button type="submit">Cari</button>
               <div class="search-suggest" id="homeSuggest" hidden role="listbox" aria-label="Saran pencarian"></div>
             </form>
@@ -986,7 +1062,7 @@
                 <span class="cap-title">Wisata
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
-                <span class="cap-desc">Kebun teh, Bukit Kuneer, Arjuno &amp; sumber air — 6 destinasi pilihan.</span>
+                <span class="cap-desc">Kebun teh, Bukit Kuneer, Arjuno &amp; sumber air — 39 destinasi.</span>
                 <span class="slide-dots" id="wisataDots" aria-hidden="true"></span>
               </span>
             </a>
@@ -1208,6 +1284,156 @@
       <a href="https://visitorbadge.io/status?path=https://visitlawang.my.id" target="_blank" rel="noopener">Lihat statistik</a>
     </div>
 
+    <!-- Bar cuaca Lawang melayang: tepat di bawah counter pengunjung; ringkas hari ini, klik membuka rincian 7 hari. Tersembunyi sampai data ada (cache terakhir atau Open-Meteo), jadi gagal/offline tanpa cache tidak merusak halaman. -->
+    <div class="wx" id="wxBox" hidden>
+      <button class="wx-btn" id="wxBtn" type="button" aria-expanded="false" aria-controls="wxPanel" aria-label="Cuaca Lawang hari ini — klik untuk rincian 7 hari">
+        <span class="wx-ic" id="wxIcon" aria-hidden="true"></span>
+        <span id="wxSummary">Cuaca Lawang</span>
+        <span class="wx-cond" id="wxCond"></span>
+        <span class="wx-rain" id="wxRain"></span>
+        <span class="wx-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="wx-panel" id="wxPanel" hidden role="region" aria-label="Prakiraan cuaca Lawang 7 hari">
+        <div class="wx-head">
+          <h3 id="wxTitle">Cuaca Lawang · 7 hari</h3>
+          <span class="wx-now" id="wxNow"></span>
+        </div>
+        <div id="wxRows"></div>
+        <p class="wx-note" id="wxNote"></p>
+      </div>
+    </div>
+    <script>
+      /* Cuaca Lawang 7 hari dari Open-Meteo (gratis, tanpa API key; koordinat
+         pusat Lawang -7,834 / 112,699, zona Asia/Jakarta). Dimuat malas setelah
+         halaman selesai (idle), hasil di-cache 3 jam di localStorage supaya
+         tidak memanggil tiap kunjungan. Cache lama langsung ditampilkan lalu
+         diperbarui di belakang; offline/gagal -> cache terakhir tetap tampil
+         dengan catatan jujur, tanpa cache bar tetap tersembunyi. */
+      (function () {
+        var box = document.getElementById('wxBox');
+        var btn = document.getElementById('wxBtn');
+        var panel = document.getElementById('wxPanel');
+        if (!box || !btn || !panel) return;
+        var EN = document.documentElement.getAttribute('data-lang') === 'en';
+        var T = EN
+          ? { title: 'Lawang weather · 7 days', today: 'Today', rain: 'rain', updated: 'Updated', stale: 'last saved data', source: 'Source', aria: 'Lawang weather today — tap for the 7-day forecast', locale: 'en-GB' }
+          : { title: 'Cuaca Lawang · 7 hari', today: 'Hari ini', rain: 'hujan', updated: 'Diperbarui', stale: 'data tersimpan terakhir', source: 'Sumber', aria: 'Cuaca Lawang hari ini — klik untuk rincian 7 hari', locale: 'id-ID' };
+        btn.setAttribute('aria-label', T.aria);
+        panel.setAttribute('aria-label', T.title);
+        document.getElementById('wxTitle').textContent = T.title;
+
+        /* Kode cuaca WMO -> [ikon, nama ID, nama EN] */
+        var WMO = {
+          0: ['sun', 'Cerah', 'Clear'], 1: ['sun', 'Cerah berawan', 'Mostly clear'],
+          2: ['partly', 'Berawan sebagian', 'Partly cloudy'], 3: ['cloud', 'Berawan', 'Overcast'],
+          45: ['fog', 'Berkabut', 'Fog'], 48: ['fog', 'Berkabut', 'Fog'],
+          51: ['drizzle', 'Gerimis ringan', 'Light drizzle'], 53: ['drizzle', 'Gerimis', 'Drizzle'], 55: ['drizzle', 'Gerimis lebat', 'Heavy drizzle'],
+          56: ['drizzle', 'Gerimis', 'Drizzle'], 57: ['drizzle', 'Gerimis', 'Drizzle'],
+          61: ['rain', 'Hujan ringan', 'Light rain'], 63: ['rain', 'Hujan', 'Rain'], 65: ['rain', 'Hujan lebat', 'Heavy rain'],
+          66: ['rain', 'Hujan', 'Rain'], 67: ['rain', 'Hujan lebat', 'Heavy rain'],
+          71: ['cloud', 'Salju ringan', 'Light snow'], 73: ['cloud', 'Salju', 'Snow'], 75: ['cloud', 'Salju lebat', 'Heavy snow'], 77: ['cloud', 'Salju', 'Snow'],
+          80: ['rain', 'Hujan sesekali', 'Rain showers'], 81: ['rain', 'Hujan sesekali', 'Rain showers'], 82: ['rain', 'Hujan lebat sesekali', 'Heavy showers'],
+          85: ['cloud', 'Salju sesekali', 'Snow showers'], 86: ['cloud', 'Salju sesekali', 'Snow showers'],
+          95: ['thunder', 'Badai petir', 'Thunderstorm'], 96: ['thunder', 'Badai petir', 'Thunderstorm'], 99: ['thunder', 'Badai petir', 'Thunderstorm']
+        };
+        function wmo(code) { return WMO[code] || ['cloud', EN ? 'Cloudy' : 'Berawan', 'Cloudy']; }
+        var CLOUD = '<path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.3A4 4 0 0 0 7 19Z"/>';
+        var ICONS = {
+          sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+          partly: '<circle cx="8" cy="7" r="3"/><path d="M8 1.5v1.6M2.5 7h1.6M4.1 3.1l1.1 1.1"/><path d="M18.5 20a3.8 3.8 0 0 0 .3-7.58 5 5 0 0 0-9.7 1.1A3.4 3.4 0 0 0 10 20Z"/>',
+          cloud: CLOUD,
+          fog: CLOUD + '<path d="M5 21h14"/>',
+          drizzle: CLOUD + '<path d="M8.5 21h.01M12.5 21h.01M16.5 21h.01"/>',
+          rain: CLOUD + '<path d="m8.5 20-1 2M12.5 20l-1 2M16.5 20l-1 2"/>',
+          thunder: CLOUD + '<path d="M12.5 15.5 10 19h2.2l-1 3 3.8-4h-2.3l1.3-2.5Z"/>'
+        };
+        function icon(name) {
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.cloud) + '</svg>';
+        }
+        var DROP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Z"/></svg>';
+        function num(v) { return (v === null || v === undefined || isNaN(v)) ? null : Math.round(v); }
+
+        var shownAt = 0, shownStale = false;
+        function render(data, fetchedAt, stale) {
+          if (!data || !data.daily || !data.daily.time || !data.daily.time.length) return false;
+          var d = data.daily, cur = data.current || {};
+          var code = (cur.weather_code !== undefined && cur.weather_code !== null) ? cur.weather_code : d.weather_code[0];
+          var info = wmo(code);
+          var tempNow = num(cur.temperature_2m);
+          var rainToday = num(d.precipitation_probability_max && d.precipitation_probability_max[0]);
+          document.getElementById('wxIcon').innerHTML = icon(info[0]);
+          document.getElementById('wxSummary').textContent = 'Lawang' + (tempNow !== null ? ' ' + tempNow + '°C' : '');
+          document.getElementById('wxCond').textContent = EN ? info[2] : info[1];
+          document.getElementById('wxRain').innerHTML = rainToday !== null ? DROP + '<span>' + rainToday + '%</span>' : '';
+          document.getElementById('wxNow').textContent = tempNow !== null ? (EN ? 'Now ' : 'Sekarang ') + tempNow + '°C' : '';
+
+          var html = '';
+          for (var i = 0; i < Math.min(7, d.time.length); i++) {
+            var dt = new Date(d.time[i] + 'T12:00:00+07:00');
+            var day = i === 0 ? T.today : dt.toLocaleDateString(T.locale, { weekday: 'long', timeZone: 'Asia/Jakarta' });
+            var date = dt.toLocaleDateString(T.locale, { day: 'numeric', month: 'short', timeZone: 'Asia/Jakarta' });
+            var w = wmo(d.weather_code[i]);
+            var hi = num(d.temperature_2m_max[i]), lo = num(d.temperature_2m_min[i]);
+            var rp = num(d.precipitation_probability_max && d.precipitation_probability_max[i]);
+            html += '<div class="wx-row' + (i === 0 ? ' today' : '') + '">'
+              + '<span class="wx-day">' + day + '<small>' + date + '</small></span>'
+              + '<span class="wx-what"><span class="wx-ic">' + icon(w[0]) + '</span><span>' + (EN ? w[2] : w[1]) + '</span></span>'
+              + '<span class="wx-temp">' + (hi !== null ? hi + '°' : '–') + ' <span class="lo">/ ' + (lo !== null ? lo + '°' : '–') + '</span></span>'
+              + '<span class="wx-rain">' + (rp !== null ? DROP + '<span>' + rp + '%</span>' : '') + '</span>'
+              + '</div>';
+          }
+          document.getElementById('wxRows').innerHTML = html;
+          var when = new Date(fetchedAt).toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
+          document.getElementById('wxNote').innerHTML =
+            T.source + ': <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · '
+            + T.updated + ' ' + when + ' WIB' + (stale ? ' · ' + T.stale : '');
+          shownAt = fetchedAt; shownStale = stale;
+          box.hidden = false;
+          return true;
+        }
+
+        btn.addEventListener('click', function () {
+          var open = panel.hidden;
+          panel.hidden = !open;
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!panel.hidden && !box.contains(e.target)) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+        });
+
+        var KEY = 'visit-lawang-cuaca', MAX_AGE = 3 * 60 * 60 * 1000, cache = null;
+        try { cache = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { cache = null; }
+        var fresh = cache && cache.t && (Date.now() - cache.t < MAX_AGE);
+        if (cache && cache.data) render(cache.data, cache.t, !fresh);
+        if (fresh) return;
+
+        function fetchWeather() {
+          var url = 'https://api.open-meteo.com/v1/forecast?latitude=-7.834&longitude=112.699'
+            + '&current=temperature_2m,weather_code'
+            + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+            + '&timezone=Asia%2FJakarta&forecast_days=7';
+          fetch(url).then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+          }).then(function (data) {
+            var now = Date.now();
+            if (render(data, now, false)) {
+              try { localStorage.setItem(KEY, JSON.stringify({ t: now, data: data })); } catch (e) { /* abaikan */ }
+            }
+          }).catch(function () {
+            /* Gagal/offline: cache terakhir (bila ada) sudah tampil dengan
+               catatan jujur; tanpa cache bar tetap tersembunyi. */
+            if (shownAt && !shownStale) { /* data segar sudah tampil, biarkan */ }
+          });
+        }
+        if ('requestIdleCallback' in window) requestIdleCallback(fetchWeather, { timeout: 3000 });
+        else setTimeout(fetchWeather, 1200);
+      })();
+    </script>
+
     <script>
       (function () {
         var header = document.getElementById('siteHeader');
@@ -1243,26 +1469,35 @@
       })();
     </script>
     <script>
-      /* Pencarian Beranda lintas menu: kotak pencarian di hero kini mencari ke SEMUA
-         halaman daftar (Wisata, Kuliner & Oleh-Oleh, Sejarah, Penginapan, Hiburan,
-         Persewaan) sekaligus — bukan hanya Wisata seperti sebelumnya.
-         - Indeks ringkasnya (assets/search-index.js: nama + lokasi + deskripsi singkat
-           + tag tiap tempat, sama seperti yang dicocokkan pencarian di halaman Wisata)
-           dimuat MALAS hanya saat pengunjung menyentuh kotak pencarian, supaya muatan
-           awal Beranda tetap ringan.
-         - Saat mengetik: saran muncul di bawah kotak, terkelompok per menu dengan
-           label + jumlah hasil — SEMUA hasil yang cocok ditampilkan per menu (tanpa
-           batas jumlah); menu tanpa hasil disembunyikan. Panel saran bisa di-scroll
-           di dalam panel (tinggi maks. 65vh) supaya daftar panjang tidak mendorong
-           isi halaman.
-         - Mengetuk saran/hasil membuka halaman menunya dengan ?q= terpasang, jadi
-           daftar di halaman itu langsung tersaring oleh kata yang sama — plus
-           penanda &t= berisi nama tempat yang dipilih, supaya halaman tujuan
-           langsung menggulir ke kartu tempat itu dan menyorotnya sebentar.
-         - Tombol Cari/Enter: pengunjung dibawa ke halaman hasil pencarian
-           khusus (assets/cari.html?q=...) yang menampilkan daftar hasil lengkap
-           terkelompok per menu, lengkap dengan foto tiap tempat. Beranda sendiri
-           tidak lagi menampilkan daftar hasil.
+      /* Pencarian pintar Beranda lintas menu: kotak pencarian di hero mencari ke
+         SEMUA halaman daftar (Wisata, Kuliner & Oleh-Oleh, Sejarah, Penginapan,
+         Hiburan, Persewaan) sekaligus, dan memahami bahasa sehari-hari —
+         misalnya "tempat ngopi hujan", "penginapan dekat stasiun", "kuliner
+         murah keluarga" (sinonim + maksud kategori di assets/pencarian-pintar.js;
+         kuliner dipisah kelompoknya — makanan seporsi lengkap berlauk, camilan
+         & oleh-oleh, minuman jadi, bahan mentah/belum jelas berlabel terpisah —
+         jadi "makanan termurah" tidak dimenangkan onde-onde/kerupuk dan
+         "kopi termurah" tidak dimenangkan kopi bubuk,
+         tanpa server/API, hasil tetap 330 entri yang sudah ada, terurut relevansi;
+         nama tempat persis tetap paling atas).
+         - Indeks ringkas (assets/search-index.js) + mesin pencariannya dimuat
+           MALAS hanya saat pengunjung menyentuh kotak pencarian, supaya muatan
+           awal Beranda tetap ringan; keduanya ikut precache service worker
+           jadi pencarian tetap jalan offline.
+         - Kotak disentuh saat kosong: contoh pertanyaan tampil sebagai petunjuk.
+         - Saat mengetik: saran terkelompok per menu (6 teratas per menu +
+           jumlah hasil + catatan pemahaman), panel bisa di-scroll di dalam
+           panel (tinggi maks. 65vh) supaya tidak mendorong isi halaman.
+           Pertanyaan "dekat <tempat>" (mis. "makanan dekat dengan wisata
+           VNR") menampilkan 6 terdekat dari titik pin tempat acuan itu,
+           berlabel perkiraan jaraknya; daftar lengkapnya (10 terdekat
+           dulu + tombol tampilkan semua) di halaman hasil pencarian.
+         - Mengetuk hasil membuka halaman menunya dengan ?q= yang aman untuk
+           kartu itu (pertanyaan asli bila bisa disaring di sana, kalau tidak
+           nama tempatnya) plus penanda &t=, jadi halaman tujuan langsung
+           menggulir ke kartu tempat itu dan menyorotnya sebentar.
+         - Tombol Cari/Enter: ke halaman hasil pencarian khusus
+           (assets/cari.html?q=...) dengan daftar lengkap + foto tiap tempat.
          - Bila indeks gagal dimuat, formulir kembali ke perilaku lama (kirim ke
            halaman Wisata) supaya pencarian tidak pernah mati total. */
       (function () {
@@ -1280,80 +1515,112 @@
           waiters.push(cb);
           if (loading) return;
           loading = true;
-          var s = document.createElement('script');
-          s.src = 'assets/search-index.js';
-          s.onload = function () {
+          var sisa = 2, gagal = false;
+          function selesai() {
+            if (--sisa > 0) return;
             IDX = window.VL_SEARCH_INDEX || null;
-            if (!IDX) loadFailed = true;
-            flush();
-          };
-          s.onerror = function () { loadFailed = true; flush(); };
-          document.head.appendChild(s);
-        }
-        function flush() {
-          loading = false;
-          var w = waiters; waiters = [];
-          for (var i = 0; i < w.length; i++) w[i]();
+            if (!IDX || gagal) loadFailed = true;
+            loading = false;
+            var w = waiters; waiters = [];
+            for (var i = 0; i < w.length; i++) w[i]();
+          }
+          ['assets/search-index.js', 'assets/pencarian-pintar.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.src = src;
+            s.onload = selesai;
+            s.onerror = function () { gagal = true; selesai(); };
+            document.head.appendChild(s);
+          });
         }
 
-        function searchTokens(q) {
-          return (q || '').trim().toLowerCase().split(/\s+/).filter(function (w) { return !!w; });
-        }
-        function haystackMatches(haystack, q) {
-          var tokens = searchTokens(q);
-          if (!tokens.length) return true;
-          var hay = (haystack || '').toLowerCase();
-          for (var i = 0; i < tokens.length; i++) {
-            if (hay.indexOf(tokens[i]) === -1) return false;
-          }
-          return true;
-        }
-        function hay(it) {
-          return (it[0] + ' ' + it[1] + ' ' + it[2] + ' ' + it[3].split('|').join(' ')).toLowerCase();
-        }
-        function searchAll(q) {
-          q = (q || '').trim().toLowerCase();
-          if (!q || !IDX) return [];
-          var out = [];
-          for (var i = 0; i < IDX.length; i++) {
-            var g = IDX[i], hits = [];
-            for (var j = 0; j < g.items.length; j++) {
-              if (haystackMatches(hay(g.items[j]), q)) hits.push(g.items[j]);
-            }
-            if (hits.length) out.push({ menu: g.menu, page: g.page, hits: hits });
-          }
-          return out;
-        }
         function esc(s) {
           return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
-        function itemHtml(page, q, it) {
+        function bahasaInggris() {
+          try { return localStorage.getItem('visit-lawang-lang') === 'en'; } catch (e) { return false; }
+        }
+        function itemHtml(page, hit, hasil) {
+          var it = hit.item;
           /* &t=<nama tempat>: penanda kartu tujuan — halaman menu menggulir langsung
-             ke kartu itu dan menyorotnya sebentar (lihat blok "?t=" di tiap halaman menu). */
-          return '<a class="sr-item" href="' + page + '?q=' + encodeURIComponent(q) + '&t=' + encodeURIComponent(it[0]) + '">' +
-            '<span class="sr-name">' + esc(it[0]) + '</span>' +
+             ke kartu itu dan menyorotnya sebentar (lihat blok "?t=" di tiap halaman menu).
+             Daftar campuran "terdekat dari <acuan>": tiap hasil membawa
+             halaman menunya sendiri. */
+          var en = bahasaInggris();
+          var jarakHtml = '';
+          if (hasil && hasil.modeJarak && hit.jarak !== undefined) {
+            var formatJarak = window.VL_PENCARIAN_PINTAR.formatJarak;
+            jarakHtml = hit.jarak === null
+              ? '<span class="sr-jarak tanpa-pin">' + esc(formatJarak(null, en)) + '</span>'
+              : '<span class="sr-jarak">' + esc(formatJarak(hit.jarak, en) + (en ? ' from ' : ' dari ') + hasil.acuan.nama +
+                  (hasil.groups[0] && hasil.groups[0].campuran && hit.menu ? ' · ' + hit.menu : '')) + '</span>';
+          }
+          var ketHtml = (hit.keterangan || []).map(function (k) {
+            return '<span class="sr-ket">' + esc(k) + '</span>';
+          }).join('');
+          return '<a class="sr-item" href="' + (hit.page || page) + '?q=' + encodeURIComponent(hit.qParam) + '&t=' + encodeURIComponent(it[0]) + '">' +
+            '<span class="sr-name">' + esc(it[0]) + '</span>' + jarakHtml + ketHtml +
             (it[2] ? '<span class="sr-desc">' + esc(it[2]) + '</span>' : '') + '</a>';
         }
         function groupHead(menu, count) {
           return '<span>' + esc(menu) + '</span> <span class="ss-count">(' + count + ')</span>';
         }
 
+        /* ---------- Contoh pertanyaan saat kotak kosong ---------- */
+        function showContoh() {
+          var contoh = (window.VL_PENCARIAN_PINTAR && window.VL_PENCARIAN_PINTAR.contoh) ||
+            ['makanan termurah', 'penginapan termurah', 'kafe view bagus',
+             'kuliner rating tertinggi', 'penginapan ada kolam renang', 'kuliner buka malam',
+             'makanan dekat dengan wisata VNR', 'sewa motor 24 jam'];
+          var html = '<div class="ss-contoh-head">Coba tanya:</div><div class="ss-chips">';
+          for (var i = 0; i < contoh.length; i++) {
+            html += '<button type="button" class="ss-chip" data-q="' + esc(contoh[i]) + '">' + esc(contoh[i]) + '</button>';
+          }
+          box.innerHTML = html + '</div>';
+          box.hidden = false;
+        }
+        box.addEventListener('click', function (e) {
+          var chip = (e.target && e.target.closest) ? e.target.closest('.ss-chip') : null;
+          if (!chip) return;
+          e.stopPropagation(); /* isi panel diganti di bawah; klik ini bukan klik di luar kotak */
+          input.value = chip.getAttribute('data-q') || '';
+          input.focus();
+          showSuggest();
+        });
+
         /* ---------- Saran saat mengetik ---------- */
         function hideSuggest() { box.hidden = true; box.innerHTML = ''; }
         function showSuggest() {
           var q = input.value;
-          if (q.trim().length < 2) { hideSuggest(); return; }
+          if (q.trim().length < 2) { showContoh(); return; }
           loadIndex(function () {
-            if (loadFailed || document.activeElement !== input) { hideSuggest(); return; }
+            if (loadFailed || !form.contains(document.activeElement)) { hideSuggest(); return; }
             if (input.value !== q) return; /* teks sudah berubah lagi; kejadian input berikutnya yang menggambar */
-            var groups = searchAll(q);
-            if (!groups.length) { hideSuggest(); return; }
+            var hasil = window.VL_PENCARIAN_PINTAR.cari(IDX, q);
+            var en = bahasaInggris();
             var html = '';
-            for (var i = 0; i < groups.length; i++) {
-              var g = groups[i];
+            /* Catatan jujur singkat (data yang belum ada) tampil juga saat
+               hasil kosong, mis. "pecel" / "dekat sini" / "sewa sound". */
+            if (hasil.catatanJujur) {
+              html += '<div class="ss-disclaimer">' + esc(hasil.catatanJujur) + '</div>';
+            }
+            if (!hasil.groups.length) {
+              if (html) { box.innerHTML = html; box.hidden = false; } else hideSuggest();
+              return;
+            }
+            if (hasil.disclaimerHarga) {
+              html += '<div class="ss-disclaimer">' + esc(hasil.disclaimerHarga) + '</div>';
+            }
+            var tampil = 0;
+            for (var i = 0; i < hasil.groups.length; i++) {
+              var g = hasil.groups[i];
               html += '<div class="ss-group"><div class="ss-head">' + groupHead(g.menu, g.hits.length) + '</div>';
-              for (var j = 0; j < g.hits.length; j++) html += itemHtml(g.page, q.trim(), g.hits[j]);
+              var batas = Math.min(g.hits.length, 6);
+              for (var j = 0; j < batas; j++) { html += itemHtml(g.page, g.hits[j], hasil); tampil++; }
               html += '</div>';
+            }
+            if (hasil.total > tampil) {
+              html += '<a class="ss-all" href="assets/cari.html?q=' + encodeURIComponent(q.trim()) + '">' +
+                (en ? 'See all ' + hasil.total + ' results →' : 'Lihat semua ' + hasil.total + ' hasil →') + '</a>';
             }
             box.innerHTML = html;
             box.hidden = false;
@@ -1362,9 +1629,12 @@
         input.addEventListener('input', showSuggest);
         input.addEventListener('focus', function () {
           loadIndex(function () {});
-          if (input.value.trim().length >= 2) showSuggest();
+          if (input.value.trim().length >= 2) showSuggest(); else showContoh();
         });
-        document.addEventListener('click', function (e) { if (!form.contains(e.target)) hideSuggest(); });
+        document.addEventListener('click', function (e) {
+          if (e.target && e.target.isConnected === false) return; /* sasaran sudah diganti isi panel */
+          if (!form.contains(e.target)) hideSuggest();
+        });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideSuggest(); });
 
         /* ---------- Cari/Enter: ke halaman hasil pencarian khusus ---------- */
@@ -1666,7 +1936,7 @@
         }
         if (svBtn.classList.contains('sv-intro')) {
           var svReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          setTimeout(function () { svBtn.classList.remove('sv-intro'); }, svReduce ? 0 : 5000);
+          setTimeout(function () { svBtn.classList.remove('sv-intro'); }, svReduce ? 0 : 3000);
         }
         svBtn.addEventListener('click', function (e) {
           e.stopPropagation();
@@ -1782,7 +2052,7 @@
         }
         if (utBtn.classList.contains('ut-intro')) {
           var utReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          setTimeout(function () { utBtn.classList.remove('ut-intro'); }, utReduce ? 0 : 5000);
+          setTimeout(function () { utBtn.classList.remove('ut-intro'); }, utReduce ? 0 : 3000);
         }
         utBtn.addEventListener('click', function (e) {
           e.stopPropagation();

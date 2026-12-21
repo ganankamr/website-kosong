@@ -372,7 +372,7 @@
       }
       .sv-btn svg { flex: none; }
       .sv-btn:hover { filter: brightness(1.12); }
-      /* Label "Suara Pengunjung": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .sv-intro dilepas skrip) */
+      /* Label "Suara Pengunjung": tampil saat halaman dibuka, hilang perlahan setelah 3 detik (kelas .sv-intro dilepas skrip) */
       .sv-btn.sv-intro { width: 153px; border-radius: 999px; }
       .sv-label {
         max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
@@ -459,7 +459,7 @@
       }
       .ut-btn svg { flex: none; }
       .ut-btn:hover { filter: brightness(1.12); }
-      /* Label "Usulkan Tempat": tampil saat halaman dibuka, hilang perlahan setelah 5 detik (kelas .ut-intro dilepas skrip) */
+      /* Label "Usulkan Tempat": tampil saat halaman dibuka, hilang perlahan setelah 3 detik (kelas .ut-intro dilepas skrip) */
       .ut-btn.ut-intro { width: 146px; border-radius: 999px; }
       .ut-label {
         max-width: 0; margin-left: 0; opacity: 0; overflow: hidden;
@@ -1474,7 +1474,7 @@
         }
         if (svBtn.classList.contains('sv-intro')) {
           var svReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          setTimeout(function () { svBtn.classList.remove('sv-intro'); }, svReduce ? 0 : 5000);
+          setTimeout(function () { svBtn.classList.remove('sv-intro'); }, svReduce ? 0 : 3000);
         }
         svBtn.addEventListener('click', function (e) {
           e.stopPropagation();
@@ -1590,7 +1590,7 @@
         }
         if (utBtn.classList.contains('ut-intro')) {
           var utReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          setTimeout(function () { utBtn.classList.remove('ut-intro'); }, utReduce ? 0 : 5000);
+          setTimeout(function () { utBtn.classList.remove('ut-intro'); }, utReduce ? 0 : 3000);
         }
         utBtn.addEventListener('click', function (e) {
           e.stopPropagation();
