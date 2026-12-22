@@ -18,7 +18,7 @@
    - Navigasi memakai navigation preload bila tersedia; JS/CSS diperbarui di latar belakang
      dengan revalidasi (cache: 'no-cache'), gambar fetch biasa.
    Naikkan nomor versi CACHE_NAME setiap kali isi situs berubah besar, supaya cache lama dibuang saat activate. */
-var CACHE_NAME = 'visit-lawang-v122';
+var CACHE_NAME = 'visit-lawang-v123';
 
 var PRECACHE_URLS = [
   './',
