@@ -74,6 +74,21 @@
    menampilkan semua menu + harganya di Google, jadi harga bisa berubah
    dan menu lain yang lebih murah/mahal mungkin ada — cek langsung ke
    tempatnya. Pencarian tanpa label harga tidak membawa disclaimer itu.
+   Gabungan syarat yang tidak ada yang tercatat memenuhi semuanya (mis.
+   "wisata gratis keluarga": gratis ada, ramah anak ada, gabungannya
+   kosong) tidak lagi halaman kosong: hasil terdekatnya tampil dipisah
+   per syarat berlabel ("gratis masuk saja", "ramah anak saja") dengan
+   catatan jujur bahwa belum ada yang memenuhi semuanya sekaligus.
+   Frasa "tahun baru/natal/liburan akhir tahun/new year/christmas"
+   dipahami sebagai maksud merayakan (hiburan malam, kafe buka malam,
+   acara, penginapan — jam tutup terdata paling malam didahulukan),
+   bukan kata "baru" yang menangkap nama tempat; jadwal acara khusus
+   liburannya belum terdata dan dikatakan apa adanya. Kata
+   "hujan/rain" mengutamakan tempat indoor lintas menu (playground
+   indoor, kafe, museum/sejarah, karaoke, billiard) walau pertanyaan
+   menyebut "wisata", dan yang luar ruang diturunkan urutannya.
+   "Stasiun Lawang/stasiun/station" (termasuk "near Lawang station")
+   dikenali sebagai titik acuan jarak seperti nama tempat lain.
    Dipakai Beranda (dimuat malas bersama search-index.js saat kotak pencarian
    disentuh) dan halaman hasil (assets/cari.html). Keduanya tetap ringan dan
    jalan offline lewat precache service worker. */
@@ -101,7 +116,7 @@
    'apa mana saja juga bisa mau ingin pengen hendak lagi kalau kalo saat ketika pas saya sini aku ' +
    'lawang malang jawa timur kabupaten kecamatan berapa sekarang khas fasilitas punya memiliki terdapat dilengkapi menyediakan ' +
    'the a an in at on of for to with from and or but also plus facilities facility included including available please find show looking want need there any has have that ' +
-   'place places thing things around friendly me').split(' ').forEach(function (w) { BUANG[w] = 1; });
+   'place places thing things around friendly me where when what which how').split(' ').forEach(function (w) { BUANG[w] = 1; });
 
   /* Maksud kategori + sinonim (termasuk padanan KBBI/bahasa sehari-hari:
      kue = camilan = cake = kudapan = snack = jajan = jajanan, makan =
@@ -133,10 +148,11 @@
       kelompok: 'bahan',
       paham: ['“kopi bubuk/bahan mentah” → bahan belum jadi saja', 'ground coffee/raw ingredients → unprepared ingredients only'] },
     { kata: ['hujan', 'gerimis', 'mendung', 'berteduh', 'teduh', 'kehujanan', 'indoor', 'indoors', 'rain', 'rainy'],
-      istilah: ['dalam ruangan', 'indoor'], menu: { 'Kuliner & Oleh²': 10, 'Hiburan': 8 },
-      tag: ['Kafe', 'Kopi', 'Indoor', 'Karaoke Keluarga', 'Rental PS & Game', 'Billiard', 'Gym & Fitness', 'Museum'],
+      istilah: ['dalam ruangan', 'indoor'], menu: { 'Kuliner & Oleh²': 10, 'Hiburan': 8, 'Sejarah': 8 },
+      tag: ['Kafe', 'Kopi', 'Indoor', 'Playground Anak', 'Karaoke Keluarga', 'Rental PS & Game', 'Billiard', 'Gym & Fitness', 'Museum'],
       hujan: true,
-      paham: ['“hujan” → tempat berteduh / di dalam ruangan didahulukan', '“rain” → sheltered / indoor places first'] },
+      paham: ['“hujan” → tempat indoor lintas menu didahulukan (playground indoor, kafe, museum, karaoke, billiard); yang luar ruang diturunkan',
+              '“rain” → indoor places across categories first (indoor playgrounds, cafés, museum, karaoke, billiards); outdoor places pushed down'] },
     { kata: ['cerah', 'sunny', 'terang'],
       istilah: [], menu: { 'Wisata': 10 }, tag: ['Pemandangan', 'Spot Foto'],
       paham: ['“cerah” → wisata luar ruang didahulukan', '“cerah” → outdoor sights first'] },
@@ -270,6 +286,15 @@
     { kata: ['malam', 'larut', 'begadang', 'night', 'late', 'latenight', 'midnight', 'nightlife'],
       istilah: ['malam', '24 jam'], tag: ['Buka 24 Jam', 'Hiburan Malam'], saringan: 'bukaMalam',
       paham: ['“buka malam” → hanya yang jam buka terdatanya sampai malam / 24 jam yang ditampilkan', 'open at night → only places whose recorded hours run late / 24 hours are shown'] },
+    { kata: ['tahunbaru', 'natal', 'nataru', 'christmas', 'merayakan', 'rayakan', 'perayaan', 'celebrate', 'celebrating', 'celebration'],
+      istilah: ['hiburan malam', 'karaoke', 'kafe', 'acara', 'perayaan', 'hotel'], istilahBobot: 0.8,
+      menu: { 'Hiburan': 34, 'Acara': 30, 'Kuliner & Oleh²': 26, 'Penginapan': 16 },
+      tag: ['Hiburan Malam', 'Karaoke Keluarga', 'Karaoke', 'Billiard', 'Musik Live', 'Kafe', 'Buka 24 Jam', 'Acara'],
+      tahunBaru: true,
+      catatan: ['Jadwal acara khusus Natal/tahun baru belum terdata di situs; yang tampil hiburan malam, kafe buka malam, acara, dan penginapan yang terdata — jam khusus liburan cek langsung ke tempatnya.',
+                'No dated Christmas/New Year event schedule is recorded on this site yet; recorded nightlife, late-opening cafés, events, and places to stay are shown — check holiday hours directly with the place.'],
+      paham: ['“tahun baru/natal” → hiburan malam, kafe buka malam, acara & penginapan didahulukan (jam tutup terdata paling malam di atas)',
+              '“new year/christmas” → nightlife, late-opening cafés, events & places to stay first (latest recorded closing time on top)'] },
     { kata: ['buka', 'jam', 'jambuka', 'operasional', 'open', 'opening', 'hours'],
       istilah: [], saringan: 'jamBuka',
       paham: ['“jam buka” → hanya yang jam bukanya terdata yang ditampilkan, beserta jamnya', 'opening hours → only places with recorded hours are shown, with their hours'] },
@@ -469,7 +494,7 @@
   var LUAR_RUANG = {};
   ['Pendakian', 'Bukit', 'Pemandangan', 'Camping', 'Camping Ground', 'Pemandian',
    'Kolam Renang', 'Lapangan', 'Waterpark', 'Air Terjun', 'Sumber Air', 'Spot Foto',
-   'Gunung', 'Kebun Teh', 'Tea Walk', 'Sepak Bola', 'Outbound', 'Paralayang']
+   'Gunung', 'Kebun Teh', 'Tea Walk', 'Sepak Bola', 'Outbound', 'Paralayang', 'Taman', 'Lapangan']
     .forEach(function (t) { LUAR_RUANG[t.toLowerCase()] = 1; });
 
   /* Tag penanda pilihan hemat (untuk kata "murah" — hanya urutan, bukan klaim harga). */
@@ -517,7 +542,16 @@
      Dipakai pahami() dan cariAcuan(), supaya "lodging close to the
      station" dan "penginapan dekat stasiun" sama-sama dikenali acuannya. */
   function frasaSinonim(q) {
-    return norm(q).replace(/\bhidden gems?\b/g, 'hiddengem')
+    return norm(q).replace(/\b(liburan|perayaan|malam) (akhir )?tahun baru\b/g, 'tahunbaru')
+                 .replace(/\bliburan akhir tahun\b/g, 'tahunbaru')
+                 .replace(/\bakhir tahun\b/g, 'tahunbaru')
+                 .replace(/\btahun baru\b/g, 'tahunbaru')
+                 .replace(/\bnew years?( eve| day)?\b/g, 'tahunbaru')
+                 .replace(/\bchristmas( eve| day)?\b/g, 'natal')
+                 .replace(/\blawang station\b/g, 'stasiun lawang')
+                 .replace(/\bstation lawang\b/g, 'stasiun lawang')
+                 .replace(/\bstasiun kereta( api)?\b/g, 'stasiun')
+                 .replace(/\bhidden gems?\b/g, 'hiddengem')
                  .replace(/\bpermata tersembunyi\b/g, 'hiddengem')
                  .replace(/\bspot foto\b/g, 'spotfoto')
                  .replace(/\bwork(ing)? from cafe\b/g, 'wfc')
@@ -655,7 +689,7 @@
     var kecuali = [];      /* kata setelah "tanpa/bukan/jangan" */
     var paham = [];
     var kataIsi = [];      /* kata bermakna dari pengunjung (untuk cek tak ketemu) */
-    var hujan = false, murah = false, adaSpesifik = false;
+    var hujan = false, murah = false, adaSpesifik = false, tahunBaru = false;
     var urut = null, urutKuat = -1;   /* maksud urutan: 'harga'|'rating'|'ramai' */
     var saringan = [];                /* maksud saringan: view/wifi/parkir/... */
     var adaKolam = false, adaBagus = false, viewKata = null, kataSpesifik = [], istilahSpesifik = [];
@@ -723,6 +757,7 @@
         if (aturan.kelompok) kelompokSet[aturan.kelompok] = 1;
         if (aturan.kulinerUmum) kulinerUmum = true;
         if (aturan.hujan) hujan = true;
+        if (aturan.tahunBaru) tahunBaru = true;
         if (aturan.murah) murah = true;
         if (aturan.kolam) adaKolam = true;
         if (aturan.bagus) adaBagus = true;
@@ -765,7 +800,7 @@
     else if (kelompokDisebut.length > 1) kulinerUmum = true;
     return {
       frasa: norm(q), istilah: istilah, menuPoin: menuPoin, tagUnggul: tagUnggul,
-      kecuali: kecuali, paham: paham, kataIsi: kataIsi, hujan: hujan, murah: murah,
+      kecuali: kecuali, paham: paham, kataIsi: kataIsi, hujan: hujan, murah: murah, tahunBaru: tahunBaru,
       adaSpesifik: adaSpesifik, urut: urut, saringan: saringan, viewKata: viewKata, kataSpesifik: kataSpesifik,
       istilahSpesifik: istilahSpesifik,
       kelompokKuliner: kelompokKuliner, kulinerUmum: kulinerUmum, catatan: catatan
@@ -813,12 +848,31 @@
     var skorTag = 0;
     tagList.forEach(function (t) {
       if (p.tagUnggul[t]) skorTag += p.tagUnggul[t];
-      if (p.hujan && LUAR_RUANG[t]) skorTag -= 16;
       if (p.murah && HEMAT[t]) skorTag += 12;
     });
     if (skorTag > 36) skorTag = 36;
     if (skorTag < -40) skorTag = -40;
     var skor = skorIstilah + skorTag + (p.menuPoin[menu] || 0);
+    if (p.hujan) {
+      /* Hujan: indoor lintas menu di atas, luar ruang di bawah — cukup
+         kuat untuk mengalahkan poin kategori "wisata" sekalipun, supaya
+         "wisata anak saat hujan" tidak lagi dipimpin tempat outdoor.
+         Bukti indoor hanya dari tag terdata / kata indoor di datanya;
+         playground di fasilitas wisata outdoor (mis. waterpark) tidak
+         dihitung indoor. */
+      var indoor = /(^|\|)(indoor|playground anak|karaoke keluarga|karaoke|billiard|biliar|rental ps[^|]*|gym[^|]*|museum|kafe|kedai kopi)(\||$)/.test(tagList.join('|')) ||
+        /\bindoor\b|dalam ruangan/.test(nama + ' ' + desc);
+      var luar = tagList.filter(function (t) { return LUAR_RUANG[t]; }).length;
+      if (indoor) skor += 38;
+      skor -= Math.min(54, luar * 18);
+    }
+    if (p.tahunBaru) {
+      /* Merayakan tahun baru/natal: yang jam tutup terdatanya paling
+         malam didahulukan di kelompoknya (kafe buka malam, karaoke
+         sampai dini hari); tanpa jam terdata tidak dikarang. */
+      var tutup = jamTutup(it);
+      if (tutup !== null) skor += tutup >= 24 ? 30 : tutup >= 23 ? 24 : tutup >= 22 ? 18 : tutup >= 21 ? 12 : 0;
+    }
     /* Nama persis / semua kata ada di nama: selalu di atas. */
     if (p.frasa && nama === p.frasa) skor += 600;
     else if (p.frasa && nama.indexOf(p.frasa) !== -1) skor += 260;
@@ -1223,6 +1277,23 @@
     return !!(tahun && parseInt(tahun[1], 10) <= 1999);
   }
 
+  /* Nama syarat saringan untuk pengunjung (ID/EN). */
+  var LABEL_SARINGAN = {
+    kolam: ['kolam renang', 'a swimming pool'], wifi: ['Wi-Fi', 'Wi-Fi'],
+    parkir: ['parkir', 'parking'], parkirLuas: ['parkir luas', 'spacious parking'],
+    musholla: ['musholla', 'a prayer room (musholla)'], ac: ['AC', 'air conditioning (AC)'],
+    sarapan: ['sarapan', 'breakfast'], ramahAnak: ['ramah anak', 'child-friendly'],
+    syariah: ['syariah', 'sharia compliance'], view: ['pemandangan/view', 'a view'],
+    gratis: ['gratis masuk', 'free entry'], bukaMalam: ['buka sampai malam', 'late-night opening hours'],
+    buka24: ['buka 24 jam', '24-hour opening'],
+    bukaSekarang: ['sedang buka sekarang menurut jam terdata', 'being open now according to recorded hours'],
+    bukaHariIni: ['buka hari ini menurut jam terdata', 'being open today according to recorded hours'],
+    jamBuka: ['jam buka terdata', 'recorded opening hours'],
+    healing: ['suasana sejuk/santai yang terdata', 'a recorded cool/relaxing setting'],
+    piknik: ['tempat piknik yang terdata', 'a recorded picnic spot'],
+    liveMusic: ['live music', 'live music'], rombongan: ['menerima rombongan', 'group visits']
+  };
+
   /* Saringan yang cocok untuk satu entri + label fasilitas/tag yang jadi
      buktinya (ditampilkan apa adanya, dari data entri itu sendiri). */
   function saringanCocok(it, p) {
@@ -1358,6 +1429,11 @@
       if (buka24(it)) ket.push(en ? 'Open 24 hours (recorded)' : 'Buka 24 jam (terdata)');
       else if (it[11]) ket.push((en ? 'Recorded hours: ' : 'Jam buka terdata: ') + it[11]);
       else ket.push(en ? 'opening hours not recorded yet' : 'jam buka belum terdata');
+    } else if (p.tahunBaru && (buka24(it) || it[11])) {
+      /* Tahun baru/natal: jam buka terdata adalah keterangan kuncinya. */
+      ket.push(buka24(it)
+        ? (en ? 'Open 24 hours (recorded)' : 'Buka 24 jam (terdata)')
+        : (en ? 'Recorded hours: ' : 'Jam buka terdata: ') + it[11]);
     }
     if (sar && sar.label.length) {
       var unik = sar.label.filter(function (t, i) { return sar.label.indexOf(t) === i; });
@@ -1650,6 +1726,9 @@
     if (penanda === -1) return null;
     var mulai = penanda + 1;
     while (mulai < token.length && (token[mulai] === 'dengan' || token[mulai] === 'dari' || token[mulai] === 'ke' || token[mulai] === 'di' || token[mulai] === 'to' || token[mulai] === 'the' || token[mulai] === 'a' || token[mulai] === 'an')) mulai++;
+    /* Kata pengisi di depan nama acuan dilewati ("near Lawang station",
+       "dekat daerah stasiun"): acuannya kata sesudahnya. */
+    while (mulai + 1 < token.length && BUANG[token[mulai]]) mulai++;
     /* Lewati kata penjelas kategori di depan nama acuan ("wisata VNR"). */
     var dilewati = 0;
     while (dilewati < 2 && mulai + 1 < token.length && PENJELAS_ACUAN[token[mulai]]) { mulai++; dilewati++; }
@@ -1775,23 +1854,8 @@
       /* Syarat/fasilitas adalah saringan keras: jelaskan kenapa daftarnya
          pendek/kosong, supaya tidak dikira tempat lain ikut disembunyikan
          tanpa alasan. */
-      var labelSaringan = {
-        kolam: ['kolam renang', 'a swimming pool'], wifi: ['Wi-Fi', 'Wi-Fi'],
-        parkir: ['parkir', 'parking'], parkirLuas: ['parkir luas', 'spacious parking'],
-        musholla: ['musholla', 'a prayer room (musholla)'], ac: ['AC', 'air conditioning (AC)'],
-        sarapan: ['sarapan', 'breakfast'], ramahAnak: ['ramah anak', 'child-friendly facilities'],
-        syariah: ['syariah', 'sharia compliance'], view: ['pemandangan/view', 'a view'],
-        gratis: ['gratis masuk', 'free entry'], bukaMalam: ['buka sampai malam', 'late-night opening hours'],
-        buka24: ['buka 24 jam', '24-hour opening'],
-        bukaSekarang: ['sedang buka sekarang menurut jam terdata', 'being open now according to recorded hours'],
-        bukaHariIni: ['buka hari ini menurut jam terdata', 'being open today according to recorded hours'],
-        jamBuka: ['jam buka terdata', 'recorded opening hours'],
-        healing: ['suasana sejuk/santai yang terdata', 'a recorded cool/relaxing setting'],
-        piknik: ['tempat piknik yang terdata', 'a recorded picnic spot'],
-        liveMusic: ['live music', 'live music'], rombongan: ['menerima rombongan', 'group visits']
-      };
       var syarat = p.saringan.map(function (x) {
-        return (labelSaringan[x] || [x, x])[en ? 1 : 0];
+        return (LABEL_SARINGAN[x] || [x, x])[en ? 1 : 0];
       }).join(en ? ' + ' : ' + ');
       var adaTakCocok = groups.some(function (g) {
         return g.hits.some(function (h) { return !h.sarCocok; });
@@ -1831,13 +1895,14 @@
      hasil membatasi tampilan awalnya ke 10 terdekat + tombol tampilkan
      semua. Tanpa kategori yang jelas, semua tempat tampil sebagai satu
      daftar terdekat campuran (tiap hasil membawa menu + halamannya). */
-  function cari(IDX, q) {
+  function cariInti(IDX, q, opsi) {
     var en = bahasaInggris();
-    if (IDX) q = koreksiTypo(IDX, q);
-    var acuan = IDX ? cariAcuan(IDX, q) : null;
-    var p = pahami(acuan ? acuan.sisa : q);
+    if (IDX && !opsi) q = koreksiTypo(IDX, q);
+    var acuan = opsi ? (opsi.acuan || null) : (IDX ? cariAcuan(IDX, q) : null);
+    var p = (opsi && opsi.p) ? opsi.p : pahami(acuan ? acuan.sisa : q);
     var kosong = { groups: [], total: 0, paham: p.paham, kataIsi: p.kataIsi,
-                   catatanJujur: IDX ? catatanJujurUntuk(IDX, p, [], en) : null };
+                   catatanJujur: IDX ? catatanJujurUntuk(IDX, p, [], en) : null,
+                   _p: p, _acuan: acuan, _kataGagal: [] };
     if (!IDX) return kosong;
     if (!p.kataIsi.length && !(acuan && acuan.lat !== null)) {
       /* Hanya menyebut acuan tanpa titik pin ("dekat Pasar Lawang"):
@@ -1869,6 +1934,11 @@
     IDX.forEach(function (g) { maksPoinSemua = Math.max(maksPoinSemua, p.menuPoin[g.menu] || 0); });
     function menuIkutMaksud(menu) {
       if (!adaMaksud || p.adaSpesifik) return false;
+      /* Hujan: maksud saringannya (mis. ramah anak) berlaku lintas menu
+         yang disebut/diarahkan hujan, bukan hanya kategori terkuat —
+         playground indoor & karaoke keluarga harus bisa mengalahkan
+         wisata outdoor pada "wisata anak saat hujan". */
+      if (p.hujan) return (p.menuPoin[menu] || 0) > 0;
       var poin = p.menuPoin[menu] || 0;
       if (maksPoinSemua >= 40) return poin >= 40;
       if (maksPoinSemua >= 12) return poin === maksPoinSemua;
@@ -2021,7 +2091,8 @@
         kataIsi: p.kataIsi, kataGagal: kataGagal,
         disclaimerHarga: disclaimerHarga(groupsJarak, p, en),
         catatanJujur: catatanJujurUntuk(IDX, p, groupsJarak, en),
-        modeJarak: true, acuan: { nama: acuan.nama, menu: acuan.menu }, batasAwal: 10
+        modeJarak: true, acuan: { nama: acuan.nama, menu: acuan.menu }, batasAwal: 10,
+        _p: p, _acuan: acuan, _kataGagal: kataGagal
       };
     }
 
@@ -2042,13 +2113,13 @@
     IDX.forEach(function (g, gi) {
       /* Kategori disebut + maksud urutan/saringan: fokus ke kategori itu
          saja ("wisata termurah", "kafe 24 jam" tidak dicampuri menu lain). */
-      if (adaMaksud && maksPoinSemua >= 12 && (p.menuPoin[g.menu] || 0) < maksPoinSemua &&
+      if (adaMaksud && !p.hujan && maksPoinSemua >= 12 && (p.menuPoin[g.menu] || 0) < maksPoinSemua &&
           !g.items.some(function (it) { return norm(it[0]) === norm(q); })) return;
       var hits = [];
       g.items.forEach(function (it, ii) {
         var s = skorEntri(it, g.menu, p);
         if (!s || !cocokSpesifik(it)) return;
-        if (!s.cocok && !(bolehKategoriSaja && p.menuPoin[g.menu] >= 40) && !menuIkutMaksud(g.menu)) return;
+        if (!s.cocok && !(bolehKategoriSaja && !p.tahunBaru && p.menuPoin[g.menu] >= 40) && !menuIkutMaksud(g.menu)) return;
         if (s.skor < 10 && !menuIkutMaksud(g.menu)) return;
         var hay = norm(it[0] + ' ' + it[1] + ' ' + it[2] + ' ' + String(it[3] || '').split('|').join(' '));
         var qAman = p.kataIsi.every(function (w) { return hay.indexOf(w) !== -1; });
@@ -2057,6 +2128,14 @@
         var namaKuat = kataNama.length > 0 && kataNama.every(function (w) {
           return norm(it[0]).indexOf(w) !== -1;
         });
+        /* Tahun baru/natal diarahkan ke hiburan malam, kafe buka malam,
+           acara, dan penginapan: menu lain (persewaan 24 jam, wisata,
+           sejarah) tidak ikut hanya karena tag/jamnya, kecuali kategori
+           itu memang disebut sendiri ("wisata tahun baru") atau namanya
+           disebut pengunjung. */
+        if (p.tahunBaru && !persis && !namaKuat &&
+            ['Hiburan', 'Acara', 'Kuliner & Oleh²', 'Penginapan'].indexOf(g.menu) === -1 &&
+            (p.menuPoin[g.menu] || 0) < 40) return;
         /* SARINGAN KERAS syarat/fasilitas: bila pertanyaan menyebut syarat
            tertentu (kolam renang, wifi, parkir, musholla, ramah anak,
            syariah, AC, sarapan, view, buka malam, dll — ID maupun EN),
@@ -2110,7 +2189,15 @@
        terbaik tiap menu (menurut kunci urutan bila ada maksud urutan). */
     groups.sort(function (a, b) {
       var d = (b.persis ? 1 : 0) - (a.persis ? 1 : 0) ||
-              (b.namaKuat ? 1 : 0) - (a.namaKuat ? 1 : 0) || b.poin - a.poin;
+              (b.namaKuat ? 1 : 0) - (a.namaKuat ? 1 : 0);
+      if (d) return d;
+      /* Hujan/tahun baru: kelompok dengan hasil terbaik di atas (indoor /
+         buka paling malam), bukan kategori yang kebetulan disebut —
+         "wisata anak saat hujan" dipimpin Hiburan indoor, bukan Wisata. */
+      if ((p.hujan || p.tahunBaru) && !(a.menuAsal && a.menuAsal === b.menuAsal)) {
+        return b.hits[0].skor - a.hits[0].skor || b.poin - a.poin || a.urut - b.urut;
+      }
+      d = b.poin - a.poin;
       if (d) return d;
       /* Subkelompok kuliner urutannya tetap makanan lengkap, camilan,
          minuman jadi, pasar, bahan, belum jelas — harga camilan yang
@@ -2148,7 +2235,70 @@
     return {
       groups: groups, total: total, paham: pahamAkhir, kataIsi: p.kataIsi, kataGagal: kataGagal,
       disclaimerHarga: disclaimerHarga(groups, p, en),
-      catatanJujur: catatanJujurUntuk(IDX, p, groups, en)
+      catatanJujur: catatanJujurUntuk(IDX, p, groups, en),
+      _p: p, _acuan: acuan, _kataGagal: kataGagal
+    };
+  }
+
+  /* Gabungan syarat kosong -> hasil terdekat per syarat. Saringan keras
+     tetap keras untuk gabungannya: tidak ada tempat yang ditampilkan
+     seolah memenuhi semuanya. Tapi halaman kosong juga tidak membantu
+     bila tiap syaratnya sendiri-sendiri ada hasilnya ("wisata gratis
+     keluarga": gratis 4, ramah anak 6, gabungannya 0) — tampilkan
+     keduanya terpisah berlabel syaratnya, dengan catatan jujur bahwa
+     belum ada yang tercatat memenuhi semuanya sekaligus. Satu syarat
+     saja yang kosong tetap kosong + catatan (mis. sewa sound), dan kata
+     spesifik yang tidak ketemu tidak ditutupi hasil terdekat ini. */
+  function cari(IDX, q) {
+    var hasil = cariInti(IDX, q, null);
+    var p = hasil._p;
+    if (!IDX || hasil.total > 0 || !p || !p.saringan || p.saringan.length < 2 ||
+        (hasil._kataGagal && hasil._kataGagal.length)) return hasil;
+    var en = bahasaInggris();
+    var groups = [], total = 0, disclaimer = null, pahamSub = null, terlihat = {};
+    p.saringan.forEach(function (s) {
+      var p2 = {};
+      for (var k in p) p2[k] = p[k];
+      p2.saringan = [s];
+      p2.paham = (p.paham || []).slice();
+      var sub = cariInti(IDX, q, { p: p2, acuan: hasil._acuan || null });
+      if (!sub.total) return;
+      if (!pahamSub) pahamSub = sub.paham;
+      if (!disclaimer) disclaimer = sub.disclaimerHarga;
+      var label = (LABEL_SARINGAN[s] || [s, s])[en ? 1 : 0];
+      sub.groups.forEach(function (g) {
+        var hits = g.hits.filter(function (h) {
+          var kunci = (h.menu || g.menuAsal || g.menu) + '|' + h.item[0];
+          if (terlihat[kunci]) return false;
+          terlihat[kunci] = 1;
+          return true;
+        });
+        if (!hits.length) return;
+        var g2 = {};
+        for (var kk in g) g2[kk] = g[kk];
+        g2.hits = hits;
+        g2.menu = g.menu + ' (' + (en ? label + ' only' : label + ' saja') + ')';
+        groups.push(g2);
+        total += hits.length;
+      });
+    });
+    if (!groups.length) return hasil;
+    var syarat = p.saringan.map(function (x) {
+      return (LABEL_SARINGAN[x] || [x, x])[en ? 1 : 0];
+    }).join(' + ');
+    var catatan = (p.catatan && p.catatan.length ? p.catatan.join(' ') + ' ' : '') + (en
+      ? 'No place is recorded as meeting all of these at once (' + syarat + ') in the site data, so the nearest results are shown separately per requirement — each group only meets the requirement in its label. Not recorded does not necessarily mean unavailable.'
+      : 'Belum ada tempat yang tercatat memenuhi semuanya sekaligus (' + syarat + ') di data situs, jadi yang ditampilkan hasil terdekatnya, dipisah per syarat — tiap kelompok hanya memenuhi syarat pada labelnya. Belum tercatat bukan berarti pasti tidak ada.');
+    var paham = (hasil.modeJarak && pahamSub ? pahamSub : hasil.paham || []).slice();
+    paham.push(en
+      ? 'combined requirements empty → nearest results shown separately per requirement'
+      : 'gabungan syarat kosong → hasil terdekat ditampilkan terpisah per syarat');
+    return {
+      groups: groups, total: total, paham: paham.slice(0, 8),
+      kataIsi: hasil.kataIsi, kataGagal: hasil.kataGagal,
+      disclaimerHarga: disclaimer, catatanJujur: catatan,
+      modeJarak: hasil.modeJarak || false, acuan: hasil.acuan, batasAwal: hasil.batasAwal,
+      _p: p, _acuan: hasil._acuan, _kataGagal: hasil._kataGagal
     };
   }
 
