@@ -83,7 +83,15 @@
    dipahami sebagai maksud merayakan (hiburan malam, kafe buka malam,
    acara, penginapan — jam tutup terdata paling malam didahulukan),
    bukan kata "baru" yang menangkap nama tempat; jadwal acara khusus
-   liburannya belum terdata dan dikatakan apa adanya. Kata
+   liburannya belum terdata dan dikatakan apa adanya. Tetapi bila
+   pertanyaan sudah menyebut kategori spesifik (penginapan/hotel,
+   oleh-oleh, kuliner, wisata, sewa, dll), kata natal/tahun baru itu
+   hanya menambah catatan jujur jadwal liburan — hasil dan urutan
+   kelompoknya mengikuti kategori yang disebut, tanpa kelompok
+   perayaan yang menyisip di depan atau menggelembungkan hasil.
+   "Liburan/natal + keluarga/anak" (tanpa kategori spesifik lain)
+   menampilkan yang ramah anak lintas menu — Wisata, Hiburan anak,
+   lalu Penginapan ramah anak — bukan satu menu saja. Kata
    "hujan/rain" mengutamakan tempat indoor lintas menu (playground
    indoor, kafe, museum/sejarah, karaoke, billiard) walau pertanyaan
    menyebut "wisata", dan yang luar ruang diturunkan urutannya.
@@ -679,6 +687,28 @@
                  .replace(/\b24 jam\b/g, '24jam');
   }
 
+  /* Aturan maksud kategori/aktivitas spesifik, dikenali dari kata pemicu
+     pertamanya di ATURAN. Bila pertanyaan sudah menyebut salah satunya,
+     kata natal/tahun baru tidak lagi menyisipkan kelompok perayaan
+     (hiburan malam/kafe/acara/penginapan) di depan kategori yang
+     diminta — ia hanya menambah catatan jujur jadwal liburan. Kata
+     penjelas murni (termurah, rating, gratis, wifi, kolam renang, buka
+     malam, dll) tidak termasuk: "termurah natal" tetap maksud
+     merayakan yang diurutkan harganya. */
+  var KEPALA_KATEGORI = {};
+  ('ngopi kopibubuk hujan cerah penginapan kuliner makanan camilan minuman wisata ' +
+   'sejarah hiburan sewa ps oleholeh sarapan nugas camping mendaki sunrise senja foto ' +
+   'sejuk motor mobil kamera tenda sound grill kendaraan bakso roti durian karaoke ' +
+   'futsal sepakbola billiard mancing pasar romantis belajar religi belanja healing ' +
+   'hiddengem aesthetic piknik nongkrong makanankhas mewah outdoor bangunantua ' +
+   'tiketmasuk acara').split(' ').forEach(function (w) { KEPALA_KATEGORI[w] = 1; });
+  /* Kata liburan umum (bukan nama kategori Wisata): "liburan keluarga"
+     maksudnya liburan bersama keluarga lintas menu, sedangkan "wisata
+     keluarga" memang meminta kategori Wisata saja. */
+  var LIBURAN_UMUM = {};
+  ('liburan libur jalanjalan rekreasi tamasya pelesir trip travel journey getaway ' +
+   'vacation holiday').split(' ').forEach(function (w) { LIBURAN_UMUM[w] = 1; });
+
   function pahami(q) {
     var en = bahasaInggris();
     var frasa = frasaSinonim(q);
@@ -707,6 +737,43 @@
       if (paham.indexOf(teks) === -1 && paham.length < 6) paham.push(teks);
     }
 
+    /* Pindai dulu maksud keseluruhannya, karena urutan kata bebas:
+       "natal untuk penginapan" sama artinya dengan "penginapan untuk
+       natal". Kata yang dikecualikan ("tanpa ..."), kata pengisi, dan
+       kata patokan sesudah "dekat/near" tidak dihitung sebagai maksud
+       kategori yang diminta. */
+    var adaKataTahunBaru = false, adaKategoriSpesifik = false;
+    var adaKeluarga = false, adaLiburanUmum = false;
+    (function () {
+      var kecualiBerikut = 0, patokan = false;
+      mentah.forEach(function (w) {
+        if (kecualiBerikut > 0) { kecualiBerikut--; return; }
+        if (w === 'tanpa' || w === 'bukan' || w === 'jangan' || w === 'without' || w === 'no') {
+          kecualiBerikut = 1; return;
+        }
+        if (w === 'dekat' || w === 'deket' || w === 'dekatnya' || w === 'sekitar' || w === 'sekitaran' || w === 'terdekat' || w === 'sebelah' || w === 'samping' || w === 'berdekatan' || w === 'near' || w === 'nearby' || w === 'close') { patokan = true; return; }
+        if (w === 'paling' || BUANG[w]) { patokan = false; return; }
+        var b = batang(w);
+        var aturan = aturanUntuk(w) || (b !== w ? aturanUntuk(b) : null);
+        if (!patokan && aturan) {
+          if (aturan.tahunBaru) adaKataTahunBaru = true;
+          else if (LIBURAN_UMUM[w] || LIBURAN_UMUM[b]) adaLiburanUmum = true;
+          else if (aturan.keluarga) adaKeluarga = true;
+          else if (KEPALA_KATEGORI[aturan.kata[0]]) adaKategoriSpesifik = true;
+        }
+        patokan = false;
+      });
+    })();
+    /* "Liburan/natal + keluarga/anak" tanpa kategori spesifik lain:
+       ramah anak lintas menu (Wisata, Hiburan anak, Penginapan ramah
+       anak), bukan Wisata saja gara-gara kata "liburan" dan bukan
+       Hiburan saja gara-gara kata "natal". */
+    var keluargaLintas = adaKeluarga && (adaLiburanUmum || adaKataTahunBaru) && !adaKategoriSpesifik;
+    /* Kategori spesifik sudah disebut (atau maksudnya keluarga lintas
+       menu): natal/tahun baru cukup jadi catatan jujur jadwal liburan,
+       tanpa poin menu/istilah/tag perayaan dan tanpa bonus jam tutup. */
+    var tahunBaruCatatanSaja = adaKataTahunBaru && (adaKategoriSpesifik || keluargaLintas);
+
     for (var i = 0; i < mentah.length; i++) {
       var w = mentah[i];
       if (w === 'tanpa' || w === 'bukan' || w === 'jangan' || w === 'without' || w === 'no') {
@@ -733,13 +800,37 @@
       }
       patokanBerikut = false;
       kataIsi.push(w);
-      tambahIstilah(w, bobot);
       var b = batang(w);
-      if (b !== w) tambahIstilah(b, bobot * 0.8);
       var aturan = aturanUntuk(w) || (b !== w ? aturanUntuk(b) : null);
+      /* Kata liburan umum pada maksud keluarga lintas menu dan kata
+         natal/tahun baru yang hanya jadi catatan tidak ikut dicari
+         sebagai istilah, supaya tidak menarik kelompok lain masuk. */
+      var liburanUmumKata = keluargaLintas && (LIBURAN_UMUM[w] || LIBURAN_UMUM[b]);
+      var tahunBaruSajaKata = !!(aturan && aturan.tahunBaru && tahunBaruCatatanSaja);
+      if (!liburanUmumKata && !tahunBaruSajaKata) {
+        tambahIstilah(w, bobot);
+        if (b !== w) tambahIstilah(b, bobot * 0.8);
+      }
       if (aturan && aturanDipakai.indexOf(aturan) !== -1) aturan = null;
       if (aturan) {
         aturanDipakai.push(aturan);
+        if (liburanUmumKata) continue; /* poin kategori Wisata tidak dipakai; urutan kelompok diatur di bawah */
+        if (tahunBaruSajaKata) {
+          if (!adaPatokan) tambahPaham(keluargaLintas ? [
+            '“natal/tahun baru” → jadwal liburan belum terdata; hasil ramah anak lintas menu, tanpa kelompok perayaan tambahan',
+            '“christmas/new year” → holiday schedule not recorded yet; child-friendly results across categories, with no extra celebration groups'] : [
+            '“natal/tahun baru” → jadwal liburan belum terdata; hasil mengikuti kategori yang disebut, tanpa kelompok perayaan tambahan',
+            '“christmas/new year” → holiday schedule not recorded yet; results follow the category you named, with no extra celebration groups']);
+          var teksCatatanSaja = en
+            ? 'No dated Christmas/New Year event schedule is recorded on this site yet; ' +
+              (keluargaLintas ? 'child-friendly places across categories are shown' : 'results follow the category you named') +
+              ' — check holiday hours directly with the place.'
+            : 'Jadwal acara khusus Natal/tahun baru belum terdata di situs; ' +
+              (keluargaLintas ? 'yang tampil tempat ramah anak lintas menu' : 'yang tampil mengikuti kategori yang kamu sebut') +
+              ' — jam khusus liburan cek langsung ke tempatnya.';
+          if (catatan.indexOf(teksCatatanSaja) === -1) catatan.push(teksCatatanSaja);
+          continue;
+        }
         var ib = (aturan.istilahBobot || 0.55) * bobot;
         (aturan.istilah || []).forEach(function (t) { tambahIstilah(t, ib); });
         if (aturan.menu) {
@@ -775,6 +866,21 @@
         }
       }
     }
+    if (keluargaLintas) {
+      /* Urutan kelompoknya Wisata, Hiburan anak, lalu Penginapan ramah
+         anak; poinnya hanya penentu urutan itu (ketiga menu tetap ikut
+         saringan ramah anak di cariInti lewat tanda keluargaLintas). */
+      menuPoin['Wisata'] = Math.max(menuPoin['Wisata'] || 0, 14);
+      menuPoin['Hiburan'] = 13;
+      menuPoin['Penginapan'] = 12;
+      var pahamLintas = en
+        ? '“holiday/christmas + family” → child-friendly places across categories: Wisata, kids’ Hiburan & child-friendly Penginapan'
+        : '“liburan/natal + keluarga” → ramah anak lintas menu: Wisata, Hiburan anak & Penginapan ramah anak';
+      if (paham.indexOf(pahamLintas) === -1) {
+        paham.unshift(pahamLintas);
+        if (paham.length > 6) paham.pop();
+      }
+    }
     /* "kafe view bagus": "bagus" menempel ke view, bukan minta urutan rating. */
     if (adaBagus && saringan.indexOf('view') !== -1) {
       if (urut === 'rating' && urutKuat <= 15) { urut = null; urutKuat = -1; }
@@ -801,6 +907,7 @@
     return {
       frasa: norm(q), istilah: istilah, menuPoin: menuPoin, tagUnggul: tagUnggul,
       kecuali: kecuali, paham: paham, kataIsi: kataIsi, hujan: hujan, murah: murah, tahunBaru: tahunBaru,
+      keluargaLintas: keluargaLintas,
       adaSpesifik: adaSpesifik, urut: urut, saringan: saringan, viewKata: viewKata, kataSpesifik: kataSpesifik,
       istilahSpesifik: istilahSpesifik,
       kelompokKuliner: kelompokKuliner, kulinerUmum: kulinerUmum, catatan: catatan
@@ -1939,6 +2046,10 @@
          playground indoor & karaoke keluarga harus bisa mengalahkan
          wisata outdoor pada "wisata anak saat hujan". */
       if (p.hujan) return (p.menuPoin[menu] || 0) > 0;
+      /* Liburan/natal + keluarga: saringan ramah anak berlaku di Wisata,
+         Hiburan, dan Penginapan sekaligus, walau poin urutan kelompoknya
+         sengaja dibuat berjenjang. */
+      if (p.keluargaLintas) return menu === 'Wisata' || menu === 'Hiburan' || menu === 'Penginapan';
       var poin = p.menuPoin[menu] || 0;
       if (maksPoinSemua >= 40) return poin >= 40;
       if (maksPoinSemua >= 12) return poin === maksPoinSemua;
@@ -1973,7 +2084,11 @@
         var poin = p.menuPoin[g.menu] || 0;
         if (poin > maksPoin) maksPoin = poin;
       });
-      if (maksPoin >= 40) {
+      if (p.keluargaLintas) {
+        /* Liburan/natal + keluarga dekat suatu tempat: ketiga menu ramah
+           anaknya tetap ikut, diurutkan jarak di kelompoknya masing-masing. */
+        menuTarget = ['Wisata', 'Hiburan', 'Penginapan'];
+      } else if (maksPoin >= 40) {
         menuTarget = IDX.filter(function (g) { return (p.menuPoin[g.menu] || 0) >= 40; }).map(function (g) { return g.menu; });
       } else if (maksPoin >= 12) {
         menuTarget = IDX.filter(function (g) { return (p.menuPoin[g.menu] || 0) === maksPoin; }).map(function (g) { return g.menu; });
@@ -2113,7 +2228,7 @@
     IDX.forEach(function (g, gi) {
       /* Kategori disebut + maksud urutan/saringan: fokus ke kategori itu
          saja ("wisata termurah", "kafe 24 jam" tidak dicampuri menu lain). */
-      if (adaMaksud && !p.hujan && maksPoinSemua >= 12 && (p.menuPoin[g.menu] || 0) < maksPoinSemua &&
+      if (adaMaksud && !p.hujan && !p.keluargaLintas && maksPoinSemua >= 12 && (p.menuPoin[g.menu] || 0) < maksPoinSemua &&
           !g.items.some(function (it) { return norm(it[0]) === norm(q); })) return;
       var hits = [];
       g.items.forEach(function (it, ii) {
