@@ -13,7 +13,7 @@
    untuk semua kategori (Wisata, Kuliner & Oleh², Sejarah, Penginapan,
    Hiburan, Persewaan, Acara). Berkas ini hanya MEMAHAMI
    kata-katanya (sinonim Bahasa Indonesia + maksud kategori, urutan, dan
-   saringan) lalu mengurutkan 330 entri yang sudah ada di
+   saringan) lalu mengurutkan 331 entri yang sudah ada di
    assets/search-index.js. Maksud yang datanya belum ada (mis. pecel, sewa
    sound, ramah lansia/difabel, tanggal buka tempat, kecepatan Wi-Fi,
    jadwal acara bertanggal, lokasi pengguna untuk "dekat sini") tidak
@@ -991,7 +991,7 @@
      Kata penanda jarak + nama tempat sesudahnya, misalnya "makanan dekat
      dengan wisata VNR" (acuan: entri VnR), "penginapan dekat stasiun"
      (acuan: Stasiun Lawang), "kuliner terdekat dari Hotel Niagara".
-     Nama acuan dicocokkan ke nama 330 entri yang ada — persis dulu, lalu
+     Nama acuan dicocokkan ke nama 331 entri yang ada — persis dulu, lalu
      awal nama, lalu nama yang memuat frasa itu — sesudah kata penjelas
      kategori di depannya ("wisata VNR", "destinasi Kebun Teh Wonosari")
      dilewati. Frasa yang terlalu umum ("dekat hotel", "dekat villa")
