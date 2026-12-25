@@ -667,7 +667,7 @@
       <div class="wrap page-head">
         <span class="kicker">Destinasi</span>
         <h1>Tempat-tempat yang wajib masuk <em>daftar kunjunganmu</em></h1>
-        <p>39 destinasi di Lawang dan sekitarnya dalam 5 kategori — gunung &amp; bukit, sumber &amp; air terjun, pemandian, edukasi, dan taman &amp; agrowisata. Klik kartu mana pun untuk keterangan lengkap, info praktis, dan arahan peta.</p>
+        <p>40 destinasi di Lawang dan sekitarnya dalam 5 kategori — gunung &amp; bukit, sumber &amp; air terjun, pemandian, edukasi, dan taman &amp; agrowisata. Klik kartu mana pun untuk keterangan lengkap, info praktis, dan arahan peta.</p>
         <form class="searchbar" id="searchForm" role="search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="searchInput" type="search" placeholder="Cari destinasi…" aria-label="Cari destinasi" />
@@ -895,7 +895,7 @@
         function modalPillsHtml(list) { return list.map(function (t) { return '<a class="tpill" data-tag="' + escAttr(t) + '" href="?tag=' + encodeURIComponent(t) + '">' + tagIcon(t) + esc(t) + '</a>'; }).join(''); }
         function tagsHtml(d) { var t = tagsOf(d); return t.length ? '<span class="card-tags">' + pillsHtml(t) + '</span>' : ''; }
         /* ---------- Fasilitas: field terpisah dari tag (d.fas pada entri) — chip outline netral, bukan pil mint, tidak memfilter ---------- */
-        var FAS_PATHS = { 'Hotel Bintang 4': P.bed, 'Convention': P.users, 'Rooftop Cafe': P.coffee, 'Pos Pendakian': P.flag, 'Posko Pendakian': P.flag, 'Pos Tiket': P.ticket, 'Kolam Mandi': P.waves, 'Kolam Pemandian': P.waves, 'Kolam Renang (Beach Pool)': P.waves, 'Kolam Anak': P.waves, 'Mini Waterboom': P.waves, 'Playground': P.smile, 'Taman Bermain': P.smile, 'Mushola': P.church, 'Warung': P.coffee, 'Cottage': P.home, 'Kabin': P.home, 'Kapel': P.church, 'Aula Pertemuan': P.users, 'Pendopo': P.home, 'Area Kemah': P.tent, 'Area Camping': P.tent, 'Area Parkir': P.car, 'Listrik': P.zap, 'Halaman Rumput': P.leaf, 'Jembatan Tali': P.route, 'Jogging Track': P.route, 'Tandem Paralayang': P.wind, 'Mandi Bola': P.smile, 'Sepeda Air': P.waves };
+        var FAS_PATHS = { 'Hotel Bintang 4': P.bed, 'Convention': P.users, 'Rooftop Cafe': P.coffee, 'Pos Pendakian': P.flag, 'Posko Pendakian': P.flag, 'Pos Tiket': P.ticket, 'Kolam Mandi': P.waves, 'Kolam Pemandian': P.waves, 'Kolam Renang (Beach Pool)': P.waves, 'Kolam Anak': P.waves, 'Mini Waterboom': P.waves, 'Playground': P.smile, 'Taman Bermain': P.smile, 'Mushola': P.church, 'Warung': P.coffee, 'Cottage': P.home, 'Kabin': P.home, 'Kapel': P.church, 'Aula Pertemuan': P.users, 'Pendopo': P.home, 'Area Kemah': P.tent, 'Area Camping': P.tent, 'Area Parkir': P.car, 'Listrik': P.zap, 'Halaman Rumput': P.leaf, 'Jembatan Tali': P.route, 'Jogging Track': P.route, 'Tandem Paralayang': P.wind, 'Mandi Bola': P.smile, 'Sepeda Air': P.waves, 'Kolam Renang Anak': P.waves, 'Pujasera': P.coffee, 'Karaoke': P.smile, 'Sewa Kuda': P.paw, 'Sewa Mobil Listrik': P.car };
         function fasIcon(f) { return svgIco(FAS_PATHS[f] || TAG_PATHS[f] || P.tag); }
         function fasOf(d) { return d.fas || []; }
         function fasChipsHtml(list) { return list.map(function (f) { return '<span class="fchip">' + fasIcon(f) + esc(f) + '</span>'; }).join(''); }
